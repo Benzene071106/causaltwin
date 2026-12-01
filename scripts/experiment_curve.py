@@ -58,7 +58,7 @@ def run_test(seed, rnd, var, delta):
     return ex.cycle_differences(run[kpi].to_numpy(), 100, CYCLES, BLOCK, SETTLE)
 
 
-def machine(seed: int) -> dict:
+def machine(seed: int, prior_rel: float = PRIOR_REL_SD) -> dict:
     cfg = simulator.SimConfig(seed=seed, T=N, regime_change_t=10**6)
     base = simulator.simulate(cfg)
     res = run_pcmci(base[V], tau_max=3, alpha=0.01, exogenous=truth["actionable"])
@@ -74,7 +74,7 @@ def machine(seed: int) -> dict:
     out = {"seed": seed, "twin_effect": prior, "true_effect": true_eff, "policies": {}}
     rng = np.random.default_rng(seed)
     for pol in POLICIES:
-        post = {v: {"mean": prior[v], "sd": PRIOR_REL_SD * max(abs(prior[v]), 1e-3),
+        post = {v: {"mean": prior[v], "sd": prior_rel * max(abs(prior[v]), 1e-3),
                     "n_cycles": 0} for v in CANDS}
         diffs = {v: np.array([]) for v in CANDS}
         deltas = {v: twin.to_model_delta(v, (-1 if prior[v] > 0 else 1) * TEST_PCT, units)
@@ -93,7 +93,7 @@ def machine(seed: int) -> dict:
             if rnd == ROUNDS or pol == "no experiments":
                 continue
             if pol == "decision-focused":
-                v = ex.next_lever(rec, post) or best["variable"]
+                v = ex.next_lever(rec, post) or (best or rec[0])["variable"]
             elif pol == "round-robin":
                 v = CANDS[rnd % len(CANDS)]
             else:
@@ -101,7 +101,7 @@ def machine(seed: int) -> dict:
             tested.append(v)
             d = run_test(10_000 + 100 * seed + rnd, rnd, v, deltas[v])  # same noise per round for all policies
             diffs[v] = np.r_[diffs[v], d]
-            post[v] = ex.posterior_effect(prior[v], PRIOR_REL_SD * max(abs(prior[v]), 1e-3),
+            post[v] = ex.posterior_effect(prior[v], prior_rel * max(abs(prior[v]), 1e-3),
                                           diffs[v], deltas[v])
         if pol == "no experiments":
             curve = [dict(curve[0], steps=r * 2 * BLOCK * CYCLES) for r in range(ROUNDS + 1)]

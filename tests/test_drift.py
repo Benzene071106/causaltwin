@@ -75,3 +75,13 @@ def test_stale_fix_evaluate_end_to_end():
     assert r["new_fix"]["variable"] == "spindle_speed"
     n = sf.evaluate(5000, False, thr=1.45, kthr=3.2)
     assert n["alarm_t"] is None and "old_fix" not in n
+
+
+def test_cusum_accumulates_small_persistent_excess():
+    rng = np.random.default_rng(3)
+    z = pd.DataFrame({"a": rng.normal(size=3000), "b": rng.normal(size=3000)})
+    z.loc[1500:, "a"] *= np.sqrt(1.3)                 # small variance increase in equation a
+    c = drift.cusum(z, k=0.1)
+    assert (c >= 0).all().all()
+    assert c["a"].iloc[-1] > 100 and c["b"].max() < 60
+    assert c["a"].iloc[:1500].max() < 60
