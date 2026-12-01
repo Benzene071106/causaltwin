@@ -233,9 +233,14 @@ k2.metric("Real cut in failures: CausalTwin vs. SHAP",
                f"simulator. Following SHAP made failures more likely on "
                f"{hh['shap']['worse_than_doing_nothing']} / {hh['episodes']} machines; "
                f"CausalTwin on {hh['causaltwin']['worse_than_doing_nothing']}.")
-k3.metric("Fix prediction error vs. simulator", f"≤ {H['max_err_pts']:.1f} pts", border=True,
-          help="Largest gap between the twin's predicted cut in failure probability and the cut "
-               "measured when the fix is applied to the simulator.")
+SFh = load_json("stale_fix.json")["summary"]
+k3.metric("Plant change caught (alarm)",
+          f"{SFh['twin_alarm']['detected_after_change']} / {SFh['changing_machines']}", border=True,
+          help=f"Median {SFh['twin_alarm']['delay_steps_median']:.0f} steps after the change; the "
+               f"changed mechanism was named on {SFh['equation_blamed'].get('motor_temp', 0)}. A "
+               f"monitor on the KPI alone caught {SFh['kpi_alarm']['detected_after_change']}. "
+               f"False alarms: {SFh['twin_alarm']['false_alarm_unchanged_machines']} / "
+               f"{SFh['unchanged_machines']} machines that never change. Tab 2.")
 k4.metric("Real data (AI4I): machines fixed", f"{H['ai4i_fixed']} / {H['ai4i_at_risk']}",
           border=True,
           help=f"AI4I 2020, checked on the published failure rules. The correlation rule "
@@ -249,7 +254,9 @@ with c_note:
     st.caption(":material/science: Tabs 1–5 use a **simulated** machine whose true causal graph "
                "is known, so every claim can be checked. At t = 2000 the coolant loses half its "
                "effect and spindle speed starts heating the motor. Tab 6 adds **real** data (AI4I "
-               "2020) and the Tennessee Eastman industrial benchmark (52 variables).")
+               "2020) and the Tennessee Eastman industrial benchmark (52 variables). "
+               "Evidence: head-to-head vs. SHAP in tab 1, plant-change alarm in tab 2, which "
+               "test to run next in tab 5.")
 
 with st.sidebar:
     st.markdown("### CausalTwin")
@@ -266,9 +273,9 @@ scm, fm, seg = fitted_twin(regime_idx)
 dreg = disc["regimes"][regime_idx]
 rreg = recj["regimes"][regime_idx]
 
-tabs = st.tabs([":material/flag: Start here · Operator view", "1 · Causal AI engine",
-                "2 · Dynamic causal graph", "3 · What-if simulator", "4 · Recommendation engine",
-                "5 · Confidence & explanation", "6 · Demo data"])
+tabs = st.tabs([":material/flag: Start here · Operator view", "1 · Causal AI engine · head-to-head",
+                "2 · Dynamic graph · change alarm", "3 · What-if simulator", "4 · Recommendation engine",
+                "5 · Confidence · next experiment", "6 · Demo data"])
 
 # ---------------------------------------------------------------- 0 operator view
 with tabs[0]:

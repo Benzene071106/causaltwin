@@ -32,6 +32,7 @@ The foundation under all of this (PCMCI discovery, a decoy sensor in the simulat
 | Simulator outcome inside the twin's 90% range (50 stress-test machines) | n/a | n/a | n/a | **47 / 49** |
 | Confounder hidden: decoy caught by the twin's own experiment (10 fresh machines) | n/a | n/a | n/a | **8 / 10** refuted, **0 / 10** wrongly confirmed |
 | Confounder hidden: average real cut from the recommendation (target 50%, 10 machines) | n/a | n/a | n/a | 36% → 40% after the experiments (modest, see below) |
+| Scaling, 100 sensors: live what-if / smallest fix / discovery (one core) | n/a | n/a | n/a | 0.5 ms / 65 ms / 19 min; precision 0.97 with FDR control |
 | Plant change caught / mechanism named (100 machines; KPI monitor catches 2) | n/a | n/a | n/a | **99 / 98**, median 149 steps |
 | Confounder hidden: gap to target after 6,000 test steps, decision-focused vs. round-robin vs. random tests (50 machines) | n/a | n/a | n/a | **4.9** vs. 7.1 vs. 8.8 pts (from 12.8) |
 | Single-failure explanation: "would load −10% have avoided it?" vs. the simulator (334 failures) | n/a | n/a | n/a | **predicted 48%, actual 49%** |
@@ -314,6 +315,27 @@ The first-alarm rule is steadier than CausalTwin across windows. With longer win
 
 Full disclosure of how the method was reached: a first version with lagged links only was run on both the training and test files and tied the baselines on both (test: 4 / 12 top 1). Same-sample links were then added for a physical reason (at 3-minute sampling a valve changes its flow within one sample), checked on the training files (7 / 12 top 1 there), and run once more on the test files. The test files had therefore been seen once before the final run.
 
+## Scaling: more sensors
+
+`python scripts/scaling.py` → `results/scaling.json` (simulated random sparse lagged models, 2,000 steps, one seed per size, one CPU core).
+
+| Sensors | PCMCI discovery | Links found / true (α = 0.01) | Precision | **With false-discovery-rate control** | Twin fit | Smallest-fix search | Change monitor, 2,000 steps |
+|---|---|---|---|---|---|---|---|
+| 9 | 2.4 s | 15 / 13 | 0.87 | **13 / 13, precision 1.00** | 4 ms | 22 ms | 7 ms |
+| 20 | 15.5 s | 39 / 27 | 0.69 | **27 / 27, precision 1.00** | 10 ms | 29 ms | 8 ms |
+| 52 | 164 s | 152 / 75 | 0.49 | **75 / 75, precision 1.00** | 33 ms | 27 ms | 9 ms |
+| 100 | 1,148 s (19 min) | 444 / 148 | 0.33 | **152 found, 148 true, precision 0.97** | 67 ms | 65 ms | 14 ms |
+
+Peak memory of the whole run: 807 MB.
+
+Recall was 1.00 at every size.
+
+What this shows:
+- **The live parts do not grow with the plant.** What-if, smallest fix and the change monitor stay in milliseconds at 52+ sensors, so the app stays interactive. Only discovery is heavy, and it runs offline (once per plant, then again after a change alarm).
+- **Discovery is the bottleneck.** PCMCI time grows roughly with the cube of the number of sensors on one core. Each target variable's parent search is independent, so it parallelises across cores and machines; that is not implemented here.
+- **Many sensors means many tests, so false links appear by chance.** At α = 0.01 without correction, half the links found at 52 sensors were false. Benjamini–Hochberg false-discovery-rate control on the same run removed every false link up to 52 sensors and left 4 false links among 152 at 100 sensors, while keeping every true link. `run_pcmci(..., fdr_method="fdr_bh")` turns it on. The 9-sensor demo machine keeps the uncorrected setting its published results were produced with; on that machine both settings give the same causes of the KPI (`tests/test_core.py`).
+- **Limits.** One seed per size, random sparse linear graphs with 1–2 parents per variable. Dense or non-linear plants will be slower and harder.
+
 ## Stress tests
 
 `python scripts/stress_method.py` → `results/stress_method.json` reruns the whole method on fresh simulated machines: 20 random seeds with 2,000 steps, 10 seeds each with only 500 and 300 steps, and 10 seeds with double sensor noise. Each recommended fix is applied to that simulator and the real cut in failure probability is compared with the predicted one.
@@ -362,10 +384,11 @@ python scripts/counterfactual_eval.py   # single-failure explanations vs. simula
 python scripts/counterfactual_eval.py 1 # same on regime 2 (out-of-sample check)
 python scripts/stress_experiment.py     # next-best experiment on 10 fresh machines
 python scripts/tep_window_sensitivity.py # TEP result vs. window length
+python scripts/scaling.py              # runtime and false links vs. number of sensors (about 25 min with 100)
 python scripts/stale_fix.py            # plant-change alarm on 200 machines (about 2 min)
 python scripts/experiment_curve.py      # which test next: 4 policies on 50 machines (about 40 s)
 python scripts/head_to_head.py         # 600 episodes vs. correlation, Granger, SHAP (about 5 min, needs xgboost + shap)
-pytest -q                            # 24 tests
+pytest -q                            # 39 tests
 python scripts/day3_twin.py          # (re)writes the 90% ranges used by the app
 ```
 

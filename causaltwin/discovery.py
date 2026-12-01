@@ -23,16 +23,20 @@ def link_assumptions(names: list[str], tau_max: int, exogenous: list[str] | None
 
 
 def run_pcmci(df: pd.DataFrame, tau_max: int = 3, alpha: float = 0.01,
-              exogenous: list[str] | None = None) -> dict:
+              exogenous: list[str] | None = None, fdr_method: str = "none") -> dict:
     """Run PCMCI on a (T x N) frame. Returns edges with p-values and partial correlations.
 
-    `exogenous`: variables that nothing in the machine can cause (see link_assumptions)."""
+    `exogenous`: variables that nothing in the machine can cause (see link_assumptions).
+    `fdr_method="fdr_bh"` controls the false-discovery rate across all tested links
+    (Benjamini-Hochberg), which matters with many sensors: N variables x N x tau_max
+    tests at alpha = 0.01 produce false links by chance alone."""
     names = list(df.columns)
     pcmci = PCMCI(dataframe=pp.DataFrame(df.to_numpy(), var_names=names),
                   cond_ind_test=ParCorr(), verbosity=0)
     res = pcmci.run_pcmci(tau_min=1, tau_max=tau_max, pc_alpha=None, alpha_level=alpha,
-                          link_assumptions=link_assumptions(names, tau_max, exogenous))
-    pm, vm = res["p_matrix"], res["val_matrix"]
+                          link_assumptions=link_assumptions(names, tau_max, exogenous),
+                          fdr_method=fdr_method)
+    pm, vm = res["p_matrix"], res["val_matrix"]  # FDR-adjusted when fdr_method is set
     edges = []
     for i, src in enumerate(names):
         for j, tgt in enumerate(names):
