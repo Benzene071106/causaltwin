@@ -31,3 +31,22 @@ def lagged_correlation_parents(df: pd.DataFrame, target: str, max_lag: int = 3,
     best = lc.loc[lc.groupby("source")["abs_corr"].idxmax()].sort_values("abs_corr", ascending=False)
     best["flagged"] = best["abs_corr"] >= threshold
     return best.reset_index(drop=True)
+
+
+def granger_parents(df: pd.DataFrame, target: str, max_lag: int = 3,
+                    alpha: float = 0.01) -> pd.DataFrame:
+    """Pairwise Granger causality (statsmodels): source -> target, one pair at a time.
+
+    Pairwise tests do not condition on other variables, so a confounded sensor
+    can still look 'Granger-causal'. That is the gap PCMCI closes.
+    """
+    from statsmodels.tsa.stattools import grangercausalitytests
+
+    rows = []
+    for col in df.columns:
+        if col == target:
+            continue
+        res = grangercausalitytests(df[[target, col]].to_numpy(), maxlag=max_lag)
+        p = min(r[0]["ssr_ftest"][1] for r in res.values())
+        rows.append({"source": col, "min_p": float(p), "flagged": bool(p < alpha)})
+    return pd.DataFrame(rows).sort_values("min_p").reset_index(drop=True)

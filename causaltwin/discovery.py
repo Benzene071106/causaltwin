@@ -51,3 +51,30 @@ def score(found: set[Edge], truth: set[Edge]) -> dict:
 
 def parents_of(edges: list[dict], target: str) -> list[str]:
     return sorted({e["source"] for e in edges if e["target"] == target and e["source"] != target})
+
+
+def bootstrap_confidence(df: pd.DataFrame, tau_max: int = 3, alpha: float = 0.01,
+                         boot_samples: int = 100, blocklength: int = 10,
+                         seed: int = 0) -> list[dict]:
+    """Block-bootstrap PCMCI; return how often each lagged edge is found (0-1).
+
+    Block bootstrap keeps short-range time dependence inside each resampled block.
+    """
+    names = list(df.columns)
+    pcmci = PCMCI(dataframe=pp.DataFrame(df.to_numpy(), var_names=names),
+                  cond_ind_test=ParCorr(), verbosity=0)
+    out = pcmci.run_bootstrap_of(
+        method="run_pcmci",
+        method_args={"tau_min": 1, "tau_max": tau_max, "pc_alpha": None, "alpha_level": alpha},
+        boot_samples=boot_samples, boot_blocklength=blocklength, seed=seed)
+    graphs = out["boot_results"]["graph"]  # (B, N, N, tau_max+1) of link strings
+    freq = (graphs == "-->").mean(axis=0)
+    rows = []
+    for i, src in enumerate(names):
+        for j, tgt in enumerate(names):
+            for tau in range(1, tau_max + 1):
+                if freq[i, j, tau] > 0:
+                    rows.append({"source": src, "target": tgt, "lag": tau,
+                                 "confidence": float(freq[i, j, tau]),
+                                 "self_lag": src == tgt})
+    return sorted(rows, key=lambda r: -r["confidence"])
