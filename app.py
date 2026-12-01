@@ -126,6 +126,45 @@ def cached_interval(regime_idx: int, var: str, pct: float):
                                 {var: twin.to_model_delta(var, pct, truth_["units"])}, B=100)
 
 
+@st.cache_resource
+def replay(regime_idx: int):
+    from causaltwin import counterfactual as cf
+    scm_, _, seg_ = fitted_twin(regime_idx)
+    return cf.Replay(scm_, seg_.reset_index(drop=True))
+
+
+@st.cache_data
+def explain_one(regime_idx: int, pos: int):
+    """Counterfactual explanation of the failure at row `pos` of the regime, plus the
+    simulator's verdict for each suggested change (same noise)."""
+    from causaltwin import counterfactual as cf
+    _, truth_, _, _, _ = load()
+    _, fm_, seg_ = fitted_twin(regime_idx)
+    rp = replay(regime_idx)
+    ex = cf.explain_failure(rp, fm_, truth_["kpi"], pos, CANDIDATES, truth_["units"], 20, 10.0)
+    t0 = truth_["regimes"][regime_idx]["t_start"]
+    for a in ex["actions"]:
+        d = twin.to_model_delta(a["variable"], a["pct"], truth_["units"])
+        sim = simulator.simulate(simulator.SimConfig(), shift={a["variable"]: d},
+                                 shift_from=t0 + pos - 20)
+        a["actually_avoided"] = bool(sim["failure"].iloc[t0 + pos] == 0)
+    best = ex["actions"][0]
+    lo, hi = max(rp.L, pos - 40), min(len(seg_) - 1, pos + 5)
+    xs = rp.run(pos - 20, hi, shift={best["variable"]: twin.to_model_delta(best["variable"], best["pct"], truth_["units"])})
+    ex["window"] = {"t": [t0 + i for i in range(lo, hi + 1)],
+                    "observed": rp.X[lo:hi + 1, rp.idx[truth_["kpi"]]].tolist(),
+                    "counterfactual": xs[lo:hi + 1, rp.idx[truth_["kpi"]]].tolist()}
+    ex["sentence"] = cf.sentence(ex, truth_["kpi"]).replace(f"t = {pos}", f"t = {t0 + pos}") \
+        .replace(f"t = {pos - 20}", f"t = {t0 + pos - 20}")
+    ex["t_abs"] = t0 + pos
+    return ex
+
+
+@st.cache_data
+def load_counterfactual():
+    return json.loads((ROOT / "results" / "counterfactual.json").read_text())
+
+
 @st.cache_data
 def load_experiment():
     return json.loads((ROOT / "results" / "experiment.json").read_text())
@@ -381,6 +420,41 @@ with tabs[3]:
 # ---------------------------------------------------------------- 5 confidence
 with tabs[4]:
     st.subheader("Confidence & explanation layer")
+    st.markdown("#### Explain one failure: why did it happen, and what would have prevented it?")
+    t0 = truth["regimes"][regime_idx]["t_start"]
+    fails = [i for i, f in enumerate(seg["failure"].to_numpy()) if f == 1 and i >= 40]
+    pos = st.selectbox("Failure event", fails[::-1], format_func=lambda i: f"t = {t0 + i}",
+                       help="Most recent first", key=f"cf_{regime_idx}")
+    ex = explain_one(regime_idx, pos)
+    st.info(ex["sentence"], icon=":material/history:")
+    cA, cB = st.columns([3, 2])
+    with cA:
+        b = ex["actions"][0]
+        wdf = pd.DataFrame({"t": ex["window"]["t"] * 2,
+                            "bearing stress": ex["window"]["observed"] + ex["window"]["counterfactual"],
+                            "history": ["what happened"] * len(ex["window"]["t"]) +
+                                       [f"had {pretty(b['variable'])} been {abs(b['pct']):.0f}% "
+                                        f"{'lower' if b['pct'] < 0 else 'higher'}"] * len(ex["window"]["t"])})
+        figc = px.line(wdf, x="t", y="bearing stress", color="history", height=300,
+                       color_discrete_sequence=[NEG_COLOR, POS_COLOR])
+        figc.add_vline(x=ex["t_abs"], line_dash="dash", annotation_text="failure")
+        figc.add_vline(x=ex["t_abs"] - 20, line_dash="dot", annotation_text="change made")
+        figc.update_layout(legend_title=None, legend=dict(orientation="h", y=-0.3), margin=dict(t=20))
+        st.plotly_chart(figc, width="stretch")
+    with cB:
+        st.dataframe(pd.DataFrame([{"change 20 steps earlier": f"{pretty(a['variable'])} {a['pct']:+.0f}%",
+                                    "twin: chance avoided": f"{100 * a['p_avoided']:.0f}%",
+                                    "simulator: avoided?": "yes" if a["actually_avoided"] else "no"}
+                                   for a in ex["actions"]]), hide_index=True, width="stretch")
+        CF = load_counterfactual()
+        sl = CF["summary"]["load"]
+        st.caption(f"Each answer is a probability, so single cases can go either way. Checked on all "
+                   f"{sl['failures']} failures of regime 1 with the same noise: for 'load −10%' the twin "
+                   f"predicted {100 * sl['mean_predicted_p_avoided']:.0f}% avoided on average and "
+                   f"{100 * sl['actually_avoided_rate']:.0f}% were; when it said 80–100%, "
+                   f"{100 * CF['calibration_load'][-1]['actual']:.0f}% were. Method: abduction, "
+                   "action, prediction on the fitted twin (Pearl).")
+    st.divider()
     conf = pd.DataFrame([e for e in dreg["bootstrap_confidence"] if not e["self_lag"]])
     conf["link"] = (conf["source"].map(pretty) + " → " + conf["target"].map(pretty)
                     + " (lag " + conf["lag"].astype(str) + ")")

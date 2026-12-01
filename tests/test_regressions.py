@@ -104,3 +104,16 @@ def test_switchback_design_measures_a_known_shift():
     assert abs(ex.cycle_differences(drift, 10, 4, 5, 1).mean()) < 1e-9
     assert ex.analyse(np.array([0.1, -0.1, 0.05, -0.05, 0.0]), predicted=-3.0)["verdict"] == "no effect"
     assert ex.analyse(np.array([-2.9, -3.1, -3.0, -2.8, -3.2]), predicted=-3.0)["verdict"] == "confirmed"
+
+
+def test_counterfactual_replay_reproduces_history_and_decoy_does_nothing():
+    from causaltwin import counterfactual as cf
+    df = simulator.simulate(simulator.SimConfig()).iloc[:600]
+    edges = [(e["source"], e["target"], e["lag"]) for e in TRUTH["regimes"][0]["edges"]]
+    scm = twin.fit_scm(df[V], edges)
+    fm = twin.fit_failure(df[KPI], df["failure"])
+    rp = cf.Replay(scm, df)
+    assert np.allclose(rp.run(100, 599), rp.X)                    # abduction is exact
+    x = rp.run(480, 500, shift={TRUTH["decoy"]: 2.0})[500, rp.idx[KPI]]
+    assert abs(x - rp.X[500, rp.idx[KPI]]) < 1e-9                 # decoy has no path
+    assert cf.p_avoided(fm, 3.0, 2.0) > 0 and cf.p_avoided(fm, 2.0, 3.0) == 0

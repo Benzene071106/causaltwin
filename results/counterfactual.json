@@ -1,0 +1,288 @@
+{
+  "data": "SIMULATED",
+  "horizon": 20,
+  "pct": 10.0,
+  "summary": {
+    "coolant_flow": {
+      "failures": 334,
+      "pct": 10.0,
+      "mean_predicted_p_avoided": 0.41031966486729143,
+      "actually_avoided_rate": 0.40119760479041916,
+      "brier_twin": 0.17744308169306997,
+      "brier_constant": 0.24023808670084987
+    },
+    "fan_current": {
+      "failures": 334,
+      "pct": 10.0,
+      "mean_predicted_p_avoided": 3.172000281062187e-17,
+      "actually_avoided_rate": 0.0,
+      "brier_twin": 1.5921482774492678e-32,
+      "brier_constant": 0.0
+    },
+    "load": {
+      "failures": 334,
+      "pct": -10.0,
+      "mean_predicted_p_avoided": 0.48188002563431326,
+      "actually_avoided_rate": 0.4880239520958084,
+      "brier_twin": 0.16594140818800765,
+      "brier_constant": 0.24985657427659652
+    },
+    "spindle_speed": {
+      "failures": 334,
+      "pct": -10.0,
+      "mean_predicted_p_avoided": 0.3794647450041731,
+      "actually_avoided_rate": 0.3562874251497006,
+      "brier_twin": 0.17569329894707958,
+      "brier_constant": 0.22934669582989706
+    }
+  },
+  "calibration_load": [
+    {
+      "bin": "[0.0, 0.2)",
+      "n": 100,
+      "predicted": 0.06819024687506284,
+      "actual": 0.1
+    },
+    {
+      "bin": "[0.2, 0.4)",
+      "n": 40,
+      "predicted": 0.29984535195757517,
+      "actual": 0.375
+    },
+    {
+      "bin": "[0.4, 0.6)",
+      "n": 44,
+      "predicted": 0.5025560757589226,
+      "actual": 0.5
+    },
+    {
+      "bin": "[0.6, 0.8)",
+      "n": 71,
+      "predicted": 0.7265230586155703,
+      "actual": 0.7183098591549296
+    },
+    {
+      "bin": "[0.8, 1.0)",
+      "n": 79,
+      "predicted": 0.8663225987462433,
+      "actual": 0.8227848101265823
+    }
+  ],
+  "example": {
+    "t": 1947,
+    "kpi": 1.18937,
+    "p_fail": 0.054206667405306455,
+    "horizon": 20,
+    "shocks": [
+      {
+        "variable": "coolant_flow",
+        "kpi_contribution": 1.6135632575271146
+      },
+      {
+        "variable": "spindle_speed",
+        "kpi_contribution": 0.6084127099259262
+      },
+      {
+        "variable": "fan_current",
+        "kpi_contribution": 2.220446049250313e-16
+      },
+      {
+        "variable": "lube_pressure",
+        "kpi_contribution": 2.220446049250313e-16
+      },
+      {
+        "variable": "vibration",
+        "kpi_contribution": -0.17441356243184836
+      },
+      {
+        "variable": "motor_temp",
+        "kpi_contribution": -0.29309835229035475
+      },
+      {
+        "variable": "ambient_temp",
+        "kpi_contribution": -1.0287313095571669
+      },
+      {
+        "variable": "load",
+        "kpi_contribution": -1.630592803690346
+      }
+    ],
+    "actions": [
+      {
+        "variable": "load",
+        "pct": -10.0,
+        "kpi_cf": -0.2499235397297257,
+        "p_avoided": 0.9015305710002485,
+        "actually_avoided": false
+      },
+      {
+        "variable": "coolant_flow",
+        "pct": 10.0,
+        "kpi_cf": 0.011110254317277413,
+        "p_avoided": 0.8491293257163659,
+        "actually_avoided": false
+      },
+      {
+        "variable": "spindle_speed",
+        "pct": -10.0,
+        "kpi_cf": 0.11673487196502164,
+        "p_avoided": 0.8207683069487551,
+        "actually_avoided": false
+      },
+      {
+        "variable": "fan_current",
+        "pct": 10.0,
+        "kpi_cf": 1.1893699999999998,
+        "p_avoided": 5.120325034575329e-16,
+        "actually_avoided": false
+      }
+    ],
+    "sentence": "The failure at t = 1947 was driven mostly by unusual coolant flow in the 20 steps before it (+1.61 on bearing stress). Had load been 10% lower from t = 1927, the failure would have been avoided with probability 90%.",
+    "window": {
+      "t": [
+        1907,
+        1908,
+        1909,
+        1910,
+        1911,
+        1912,
+        1913,
+        1914,
+        1915,
+        1916,
+        1917,
+        1918,
+        1919,
+        1920,
+        1921,
+        1922,
+        1923,
+        1924,
+        1925,
+        1926,
+        1927,
+        1928,
+        1929,
+        1930,
+        1931,
+        1932,
+        1933,
+        1934,
+        1935,
+        1936,
+        1937,
+        1938,
+        1939,
+        1940,
+        1941,
+        1942,
+        1943,
+        1944,
+        1945,
+        1946,
+        1947,
+        1948,
+        1949,
+        1950,
+        1951,
+        1952
+      ],
+      "observed": [
+        0.601,
+        -0.505,
+        0.747,
+        0.752,
+        -0.337,
+        -2.7,
+        -6.036,
+        -5.18,
+        -5.367,
+        -4.7,
+        -7.454,
+        -6.656,
+        -8.186,
+        -6.357,
+        -3.935,
+        -4.183,
+        -3.361,
+        -3.254,
+        -2.202,
+        -2.396,
+        -0.208,
+        2.631,
+        5.367,
+        4.998,
+        4.401,
+        3.704,
+        3.831,
+        2.14,
+        -1.809,
+        -4.42,
+        -4.962,
+        -3.965,
+        -3.932,
+        -5.917,
+        -5.842,
+        -3.211,
+        -2.789,
+        -2.87,
+        -4.027,
+        -4.538,
+        1.189,
+        -3.32,
+        -2.108,
+        0.4,
+        -0.91,
+        -3.009
+      ],
+      "counterfactual": [
+        0.601,
+        -0.505,
+        0.747,
+        0.752,
+        -0.337,
+        -2.7,
+        -6.036,
+        -5.18,
+        -5.367,
+        -4.7,
+        -7.454,
+        -6.656,
+        -8.186,
+        -6.357,
+        -3.935,
+        -4.183,
+        -3.361,
+        -3.254,
+        -2.202,
+        -2.396,
+        -0.208,
+        2.631,
+        5.304,
+        4.831,
+        4.09,
+        3.231,
+        3.195,
+        1.354,
+        -2.725,
+        -5.446,
+        -6.078,
+        -5.154,
+        -5.18,
+        -7.212,
+        -7.175,
+        -4.573,
+        -4.174,
+        -4.274,
+        -5.445,
+        -5.968,
+        -0.25,
+        -4.766,
+        -3.56,
+        -1.057,
+        -2.371,
+        -4.472
+      ]
+    }
+  }
+}

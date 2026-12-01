@@ -14,6 +14,7 @@ work breaks, go back to the nearest checkpoint instead of debugging under time p
 | `checkpoint/day4c-stress-ui` | 1 Dec | Stress-tested: exogenous background knowledge fixes wrong-direction fixes on short data (0 / 50 runs now); professional UI theme and headline strip; 30-session load test, 0 errors | `python scripts/stress_method.py`, `pytest` (10 pass) |
 | `checkpoint/day4d-tep-uncertainty` | 1 Dec | Tennessee Eastman root-cause benchmark (pre-registered ground truth); 90% ranges on every prediction | `python scripts/tep_rca.py`, `pytest` (12 pass) |
 | `checkpoint/day4e-experiment` | 1 Dec | Hidden confounder + next-best experiment: real cut 37% → 52% | `python scripts/experiment_demo.py`, `pytest` (13 pass) |
+| `checkpoint/day4f-counterfactual` | 1 Dec | Single-failure explanation (abduction-action-prediction), calibrated on 334 simulated failures | `python scripts/counterfactual_eval.py`, `pytest` (14 pass) |
 
 Planned next checkpoints:
 

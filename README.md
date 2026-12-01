@@ -20,6 +20,7 @@ Predictive-maintenance models say *"this machine will fail, 82%"*. Operators the
 | Tennessee Eastman (52 variables, 12 faults): true root cause ranked in top 3 | 4 / 12 (loudest symptom) | n/a | **7 / 12** (ties a first-alarm rule) |
 | Simulator outcome inside the twin's 90% range (50 stress-test machines) | n/a | n/a | **47 / 49** |
 | Confounder hidden: real cut from the recommendation (target 50%) | n/a | n/a | **37% → 52%** after the twin's own experiments |
+| Single-failure explanation: "would load −10% have avoided it?" vs. the simulator (334 failures) | n/a | n/a | **predicted 48%, actual 49%** |
 
 Every number in this README comes from `results/*.json`, which the scripts below regenerate.
 
@@ -111,6 +112,25 @@ AI4I 2020 Predictive Maintenance (UCI, CC BY 4.0): 10,000 machines, 339 failures
 - A smallest speed/torque fix within ±30% exists for 282 of them. All 282 clear the **published** rules, not just the learned ones. Median total change: 5%.
 - 144 of the fixes need speed or torque to go **up**. Torque has the highest correlation with failure, so a correlation-driven rule says "reduce torque". Applied as "reduce torque 10%", it fixes 109 of 287, and none of the 31 low-power machines.
 
+## Explaining one failure after the fact
+
+`python scripts/counterfactual_eval.py` → `results/counterfactual.json` (simulated).
+
+For any single failure, CausalTwin answers two questions with Pearl's three counterfactual steps on the fitted twin: recover each variable's noise from the data (abduction), change the equations (action), replay the same noise (prediction).
+- **Why did it happen?** Remove one variable's surprises in the 20 steps before the failure and see how much lower bearing stress would have been.
+- **What would have prevented it?** Apply a 10% setpoint change 20 steps earlier. Failure happened because a random draw fell below P(failure | KPI), so the chance it would *not* have happened is (p_observed − p_counterfactual) / p_observed.
+
+**Checked against the simulator** on all 334 failures in regime 1, by replaying history with the same change and the same random draws:
+
+| Change 20 steps earlier | Twin: mean chance avoided | Simulator: actually avoided | Brier score, twin / constant guess |
+|---|---|---|---|
+| load −10% | 48% | 49% | 0.166 / 0.250 |
+| coolant_flow +10% | 41% | 40% | 0.177 / 0.240 |
+| spindle_speed −10% | 38% | 36% | 0.176 / 0.229 |
+| fan_current (decoy) +10% | 0% | 0% | 0 / 0 |
+
+Calibration for load −10%: when the twin said 0–20%, 10% were avoided; 40–60% → 50%; 80–100% → 82%. These are probabilities, so a single case can still go the other way.
+
 ## Hidden confounders and the next-best experiment
 
 `python scripts/experiment_demo.py` → `results/experiment.json` (simulated).
@@ -196,7 +216,8 @@ streamlit run app.py                 # the app reads the precomputed results/
 python scripts/stress_method.py     # stress test, 50 simulated machines (about 80 s)
 python scripts/tep_rca.py            # Tennessee Eastman root-cause benchmark (about 30 s)
 python scripts/experiment_demo.py    # hidden confounder + next-best experiment (about 20 s)
-pytest -q                            # 13 tests
+python scripts/counterfactual_eval.py # single-failure explanations vs. simulator (about 60 s)
+pytest -q                            # 14 tests
 ```
 
 No GPU, no LLM, no external API. Everything runs on a CPU.
@@ -213,6 +234,7 @@ causaltwin/twin.py         SCM fit, what-if, smallest fix, explanations
 causaltwin/ai4i.py         AI4I rule twin
 causaltwin/tep.py          Tennessee Eastman root-cause diagnosis
 causaltwin/experiment.py   next-best experiment: switchback design, sizing, analysis
+causaltwin/counterfactual.py  single-failure explanation (abduction, action, prediction)
 causaltwin/viz.py          graph drawing (colour-blind-safe palette)
 scripts/                   reproducible pipeline that writes results/
 data/                      simulated data, truth.json, ai4i2020.csv, tep/ (Braatz TEP files)
