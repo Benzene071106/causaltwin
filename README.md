@@ -35,7 +35,7 @@ Predictive models say *"this machine will fail, 82%"*. CausalTwin answers the ne
 
 ```bash
 python3.12 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt -r requirements-dev.txt
+pip install -r requirements-pipeline.txt -r requirements-dev.txt   # app only: requirements.txt
 python scripts/day1_generate.py      # simulated data + naive baseline
 python scripts/day2_discovery.py 100 # PCMCI + bootstrap (about 2.5 min)
 python scripts/day3_twin.py          # twin, what-if, smallest fix, simulator check
@@ -47,7 +47,7 @@ pytest -q
 
 ## Disclosure
 
-- Libraries: numpy, pandas, scipy, tigramite, statsmodels, streamlit, plotly, networkx, matplotlib, joblib, numba, pytest.
+- Libraries: numpy, pandas, scipy, tigramite, statsmodels, streamlit, plotly, matplotlib, joblib, numba, pytest.
 - Datasets: own simulator (simulated, labelled as such); AI4I 2020 (UCI, CC BY 4.0).
 - AI coding assistants: Claude (Anthropic) was used to help write code and documentation.
 
