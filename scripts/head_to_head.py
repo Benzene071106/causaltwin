@@ -54,28 +54,31 @@ N = 2000
 METHODS = ["correlation", "granger", "shap", "causaltwin", "random", "oracle"]
 
 
-def make_cfg(seed: int, regime: int) -> simulator.SimConfig:
+def make_cfg(seed: int, regime: int, n: int = N, noise: float = 1.0,
+             nonlinear: bool = False) -> simulator.SimConfig:
     r = simulator.BASE_EDGES if regime == 1 else simulator.regime2_edges()
-    return simulator.SimConfig(seed=seed, T=N, regime_change_t=N, regimes=[r, r])
+    return simulator.SimConfig(seed=seed, T=n, regime_change_t=n, regimes=[r, r],
+                               noise_sd=noise, nonlinear=nonlinear)
 
 
-def real_cut(cfg, base, lever, sign):
-    d = twin.to_model_delta(lever, sign * PCT, units)
+def real_cut(cfg, base, lever, sign, pct: float = PCT):
+    d = twin.to_model_delta(lever, sign * pct, units)
     sim = simulator.simulate(cfg, shift={lever: d})
-    w = slice(50, N)
+    w = slice(50, cfg.T)
     p0, p1 = base["fail_prob"].iloc[w].mean(), sim["fail_prob"].iloc[w].mean()
     return float((p0 - p1) / p0)
 
 
-def episode(seed: int, regime: int, hide: tuple[str, ...] = ()) -> dict:
-    cfg = make_cfg(seed, regime)
+def episode(seed: int, regime: int, hide: tuple[str, ...] = (), n: int = N,
+            noise: float = 1.0, pct: float = PCT, nonlinear: bool = False) -> dict:
+    cfg = make_cfg(seed, regime, n, noise, nonlinear)
     df = simulator.simulate(cfg)
     seen = [v for v in V if v not in hide]
     X = df[seen]
     exo = [v for v in truth["exogenous"] if v not in hide]
     # every lever x direction, measured in the simulator once (used by oracle/random
     # and to score whatever each method picks)
-    cut = {(v, s): real_cut(cfg, df, v, s) for v in CANDS for s in (-1, 1)}
+    cut = {(v, s): real_cut(cfg, df, v, s, pct) for v in CANDS for s in (-1, 1)}
     picks = {}
 
     # correlation: strongest lagged correlation, move against it
@@ -100,7 +103,7 @@ def episode(seed: int, regime: int, hide: tuple[str, ...] = ()) -> dict:
     scm = twin.fit_scm(X, edges)
     fm = twin.fit_failure(df[kpi], df["failure"])
     pred = {(v, s): twin.what_if(scm, fm, df[kpi], kpi,
-                                 {v: twin.to_model_delta(v, s * PCT, units)})["rel_reduction"]
+                                 {v: twin.to_model_delta(v, s * pct, units)})["rel_reduction"]
             for v in CANDS for s in (-1, 1)}
     picks["causaltwin"] = max(pred, key=pred.get)
     picks["oracle"] = max(cut, key=cut.get)

@@ -98,6 +98,10 @@ class SimConfig:
     fail_threshold: float = 3.0
     fail_scale: float = 0.6
     regimes: list[EdgeMap] = field(default_factory=lambda: [BASE_EDGES, regime2_edges()])
+    # Stress testing only: when True, the two causes of the KPI act through a saturating
+    # curve, c * 2 * tanh(x / 2) (same slope at 0, flattens for large values), so the
+    # plant is no longer linear like the twin assumes.
+    nonlinear: bool = False
 
 
 def _max_lag(edges: EdgeMap) -> int:
@@ -139,7 +143,11 @@ def simulate(cfg: SimConfig | None = None, shift: dict[str, float] | None = None
         for v, d in (shift.items() if active else ()):  # intercept that moves v's mean by d
             x[idx[v]] += d * (1.0 - edges.get((v, v, 1), 0.0))
         for (src, tgt, lag), c in edges.items():
-            x[idx[tgt]] += c * X[t - lag, idx[src]]
+            xs = X[t - lag, idx[src]]
+            if cfg.nonlinear and tgt == KPI and src != tgt:
+                x[idx[tgt]] += c * 2.0 * np.tanh(xs / 2.0)
+            else:
+                x[idx[tgt]] += c * xs
         X[t] = x
     df = pd.DataFrame(X[burn:], columns=VARIABLES)
     df.index.name = "t"

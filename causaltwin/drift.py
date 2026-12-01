@@ -66,3 +66,15 @@ def kpi_window_stat(kpi: pd.Series, ref: pd.Series, window: int = 200,
         vals.append(float((z.iloc[end - window:end] ** 2).mean()))
         ends.append(end - 1)
     return pd.Series(vals, index=ends)
+
+
+def cusum(z: pd.DataFrame, k: float = 0.1) -> pd.DataFrame:
+    """One-sided CUSUM per equation on the squared standardised errors:
+    S_t = max(0, S_{t-1} + z_t^2 - 1 - k). It adds up small, persistent excesses that a
+    fixed window averages away, so it catches smaller mechanism changes (stress round 3).
+    `k` is the allowance: excess per step below k is treated as noise."""
+    sq = (z.pow(2) - 1.0 - k).fillna(0.0).to_numpy()
+    S = np.zeros_like(sq)
+    for t in range(len(sq)):
+        S[t] = np.maximum(0.0, (S[t - 1] if t else 0.0) + sq[t])
+    return pd.DataFrame(S, index=z.index, columns=z.columns)

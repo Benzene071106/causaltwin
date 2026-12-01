@@ -13,7 +13,7 @@ Predictive-maintenance models say *"this machine will fail, 82%"*. Operators the
 
 1. **It picks the lever that actually works, and we measured it.** On 200 fresh simulated machines, each method picked one change of 10% and the simulator judged it. CausalTwin picked the best possible change on 200 / 200 machines (average real cut in failure probability **46%**). A SHAP explanation of an XGBoost failure model picked it on 60 / 200 (**21%**), and made failures *worse* on 24. Correlation picked the look-alike sensor every time (**0%**). [Details and the cases where a baseline ties us.](#head-to-head-200-machines-per-condition)
 2. **It says how sure it is.** Every prediction has a 90% range; the simulator outcome fell inside it on 47 of 49 stress-test machines.
-3. **When the data cannot decide, it chooses the next experiment.** With a hidden confounder, a short switchback test refuted the look-alike sensor on 8 of 10 machines and never confirmed it. For sizing the fix, CausalTwin spends plant time on the lever the decision depends on: after 1,200 test steps its fix is 8.2 points from target, against 10.7 for testing every lever in turn and 11.5 for random tests (50 machines). [Details.](#which-test-next-decision-focused-experiments)
+3. **When the data cannot decide, it chooses the next experiment.** With a hidden confounder, a short switchback test refuted the look-alike sensor on 8 of 10 machines and never confirmed it. For sizing the fix, CausalTwin spends plant time on the lever the decision depends on: after 6,000 test steps its fix is 4.9 points from target, against 7.1 for testing every lever in turn and 8.8 for random tests (50 machines; the advantage held on 50 new machines and with other prior settings). [Details.](#which-test-next-decision-focused-experiments)
 4. **It notices when the plant changes, and says where.** Each twin equation checks its own one-step predictions. On 100 machines whose plant changes, the alarm caught 99 (median 149 steps later) and named the changed mechanism in 98; a monitor on the KPI alone caught 2. After re-learning, the twin knows which old fixes went stale: a coolant fix that promised 51% now delivers 27%, and the re-learned twin says 28%. [Details.](#plant-change-alarm-is-yesterdays-fix-still-good)
 5. **It is checked beyond our own simulator.** AI4I 2020 (real, 10,000 machines) and the Tennessee Eastman process benchmark (52 variables, 12 faults).
 
@@ -353,9 +353,48 @@ When the decoy is accepted (1 run at 2,000 steps, 1 with double noise), its fitt
 
 **App.** Every control was driven through Streamlit's test runner: every window, 81 what-if combinations per regime, the simulator check, every target from 10% to 80%, and all 282 AI4I machines (about 540 reruns, 0 errors, about 0.2 s each). A load test with 30 browser sessions at once on a 4-core machine also finished with 0 errors (rerun 1 Dec after the operator view: 30 / 30 sessions, 0 exceptions, median first load 41 s with all 30 arriving at the same moment on a cold cache).
 
+## Stress test round 3: the newest claims under harder conditions
+
+`python scripts/stress_round3.py` → `results/stress_round3.json` (simulated, new seeds, about 10 minutes). Each claim above was re-run outside the conditions it was measured in.
+
+**Head-to-head, 100 new machines per variant** (average real cut · best lever picked · made failures worse):
+
+| Variant | Correlation | Granger | SHAP | **CausalTwin** | Oracle |
+|---|---|---|---|---|---|
+| 500 steps of data | 4% · 2 · 0 | 31% · 11 · 0 | 19% · 18 · 17 | **47% · 99 · 0** | 47% |
+| Double sensor noise | 0% · 0 · 0 | 14% · 5 · 0 | 10% · 22 · 13 | **21% · 100 · 0** | 21% |
+| 5% change instead of 10% | 0% · 0 · 0 | 16% · 5 · 0 | 10% · 17 · 11 | **25% · 100 · 0** | 25% |
+| 20% change | 1% · 0 · 0 | 52% · 5 · 0 | 28% · 17 · 11 | **74% · 100 · 0** | 74% |
+| **Non-linear plant** (causes act through a saturating curve) | 0% · 0 · 0 | 5% · 1 · 0 | 12% · 17 · 23 | **42% · 89 · 0** | 42% |
+
+On the non-linear plant, which breaks the twin's linear assumption, CausalTwin picked the best lever on 89 of 100 machines and never made failures worse, but its predicted cut was off by 6.4 points on average (1 point on the linear plant). This answers the obvious objection to the head-to-head, partly: one kind of non-linearity, not all.
+
+**Decision-focused experiments, 50 machines** (gap to target after 1,200 / 3,000 / 6,000 test steps, points):
+
+| Variant | Decision-focused | Round-robin | Random | Better than round-robin |
+|---|---|---|---|---|
+| Prior uncertainty 25% | **7.0 / 5.7 / 4.6** | 9.4 / 8.9 / 6.9 | 11.8 / 9.8 / 8.1 | 40 / 50 (p < 10⁻⁶) |
+| Prior uncertainty 100% | **8.4 / 7.6 / 5.7** | 11.3 / 9.9 / 8.7 | 11.9 / 10.4 / 9.4 | 38 / 50 (p = 0.00004) |
+| 50% (as fixed), 50 new machines | 8.5 / **6.3 / 5.6** | 8.4 / 8.8 / 7.4 | 11.4 / 10.5 / 9.2 | 34 / 50 (p = 0.003) |
+
+The advantage held in every variant, but on the new machines it only appears after the first two rounds (8.5 against 8.4 after 1,200 steps). **Bug found and fixed:** with a 100% prior, one machine's posterior left no lever able to reach the target, and the loop crashed. `next_lever` now tests the levers that help most at the maximum change in that case; `tests/test_experiment_curve.py` locks this in.
+
+**Plant-change alarm, 100 changing + 100 unchanged new machines per variant:**
+
+| Variant | Caught | Median delay | Mechanism named | False alarms (unchanged / before change) | KPI monitor caught |
+|---|---|---|---|---|---|
+| Original change, new seeds | **100** | 149 steps | 100 | 4 / 0 | 3 |
+| Change at t = 3,000 (3,000 monitored steps) | **98** | 124 steps | 98 | 7 / 2 | 5 |
+| **Change half as large** | **37** | 524 steps | 36 | 4 / 0 | 4 |
+
+The alarm is reliable for a change of the size in the demo and weak for one half as large. A cumulative alarm (`drift.cusum`, k = 0.1, threshold set the same way on the same 50 calibration machines) was tried after this result and checked on 200 further new machines. It caught **69 / 100** half-size changes and 99 / 100 full-size ones, with 5–6 false alarms per 100 unchanged machines, but it is slower on the full-size change (median 185 against 149 steps). It ships as an option; the headline numbers above still use the window alarm. When the re-learned twin did run after a half-size change, it again predicted the coolant fix's real cut well (41% against a real 39%; the old twin said 51%).
+
+**Everything else re-run on the merged code:** `stress_method.py`, `stress_experiment.py` and `counterfactual_eval.py` reproduce their earlier results exactly. `python scripts/drive_app.py` drives every control in both regimes, all 282 AI4I machines and the cost panel: 337 interactions, 0 errors. A load test with 30 browser sessions opening the app at once on a 4-core machine: 30 / 30 loaded with no exception, median 13 s, slowest 18 s.
+
 ## Limits (read before judging)
 
-- **Linear and lagged only.** ParCorr assumes linear dependence. Non-linear effects would need a different test (for example CMIknn), which is much slower.
+- **Linear and lagged only.** ParCorr assumes linear dependence. On a plant with saturating causes the twin still picked the best lever 89 / 100 times, but its size prediction error rose from 1 to 6 points (stress round 3). Strongly non-linear effects would need a different test (for example CMIknn), which is much slower.
+- **Small plant changes are often missed.** The change alarm caught 37 / 100 changes half the size of the demo's; the optional cumulative alarm catches 69 / 100.
 - **Hidden confounders.** PCMCI assumes all common causes are measured. An unmeasured one does create a false link (shown above). The switchback test catches it (8 / 10 machines, never wrongly confirmed), but it takes plant time: 2,000–3,000 steps per lever here, spindle speed sometimes needed more than the 3,000-step budget, and 4 of 30 real-lever tests gave a wrong verdict. It does not size effects precisely: average real cut improved only from 36% to 40%.
 - **Root-cause ranking on TEP depends on the window.** It ties first alarm at 3 h and falls behind it at 6–10 h (table above).
 - **The decoy is not fully dead in regime 2.** With only 1,000 steps, `fan_current → bearing_stress` (lag 2) appears in 57% of bootstrap resamples. That is below the 90% trust threshold, so it is excluded, but it is not zero. In regime 1 its highest frequency is 23%.
@@ -384,11 +423,13 @@ python scripts/counterfactual_eval.py   # single-failure explanations vs. simula
 python scripts/counterfactual_eval.py 1 # same on regime 2 (out-of-sample check)
 python scripts/stress_experiment.py     # next-best experiment on 10 fresh machines
 python scripts/tep_window_sensitivity.py # TEP result vs. window length
+python scripts/stress_round3.py        # newest claims under harder conditions (about 10 min)
+python scripts/drive_app.py            # every app control, both regimes (about 2 min)
 python scripts/scaling.py              # runtime and false links vs. number of sensors (about 25 min with 100)
 python scripts/stale_fix.py            # plant-change alarm on 200 machines (about 2 min)
 python scripts/experiment_curve.py      # which test next: 4 policies on 50 machines (about 40 s)
 python scripts/head_to_head.py         # 600 episodes vs. correlation, Granger, SHAP (about 5 min, needs xgboost + shap)
-pytest -q                            # 39 tests
+pytest -q                            # 42 tests
 python scripts/day3_twin.py          # (re)writes the 90% ranges used by the app
 ```
 

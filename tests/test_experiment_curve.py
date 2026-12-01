@@ -39,7 +39,8 @@ def test_posterior_sign_follows_delta_direction():
 
 
 def _rec(*vs):
-    return [{"variable": v, "fix": {"pct": -5} if ok else None} for v, ok in vs]
+    return [{"variable": v, "fix": {"pct": -5} if ok else None,
+             "rel_reduction_at_max_change": 0.6 if ok else 0.0} for v, ok in vs]
 
 
 def test_next_lever_targets_the_recommended_lever_until_precise():
@@ -81,3 +82,24 @@ def test_curve_real_cut_is_measured_in_simulator(mach):
 def test_round_robin_cycles_levers(mach):
     ec, m = mach
     assert m["policies"]["round-robin"]["tested"][:4] == ec.CANDS
+
+
+def test_next_lever_when_no_lever_reaches_the_target():
+    """Regression (stress round 3, prior 100%, seed 2048): no fix within range crashed the loop."""
+    post = {"load": {"mean": 0.3, "sd": 0.3}, "coolant_flow": {"mean": -0.2, "sd": 0.2},
+            "fan_current": {"mean": 0.0, "sd": 0.1}}
+    rec = [{"variable": "load", "fix": None, "rel_reduction_at_max_change": 0.30},
+           {"variable": "coolant_flow", "fix": None, "rel_reduction_at_max_change": 0.40},
+           {"variable": "fan_current", "fix": None, "rel_reduction_at_max_change": 0.0}]
+    assert ex.next_lever(rec, post) == "coolant_flow"
+    post["coolant_flow"]["sd"] = 0.001
+    assert ex.next_lever(rec, post) == "load"
+    post["load"]["sd"] = 0.001
+    assert ex.next_lever(rec, post) is None          # the useless lever is never tested
+
+
+def test_machine_survives_a_wide_prior():
+    import experiment_curve as ec
+    m = ec.machine(2048, 1.0)
+    for p in ec.POLICIES:
+        assert len(m["policies"][p]["curve"]) == ec.ROUNDS + 1

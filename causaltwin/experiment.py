@@ -131,11 +131,16 @@ def next_lever(rec: list[dict], post: dict[str, dict], precise: float = 0.1) -> 
     """Decision-focused choice of the next test. The recommended fix is sized from one
     lever's effect, so that effect is what decides whether the fix hits its target.
     Test the recommended lever until its effect is known to within `precise` (relative
-    sd); then the runner-up, and so on. Returns None when every lever with a fix is
-    already precise."""
-    for r in rec:
-        if not r["fix"]:
-            continue
+    sd); then the runner-up, and so on. When no lever reaches the target within the
+    allowed change, the levers that help most at the maximum change are tested instead
+    (found by stress test round 3: a wide prior can talk the twin out of every fix).
+    Levers that do not help at all are never tested. Returns None when every candidate
+    is already precise."""
+    with_fix = [r for r in rec if r["fix"]]
+    without = sorted((r for r in rec if not r["fix"]
+                      and r.get("rel_reduction_at_max_change", 0.0) > 0.02),
+                     key=lambda r: -r["rel_reduction_at_max_change"])
+    for r in with_fix + without:
         p = post[r["variable"]]
         if p["sd"] > precise * max(abs(p["mean"]), 1e-9):
             return r["variable"]

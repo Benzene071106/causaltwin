@@ -45,9 +45,9 @@ def learn(df):
     return scm, fm, rec
 
 
-def monitor(seed, changes: bool):
-    cfg = simulator.SimConfig(seed=seed, T=T, regime_change_t=CHANGE if changes else 10**6,
-                              regimes=[R1, R2])
+def monitor(seed, changes: bool, change: int = CHANGE, r2=R2):
+    cfg = simulator.SimConfig(seed=seed, T=max(T, change + 1500),
+                              regime_change_t=change if changes else 10**6, regimes=[R1, r2])
     df = simulator.simulate(cfg)
     scm, fm, rec = learn(df.iloc[:TRAIN])
     z = drift.standardised_residuals(scm, df[V].iloc[TRAIN:].reset_index(drop=True))
@@ -62,16 +62,16 @@ def calib(seed):
     return float(st.max().max()), float(ks.max())
 
 
-def real_cut_r2(seed, var, pct):
-    cfg = simulator.SimConfig(seed=seed, T=2000, regime_change_t=10**6, regimes=[R2, R2])
+def real_cut_r2(seed, var, pct, r2=R2):
+    cfg = simulator.SimConfig(seed=seed, T=2000, regime_change_t=10**6, regimes=[r2, r2])
     base = simulator.simulate(cfg)
     sim = simulator.simulate(cfg, shift={var: twin.to_model_delta(var, pct, units)})
     p0 = base["fail_prob"].iloc[50:].mean()
     return float((p0 - sim["fail_prob"].iloc[50:].mean()) / p0)
 
 
-def evaluate(seed, changes, thr, kthr):
-    df, scm, fm, rec, st, ks = monitor(seed, changes)
+def evaluate(seed, changes, thr, kthr, change: int = CHANGE, r2=R2):
+    df, scm, fm, rec, st, ks = monitor(seed, changes, change, r2)
     fix = next((r for r in rec if r["fix"]), None)
     al = drift.first_alarm(st, thr)
     k_over = ks[ks > kthr]
@@ -84,8 +84,8 @@ def evaluate(seed, changes, thr, kthr):
         return out
     out["old_fix"] = {"variable": fix["variable"], "pct": fix["fix"]["pct"],
                       "predicted": fix["fix"]["rel_reduction"],
-                      "real_cut_after_change": real_cut_r2(seed, fix["variable"], fix["fix"]["pct"])}
-    if al and out["alarm_t"] >= CHANGE:
+                      "real_cut_after_change": real_cut_r2(seed, fix["variable"], fix["fix"]["pct"], r2)}
+    if al and out["alarm_t"] >= change:
         a = out["alarm_t"] + 1
         post = df.iloc[a:a + REFIT]
         scm2, fm2, rec2 = learn(post)
@@ -100,11 +100,11 @@ def evaluate(seed, changes, thr, kthr):
             out["old_options"].append({
                 "variable": v, "pct": pct, "old_twin_predicted": r["fix"]["rel_reduction"],
                 "new_twin_predicted": twin.what_if(scm2, fm2, post[kpi], kpi, d)["rel_reduction"],
-                "real_cut_after_change": real_cut_r2(seed, v, pct)})
+                "real_cut_after_change": real_cut_r2(seed, v, pct, r2)})
         if nf:
             out["new_fix"] = {"variable": nf["variable"], "pct": nf["fix"]["pct"],
                               "predicted": nf["fix"]["rel_reduction"],
-                              "real_cut_after_change": real_cut_r2(seed, nf["variable"], nf["fix"]["pct"])}
+                              "real_cut_after_change": real_cut_r2(seed, nf["variable"], nf["fix"]["pct"], r2)}
     return out
 
 
