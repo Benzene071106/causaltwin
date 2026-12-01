@@ -10,11 +10,11 @@ Predictive models say *"this machine will fail, 82%"*. CausalTwin answers the ne
 
 | # | Output | Status |
 |---|--------|--------|
-| 1 | Causal AI engine | in progress (PCMCI + ParCorr) |
-| 2 | Dynamic causal graph | planned |
-| 3 | What-if simulator | planned |
-| 4 | Intervention recommendation engine | planned |
-| 5 | Confidence / explanation layer | planned |
+| 1 | Causal AI engine | done: PCMCI + ParCorr, scored vs. truth, beats correlation and Granger |
+| 2 | Dynamic causal graph | done: 13 sliding windows, catches the new link at the regime change |
+| 3 | What-if simulator | done: live, with a one-click check in the simulator |
+| 4 | Intervention recommendation engine | done: smallest % setpoint change for a target risk cut |
+| 5 | Confidence / explanation layer | done: bootstrap link confidence, causal-path explanations |
 | 6 | Demo data | done (simulator with ground truth) |
 
 ## Data
@@ -27,7 +27,11 @@ Predictive models say *"this machine will fail, 82%"*. CausalTwin answers the ne
 ```bash
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt -r requirements-dev.txt
-python scripts/day1_generate.py   # data + naive baseline
+python scripts/day1_generate.py      # simulated data + naive baseline
+python scripts/day2_discovery.py 100 # PCMCI + bootstrap (about 2.5 min)
+python scripts/day3_twin.py          # twin, what-if, smallest fix, simulator check
+python scripts/day4_dynamic.py       # sliding-window dynamic graph (about 20 s)
+streamlit run app.py                 # the app reads results/ precomputed above
 pytest -q
 ```
 

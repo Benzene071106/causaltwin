@@ -153,3 +153,44 @@ def sentence(rec: list[dict], units: dict, negligible_below: float = 0.02) -> st
         s += (f", while changing {z['variable']} produces negligible improvement "
               f"({100 * z['rel_reduction_at_max_change']:.1f}% even at {z['max_pct']:.0f}% change)")
     return s + "."
+
+
+def causal_paths(scm: SCM, source: str, target: str, max_len: int = 5) -> list[dict]:
+    """All directed paths source -> target in the fitted graph, with the product of
+    long-run coefficients along each path (sums to the total effect for a DAG)."""
+    names, A = scm.names, scm.A
+    i_s, i_t = names.index(source), names.index(target)
+    paths = []
+
+    def dfs(node, path):
+        if len(path) > max_len:
+            return
+        if node == i_t and len(path) > 1:
+            paths.append(list(path))
+            return
+        for nxt in range(len(names)):
+            if nxt != node and nxt not in path and abs(A[nxt, node]) > 1e-9:
+                dfs(nxt, path + [nxt])
+
+    dfs(i_s, [i_s])
+    out = []
+    for p in paths:
+        steps = [(names[a], names[b], float(A[b, a] / (1 - A[b, b]))) for a, b in zip(p, p[1:])]
+        eff = 1.0
+        for _, _, c in steps:
+            eff *= c
+        out.append({"nodes": [names[i] for i in p], "steps": steps, "effect": eff})
+    return sorted(out, key=lambda r: -abs(r["effect"]))
+
+
+def explain(scm: SCM, source: str, target: str) -> str:
+    paths = causal_paths(scm, source, target)
+    if not paths:
+        return (f"{source} has no causal path to {target} in the discovered graph, so changing "
+                f"it cannot move {target}, however strongly the two are correlated.")
+    parts = []
+    for p in paths:
+        chain = " -> ".join(p["nodes"])
+        parts.append(f"{chain} (strength {p['effect']:+.2f})")
+    return (f"{source} affects {target} through {len(paths)} causal path(s): "
+            + "; ".join(parts) + ".")
