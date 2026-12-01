@@ -640,6 +640,38 @@ with tabs[5]:
         "experiment to rule out a false lever, not as a guaranteed better fix.",
         icon=":material/science:")
 
+    st.markdown("#### Which test next? Spend plant time where it changes the decision")
+    XC = load_json("experiment_curve.json")["summary"]
+    st.markdown(
+        "Tests cost plant time, so the order matters. CausalTwin tests the lever its current "
+        "fix is built on, because that lever's effect size decides whether the fix hits the "
+        "target, and moves to the runner-up once it is precise. After each round of "
+        f"{XC['steps_per_round']} steps it updates its belief and re-plans. Same budget, "
+        f"{XC['machines']} fresh simulated machines with the confounder hidden:")
+    gaps = XC["mean_gap_to_target_pts_by_round"]
+    long = pd.DataFrame([{"plant steps spent on tests": r * XC["steps_per_round"], "policy": p,
+                          "gap to 50% target (pts)": g}
+                         for p, gs in gaps.items() for r, g in enumerate(gs)])
+    fg = px.line(long, x="plant steps spent on tests", y="gap to 50% target (pts)",
+                 color="policy", markers=True, height=380,
+                 color_discrete_map={"decision-focused": POS_COLOR, "round-robin": "#7A869A",
+                                     "random": "#BBBBBB", "no experiments": NEG_COLOR})
+    st.plotly_chart(fg, width="stretch")
+    rr = XC["decision_focused_vs_round-robin"]
+    st.caption(
+        f"Gap = |real cut − 50%| when the re-planned fix is applied to the machine's simulator, "
+        f"averaged over machines. Averaged over rounds 1–10: decision-focused "
+        f"{XC['mean_gap_rounds_1_to_10_pts']['decision-focused']:.1f} pts, round-robin "
+        f"{XC['mean_gap_rounds_1_to_10_pts']['round-robin']:.1f}, random "
+        f"{XC['mean_gap_rounds_1_to_10_pts']['random']:.1f}, none "
+        f"{XC['mean_gap_rounds_1_to_10_pts']['no experiments']:.1f}; better than round-robin on "
+        f"{rr['better_worse_tied'][0]} of {XC['machines']} machines (Wilcoxon p = "
+        f"{rr['wilcoxon_p']:.4f}). Honest limits: the curve is not smooth, "
+        f"{XC['rounds_to_stay_within_5pts']['decision-focused']['never']} machines never settle "
+        f"within 5 points in 6,000 steps, and this policy almost never tests the decoy, because "
+        f"the decoy never carries the fix. Ruling the decoy out is the job of the screening tests "
+        f"above.")
+
 # ---------------------------------------------------------------- 6 data
 with tabs[6]:
     st.subheader("Demo data")
