@@ -12,6 +12,53 @@
     "bearing_stress"
   ],
   "kpi": "bearing_stress",
+  "units": {
+    "ambient_temp": {
+      "nominal": 30.0,
+      "scale": 2.0,
+      "unit": "degC"
+    },
+    "load": {
+      "nominal": 75.0,
+      "scale": 5.0,
+      "unit": "%"
+    },
+    "coolant_flow": {
+      "nominal": 40.0,
+      "scale": 4.0,
+      "unit": "L/min"
+    },
+    "spindle_speed": {
+      "nominal": 1500.0,
+      "scale": 100.0,
+      "unit": "rpm"
+    },
+    "motor_temp": {
+      "nominal": 65.0,
+      "scale": 3.0,
+      "unit": "degC"
+    },
+    "vibration": {
+      "nominal": 4.0,
+      "scale": 0.5,
+      "unit": "mm/s"
+    },
+    "fan_current": {
+      "nominal": 2.0,
+      "scale": 0.2,
+      "unit": "A"
+    },
+    "lube_pressure": {
+      "nominal": 3.0,
+      "scale": 0.2,
+      "unit": "bar"
+    },
+    "bearing_stress": {
+      "nominal": 50.0,
+      "scale": 5.0,
+      "unit": "index"
+    }
+  },
   "actionable": [
     "load",
     "coolant_flow",

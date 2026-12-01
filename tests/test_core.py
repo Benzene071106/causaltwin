@@ -37,3 +37,13 @@ def test_pcmci_rejects_decoy_and_recovers_regime1():
                   if not e["self_lag"]}
     s = score(edge_set(res["edges"]), true_edges)
     assert s["recall"] >= 0.9
+
+
+def test_intervention_on_decoy_does_nothing_and_real_cause_works():
+    from causaltwin import twin
+    df, truth = _data()
+    seg = df.iloc[: truth["regime_change_t"]]
+    edges = [(e["source"], e["target"], e["lag"]) for e in truth["regimes"][0]["edges"]]
+    scm = twin.fit_scm(seg[truth["variables"]], edges)
+    assert abs(twin.total_effect(scm, truth["decoy"], truth["kpi"])) < 1e-9
+    assert twin.total_effect(scm, "load", truth["kpi"]) > 0.3

@@ -1,0 +1,155 @@
+"""The causal twin: a linear SCM fitted on the DISCOVERED graph, used for
+what-if questions and smallest-fix recommendations.
+
+Pipeline
+  1. fit_scm         - OLS for each variable on its discovered lagged parents.
+  2. fit_failure     - logistic model P(failure | KPI), learned from data.
+  3. total_effect    - long-run effect of shifting one variable's level on the KPI,
+                       from the fitted lag coefficients (steady state of the VAR).
+  4. what_if         - failure probability after shifting one or more setpoints.
+  5. smallest_fix    - smallest % change of an actionable setpoint that reaches a
+                       target failure probability.
+
+Interventions are "shift" interventions: a setpoint moves by delta and keeps its
+own noise, which is how an operator changes a machine in practice.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+
+
+@dataclass
+class SCM:
+    names: list[str]
+    A: np.ndarray          # (N, N) long-run coefficient sum: A[target, source] = sum over lags
+    coefs: dict            # (source, target, lag) -> coef
+    intercepts: np.ndarray
+    means: np.ndarray
+    resid_sd: np.ndarray
+
+
+def fit_scm(df: pd.DataFrame, edges: list[tuple[str, str, int]]) -> SCM:
+    names = list(df.columns)
+    idx = {v: i for i, v in enumerate(names)}
+    n = len(names)
+    A = np.zeros((n, n))
+    coefs, b0, sd = {}, np.zeros(n), np.zeros(n)
+    X = df.to_numpy()
+    max_lag = max([lag for _, _, lag in edges], default=1)
+    for tgt in names:
+        par = [(s, lag) for s, t, lag in edges if t == tgt]
+        y = X[max_lag:, idx[tgt]]
+        if par:
+            Z = np.column_stack([X[max_lag - lag: len(X) - lag, idx[s]] for s, lag in par])
+            Z = sm.add_constant(Z)
+            fit = sm.OLS(y, Z).fit()
+            b0[idx[tgt]] = fit.params[0]
+            for (s, lag), c in zip(par, fit.params[1:]):
+                coefs[(s, tgt, lag)] = float(c)
+                A[idx[tgt], idx[s]] += c
+            sd[idx[tgt]] = float(np.std(fit.resid))
+        else:
+            b0[idx[tgt]] = y.mean()
+            sd[idx[tgt]] = float(np.std(y))
+    return SCM(names, A, coefs, b0, X.mean(axis=0), sd)
+
+
+def total_effect(scm: SCM, source: str, target: str) -> float:
+    """d E[target] / d (mean level of source), with source's level set externally.
+
+    Free variables F satisfy m_F = A_FF m_F + A_Fs * m_s at steady state, so
+    dm_F/dm_s = (I - A_FF)^-1 A_Fs.
+    """
+    i_s, i_t = scm.names.index(source), scm.names.index(target)
+    if i_s == i_t:
+        return 1.0
+    F = [i for i in range(len(scm.names)) if i != i_s]
+    A_FF = scm.A[np.ix_(F, F)]
+    A_Fs = scm.A[F, i_s]
+    dm = np.linalg.solve(np.eye(len(F)) - A_FF, A_Fs)
+    return float(dm[F.index(i_t)])
+
+
+@dataclass
+class FailureModel:
+    b0: float
+    b1: float
+
+    def prob(self, kpi: np.ndarray) -> np.ndarray:
+        return 1.0 / (1.0 + np.exp(-(self.b0 + self.b1 * kpi)))
+
+
+def fit_failure(kpi: pd.Series, failure: pd.Series) -> FailureModel:
+    fit = sm.Logit(failure.to_numpy(), sm.add_constant(kpi.to_numpy())).fit(disp=0)
+    return FailureModel(float(fit.params[0]), float(fit.params[1]))
+
+
+def what_if(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
+            shifts: dict[str, float]) -> dict:
+    """Failure probability before/after shifting setpoints (model units).
+
+    Linear SCM: a sustained shift moves the whole KPI series by sum(effect * delta)
+    while its fluctuations are unchanged, so we re-score the observed KPI series.
+    """
+    d_kpi = sum(total_effect(scm, v, kpi) * d for v, d in shifts.items())
+    k = kpi_series.to_numpy()
+    p0 = float(fm.prob(k).mean())
+    p1 = float(fm.prob(k + d_kpi).mean())
+    return {"shifts": shifts, "kpi_shift": d_kpi, "p_fail_before": p0, "p_fail_after": p1,
+            "abs_reduction": p0 - p1, "rel_reduction": (p0 - p1) / p0 if p0 else 0.0}
+
+
+def to_model_delta(var: str, pct: float, units: dict) -> float:
+    """Convert a % change of the physical nominal value into model units."""
+    u = units[var]
+    return pct / 100.0 * u["nominal"] / u["scale"]
+
+
+def smallest_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
+                 candidates: list[str], units: dict, target_rel_reduction: float = 0.5,
+                 max_pct: float = 30.0, step: float = 0.5) -> list[dict]:
+    """For each candidate setpoint, the smallest |% change| that cuts failure
+    probability by `target_rel_reduction`, searching both directions."""
+    out = []
+    grid = np.arange(step, max_pct + 1e-9, step)
+    for v in candidates:
+        eff = total_effect(scm, v, kpi)
+        best = None
+        for pct in grid:
+            for sign in (-1, 1):
+                r = what_if(scm, fm, kpi_series, kpi, {v: to_model_delta(v, sign * pct, units)})
+                if r["rel_reduction"] >= target_rel_reduction:
+                    best = {"pct": sign * pct, **r}
+                    break
+            if best:
+                break
+        # effect of the max allowed change, to show "negligible" variables
+        sign = -1 if eff > 0 else 1
+        at_max = what_if(scm, fm, kpi_series, kpi, {v: to_model_delta(v, sign * max_pct, units)})
+        out.append({"variable": v, "total_effect_on_kpi": eff, "fix": best,
+                    "rel_reduction_at_max_change": at_max["rel_reduction"],
+                    "max_pct": max_pct})
+    out.sort(key=lambda r: abs(r["fix"]["pct"]) if r["fix"] else np.inf)
+    return out
+
+
+def sentence(rec: list[dict], units: dict, negligible_below: float = 0.02) -> str:
+    """The problem statement's output format."""
+    best = next((r for r in rec if r["fix"]), None)
+    neg = [r for r in rec if r["rel_reduction_at_max_change"] < negligible_below]
+    if not best:
+        return "No single setpoint change within the allowed range reaches the target."
+    f = best["fix"]
+    verb = "Reducing" if f["pct"] < 0 else "Increasing"
+    s = (f"{verb} {best['variable']} by {abs(f['pct']):.1f}% is predicted to reduce failure "
+         f"probability by {100 * f['rel_reduction']:.0f}% "
+         f"({100 * f['p_fail_before']:.1f}% -> {100 * f['p_fail_after']:.1f}%)")
+    if neg:
+        z = neg[0]
+        s += (f", while changing {z['variable']} produces negligible improvement "
+              f"({100 * z['rel_reduction_at_max_change']:.1f}% even at {z['max_pct']:.0f}% change)")
+    return s + "."

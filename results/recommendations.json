@@ -1,0 +1,186 @@
+{
+  "data": "SIMULATED",
+  "target_rel_reduction": 0.5,
+  "regimes": [
+    {
+      "name": "regime_1_healthy_coolant",
+      "sentence": "Reducing load by 10.0% is predicted to reduce failure probability by 50% (18.9% -> 9.4%), while changing fan_current produces negligible improvement (0.0% even at 30% change).",
+      "recommendations": [
+        {
+          "variable": "load",
+          "total_effect_on_kpi": 0.9825600266636597,
+          "fix": {
+            "pct": -10.0,
+            "shifts": {
+              "load": -1.5
+            },
+            "kpi_shift": -1.4738400399954896,
+            "p_fail_before": 0.1885,
+            "p_fail_after": 0.09369274324519611,
+            "abs_reduction": 0.09480725675480389,
+            "rel_reduction": 0.502956269256254
+          },
+          "rel_reduction_at_max_change": 0.9234020066922773,
+          "max_pct": 30.0
+        },
+        {
+          "variable": "coolant_flow",
+          "total_effect_on_kpi": -1.2211765708880302,
+          "fix": {
+            "pct": 12.0,
+            "shifts": {
+              "coolant_flow": 1.2
+            },
+            "kpi_shift": -1.4654118850656361,
+            "p_fail_before": 0.1885,
+            "p_fail_after": 0.0941096867039466,
+            "abs_reduction": 0.09439031329605341,
+            "rel_reduction": 0.5007443676183204
+          },
+          "rel_reduction_at_max_change": 0.8722648951643669,
+          "max_pct": 30.0
+        },
+        {
+          "variable": "spindle_speed",
+          "total_effect_on_kpi": 0.7240499739796091,
+          "fix": {
+            "pct": -13.5,
+            "shifts": {
+              "spindle_speed": -2.025
+            },
+            "kpi_shift": -1.4662011973087083,
+            "p_fail_before": 0.1885,
+            "p_fail_after": 0.09407058118337218,
+            "abs_reduction": 0.09442941881662782,
+            "rel_reduction": 0.5009518239608903
+          },
+          "rel_reduction_at_max_change": 0.8314051335273741,
+          "max_pct": 30.0
+        },
+        {
+          "variable": "fan_current",
+          "total_effect_on_kpi": 0.0,
+          "fix": null,
+          "rel_reduction_at_max_change": 0.0,
+          "max_pct": 30.0
+        }
+      ],
+      "simulator_check": [
+        {
+          "variable": "load",
+          "pct": -10.0,
+          "predicted_rel_reduction": 0.502956269256254,
+          "simulated_rel_reduction": 0.5229839565423512
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 12.0,
+          "predicted_rel_reduction": 0.5007443676183204,
+          "simulated_rel_reduction": 0.5071510520077542
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -13.5,
+          "predicted_rel_reduction": 0.5009518239608903,
+          "simulated_rel_reduction": 0.49984339373062936
+        },
+        {
+          "variable": "fan_current",
+          "pct": 30.0,
+          "predicted_rel_reduction": 0.0,
+          "simulated_rel_reduction": -3.8920132535861465e-07
+        }
+      ],
+      "failure_model": {
+        "b0": -4.81635397415947,
+        "b1": 1.6455214182298348
+      },
+      "latency_ms": 605.119344000002
+    },
+    {
+      "name": "regime_2_degraded_coolant",
+      "sentence": "Reducing spindle_speed by 9.5% is predicted to reduce failure probability by 51% (19.2% -> 9.4%), while changing fan_current produces negligible improvement (0.0% even at 30% change).",
+      "recommendations": [
+        {
+          "variable": "spindle_speed",
+          "total_effect_on_kpi": 1.4350376575504857,
+          "fix": {
+            "pct": -9.5,
+            "shifts": {
+              "spindle_speed": -1.425
+            },
+            "kpi_shift": -2.0449286620094425,
+            "p_fail_before": 0.192,
+            "p_fail_after": 0.09373294141221075,
+            "abs_reduction": 0.09826705858778925,
+            "rel_reduction": 0.5118075968114023
+          },
+          "rel_reduction_at_max_change": 0.9563970889048616,
+          "max_pct": 30.0
+        },
+        {
+          "variable": "load",
+          "total_effect_on_kpi": 1.033315936180273,
+          "fix": {
+            "pct": -13.0,
+            "shifts": {
+              "load": -1.95
+            },
+            "kpi_shift": -2.0149660755515324,
+            "p_fail_before": 0.192,
+            "p_fail_after": 0.09479843810052832,
+            "abs_reduction": 0.09720156189947168,
+            "rel_reduction": 0.5062581348930817
+          },
+          "rel_reduction_at_max_change": 0.8621720012781635,
+          "max_pct": 30.0
+        },
+        {
+          "variable": "coolant_flow",
+          "total_effect_on_kpi": -0.5721666062706235,
+          "fix": null,
+          "rel_reduction_at_max_change": 0.44890275508278765,
+          "max_pct": 30.0
+        },
+        {
+          "variable": "fan_current",
+          "total_effect_on_kpi": 0.0,
+          "fix": null,
+          "rel_reduction_at_max_change": 0.0,
+          "max_pct": 30.0
+        }
+      ],
+      "simulator_check": [
+        {
+          "variable": "spindle_speed",
+          "pct": -9.5,
+          "predicted_rel_reduction": 0.5118075968114023,
+          "simulated_rel_reduction": 0.5371550921493431
+        },
+        {
+          "variable": "load",
+          "pct": -13.0,
+          "predicted_rel_reduction": 0.5062581348930817,
+          "simulated_rel_reduction": 0.5025998784597648
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 30.0,
+          "predicted_rel_reduction": 0.44890275508278765,
+          "simulated_rel_reduction": 0.47339560770225697
+        },
+        {
+          "variable": "fan_current",
+          "pct": 30.0,
+          "predicted_rel_reduction": 0.0,
+          "simulated_rel_reduction": 3.367842845216444e-07
+        }
+      ],
+      "failure_model": {
+        "b0": -5.189567331207991,
+        "b1": 1.7293330861640972
+      },
+      "latency_ms": 19.941751000004615
+    }
+  ]
+}
