@@ -1,5 +1,7 @@
 # CausalTwin
 
+**Live demo:** https://causaltwin.onrender.com (free hosting: after 15 idle minutes the first load takes about 1–2 minutes while it wakes up)
+
 **SNH'26 · AI track · Problem SNH-AI-01 (CausalTwin).** Built from scratch during the hackathon, starting 1 Dec 2026. The repository history starts on that date.
 
 Predictive-maintenance models say *"this machine will fail, 82%"*. Operators then ask two more questions: **why**, and **what is the smallest change that stops it?** A sensor that rises with failures is not necessarily a cause, and "fixing" it does nothing. CausalTwin learns a cause-and-effect graph from sensor time series, separates real causes from look-alikes, simulates interventions, and recommends the smallest fix in the format the problem statement asks for:

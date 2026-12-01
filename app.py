@@ -50,6 +50,16 @@ def fitted_twin(regime_idx: int):
     return scm, fm, seg
 
 
+@st.cache_data
+def cached_fix(regime_idx: int, target_pct: int):
+    """Smallest-fix search is the slowest live step; cache it per regime and target."""
+    scm_, fm_, seg_ = fitted_twin(regime_idx)
+    _, truth_, _, _, _ = load()
+    cands = truth_["actionable"] + [truth_["decoy"]]
+    return twin.smallest_fix(scm_, fm_, seg_[truth_["kpi"]], truth_["kpi"], cands,
+                             truth_["units"], target_rel_reduction=target_pct / 100)
+
+
 df, truth, disc, dyn, recj = load()
 V, KPI, UNITS = truth["variables"], truth["kpi"], truth["units"]
 CANDIDATES = truth["actionable"] + [truth["decoy"]]
@@ -225,8 +235,7 @@ with tabs[2]:
 with tabs[3]:
     st.subheader("Intervention recommendation engine: the smallest fix")
     target = st.slider("Target: cut failure probability by", 10, 80, 50, 5, format="%d%%")
-    rec = twin.smallest_fix(scm, fm, seg[KPI], KPI, CANDIDATES, UNITS,
-                            target_rel_reduction=target / 100)
+    rec = cached_fix(regime_idx, target)
     st.success("**Recommendation:** " + twin.sentence(rec, UNITS))
     rows = []
     for r in rec:
