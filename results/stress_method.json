@@ -1,6 +1,6 @@
 {
   "data": "SIMULATED",
-  "runtime_s": 102.5,
+  "runtime_s": 121.5,
   "summary": {
     "2000 steps, noise 1.0": {
       "runs": 20,

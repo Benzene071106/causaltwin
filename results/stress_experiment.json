@@ -1,0 +1,345 @@
+{
+  "data": "SIMULATED",
+  "summary": {
+    "machines": 10,
+    "decoy_looks_causal_when_hidden": 10,
+    "decoy_verdicts": {
+      "no effect": 8,
+      "confirmed": 0,
+      "inconclusive": 2,
+      "opposite": 0,
+      "not tested": 0
+    },
+    "real_lever_verdicts": {
+      "confirmed": 22,
+      "no effect": 3,
+      "inconclusive": 2,
+      "opposite": 1,
+      "not tested": 2
+    },
+    "mean_real_cut_before": 0.3586391487831523,
+    "mean_real_cut_after": 0.401361799902213,
+    "mean_abs_gap_to_target_before_pts": 14.136085121684768,
+    "mean_abs_gap_to_target_after_pts": 11.532320904893123,
+    "after_closer_to_target": 4,
+    "D_mean_real_cut": 0.3514347462153061,
+    "D_mean_abs_gap_pts": 14.856525378469392,
+    "D_closer_than_before": 4,
+    "D_worse_than_before": 5,
+    "B_mean_real_cut": 0.37578368173278603,
+    "B_mean_abs_gap_pts": 22.263847467189485,
+    "B_closer_than_before": 4
+  },
+  "runs": [
+    {
+      "seed": 1,
+      "before_variable": "load",
+      "decoy_effect_hidden": 0.993979346923971,
+      "verdicts": {
+        "load": "opposite",
+        "coolant_flow": "confirmed",
+        "spindle_speed": "confirmed",
+        "fan_current": "inconclusive"
+      },
+      "before": {
+        "variable": "load",
+        "pct": -5.0,
+        "real_cut": 0.27172672350577326
+      },
+      "after": {
+        "variable": "load",
+        "pct": -5.0,
+        "real_cut": 0.27172672350577326
+      },
+      "after_drop_only": {
+        "variable": "load",
+        "pct": -5.0,
+        "real_cut": 0.27172672350577326
+      },
+      "after_measured_all": {
+        "variable": "load",
+        "pct": 10.0,
+        "real_cut": -0.7066517784262696
+      }
+    },
+    {
+      "seed": 2,
+      "before_variable": "load",
+      "decoy_effect_hidden": 1.0126799624337894,
+      "verdicts": {
+        "load": "inconclusive",
+        "coolant_flow": "confirmed",
+        "spindle_speed": "not tested",
+        "fan_current": "no effect"
+      },
+      "before": {
+        "variable": "load",
+        "pct": -8.5,
+        "real_cut": 0.387355605081613
+      },
+      "after": {
+        "variable": "load",
+        "pct": -7.0,
+        "real_cut": 0.3268980573982337
+      },
+      "after_drop_only": {
+        "variable": "load",
+        "pct": -7.0,
+        "real_cut": 0.3268980573982337
+      },
+      "after_measured_all": {
+        "variable": "load",
+        "pct": -20.5,
+        "real_cut": 0.7594276995612799
+      }
+    },
+    {
+      "seed": 3,
+      "before_variable": "load",
+      "decoy_effect_hidden": 1.003436744651747,
+      "verdicts": {
+        "load": "confirmed",
+        "coolant_flow": "confirmed",
+        "spindle_speed": "confirmed",
+        "fan_current": "no effect"
+      },
+      "before": {
+        "variable": "load",
+        "pct": -8.0,
+        "real_cut": 0.3487717695483778
+      },
+      "after": {
+        "variable": "load",
+        "pct": -15.5,
+        "real_cut": 0.583425044755721
+      },
+      "after_drop_only": {
+        "variable": "load",
+        "pct": -10.0,
+        "real_cut": 0.4193047810597641
+      },
+      "after_measured_all": {
+        "variable": "load",
+        "pct": -15.5,
+        "real_cut": 0.583425044755721
+      }
+    },
+    {
+      "seed": 4,
+      "before_variable": "coolant_flow",
+      "decoy_effect_hidden": 0.991422058618939,
+      "verdicts": {
+        "load": "confirmed",
+        "coolant_flow": "confirmed",
+        "spindle_speed": "confirmed",
+        "fan_current": "no effect"
+      },
+      "before": {
+        "variable": "coolant_flow",
+        "pct": 11.5,
+        "real_cut": 0.3727625860237173
+      },
+      "after": {
+        "variable": "load",
+        "pct": -9.0,
+        "real_cut": 0.36604352398396767
+      },
+      "after_drop_only": {
+        "variable": "load",
+        "pct": -8.5,
+        "real_cut": 0.34901434869875864
+      },
+      "after_measured_all": {
+        "variable": "load",
+        "pct": -9.0,
+        "real_cut": 0.36604352398396767
+      }
+    },
+    {
+      "seed": 5,
+      "before_variable": "coolant_flow",
+      "decoy_effect_hidden": 1.0114671005663296,
+      "verdicts": {
+        "load": "confirmed",
+        "coolant_flow": "no effect",
+        "spindle_speed": "confirmed",
+        "fan_current": "inconclusive"
+      },
+      "before": {
+        "variable": "coolant_flow",
+        "pct": 10.0,
+        "real_cut": 0.34886879738933313
+      },
+      "after": {
+        "variable": "load",
+        "pct": -11.5,
+        "real_cut": 0.46857917893106543
+      },
+      "after_drop_only": {
+        "variable": "load",
+        "pct": -8.5,
+        "real_cut": 0.36718236481189903
+      },
+      "after_measured_all": {
+        "variable": "load",
+        "pct": -11.5,
+        "real_cut": 0.46857917893106543
+      }
+    },
+    {
+      "seed": 6,
+      "before_variable": "load",
+      "decoy_effect_hidden": 0.9728913753874692,
+      "verdicts": {
+        "load": "confirmed",
+        "coolant_flow": "no effect",
+        "spindle_speed": "confirmed",
+        "fan_current": "no effect"
+      },
+      "before": {
+        "variable": "load",
+        "pct": -8.5,
+        "real_cut": 0.4169472389491939
+      },
+      "after": {
+        "variable": "spindle_speed",
+        "pct": -14.5,
+        "real_cut": 0.48189189159942847
+      },
+      "after_drop_only": {
+        "variable": "load",
+        "pct": -5.0,
+        "real_cut": 0.26029888482573443
+      },
+      "after_measured_all": {
+        "variable": "spindle_speed",
+        "pct": -14.5,
+        "real_cut": 0.48189189159942847
+      }
+    },
+    {
+      "seed": 7,
+      "before_variable": "load",
+      "decoy_effect_hidden": 0.9722611377024248,
+      "verdicts": {
+        "load": "no effect",
+        "coolant_flow": "confirmed",
+        "spindle_speed": "not tested",
+        "fan_current": "no effect"
+      },
+      "before": {
+        "variable": "load",
+        "pct": -6.5,
+        "real_cut": 0.3706792576263783
+      },
+      "after": {
+        "variable": "spindle_speed",
+        "pct": -13.5,
+        "real_cut": 0.49984358839216764
+      },
+      "after_drop_only": {
+        "variable": "coolant_flow",
+        "pct": 8.0,
+        "real_cut": 0.36584989516167704
+      },
+      "after_measured_all": {
+        "variable": "coolant_flow",
+        "pct": 17.0,
+        "real_cut": 0.6492580377064034
+      }
+    },
+    {
+      "seed": 8,
+      "before_variable": "load",
+      "decoy_effect_hidden": 1.0667524667703505,
+      "verdicts": {
+        "load": "inconclusive",
+        "coolant_flow": "confirmed",
+        "spindle_speed": "confirmed",
+        "fan_current": "no effect"
+      },
+      "before": {
+        "variable": "load",
+        "pct": -9.5,
+        "real_cut": 0.3597146815041789
+      },
+      "after": {
+        "variable": "load",
+        "pct": -9.0,
+        "real_cut": 0.3433133074848659
+      },
+      "after_drop_only": {
+        "variable": "load",
+        "pct": -9.0,
+        "real_cut": 0.3433133074848659
+      },
+      "after_measured_all": {
+        "variable": "spindle_speed",
+        "pct": -19.5,
+        "real_cut": 0.48396653624535735
+      }
+    },
+    {
+      "seed": 9,
+      "before_variable": "coolant_flow",
+      "decoy_effect_hidden": 0.9721607175801807,
+      "verdicts": {
+        "load": "confirmed",
+        "coolant_flow": "confirmed",
+        "spindle_speed": "confirmed",
+        "fan_current": "no effect"
+      },
+      "before": {
+        "variable": "coolant_flow",
+        "pct": 8.5,
+        "real_cut": 0.3583019565512498
+      },
+      "after": {
+        "variable": "coolant_flow",
+        "pct": 8.5,
+        "real_cut": 0.3583019565512498
+      },
+      "after_drop_only": {
+        "variable": "load",
+        "pct": -8.5,
+        "real_cut": 0.432377331793798
+      },
+      "after_measured_all": {
+        "variable": "coolant_flow",
+        "pct": 8.5,
+        "real_cut": 0.3583019565512498
+      }
+    },
+    {
+      "seed": 10,
+      "before_variable": "coolant_flow",
+      "decoy_effect_hidden": 0.9623074637832424,
+      "verdicts": {
+        "load": "confirmed",
+        "coolant_flow": "confirmed",
+        "spindle_speed": "confirmed",
+        "fan_current": "no effect"
+      },
+      "before": {
+        "variable": "coolant_flow",
+        "pct": 8.0,
+        "real_cut": 0.3512628716517078
+      },
+      "after": {
+        "variable": "coolant_flow",
+        "pct": 7.0,
+        "real_cut": 0.31359472641965674
+      },
+      "after_drop_only": {
+        "variable": "load",
+        "pct": -7.0,
+        "real_cut": 0.3783817674125568
+      },
+      "after_measured_all": {
+        "variable": "coolant_flow",
+        "pct": 7.0,
+        "real_cut": 0.31359472641965674
+      }
+    }
+  ]
+}

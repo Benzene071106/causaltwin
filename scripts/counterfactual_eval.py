@@ -24,16 +24,18 @@ disc = json.loads((ROOT / "results" / "discovery.json").read_text())
 V, kpi, units = truth["variables"], truth["kpi"], truth["units"]
 cands = truth["actionable"] + [truth["decoy"]]
 HORIZON, PCT = 20, 10.0
-reg = truth["regimes"][0]
+RI = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+reg = truth["regimes"][RI]
 df = pd.read_csv(ROOT / "data" / "sim_machine.csv", index_col="t")
 seg = df.iloc[reg["t_start"]:reg["t_end"]]
-edges = [(e["source"], e["target"], e["lag"]) for e in disc["regimes"][0]["bootstrap_confidence"]
+edges = [(e["source"], e["target"], e["lag"]) for e in disc["regimes"][RI]["bootstrap_confidence"]
          if e["confidence"] >= 0.9]
 scm = twin.fit_scm(seg[V], edges)
 fm = twin.fit_failure(seg[kpi], seg["failure"])
-rp = cf.Replay(scm, seg)
+rp = cf.Replay(scm, seg.reset_index(drop=True))
+T0 = reg["t_start"]
 
-fail_t = [int(t) for t in seg.index[seg["failure"] == 1] if t >= 100]
+fail_t = [i for i, f in enumerate(seg["failure"].to_numpy()) if f == 1 and i >= 100]
 rows = []
 for v in cands:
     eff = twin.total_effect(scm, v, kpi)
@@ -42,9 +44,9 @@ for v in cands:
     for t in fail_t:
         x = rp.run(t - HORIZON, t, shift={v: d})[t, rp.idx[kpi]]
         pred = cf.p_avoided(fm, seg[kpi].iloc[t], x)
-        sim = simulator.simulate(simulator.SimConfig(), shift={v: d}, shift_from=t - HORIZON)
-        rows.append({"variable": v, "pct": pct, "t": t, "predicted_p_avoided": pred,
-                     "actually_avoided": int(sim["failure"].iloc[t] == 0)})
+        sim = simulator.simulate(simulator.SimConfig(), shift={v: d}, shift_from=T0 + t - HORIZON)
+        rows.append({"variable": v, "pct": pct, "t": T0 + t, "predicted_p_avoided": pred,
+                     "actually_avoided": int(sim["failure"].iloc[T0 + t] == 0)})
 res = pd.DataFrame(rows)
 
 summary = {}
@@ -57,7 +59,7 @@ for v, g in res.groupby("variable"):
                   "brier_constant": float(((base - g["actually_avoided"]) ** 2).mean())}
     print(v, summary[v])
 bins = [0, 0.2, 0.4, 0.6, 0.8, 1.0001]
-g = res[res["variable"] == "load"].copy()
+g = res[res["variable"] == ("load" if RI == 0 else "spindle_speed")].copy()
 g["bin"] = pd.cut(g["predicted_p_avoided"], bins, right=False)
 calib = [{"bin": str(b), "n": int(len(x)), "predicted": float(x["predicted_p_avoided"].mean()),
           "actual": float(x["actually_avoided"].mean())}
@@ -65,16 +67,16 @@ calib = [{"bin": str(b), "n": int(len(x)), "predicted": float(x["predicted_p_avo
 print(pd.DataFrame(calib))
 
 # one worked example, picked by a fixed rule: the last failure before the regime change
-t_ex = max(fail_t)
-ex = cf.explain_failure(rp, fm, kpi, t_ex, cands, units, HORIZON, PCT)
+t_ex = max(fail_t)  # position within the regime
+ex = cf.explain_failure(rp, fm, kpi, t_ex, cands, units, HORIZON, PCT, t_offset=T0)
 sim_check = {}
 for a in ex["actions"]:
     d = twin.to_model_delta(a["variable"], a["pct"], units)
     sim = simulator.simulate(simulator.SimConfig(), shift={a["variable"]: d},
-                             shift_from=t_ex - HORIZON)
-    a["actually_avoided"] = bool(sim["failure"].iloc[t_ex] == 0)
+                             shift_from=T0 + t_ex - HORIZON)
+    a["actually_avoided"] = bool(sim["failure"].iloc[T0 + t_ex] == 0)
 ex["sentence"] = cf.sentence(ex, kpi)
-ex["window"] = {"t": list(range(t_ex - 40, t_ex + 6)),
+ex["window"] = {"t": list(range(T0 + t_ex - 40, T0 + t_ex + 6)),
                 "observed": seg[kpi].iloc[t_ex - 40:t_ex + 6].round(3).tolist()}
 best = ex["actions"][0]
 xs = rp.run(t_ex - HORIZON, min(t_ex + 5, len(seg) - 1),
@@ -82,5 +84,6 @@ xs = rp.run(t_ex - HORIZON, min(t_ex + 5, len(seg) - 1),
 ex["window"]["counterfactual"] = [round(float(x), 3) for x in xs[t_ex - 40:t_ex + 6, rp.idx[kpi]]]
 print(ex["sentence"])
 out = {"data": "SIMULATED", "horizon": HORIZON, "pct": PCT, "summary": summary,
-       "calibration_load": calib, "example": ex}
-(ROOT / "results" / "counterfactual.json").write_text(json.dumps(out, indent=2, default=float))
+       "calibration_load": calib, "calibration_variable": "load" if RI == 0 else "spindle_speed", "example": ex}
+out["regime"] = reg["name"]
+(ROOT / "results" / ("counterfactual.json" if RI == 0 else "counterfactual_regime2.json")).write_text(json.dumps(out, indent=2, default=float))

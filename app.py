@@ -141,8 +141,9 @@ def explain_one(regime_idx: int, pos: int):
     _, truth_, _, _, _ = load()
     _, fm_, seg_ = fitted_twin(regime_idx)
     rp = replay(regime_idx)
-    ex = cf.explain_failure(rp, fm_, truth_["kpi"], pos, CANDIDATES, truth_["units"], 20, 10.0)
     t0 = truth_["regimes"][regime_idx]["t_start"]
+    ex = cf.explain_failure(rp, fm_, truth_["kpi"], pos, CANDIDATES, truth_["units"], 20, 10.0,
+                            t_offset=t0)
     for a in ex["actions"]:
         d = twin.to_model_delta(a["variable"], a["pct"], truth_["units"])
         sim = simulator.simulate(simulator.SimConfig(), shift={a["variable"]: d},
@@ -154,8 +155,7 @@ def explain_one(regime_idx: int, pos: int):
     ex["window"] = {"t": [t0 + i for i in range(lo, hi + 1)],
                     "observed": rp.X[lo:hi + 1, rp.idx[truth_["kpi"]]].tolist(),
                     "counterfactual": xs[lo:hi + 1, rp.idx[truth_["kpi"]]].tolist()}
-    ex["sentence"] = cf.sentence(ex, truth_["kpi"]).replace(f"t = {pos}", f"t = {t0 + pos}") \
-        .replace(f"t = {pos - 20}", f"t = {t0 + pos - 20}")
+    ex["sentence"] = cf.sentence(ex, truth_["kpi"])
     ex["t_abs"] = t0 + pos
     return ex
 
@@ -168,6 +168,11 @@ def load_counterfactual():
 @st.cache_data
 def load_experiment():
     return json.loads((ROOT / "results" / "experiment.json").read_text())
+
+
+@st.cache_data
+def load_json(name: str):
+    return json.loads((ROOT / "results" / name).read_text())
 
 
 @st.cache_data
@@ -581,6 +586,18 @@ with tabs[5]:
                "overestimate. The tests also correct the size: load works, but less than the twin "
                f"thought, so the recommendation moves from {X['before']['pct']:+.1f}% to "
                f"{X['after']['pct']:+.1f}% {pretty(X['after']['variable'])}.")
+    SX = load_json("stress_experiment.json")["summary"]
+    dv, rv = SX["decoy_verdicts"], SX["real_lever_verdicts"]
+    st.warning(
+        f"**Stress test on {SX['machines']} fresh machines: this example is a favourable case.** "
+        f"The decoy test said *no effect* on {dv['no effect']} machines, *inconclusive* on "
+        f"{dv['inconclusive']}, and never confirmed the decoy ({dv['confirmed']} / {SX['machines']}). "
+        f"Real-lever tests were right {rv['confirmed']} times and wrong "
+        f"{rv['no effect'] + rv['opposite']} times. But the average real cut only improved from "
+        f"{100 * SX['mean_real_cut_before']:.0f}% to {100 * SX['mean_real_cut_after']:.0f}%: the "
+        "tests are sized to *detect* an effect, not to *measure* its size precisely. Use the "
+        "experiment to rule out a false lever, not as a guaranteed better fix.",
+        icon=":material/science:")
 
 # ---------------------------------------------------------------- 6 data
 with tabs[6]:
@@ -685,6 +702,11 @@ with tep_tab:
                    "(the variables at the equipment where each disturbance enters) was committed to "
                    "git before any run. The method was chosen on the separate training files. "
                    "Result: CausalTwin beats the loudest-symptom rule and ties the first-alarm rule.")
+        W = load_json("tep_window_sensitivity.json")["windows"]
+        st.caption("Window sensitivity (test files, top 1 of 12): " + "; ".join(
+            f"{int(w) * 3 // 60} h: CausalTwin {v['test']['causal']['top1']}, first alarm "
+            f"{v['test']['first_alarm']['top1']}, loudest {v['test']['loudest']['top1']}"
+            for w, v in W.items()) + ". First alarm is steadier; CausalTwin matches it only at 3 h.")
     with c2:
         sc = T["showcase"]
         st.markdown("**Fault 7, C header pressure loss: the loudest symptom is not the cause**")

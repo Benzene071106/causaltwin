@@ -16,6 +16,7 @@ work breaks, go back to the nearest checkpoint instead of debugging under time p
 | `checkpoint/day4e-experiment` | 1 Dec | Hidden confounder + next-best experiment: real cut 37% → 52% | `python scripts/experiment_demo.py`, `pytest` (13 pass) |
 | `checkpoint/day4f-counterfactual` | 1 Dec | Single-failure explanation (abduction-action-prediction), calibrated on 334 simulated failures | `python scripts/counterfactual_eval.py`, `pytest` (14 pass) |
 | `checkpoint/day4g-operator-view` | 1 Dec | Operator view first screen + user-entered cost panel; keep-alive workflow for judging week; 597 app interactions, 0 errors | `streamlit run app.py`, `pytest` (14 pass) |
+| `checkpoint/day4h-stress2` | 1 Dec | Stress round 2: next-best experiment on 10 fresh machines (decoy refuted 8/10, never confirmed; avg real cut only 36%→40%, claims corrected), counterfactuals hold on regime 2, TEP window sensitivity, 30-user load test, explanation time-step fix | `pytest` (14 pass), `scripts/stress_experiment.py` |
 
 Planned next checkpoints:
 

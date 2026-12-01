@@ -1,0 +1,290 @@
+{
+  "data": "SIMULATED",
+  "horizon": 20,
+  "pct": 10.0,
+  "summary": {
+    "coolant_flow": {
+      "failures": 188,
+      "pct": 10.0,
+      "mean_predicted_p_avoided": 0.17586687023288625,
+      "actually_avoided_rate": 0.20212765957446807,
+      "brier_twin": 0.11877878694248648,
+      "brier_constant": 0.16127206880941605
+    },
+    "fan_current": {
+      "failures": 188,
+      "pct": 10.0,
+      "mean_predicted_p_avoided": 3.5782034501091135e-17,
+      "actually_avoided_rate": 0.0,
+      "brier_twin": 2.6247574891507547e-32,
+      "brier_constant": 0.0
+    },
+    "load": {
+      "failures": 188,
+      "pct": -10.0,
+      "mean_predicted_p_avoided": 0.40245760682453363,
+      "actually_avoided_rate": 0.39893617021276595,
+      "brier_twin": 0.11737652737903821,
+      "brier_constant": 0.23978610230873704
+    },
+    "spindle_speed": {
+      "failures": 188,
+      "pct": -10.0,
+      "mean_predicted_p_avoided": 0.5200295929751638,
+      "actually_avoided_rate": 0.5425531914893617,
+      "brier_twin": 0.08875586781808256,
+      "brier_constant": 0.2481892258940697
+    }
+  },
+  "calibration_load": [
+    {
+      "bin": "[0.0, 0.2)",
+      "n": 65,
+      "predicted": 0.06318403959275899,
+      "actual": 0.046153846153846156
+    },
+    {
+      "bin": "[0.2, 0.4)",
+      "n": 13,
+      "predicted": 0.2772224896855793,
+      "actual": 0.46153846153846156
+    },
+    {
+      "bin": "[0.4, 0.6)",
+      "n": 15,
+      "predicted": 0.464564840446979,
+      "actual": 0.4
+    },
+    {
+      "bin": "[0.6, 0.8)",
+      "n": 20,
+      "predicted": 0.6842570501173967,
+      "actual": 0.8
+    },
+    {
+      "bin": "[0.8, 1.0)",
+      "n": 75,
+      "predicted": 0.925347932411151,
+      "actual": 0.9466666666666667
+    }
+  ],
+  "calibration_variable": "spindle_speed",
+  "example": {
+    "t": 2977,
+    "kpi": 2.95297,
+    "p_fail": 0.47928720853661305,
+    "horizon": 20,
+    "shocks": [
+      {
+        "variable": "spindle_speed",
+        "kpi_contribution": 1.7722242267472712
+      },
+      {
+        "variable": "load",
+        "kpi_contribution": 1.1315086538958892
+      },
+      {
+        "variable": "vibration",
+        "kpi_contribution": 1.0649099389177303
+      },
+      {
+        "variable": "coolant_flow",
+        "kpi_contribution": 0.0521850086434168
+      },
+      {
+        "variable": "fan_current",
+        "kpi_contribution": 4.440892098500626e-16
+      },
+      {
+        "variable": "lube_pressure",
+        "kpi_contribution": 4.440892098500626e-16
+      },
+      {
+        "variable": "motor_temp",
+        "kpi_contribution": -0.31383869372676587
+      },
+      {
+        "variable": "ambient_temp",
+        "kpi_contribution": -1.407646666313584
+      }
+    ],
+    "actions": [
+      {
+        "variable": "spindle_speed",
+        "pct": -10.0,
+        "kpi_cf": 0.8634292593424562,
+        "p_avoided": 0.9494839860537335,
+        "actually_avoided": true
+      },
+      {
+        "variable": "load",
+        "pct": -10.0,
+        "kpi_cf": 1.4711190082552625,
+        "p_avoided": 0.861740249436914,
+        "actually_avoided": true
+      },
+      {
+        "variable": "coolant_flow",
+        "pct": 10.0,
+        "kpi_cf": 2.396112852710937,
+        "p_avoided": 0.45749627563643314,
+        "actually_avoided": true
+      },
+      {
+        "variable": "fan_current",
+        "pct": 10.0,
+        "kpi_cf": 2.9529699999999997,
+        "p_avoided": 6.949213362160984e-16,
+        "actually_avoided": false
+      }
+    ],
+    "sentence": "The failure at t = 2977 was driven mostly by unusual spindle speed in the 20 steps before it (+1.77 on bearing stress). Had spindle speed been 10% lower from t = 2957, the failure would have been avoided with probability 95%.",
+    "window": {
+      "t": [
+        2937,
+        2938,
+        2939,
+        2940,
+        2941,
+        2942,
+        2943,
+        2944,
+        2945,
+        2946,
+        2947,
+        2948,
+        2949,
+        2950,
+        2951,
+        2952,
+        2953,
+        2954,
+        2955,
+        2956,
+        2957,
+        2958,
+        2959,
+        2960,
+        2961,
+        2962,
+        2963,
+        2964,
+        2965,
+        2966,
+        2967,
+        2968,
+        2969,
+        2970,
+        2971,
+        2972,
+        2973,
+        2974,
+        2975,
+        2976,
+        2977,
+        2978,
+        2979,
+        2980,
+        2981,
+        2982
+      ],
+      "observed": [
+        0.155,
+        -0.488,
+        -0.104,
+        1.796,
+        1.228,
+        2.53,
+        2.515,
+        2.652,
+        2.463,
+        2.049,
+        1.353,
+        3.367,
+        2.812,
+        1.897,
+        2.091,
+        2.32,
+        0.472,
+        0.008,
+        -0.046,
+        0.4,
+        -0.723,
+        1.316,
+        -0.642,
+        -0.295,
+        -1.583,
+        -3.842,
+        -3.6,
+        -4.132,
+        -3.884,
+        -0.941,
+        -1.867,
+        -4.675,
+        -3.067,
+        -4.099,
+        -1.618,
+        -1.547,
+        0.387,
+        0.916,
+        0.766,
+        1.331,
+        2.953,
+        0.678,
+        -1.147,
+        -0.595,
+        -2.193,
+        -4.155
+      ],
+      "counterfactual": [
+        0.155,
+        -0.488,
+        -0.104,
+        1.796,
+        1.228,
+        2.53,
+        2.515,
+        2.652,
+        2.463,
+        2.049,
+        1.353,
+        3.367,
+        2.812,
+        1.897,
+        2.091,
+        2.32,
+        0.472,
+        0.008,
+        -0.046,
+        0.4,
+        -0.723,
+        1.316,
+        -0.771,
+        -0.624,
+        -2.145,
+        -4.641,
+        -4.619,
+        -5.347,
+        -5.266,
+        -2.464,
+        -3.507,
+        -6.411,
+        -4.882,
+        -5.977,
+        -3.548,
+        -3.52,
+        -1.62,
+        -1.119,
+        -1.291,
+        -0.744,
+        0.863,
+        -1.423,
+        -3.258,
+        -2.714,
+        -4.319,
+        -6.286
+      ]
+    }
+  },
+  "regime": "regime_2_degraded_coolant"
+}

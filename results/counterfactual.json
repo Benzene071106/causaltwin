@@ -68,6 +68,7 @@
       "actual": 0.8227848101265823
     }
   ],
+  "calibration_variable": "load",
   "example": {
     "t": 1947,
     "kpi": 1.18937,
@@ -284,5 +285,6 @@
         -4.472
       ]
     }
-  }
+  },
+  "regime": "regime_1_healthy_coolant"
 }

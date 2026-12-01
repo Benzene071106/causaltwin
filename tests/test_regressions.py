@@ -117,3 +117,8 @@ def test_counterfactual_replay_reproduces_history_and_decoy_does_nothing():
     x = rp.run(480, 500, shift={TRUTH["decoy"]: 2.0})[500, rp.idx[KPI]]
     assert abs(x - rp.X[500, rp.idx[KPI]]) < 1e-9                 # decoy has no path
     assert cf.p_avoided(fm, 3.0, 2.0) > 0 and cf.p_avoided(fm, 2.0, 3.0) == 0
+    # regression (stress round 2): explanations on regime 2 must report the absolute time step
+    t_star = int(np.argmax(df["failure"].to_numpy()[100:])) + 100
+    ex = cf.explain_failure(rp, fm, KPI, t_star, [TRUTH["decoy"]], TRUTH["units"], 20, 10.0,
+                            t_offset=2000)
+    assert ex["t"] == t_star + 2000 and f"t = {t_star + 2000}" in cf.sentence(ex, KPI)

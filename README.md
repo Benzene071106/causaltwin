@@ -19,8 +19,10 @@ Predictive-maintenance models say *"this machine will fail, 82%"*. Operators the
 | AI4I 2020 (real): at-risk machines fixed, checked on the published failure rules | 109 / 287 ("reduce torque 10%") | n/a | **282 / 287** |
 | Tennessee Eastman (52 variables, 12 faults): true root cause ranked in top 3 | 4 / 12 (loudest symptom) | n/a | **7 / 12** (ties a first-alarm rule) |
 | Simulator outcome inside the twin's 90% range (50 stress-test machines) | n/a | n/a | **47 / 49** |
-| Confounder hidden: real cut from the recommendation (target 50%) | n/a | n/a | **37% → 52%** after the twin's own experiments |
+| Confounder hidden: decoy caught by the twin's own experiment (10 fresh machines) | n/a | n/a | **8 / 10** refuted, **0 / 10** wrongly confirmed |
+| Confounder hidden: average real cut from the recommendation (target 50%, 10 machines) | n/a | n/a | 36% → 40% after the experiments (modest, see below) |
 | Single-failure explanation: "would load −10% have avoided it?" vs. the simulator (334 failures) | n/a | n/a | **predicted 48%, actual 49%** |
+| Same, on regime 2 (not used to build the method): "spindle speed −10%" (188 failures) | n/a | n/a | **predicted 52%, actual 54%** |
 
 Every number in this README comes from `results/*.json`, which the scripts below regenerate.
 
@@ -135,6 +137,17 @@ For any single failure, CausalTwin answers two questions with Pearl's three coun
 
 Calibration for load −10%: when the twin said 0–20%, 10% were avoided; 40–60% → 50%; 80–100% → 82%. These are probabilities, so a single case can still go the other way.
 
+**Out-of-sample check on regime 2** (`python scripts/counterfactual_eval.py 1` → `results/counterfactual_regime2.json`). The method was built and checked on regime 1 only. On the 188 failures after the coolant degrades, with a twin fitted to regime 2:
+
+| Change 20 steps earlier | Twin | Simulator | Brier, twin / constant |
+|---|---|---|---|
+| spindle_speed −10% | 52% | 54% | 0.089 / 0.248 |
+| load −10% | 40% | 40% | |
+| coolant_flow +10% | 18% | 20% | |
+| fan_current (decoy) | 0% | 0% | |
+
+Calibration for spindle_speed −10% (stored under `calibration_load`, see `calibration_variable`): one bin is off, when the twin said 20–40% (13 failures) 46% were avoided.
+
 ## Hidden confounders and the next-best experiment
 
 `python scripts/experiment_demo.py` → `results/experiment.json` (simulated).
@@ -157,6 +170,18 @@ Each test is run on the simulated plant with fresh noise:
 
 Dropping the refuted fan link raises the real cut from 37% to 42%. Using the measured effect sizes for the confirmed levers moves the recommendation to "reduce load 10%", the same fix the full twin finds, with a real cut of **52%**. In the 50 reruns the fan test wrongly reported an effect 5 times (4 confirmed, 1 opposite sign), and each real lever was wrongly reported as having no effect once.
 
+**Stress test on 10 fresh machines: the 37% → 52% above is a favourable case.** `python scripts/stress_experiment.py` → `results/stress_experiment.json` repeats the whole loop (hide the confounder, learn the twin, test every lever, update, recommend) on 10 new random machines and applies each recommendation to that machine's simulator.
+
+| | Result |
+|---|---|
+| Decoy looks causal to the twin when the confounder is hidden | 10 / 10 machines |
+| Decoy test verdict | **no effect 8**, inconclusive 2, **confirmed 0** |
+| Real-lever test verdicts (30 lever tests) | confirmed 22, inconclusive 2, not tested 2 (over budget), **wrong 4** (3 "no effect", 1 opposite sign) |
+| Average real cut, before → after the experiments (target 50%) | **36% → 40%**; closer to target on 4 / 10 machines, further on 4 / 10 |
+| Variant: use every measured effect, even unconfirmed | 38% average, one machine at **−71%** (more failures). Not shipped. |
+
+What this means: a test sized to *detect* an effect reliably separates a cause from a look-alike, and it never confirmed the decoy. It does not measure the *size* of the effect precisely (in the demo above the 95% interval is about ±45% of the effect), so the corrected recommendation improves only modestly on average. Halving that uncertainty needs 4× longer tests. The app shows the experiment as a way to **rule out a false lever**, not as a guaranteed better fix.
+
 ## Industrial benchmark: Tennessee Eastman Process
 
 The Tennessee Eastman Process (TEP) is the standard benchmark for fault diagnosis in process plants: a simulator of a real chemical plant written by Eastman Chemical (Downs & Vogel 1993), here with the closed-loop data of Russell, Chiang & Braatz (2000). 52 sensors and valves, one sample every 3 minutes. **It is not our simulator, and it is not real plant data.** `python scripts/tep_rca.py` → `results/tep.json` (downloads the files if missing).
@@ -173,7 +198,18 @@ The Tennessee Eastman Process (TEP) is the standard benchmark for fault diagnosi
 | First alarm (first variable outside its normal 99.9% band) | 5 | 7 |
 | **CausalTwin** (largest mechanism break) | **5** | **7** |
 
-CausalTwin beats the loudest-symptom rule and **ties** the first-alarm rule; it does not beat it. Misses are listed per fault in the app: faults 15 and 21 (a sticking or frozen valve) barely move the process in 3 hours, and no method ranks their cause in its top 10.
+CausalTwin beats the loudest-symptom rule and **ties** the first-alarm rule; it does not beat it.
+
+**Sensitivity to the 3-hour window** (`python scripts/tep_window_sensitivity.py` → `results/tep_window_sensitivity.json`; reported only, not used to choose). Test files, top 1 / top 3 out of 12:
+
+| Window after the fault | Loudest symptom | First alarm | CausalTwin |
+|---|---|---|---|
+| 1 h (20 samples) | 4 / 6 | 5 / 7 | 4 / 7 |
+| **3 h (60, the chosen window)** | 3 / 4 | 5 / 7 | **5 / 7** |
+| 6 h (120) | 3 / 4 | 5 / 6 | 4 / 6 |
+| 10 h (200) | 3 / 4 | 5 / 6 | 3 / 6 |
+
+The first-alarm rule is steadier than CausalTwin across windows. With longer windows, faults spread through the control loops and CausalTwin's top 1 drops; it matches first alarm only at 3 h. The honest claim is: comparable to first alarm on root-cause ranking, clearly better than the loudest symptom, with the added benefit that it also explains *which equation* broke. Misses are listed per fault in the app: faults 15 and 21 (a sticking or frozen valve) barely move the process in 3 hours, and no method ranks their cause in its top 10.
 
 Full disclosure of how the method was reached: a first version with lagged links only was run on both the training and test files and tied the baselines on both (test: 4 / 12 top 1). Same-sample links were then added for a physical reason (at 3-minute sampling a valve changes its flow within one sample), checked on the training files (7 / 12 top 1 there), and run once more on the test files. The test files had therefore been seen once before the final run.
 
@@ -192,12 +228,13 @@ Full disclosure of how the method was reached: a first version with lagged links
 
 When the decoy is accepted (1 run at 2,000 steps, 1 with double noise), its fitted effect on the KPI is at most 0.02, so the twin still reports changing it as negligible.
 
-**App.** Every control was driven through Streamlit's test runner: every window, 81 what-if combinations per regime, the simulator check, every target from 10% to 80%, and all 282 AI4I machines (about 540 reruns, 0 errors, about 0.2 s each). A load test with 30 browser sessions at once on a 4-core machine also finished with 0 errors.
+**App.** Every control was driven through Streamlit's test runner: every window, 81 what-if combinations per regime, the simulator check, every target from 10% to 80%, and all 282 AI4I machines (about 540 reruns, 0 errors, about 0.2 s each). A load test with 30 browser sessions at once on a 4-core machine also finished with 0 errors (rerun 1 Dec after the operator view: 30 / 30 sessions, 0 exceptions, median first load 41 s with all 30 arriving at the same moment on a cold cache).
 
 ## Limits (read before judging)
 
 - **Linear and lagged only.** ParCorr assumes linear dependence. Non-linear effects would need a different test (for example CMIknn), which is much slower.
-- **Hidden confounders.** PCMCI assumes all common causes are measured. An unmeasured one does create a false link (shown above). The switchback test catches it, but it takes plant time: 2,000–3,000 steps per lever here, and spindle speed needed more than the 3,000-step budget.
+- **Hidden confounders.** PCMCI assumes all common causes are measured. An unmeasured one does create a false link (shown above). The switchback test catches it (8 / 10 machines, never wrongly confirmed), but it takes plant time: 2,000–3,000 steps per lever here, spindle speed sometimes needed more than the 3,000-step budget, and 4 of 30 real-lever tests gave a wrong verdict. It does not size effects precisely: average real cut improved only from 36% to 40%.
+- **Root-cause ranking on TEP depends on the window.** It ties first alarm at 3 h and falls behind it at 6–10 h (table above).
 - **The decoy is not fully dead in regime 2.** With only 1,000 steps, `fan_current → bearing_stress` (lag 2) appears in 57% of bootstrap resamples. That is below the 90% trust threshold, so it is excluded, but it is not zero. In regime 1 its highest frequency is 23%.
 - **The simulator is ours.** It shows the method recovers a known graph. It does not show the method works on every plant.
 - **AI4I thresholds are learned with each failure mode's label,** on physically meaningful features (temperature difference, power, wear × torque). This recovers the mechanism from labelled data; it is not unsupervised discovery. Tool-wear failure is random within 200–240 min in the generator, so it has no single threshold. Overstrain for type H rests on only 2 failures.
@@ -220,7 +257,10 @@ streamlit run app.py                 # the app reads the precomputed results/
 python scripts/stress_method.py     # stress test, 50 simulated machines (about 80 s)
 python scripts/tep_rca.py            # Tennessee Eastman root-cause benchmark (about 30 s)
 python scripts/experiment_demo.py    # hidden confounder + next-best experiment (about 20 s)
-python scripts/counterfactual_eval.py # single-failure explanations vs. simulator (about 60 s)
+python scripts/counterfactual_eval.py   # single-failure explanations vs. simulator, regime 1 (about 60 s)
+python scripts/counterfactual_eval.py 1 # same on regime 2 (out-of-sample check)
+python scripts/stress_experiment.py     # next-best experiment on 10 fresh machines
+python scripts/tep_window_sensitivity.py # TEP result vs. window length
 pytest -q                            # 14 tests
 python scripts/day3_twin.py          # (re)writes the 90% ranges used by the app
 ```

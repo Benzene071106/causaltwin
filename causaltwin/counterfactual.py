@@ -66,7 +66,7 @@ def p_avoided(fm: twin.FailureModel, kpi_obs: float, kpi_cf: float) -> float:
 
 def explain_failure(rp: Replay, fm: twin.FailureModel, kpi: str, t_star: int,
                     candidates: list[str], units: dict, horizon: int = 20,
-                    pct: float = 10.0) -> dict:
+                    pct: float = 10.0, t_offset: int = 0) -> dict:
     """Why did the failure at t_star happen, and which earlier change would have avoided it?"""
     k = rp.idx[kpi]
     kpi_obs = rp.X[t_star, k]
@@ -89,7 +89,7 @@ def explain_failure(rp: Replay, fm: twin.FailureModel, kpi: str, t_star: int,
         actions.append({"variable": v, "pct": sign * pct, "kpi_cf": float(cf),
                         "p_avoided": p_avoided(fm, kpi_obs, cf)})
     actions.sort(key=lambda r: -r["p_avoided"])
-    return {"t": int(t_star), "kpi": float(kpi_obs), "p_fail": float(fm.prob(kpi_obs)),
+    return {"t": int(t_star) + t_offset, "kpi": float(kpi_obs), "p_fail": float(fm.prob(kpi_obs)),
             "horizon": horizon, "shocks": shocks, "actions": actions}
 
 
