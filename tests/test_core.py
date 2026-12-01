@@ -1,0 +1,39 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from causaltwin import simulator
+from causaltwin.baselines import lagged_correlation_parents
+from causaltwin.discovery import edge_set, parents_of, run_pcmci, score
+
+
+def _data():
+    return simulator.simulate(simulator.SimConfig()), simulator.truth_dict()
+
+
+def test_simulator_deterministic_and_labelled():
+    a, truth = _data()
+    b = simulator.simulate(simulator.SimConfig())
+    assert a.equals(b)
+    assert "SIMULATED" in truth["data_label"]
+    assert len(a) == truth["T"]
+
+
+def test_naive_baseline_falls_for_decoy():
+    df, truth = _data()
+    base = lagged_correlation_parents(df[truth["variables"]], truth["kpi"])
+    assert bool(base.loc[base.source == truth["decoy"], "flagged"].iloc[0])
+
+
+def test_pcmci_rejects_decoy_and_recovers_regime1():
+    df, truth = _data()
+    r1 = df[truth["variables"]].iloc[: truth["regime_change_t"]]
+    res = run_pcmci(r1, tau_max=3, alpha=0.01)
+    kpi_parents = parents_of(res["edges"], truth["kpi"])
+    assert truth["decoy"] not in kpi_parents
+    assert set(truth["true_causes_of_kpi"]) <= set(kpi_parents)
+    true_edges = {(e["source"], e["target"], e["lag"]) for e in truth["regimes"][0]["edges"]
+                  if not e["self_lag"]}
+    s = score(edge_set(res["edges"]), true_edges)
+    assert s["recall"] >= 0.9
