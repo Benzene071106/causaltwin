@@ -1,0 +1,15 @@
+name: Keep demo awake during judging
+
+# Render's free plan sleeps after 15 idle minutes and then takes 1-2 minutes to wake.
+# During the SNH'26 evaluation window (6-14 Dec) ping the app every 14 minutes.
+on:
+  schedule:
+    - cron: "*/14 * 6-14 12 *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: curl -fsS --max-time 240 -o /dev/null -w '%{http_code}\n' https://causaltwin.onrender.com/_stcore/health || true

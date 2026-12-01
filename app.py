@@ -245,11 +245,77 @@ scm, fm, seg = fitted_twin(regime_idx)
 dreg = disc["regimes"][regime_idx]
 rreg = recj["regimes"][regime_idx]
 
-tabs = st.tabs(["1 · Causal AI engine", "2 · Dynamic causal graph", "3 · What-if simulator",
-                "4 · Recommendation engine", "5 · Confidence & explanation", "6 · Demo data"])
+tabs = st.tabs([":material/flag: Start here · Operator view", "1 · Causal AI engine",
+                "2 · Dynamic causal graph", "3 · What-if simulator", "4 · Recommendation engine",
+                "5 · Confidence & explanation", "6 · Demo data"])
+
+# ---------------------------------------------------------------- 0 operator view
+with tabs[0]:
+    rec0 = cached_fix(regime_idx, 50)
+    best0 = next((r for r in rec0 if r["fix"]), None)
+    p_base = float(fm.prob(seg[KPI].to_numpy()).mean())
+    o1, o2 = st.columns([1, 2], gap="large")
+    with o1:
+        st.markdown("##### Machine status")
+        st.metric("Failure risk per step, this regime", f"{100 * p_base:.0f}%", border=True,
+                  help="Average P(failure) from the twin's failure model over the regime.")
+        st.markdown("A failure here is a bearing-stress event the twin is trained to predict. "
+                    "Target: cut the risk in half with the smallest change.")
+        if regime_idx == 1:
+            st.warning("**Behaviour changed at t ≈ 2000.** The coolant lost half its effect and "
+                       "spindle speed started heating the motor. The best lever switched from "
+                       "load to spindle speed.", icon=":material/published_with_changes:")
+    with o2:
+        st.markdown("##### Do this")
+        if best0:
+            f0 = best0["fix"]
+            iv0 = cached_interval(regime_idx, best0["variable"], f0["pct"])
+            verb0 = "Reduce" if f0["pct"] < 0 else "Increase"
+            st.success(f"### {verb0} {pretty(best0['variable'])} by {abs(f0['pct']):.1f}%\n"
+                       f"{pct_label(best0['variable'], f0['pct'])}. Expected: failure risk "
+                       f"{100 * f0['p_fail_before']:.1f}% → {100 * f0['p_fail_after']:.1f}% "
+                       f"(a {100 * f0['rel_reduction']:.0f}% cut; 90% range "
+                       f"{100 * iv0['low']:.0f}–{100 * iv0['high']:.0f}%).")
+            st.markdown("**Why:** " + twin.explain(scm, best0["variable"], KPI))
+            chk0 = next((c for c in rreg["simulator_check"] if c["variable"] == best0["variable"]), None)
+            if chk0:
+                st.caption(f":material/verified: Checked on the simulated plant: a "
+                           f"{100 * chk0['simulated_rel_reduction']:.0f}% cut.")
+        st.markdown("##### Don't do this")
+        st.error(f"**Don't touch {pretty(truth['decoy'])}.** It rises with failures, so correlation "
+                 f"and Granger tools flag it, but it has no causal path to {pretty(KPI)}. "
+                 f"Changing it by 30% changes failure risk by 0%.", icon=":material/block:")
+    st.divider()
+    st.markdown("##### Is it worth it? Your numbers")
+    st.caption("Enter your own costs. The defaults are placeholders to show the calculation, not "
+               "real figures.")
+    q1, q2, q3 = st.columns(3)
+    cost_fail = q1.number_input("Cost of one failure event", min_value=0.0, value=5_000.0, step=1_000.0,
+                                help="Repair, scrap and downtime, in your currency")
+    cost_pct = q2.number_input("Cost of a 1% setpoint change, per 1,000 steps", min_value=0.0,
+                               value=20_000.0, step=1_000.0, help="For example lost throughput")
+    horizon = q3.number_input("Planning horizon (steps)", min_value=100, value=1_000, step=100)
+    rows_c = []
+    for r in rec0:
+        f = r["fix"]
+        pct = f["pct"] if f else (-1 if r["total_effect_on_kpi"] > 0 else 1) * r["max_pct"]
+        wi = twin.what_if(scm, fm, seg[KPI], KPI, {r["variable"]: twin.to_model_delta(r["variable"], pct, UNITS)})
+        avoided = horizon * wi["abs_reduction"]
+        cost = abs(pct) * cost_pct * horizon / 1000
+        rows_c.append({"action": f"{pretty(r['variable'])} {pct:+.1f}%",
+                       "failures avoided": round(avoided, 1),
+                       "value of avoided failures": round(avoided * cost_fail),
+                       "cost of the change": round(cost),
+                       "net": round(avoided * cost_fail - cost)})
+    cdf = pd.DataFrame(rows_c).sort_values("net", ascending=False)
+    st.dataframe(cdf, hide_index=True, width="stretch",
+                 column_config={c: st.column_config.NumberColumn(format="%,d") for c in
+                                ["value of avoided failures", "cost of the change", "net"]})
+    st.caption(f"Failures avoided = horizon × (risk before − risk after), from the twin. The decoy "
+               f"row shows what acting on correlation costs: you pay for the change and avoid nothing.")
 
 # ---------------------------------------------------------------- 1 engine
-with tabs[0]:
+with tabs[1]:
     st.subheader("Causal AI engine: causes, not correlations")
     kp = dreg["kpi_parents"]
     rows = []
@@ -295,7 +361,7 @@ with tabs[0]:
     legend()
 
 # ---------------------------------------------------------------- 2 dynamic
-with tabs[1]:
+with tabs[2]:
     st.subheader("Dynamic causal graph: the graph updates as the machine changes")
     wins = dyn["windows"]
     labels = [f"t {w['t_start']}–{w['t_end']}" for w in wins]
@@ -340,7 +406,7 @@ with tabs[1]:
     st.plotly_chart(fig, width="stretch")
 
 # ---------------------------------------------------------------- 3 what-if
-with tabs[2]:
+with tabs[3]:
     st.subheader("What-if simulator: move a setpoint, see the failure risk")
     cols = st.columns(len(CANDIDATES))
     shifts_pct = {}
@@ -382,7 +448,7 @@ with tabs[2]:
                "A setpoint change shifts the setpoint's level and keeps its normal fluctuation.")
 
 # ---------------------------------------------------------------- 4 recommendation
-with tabs[3]:
+with tabs[4]:
     st.subheader("Intervention recommendation engine: the smallest fix")
     target = st.slider("Target: cut failure probability by", 10, 80, 50, 5, format="%d%%")
     rec = cached_fix(regime_idx, target)
@@ -418,7 +484,7 @@ with tabs[3]:
                      width="stretch")
 
 # ---------------------------------------------------------------- 5 confidence
-with tabs[4]:
+with tabs[5]:
     st.subheader("Confidence & explanation layer")
     st.markdown("#### Explain one failure: why did it happen, and what would have prevented it?")
     t0 = truth["regimes"][regime_idx]["t_start"]
@@ -517,7 +583,7 @@ with tabs[4]:
                f"{X['after']['pct']:+.1f}% {pretty(X['after']['variable'])}.")
 
 # ---------------------------------------------------------------- 6 data
-with tabs[5]:
+with tabs[6]:
     st.subheader("Demo data")
     sim_tab, real_tab, tep_tab = st.tabs(["Simulated machine (ground truth known)",
                                           "Real data: AI4I 2020",

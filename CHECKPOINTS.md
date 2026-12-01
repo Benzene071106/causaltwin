@@ -15,6 +15,7 @@ work breaks, go back to the nearest checkpoint instead of debugging under time p
 | `checkpoint/day4d-tep-uncertainty` | 1 Dec | Tennessee Eastman root-cause benchmark (pre-registered ground truth); 90% ranges on every prediction | `python scripts/tep_rca.py`, `pytest` (12 pass) |
 | `checkpoint/day4e-experiment` | 1 Dec | Hidden confounder + next-best experiment: real cut 37% → 52% | `python scripts/experiment_demo.py`, `pytest` (13 pass) |
 | `checkpoint/day4f-counterfactual` | 1 Dec | Single-failure explanation (abduction-action-prediction), calibrated on 334 simulated failures | `python scripts/counterfactual_eval.py`, `pytest` (14 pass) |
+| `checkpoint/day4g-operator-view` | 1 Dec | Operator view first screen + user-entered cost panel; keep-alive workflow for judging week; 597 app interactions, 0 errors | `streamlit run app.py`, `pytest` (14 pass) |
 
 Planned next checkpoints:
 

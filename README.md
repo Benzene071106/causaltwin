@@ -24,6 +24,10 @@ Predictive-maintenance models say *"this machine will fail, 82%"*. Operators the
 
 Every number in this README comes from `results/*.json`, which the scripts below regenerate.
 
+## Start here: the operator view
+
+The app opens on one screen for the person running the machine: the failure risk, **one action** ("Reduce load by 10.0%", with its 90% range and the simulator check), the causal path that explains why, a warning **not** to touch the look-alike sensor, and a cost panel where you enter your own cost per failure and cost per % of setpoint change (the defaults are labelled placeholders). The six tabs behind it are the six expected outputs.
+
 ## The six expected outputs
 
 Each output in the problem statement has its own tab in the app and its own module.
@@ -199,7 +203,7 @@ When the decoy is accepted (1 run at 2,000 steps, 1 with double noise), its fitt
 - **AI4I thresholds are learned with each failure mode's label,** on physically meaningful features (temperature difference, power, wear × torque). This recovers the mechanism from labelled data; it is not unsupervised discovery. Tool-wear failure is random within 200–240 min in the generator, so it has no single threshold. Overstrain for type H rests on only 2 failures.
 - **Short data costs accuracy.** With 300 steps the fix error reaches 8 pts (table above). The trusted bootstrap graph needs more data than a single run.
 - **Exogenous variables are declared by hand.** That is domain knowledge (an operator sets the load; the weather sets ambient temperature). A wrong declaration would hide real links into those variables.
-- **Free hosting is slow.** The live demo runs on a free instance with a fraction of a CPU, so the first load after idle takes 1–2 minutes and many simultaneous visitors will queue.
+- **Free hosting is slow.** The live demo runs on a free instance with a fraction of a CPU, so many simultaneous visitors will queue. A scheduled GitHub Action (`.github/workflows/keepalive.yml`) pings it every 14 minutes from 6 to 14 December so judges don't hit the 1–2 minute cold start.
 - **Shift interventions.** A setpoint change moves the level and keeps the setpoint's natural fluctuation. A hard clamp would also remove that variance.
 
 ## Run it
@@ -218,6 +222,7 @@ python scripts/tep_rca.py            # Tennessee Eastman root-cause benchmark (a
 python scripts/experiment_demo.py    # hidden confounder + next-best experiment (about 20 s)
 python scripts/counterfactual_eval.py # single-failure explanations vs. simulator (about 60 s)
 pytest -q                            # 14 tests
+python scripts/day3_twin.py          # (re)writes the 90% ranges used by the app
 ```
 
 No GPU, no LLM, no external API. Everything runs on a CPU.
