@@ -47,3 +47,15 @@ def test_intervention_on_decoy_does_nothing_and_real_cause_works():
     scm = twin.fit_scm(seg[truth["variables"]], edges)
     assert abs(twin.total_effect(scm, truth["decoy"], truth["kpi"])) < 1e-9
     assert twin.total_effect(scm, "load", truth["kpi"]) > 0.3
+
+
+def test_ai4i_rules_learned_and_fixes_verified():
+    from causaltwin import ai4i
+    df = ai4i.load(Path(__file__).resolve().parents[1] / "data" / "ai4i2020.csv")
+    assert ai4i.check_counts(df)["ok"]
+    learned = ai4i.learn_rules(df)["learned"]
+    for k in ("hdf_dT", "hdf_speed", "pwf_low", "pwf_high", "osf_L"):
+        assert abs(learned[k] - ai4i.PUBLISHED[k]) / ai4i.PUBLISHED[k] < 0.01
+    fx = ai4i.fix_table(df, learned)
+    v = ai4i.verify_fixes(df, fx)["no_tool_change"]
+    assert v["fixed_under_published_rules"] == v["fix_found"] >= 0.95 * len(fx)

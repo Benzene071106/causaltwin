@@ -29,6 +29,15 @@ def load():
     return df, truth, disc, dyn, rec
 
 
+@st.cache_data
+def load_ai4i():
+    from causaltwin import ai4i
+    res = json.loads((ROOT / "results" / "ai4i.json").read_text())
+    fixes = pd.read_csv(ROOT / "results" / "ai4i_fixes.csv")
+    raw = ai4i.load(ROOT / "data" / "ai4i2020.csv")
+    return res, fixes, raw
+
+
 @st.cache_resource
 def fitted_twin(regime_idx: int):
     df, truth, disc, _, _ = load()
@@ -64,8 +73,9 @@ st.markdown(
     "CausalTwin learns a cause-and-effect graph from sensor time series, separates true causes "
     "from sensors that only move with the failure, simulates interventions, and recommends the "
     "smallest fix.")
-st.info("All data in this demo is **simulated** by `causaltwin/simulator.py` so that the true "
-        "causal graph is known and every claim can be checked against it.", icon="🧪")
+st.info("Tabs 1–5 use a **simulated** machine (`causaltwin/simulator.py`), so the true causal "
+        "graph is known and every claim can be checked against it. Tab 6 also runs the twin on "
+        "**real** data: AI4I 2020 from the UCI repository.", icon="🧪")
 
 with st.sidebar:
     st.header("Settings")
@@ -260,6 +270,8 @@ with tabs[4]:
 # ---------------------------------------------------------------- 6 data
 with tabs[5]:
     st.subheader("Demo data")
+    sim_tab, real_tab = st.tabs(["Simulated machine (ground truth known)", "Real data: AI4I 2020"])
+with sim_tab:
     st.markdown(
         f"**{len(df):,} time steps × {len(V)} sensors**, simulated from a known linear lagged "
         f"causal model. Traps built in: confounder `{truth['confounder']}`, decoy "
@@ -277,3 +289,52 @@ with tabs[5]:
                  hide_index=True, width="stretch")
     st.download_button("Download simulated data (CSV)", df.to_csv().encode(),
                        "causaltwin_simulated.csv", "text/csv")
+
+with real_tab:
+    from causaltwin import ai4i as ai4i_mod
+    res, fixes, raw = load_ai4i()
+    st.markdown(
+        "**AI4I 2020 Predictive Maintenance** (UCI Machine Learning Repository, CC BY 4.0): "
+        f"{res['counts']['got']['rows']:,} machines, {res['counts']['got']['failure']} failures. "
+        "It has no time axis, so it is used as a **rule twin**: its documented generator says "
+        "exactly which physical thresholds cause each failure mode, which gives real data with "
+        "a known mechanism.")
+    st.caption("Integrity check: row and failure-mode counts match the published dataset "
+               f"({'✅ match' if res['counts']['ok'] else '❌ mismatch'}).")
+    c1, c2 = st.columns([3, 2])
+    with c1:
+        st.markdown("**Failure thresholds learned from data vs. the published mechanism**")
+        cmp_df = pd.DataFrame(res["learned_vs_published"])
+        names = {"hdf_dT": "Heat dissipation: temp. difference (K)",
+                 "hdf_speed": "Heat dissipation: speed (rpm)", "pwf_low": "Power too low (W)",
+                 "pwf_high": "Power too high (W)", "osf_L": "Overstrain, type L (min·Nm)",
+                 "osf_M": "Overstrain, type M (min·Nm)", "osf_H": "Overstrain, type H (min·Nm)",
+                 "twf_low": "Tool wear (min), random 200–240"}
+        cmp_df["rule"] = cmp_df["rule"].map(names)
+        st.dataframe(cmp_df, hide_index=True, width="stretch")
+        st.caption("Tool-wear failure is random inside 200–240 min in the generator, so no single "
+                   "threshold exists; the learned 224.5 min falls inside that window. Overstrain for "
+                   "type H rests on only 2 failures.")
+    with c2:
+        v = res["verification_on_published_rules"]["no_tool_change"]
+        n = res["naive_correlation_policy"]
+        st.metric("At-risk machines that really failed",
+                  f"{res['at_risk_actual_failures']} / {res['at_risk_machines']}")
+        st.metric("Fixed by CausalTwin's smallest change",
+                  f"{v['fixed_under_published_rules']} / {res['at_risk_machines']}",
+                  help="Checked against the published rules, not the learned ones")
+        st.metric("Fixed by 'reduce torque 10%' (correlation)",
+                  f"{n['fixed']} / {n['at_risk']}",
+                  help="Torque has the highest correlation with failure")
+        st.caption(f"Median fix: {res['median_fix_cost_pct']:.0f}% total change. "
+                   f"{res['fixes_needing_an_increase']} of the fixes need speed or torque to go "
+                   f"**up**, which a correlation-driven rule would never suggest. "
+                   f"Low-power machines fixed by the correlation rule: {n['low_power_fixed']} of "
+                   f"{n['low_power_machines']}.")
+    st.markdown("**Smallest fix for one machine**")
+    ok = fixes.dropna(subset=["fix_cost"])
+    udi = st.selectbox("Machine (UDI)", ok["UDI"].tolist(),
+                       format_func=lambda u: f"{u} · {ok.set_index('UDI').loc[u, 'modes']}")
+    row = ok.set_index("UDI").loc[udi].to_dict() | {"UDI": udi}
+    st.success(ai4i_mod.sentence(row))
+    st.dataframe(ok[ok.UDI == udi], hide_index=True, width="stretch")

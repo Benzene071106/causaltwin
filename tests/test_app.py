@@ -8,6 +8,6 @@ APP = str(Path(__file__).resolve().parents[1] / "app.py")
 def test_app_runs_both_regimes_without_errors():
     at = AppTest.from_file(APP, default_timeout=120).run()
     assert not at.exception
-    assert len(at.tabs) == 6
+    assert len(at.tabs) == 8  # 6 output tabs + 2 data sub-tabs
     at.sidebar.radio[0].set_value(1).run()
     assert not at.exception

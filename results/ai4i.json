@@ -1,0 +1,139 @@
+{
+  "data": "REAL - AI4I 2020 Predictive Maintenance, UCI ML Repository, CC BY 4.0",
+  "counts": {
+    "expected": {
+      "rows": 10000,
+      "failure": 339,
+      "TWF": 46,
+      "HDF": 115,
+      "PWF": 95,
+      "OSF": 98,
+      "RNF": 19
+    },
+    "got": {
+      "rows": 10000,
+      "failure": 339,
+      "TWF": 46,
+      "HDF": 115,
+      "PWF": 95,
+      "OSF": 98,
+      "RNF": 19
+    },
+    "ok": true
+  },
+  "learned_vs_published": [
+    {
+      "rule": "hdf_dT",
+      "published": 8.6,
+      "learned": 8.6,
+      "error_pct": -0.0
+    },
+    {
+      "rule": "hdf_speed",
+      "published": 1380.0,
+      "learned": 1380.0,
+      "error_pct": 0.0
+    },
+    {
+      "rule": "pwf_low",
+      "published": 3500.0,
+      "learned": 3496.14,
+      "error_pct": -0.11
+    },
+    {
+      "rule": "pwf_high",
+      "published": 9000.0,
+      "learned": 9001.23,
+      "error_pct": 0.01
+    },
+    {
+      "rule": "osf_L",
+      "published": 11000.0,
+      "learned": 10998.5,
+      "error_pct": -0.01
+    },
+    {
+      "rule": "osf_M",
+      "published": 12000.0,
+      "learned": 12128.5,
+      "error_pct": 1.07
+    },
+    {
+      "rule": "osf_H",
+      "published": 13000.0,
+      "learned": 12553.8,
+      "error_pct": -3.43
+    },
+    {
+      "rule": "twf_low",
+      "published": 200.0,
+      "learned": 224.5,
+      "error_pct": 12.25
+    }
+  ],
+  "rule_f1": {
+    "HDF": 1.0,
+    "PWF": 1.0,
+    "OSF_L": 1.0,
+    "OSF_M": 1.0,
+    "OSF_H": 1.0,
+    "TWF": 0.1889763779527559
+  },
+  "at_risk_machines": 287,
+  "at_risk_actual_failures": 287,
+  "fixes_found": 282,
+  "median_fix_cost_pct": 5.0,
+  "fixes_needing_an_increase": 144,
+  "verification_on_published_rules": {
+    "n": 287,
+    "no_tool_change": {
+      "fix_found": 282,
+      "fixed_under_published_rules": 282
+    },
+    "with_tool_change": {
+      "fix_found": 282,
+      "fixed_under_published_rules": 282
+    }
+  },
+  "naive_correlation_policy": {
+    "policy": "torque -10% on every at-risk machine",
+    "at_risk": 287,
+    "fixed": 109,
+    "still_failing": 178,
+    "low_power_machines": 31,
+    "low_power_fixed": 0
+  },
+  "correlation_with_failure": [
+    {
+      "variable": "air_temp",
+      "corr_with_failure": 0.0825556897832401
+    },
+    {
+      "variable": "proc_temp",
+      "corr_with_failure": 0.035945973329777
+    },
+    {
+      "variable": "speed",
+      "corr_with_failure": -0.04418755973437552
+    },
+    {
+      "variable": "torque",
+      "corr_with_failure": 0.1913207750594938
+    },
+    {
+      "variable": "wear",
+      "corr_with_failure": 0.10544821891959573
+    }
+  ],
+  "examples": [
+    "Machine 70 (PWF+OSF risk): reducing torque by 14% takes it out of every failure region.",
+    "Machine 161 (OSF risk): reducing torque by 17% takes it out of every failure region.",
+    "Machine 162 (OSF risk): reducing torque by 5% takes it out of every failure region.",
+    "Machine 169 (PWF risk): reducing rotational speed by 5% takes it out of every failure region.",
+    "Machine 195 (PWF risk): raising rotational speed by 7% and raising torque by 10% takes it out of every failure region."
+  ],
+  "runtime_s": {
+    "learn_rules": 0.04,
+    "fix_all": 0.07
+  }
+}
