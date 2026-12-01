@@ -68,3 +68,25 @@ def test_fit_failure_with_rare_failures_does_not_crash():
     fm = twin.fit_failure(k, y)
     p = fm.prob(k.to_numpy())
     assert np.all((p >= 0) & (p <= 1))
+
+
+def test_effect_interval_contains_point_prediction():
+    df = simulator.simulate(simulator.SimConfig()).iloc[:2000]
+    edges = [(e["source"], e["target"], e["lag"]) for e in TRUTH["regimes"][0]["edges"]]
+    scm = twin.fit_scm(df[V], edges)
+    fm = twin.fit_failure(df[KPI], df["failure"])
+    shift = {"load": twin.to_model_delta("load", -10, UNITS)}
+    point = twin.what_if(scm, fm, df[KPI], KPI, shift)["rel_reduction"]
+    iv = twin.effect_interval(df[V + ["failure"]], edges, KPI, shift, B=60)
+    assert iv["low"] < point < iv["high"] + 0.02 and iv["B"] == 60
+
+
+def test_tep_ground_truth_is_well_formed():
+    from causaltwin import tep
+    assert len(tep.CODES) == 52 and len(set(tep.CODES)) == 52
+    for idv, info in tep.ROOT_SITES.items():
+        assert info["sites"] and set(info["sites"]) <= set(tep.CODES)
+    assert not set(tep.ROOT_SITES) & {3, 9, 10, 13, 16, 17, 18, 19, 20}
+    root = Path(__file__).resolve().parents[1] / "data" / "tep"
+    assert tep.load_normal(root).shape == (500, 52)
+    assert tep.load_fault(root, 6).shape == (960, 52)

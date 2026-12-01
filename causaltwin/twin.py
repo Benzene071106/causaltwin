@@ -225,3 +225,30 @@ def explain(scm: SCM, source: str, target: str) -> str:
     return (f"**{_name(source)}** affects {_name(target)} through {n} causal "
             f"path{'s' if n != 1 else ''}: "
             + "; ".join(parts) + ".")
+
+
+def effect_interval(df: pd.DataFrame, edges: list[tuple[str, str, int]], kpi: str,
+                    shifts: dict[str, float], failure_col: str = "failure", B: int = 200,
+                    block: int = 50, q: tuple[float, float] = (0.05, 0.95),
+                    seed: int = 0) -> dict:
+    """Uncertainty of a what-if prediction: refit the twin (SCM + failure model) on B
+    moving-block bootstrap resamples of the data and recompute the relative cut in
+    failure probability. Returns the q-quantiles (default: a 90% range)."""
+    rng = np.random.default_rng(seed)
+    n = len(df)
+    nb = int(np.ceil(n / block))
+    vals = []
+    cols = [c for c in df.columns if c != failure_col]
+    for _ in range(B):
+        starts = rng.integers(0, n - block + 1, nb)
+        ix = np.concatenate([np.arange(s, s + block) for s in starts])[:n]
+        sample = df.iloc[ix].reset_index(drop=True)
+        if sample[failure_col].nunique() < 2:
+            continue
+        scm_b = fit_scm(sample[cols], edges)
+        fm_b = fit_failure(sample[kpi], sample[failure_col])
+        vals.append(what_if(scm_b, fm_b, sample[kpi], kpi, shifts)["rel_reduction"])
+    vals = np.asarray(vals)
+    lo, hi = np.quantile(vals, q)
+    return {"low": float(lo), "high": float(hi), "median": float(np.median(vals)),
+            "level": q[1] - q[0], "B": int(len(vals))}

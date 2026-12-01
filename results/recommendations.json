@@ -70,32 +70,52 @@
           "variable": "load",
           "pct": -10.0,
           "predicted_rel_reduction": 0.502956269256254,
-          "simulated_rel_reduction": 0.5229839565423512
+          "interval_90": [
+            0.40878259892985136,
+            0.5286674554149366
+          ],
+          "simulated_rel_reduction": 0.5229839565423512,
+          "simulated_inside_interval": true
         },
         {
           "variable": "coolant_flow",
           "pct": 12.0,
           "predicted_rel_reduction": 0.5007443676183204,
-          "simulated_rel_reduction": 0.5071510520077542
+          "interval_90": [
+            0.4136209895974525,
+            0.5202547947060675
+          ],
+          "simulated_rel_reduction": 0.5071510520077542,
+          "simulated_inside_interval": true
         },
         {
           "variable": "spindle_speed",
           "pct": -13.5,
           "predicted_rel_reduction": 0.5009518239608903,
-          "simulated_rel_reduction": 0.49984339373062936
+          "interval_90": [
+            0.42810275444384466,
+            0.5412106656554693
+          ],
+          "simulated_rel_reduction": 0.49984339373062936,
+          "simulated_inside_interval": true
         },
         {
           "variable": "fan_current",
           "pct": 30.0,
           "predicted_rel_reduction": 0.0,
-          "simulated_rel_reduction": -3.8920132535861465e-07
+          "interval_90": [
+            0.0,
+            0.0
+          ],
+          "simulated_rel_reduction": -3.8920132535861465e-07,
+          "simulated_inside_interval": true
         }
       ],
       "failure_model": {
         "b0": -4.81635397415947,
         "b1": 1.6455214182298348
       },
-      "latency_ms": 24.65606700002354
+      "latency_ms": 25.639927000042917
     },
     {
       "name": "regime_2_degraded_coolant",
@@ -155,32 +175,52 @@
           "variable": "spindle_speed",
           "pct": -9.5,
           "predicted_rel_reduction": 0.5118075968114023,
-          "simulated_rel_reduction": 0.5371550921493431
+          "interval_90": [
+            0.39787130857166036,
+            0.6323733697236279
+          ],
+          "simulated_rel_reduction": 0.5371550921493431,
+          "simulated_inside_interval": true
         },
         {
           "variable": "load",
           "pct": -13.0,
           "predicted_rel_reduction": 0.5062581348930817,
-          "simulated_rel_reduction": 0.5025998784597648
+          "interval_90": [
+            0.3807821132788246,
+            0.61578005423795
+          ],
+          "simulated_rel_reduction": 0.5025998784597648,
+          "simulated_inside_interval": true
         },
         {
           "variable": "coolant_flow",
           "pct": 30.0,
           "predicted_rel_reduction": 0.44890275508278765,
-          "simulated_rel_reduction": 0.47339560770225697
+          "interval_90": [
+            0.3154165454981749,
+            0.5768081580159165
+          ],
+          "simulated_rel_reduction": 0.47339560770225697,
+          "simulated_inside_interval": true
         },
         {
           "variable": "fan_current",
           "pct": 30.0,
           "predicted_rel_reduction": 0.0,
-          "simulated_rel_reduction": 3.367842845216444e-07
+          "interval_90": [
+            0.0,
+            0.0
+          ],
+          "simulated_rel_reduction": 3.367842845216444e-07,
+          "simulated_inside_interval": true
         }
       ],
       "failure_model": {
         "b0": -5.189567331207991,
         "b1": 1.7293330861640972
       },
-      "latency_ms": 21.705132000079175
+      "latency_ms": 22.922922000020662
     }
   ]
 }

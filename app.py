@@ -116,6 +116,22 @@ def cached_graph(edges, title, highlight=None):
 
 
 @st.cache_data
+def cached_interval(regime_idx: int, var: str, pct: float):
+    """90% range of a prediction: refit the twin on 100 block-bootstrap resamples."""
+    _, truth_, disc_, _, _ = load()
+    _, _, seg_ = fitted_twin(regime_idx)
+    edges = [(e["source"], e["target"], e["lag"]) for e in disc_["regimes"][regime_idx]["bootstrap_confidence"]
+             if e["confidence"] >= 0.9]
+    return twin.effect_interval(seg_[truth_["variables"] + ["failure"]], edges, truth_["kpi"],
+                                {var: twin.to_model_delta(var, pct, truth_["units"])}, B=100)
+
+
+@st.cache_data
+def load_tep():
+    return json.loads((ROOT / "results" / "tep.json").read_text())
+
+
+@st.cache_data
 def csv_bytes():
     return load()[0].to_csv().encode()
 
@@ -167,8 +183,8 @@ with c_reg:
 with c_note:
     st.caption(":material/science: Tabs 1–5 use a **simulated** machine whose true causal graph "
                "is known, so every claim can be checked. At t = 2000 the coolant loses half its "
-               "effect and spindle speed starts heating the motor. Tab 6 also runs the twin on "
-               "**real** data (AI4I 2020).")
+               "effect and spindle speed starts heating the motor. Tab 6 adds **real** data (AI4I "
+               "2020) and the Tennessee Eastman industrial benchmark (52 variables).")
 
 with st.sidebar:
     st.markdown("### CausalTwin")
@@ -327,6 +343,12 @@ with tabs[3]:
     target = st.slider("Target: cut failure probability by", 10, 80, 50, 5, format="%d%%")
     rec = cached_fix(regime_idx, target)
     st.success("**Recommendation:** " + twin.sentence(rec, UNITS))
+    best = next((r for r in rec if r["fix"]), None)
+    if best:
+        iv = cached_interval(regime_idx, best["variable"], best["fix"]["pct"])
+        st.caption(f":material/insights: Uncertainty: the cut in failure probability is "
+                   f"{100 * iv['low']:.0f}–{100 * iv['high']:.0f}% in 90% of {iv['B']} refits of "
+                   f"the twin on resampled data (block bootstrap).")
     rows = []
     for r in rec:
         f = r["fix"]
@@ -341,11 +363,14 @@ with tabs[3]:
         st.markdown("**Checked against the simulator** (recommendation applied to the real "
                     "simulated machine, same noise):")
         chk = pd.DataFrame(rreg["simulator_check"])
-        chk["predicted"] = (100 * chk["predicted_rel_reduction"]).round(1).astype(str) + "%"
+        chk["predicted"] = [f"{100 * p:.1f}%  ({100 * lo:.0f}–{100 * hi:.0f}%)"
+                            for p, (lo, hi) in zip(chk["predicted_rel_reduction"], chk["interval_90"])]
         chk["simulator"] = (100 * chk["simulated_rel_reduction"]).round(1).astype(str) + "%"
         chk["setpoint"] = chk["variable"].map(pretty)
         chk["change"] = chk["pct"].map(lambda x: f"{x:+.1f}%")
-        st.dataframe(chk[["setpoint", "change", "predicted", "simulator"]], hide_index=True,
+        chk["inside 90% range"] = chk["simulated_inside_interval"].map({True: "yes", False: "no"})
+        st.dataframe(chk[["setpoint", "change", "predicted", "simulator", "inside 90% range"]],
+                     hide_index=True,
                      width="stretch")
 
 # ---------------------------------------------------------------- 5 confidence
@@ -373,7 +398,9 @@ with tabs[4]:
 # ---------------------------------------------------------------- 6 data
 with tabs[5]:
     st.subheader("Demo data")
-    sim_tab, real_tab = st.tabs(["Simulated machine (ground truth known)", "Real data: AI4I 2020"])
+    sim_tab, real_tab, tep_tab = st.tabs(["Simulated machine (ground truth known)",
+                                          "Real data: AI4I 2020",
+                                          "Industrial benchmark: Tennessee Eastman"])
 with sim_tab:
     st.markdown(
         f"**{len(df):,} time steps × {len(V)} sensors**, simulated from a known linear lagged "
@@ -443,8 +470,63 @@ with real_tab:
     st.success(ai4i_mod.sentence(row))
     st.dataframe(ok[ok.UDI == udi], hide_index=True, width="stretch")
 
+
+with tep_tab:
+    T = load_tep()
+    LBL = T["labels"]
+    test = T["splits"]["test"]
+    st.markdown(
+        f"**Tennessee Eastman Process**: the standard benchmark for fault diagnosis in process "
+        f"plants, a simulator of a real Eastman Chemical plant (Downs & Vogel 1993; closed-loop data "
+        f"by Russell, Chiang & Braatz 2000). **{T['variables']} sensors and valves**, one sample "
+        f"every 3 minutes. It is not our simulator, and it is not real plant data.")
+    st.markdown(
+        "**Task:** a fault starts. Which of the 52 variables is the root cause? CausalTwin learns "
+        f"the causal graph from {T['normal_samples']} samples of normal operation "
+        f"({T['discovery_runtime_s']:.0f} s, PCMCI+ with same-sample links), fits one equation per "
+        "variable, and ranks variables by how badly *their own* equation breaks. Symptoms "
+        "downstream still follow their equations, because their causes explain them.")
+    names = {"loudest": "Loudest symptom (largest deviation)", "first_alarm": "First alarm",
+             "causal": "CausalTwin (largest mechanism break)"}
+    c1, c2 = st.columns([2, 3])
+    with c1:
+        summ = pd.DataFrame([{"method": names[m], "root cause ranked #1": f"{v['top1']} / {test['faults']}",
+                              "in top 3": f"{v['top3']} / {test['faults']}"}
+                             for m, v in test["summary"].items()])
+        st.dataframe(summ, hide_index=True, width="stretch")
+        st.caption(f"Test files, first {T['window_minutes']} min after the fault. The ground truth "
+                   "(the variables at the equipment where each disturbance enters) was committed to "
+                   "git before any run. The method was chosen on the separate training files. "
+                   "Result: CausalTwin beats the loudest-symptom rule and ties the first-alarm rule.")
+    with c2:
+        sc = T["showcase"]
+        st.markdown("**Fault 7, C header pressure loss: the loudest symptom is not the cause**")
+        for kind, label in (("raw_z", "Raw deviation from normal (σ): what an alarm panel sees"),
+                            ("residual_z", "Mechanism break (σ): deviation from what its causes predict")):
+            rows = [{"sample": t_, "σ": abs(y) if y is not None else None, "variable": LBL[v]}
+                    for v, ys in sc[kind].items() for t_, y in zip(sc["t"], ys)]
+            figt = px.line(pd.DataFrame(rows), x="sample", y="σ", color="variable", height=250,
+                           title=label)
+            figt.add_vline(x=160, line_dash="dash", annotation_text="fault starts")
+            figt.update_layout(margin=dict(t=40, b=10), legend_title=None,
+                               legend=dict(orientation="h", y=-0.35))
+            st.plotly_chart(figt, width="stretch")
+        st.caption("Top: reactor and separator pressure deviate most. Bottom: once each variable is "
+                   "compared with what its causes predict, the stream 4 feed valve shows the largest and most persistent break. That "
+                   "valve is where the fault enters.")
+    per = pd.DataFrame([{"fault": f"IDV {r['idv']}: {r['fault']}",
+                         "CausalTwin rank": r["rank_causal"], "first alarm rank": r["rank_first_alarm"],
+                         "loudest rank": r["rank_loudest"],
+                         "CausalTwin top 3": ", ".join(LBL[v] for v in r["causal_top3"])}
+                        for r in test["per_fault"]])
+    st.markdown("**Every fault tested** (rank of the true root cause among 52 variables; 1 is best)")
+    st.dataframe(per, hide_index=True, width="stretch")
+    st.caption("Misses are shown, not hidden. Faults 15 and 21 (a sticking or frozen valve) barely "
+               "move the process in the first 3 hours: no method ranks the true cause in its top 10.")
+
 st.divider()
 st.caption("CausalTwin · SNH’26 AI track · Data: our own simulator (labelled as simulated "
-           "everywhere) and the AI4I 2020 Predictive Maintenance Dataset (UCI, CC BY 4.0). "
+           "everywhere), the AI4I 2020 Predictive Maintenance Dataset (UCI, CC BY 4.0) and the "
+           "Tennessee Eastman Process benchmark (Braatz group data). "
            "Every number on this page is read from results/, which the scripts in the repository "
            "regenerate.")

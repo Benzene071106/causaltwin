@@ -49,9 +49,14 @@ def one_run(seed, n, noise_sd):
         sim = simulator.simulate(cfg, shift={best["variable"]: d})
         w = slice(50, n)
         p0, p1 = df["fail_prob"].iloc[w].mean(), sim["fail_prob"].iloc[w].mean()
+        iv = twin.effect_interval(seg[V + ["failure"]], edges, kpi, {best["variable"]: d},
+                                  B=100, block=min(50, n // 10))
+        sim_rr = float((p0 - p1) / p0)
         out["fix_check"] = {"variable": best["variable"], "pct": best["fix"]["pct"],
                             "predicted": best["fix"]["rel_reduction"],
-                            "simulated": float((p0 - p1) / p0)}
+                            "interval_90": [iv["low"], iv["high"]],
+                            "simulated": sim_rr,
+                            "inside_interval": bool(iv["low"] - 1e-3 <= sim_rr <= iv["high"] + 1e-3)}
         out["decoy_effect"] = abs(twin.total_effect(scm, decoy, kpi))
     return out
 
@@ -76,6 +81,7 @@ def summarise(rs):
             "recall_mean": round(float(np.mean([r["recall"] for r in rs])), 3),
             "recall_min": round(float(np.min([r["recall"] for r in rs])), 3),
             "fix_checked": len(fx),
+            "simulated_inside_90pct_range": sum(f["inside_interval"] for f in fx),
             "fix_abs_error_pts_mean": round(100 * float(np.mean(err)), 2) if err else None,
             "fix_abs_error_pts_max": round(100 * float(np.max(err)), 2) if err else None,
             "decoy_effect_max": round(float(max(r.get("decoy_effect", 0) for r in rs)), 4)}

@@ -80,3 +80,79 @@ def load_normal(folder: str | Path) -> pd.DataFrame:
 
 def load_fault(folder: str | Path, idv: int) -> pd.DataFrame:
     return read(Path(folder) / f"d{idv:02d}_te.dat")
+
+
+# ---------------------------------------------------------------- diagnosis
+def discover(normal: pd.DataFrame, tau_max: int = 2, alpha: float = 0.01) -> list[dict]:
+    """PCMCI+ (lagged AND same-sample links). At 3-minute sampling many plant effects,
+    such as valve -> flow, act within one sample, so lagged-only discovery misses them."""
+    from tigramite import data_processing as pp
+    from tigramite.independence_tests.parcorr import ParCorr
+    from tigramite.pcmci import PCMCI
+    names = list(normal.columns)
+    pc = PCMCI(dataframe=pp.DataFrame(normal.to_numpy(), var_names=names),
+               cond_ind_test=ParCorr(), verbosity=0)
+    g = pc.run_pcmciplus(tau_min=0, tau_max=tau_max, pc_alpha=alpha)["graph"]
+    out = []
+    for i, s in enumerate(names):
+        for j, t in enumerate(names):
+            for lag in range(tau_max + 1):
+                if g[i, j, lag] in ("-->", "o-o", "x-x"):
+                    out.append({"source": s, "target": t, "lag": lag, "type": g[i, j, lag]})
+    return out
+
+
+class MechanismModel:
+    """One structural equation per variable, fitted on normal operation. A root cause is
+    where a variable stops following its own equation; variables downstream still follow
+    theirs, because their parents explain their change."""
+
+    def __init__(self, normal: pd.DataFrame, links: list[dict]):
+        from . import twin
+        self.edges = [(e["source"], e["target"], e["lag"]) for e in links if e["type"] == "-->"]
+        self.scm = twin.fit_scm(normal, self.edges)
+        self.names = self.scm.names
+        self.L = max([lag for _, _, lag in self.edges], default=1)
+        self.mu, self.sd = normal.mean(), normal.std()
+
+    def residual_z(self, df: pd.DataFrame) -> pd.DataFrame:
+        idx = {v: i for i, v in enumerate(self.names)}
+        X, L = df[self.names].to_numpy(), self.L
+        out = np.full(X.shape, np.nan)
+        for j, tgt in enumerate(self.names):
+            pred = np.full(len(X) - L, self.scm.intercepts[j])
+            for (s, t, lag), c in self.scm.coefs.items():
+                if t == tgt:
+                    pred += c * X[L - lag:len(X) - lag, idx[s]]
+            out[L:, j] = (X[L:, j] - pred) / self.scm.resid_sd[j]
+        return pd.DataFrame(out, columns=self.names, index=df.index)
+
+    def raw_z(self, df: pd.DataFrame) -> pd.DataFrame:
+        return (df[self.names] - self.mu) / self.sd
+
+
+def _first_alarm(absz: pd.DataFrame, thr: pd.Series, k: int = 3) -> pd.Series:
+    out = {}
+    for v in absz.columns:
+        a = (absz[v].to_numpy() > thr[v]).astype(int)
+        hit = np.where(np.convolve(a, np.ones(k, int), "valid") == k)[0]
+        out[v] = hit[0] if len(hit) else np.inf
+    return pd.Series(out)
+
+
+def rankings(model: MechanismModel, normal: pd.DataFrame, f: pd.DataFrame, start: int,
+             window: int = 60) -> dict[str, list[str]]:
+    """Rank all 52 variables as root-cause candidates, three ways."""
+    z = model.raw_z(f).abs().iloc[start:start + window]
+    r = model.residual_z(f).abs().iloc[start:start + window]
+    thr = model.raw_z(normal).abs().quantile(0.999)  # 0.1% false-alarm rate on normal data
+    fa = _first_alarm(z, thr) - z.max() / 1e6       # ties broken by size
+    return {
+        "loudest": list(z.max().sort_values(ascending=False).index),
+        "first_alarm": list(fa.sort_values().index),
+        "causal": list(r.max().sort_values(ascending=False).index),
+    }
+
+
+def site_rank(ranking: list[str], sites: list[str]) -> int:
+    return min(ranking.index(s) for s in sites) + 1

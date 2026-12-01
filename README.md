@@ -17,6 +17,8 @@ Predictive-maintenance models say *"this machine will fail, 82%"*. Operators the
 | Causal graph vs. ground truth, bootstrap-stable links (regime 1 / regime 2) | n/a | n/a | **precision 1.00 / 1.00, recall 1.00 / 1.00** |
 | Recommended fix, predicted vs. actually simulated failure reduction | n/a | n/a | **within 3 points** |
 | AI4I 2020 (real): at-risk machines fixed, checked on the published failure rules | 109 / 287 ("reduce torque 10%") | n/a | **282 / 287** |
+| Tennessee Eastman (52 variables, 12 faults): true root cause ranked in top 3 | 4 / 12 (loudest symptom) | n/a | **7 / 12** (ties a first-alarm rule) |
+| Simulator outcome inside the twin's 90% range (50 stress-test machines) | n/a | n/a | **47 / 49** |
 
 Every number in this README comes from `results/*.json`, which the scripts below regenerate.
 
@@ -63,8 +65,9 @@ flowchart LR
 4. **Dynamic graph.** PCMCI on 13 windows of 600 steps (step 200). A link is shown only if it also appears in a neighbouring window, which filters out one-off flickers.
 5. **Twin.** An ordinary-least-squares linear SCM is fitted on the trusted graph, plus a logistic model of P(failure | KPI) learned from the data. A setpoint change is a sustained *shift* of its level. Its long-run effect on the KPI comes from the steady state of the fitted lag system, (I − A)⁻¹.
 6. **Smallest fix.** For each actionable setpoint, the search finds the smallest % change of its physical value that reaches the target cut in failure probability. Changing the decoy is reported as negligible.
-7. **Verification.** Every recommendation is applied to the simulator itself, with the same random noise, and the real change in failure probability is compared with the prediction.
-8. **Real data.** AI4I 2020 has no time axis, so it is used as a non-temporal *rule twin* (details below).
+7. **Uncertainty.** Every prediction comes with a 90% range: the twin (equations and failure model) is refitted on 200 moving-block bootstrap resamples of the data and the predicted cut is recomputed.
+8. **Verification.** Every recommendation is applied to the simulator itself, with the same random noise, and the real change in failure probability is compared with the prediction.
+9. **Real data.** AI4I 2020 has no time axis, so it is used as a non-temporal *rule twin* (details below).
 
 ## Results: simulated machine (ground truth known)
 
@@ -77,15 +80,15 @@ Discovery, `python scripts/day2_discovery.py 100` → `results/discovery.json`:
 
 Recommendations, `python scripts/day3_twin.py` → `results/recommendations.json` (target: halve failure probability):
 
-| Regime | Setpoint | Smallest change | Predicted cut | Cut when re-run in simulator |
+| Regime | Setpoint | Smallest change | Predicted cut (90% range) | Cut when re-run in simulator |
 |---|---|---|---|---|
-| 1 | load | −10.0% | 50.3% | 52.3% |
-| 1 | coolant_flow | +12.0% | 50.1% | 50.7% |
-| 1 | spindle_speed | −13.5% | 50.1% | 50.0% |
+| 1 | load | −10.0% | 50.3% (40.9–52.9) | 52.3% |
+| 1 | coolant_flow | +12.0% | 50.1% (41.4–52.0) | 50.7% |
+| 1 | spindle_speed | −13.5% | 50.1% (42.8–54.1) | 50.0% |
 | 1 | fan_current (decoy) | +30% (max) | 0.0% | 0.0% |
-| 2 | spindle_speed | −9.5% | 51.2% | 53.7% |
-| 2 | load | −13.0% | 50.6% | 50.3% |
-| 2 | coolant_flow | +30% (max, target not reached) | 44.9% | 47.3% |
+| 2 | spindle_speed | −9.5% | 51.2% (39.8–63.2) | 53.7% |
+| 2 | load | −13.0% | 50.6% (38.1–61.6) | 50.3% |
+| 2 | coolant_flow | +30% (max, target not reached) | 44.9% (31.5–57.7) | 47.3% |
 | 2 | fan_current (decoy) | +30% (max) | 0.0% | 0.0% |
 
 After the regime change the best lever switches from load to spindle speed, and coolant can no longer reach the target. The twin picks this up from the data alone.
@@ -107,16 +110,36 @@ AI4I 2020 Predictive Maintenance (UCI, CC BY 4.0): 10,000 machines, 339 failures
 - A smallest speed/torque fix within ±30% exists for 282 of them. All 282 clear the **published** rules, not just the learned ones. Median total change: 5%.
 - 144 of the fixes need speed or torque to go **up**. Torque has the highest correlation with failure, so a correlation-driven rule says "reduce torque". Applied as "reduce torque 10%", it fixes 109 of 287, and none of the 31 low-power machines.
 
+## Industrial benchmark: Tennessee Eastman Process
+
+The Tennessee Eastman Process (TEP) is the standard benchmark for fault diagnosis in process plants: a simulator of a real chemical plant written by Eastman Chemical (Downs & Vogel 1993), here with the closed-loop data of Russell, Chiang & Braatz (2000). 52 sensors and valves, one sample every 3 minutes. **It is not our simulator, and it is not real plant data.** `python scripts/tep_rca.py` → `results/tep.json` (downloads the files if missing).
+
+**Task:** a fault starts; which of the 52 variables is the root cause? CausalTwin learns the graph from 500 samples of normal operation with PCMCI+ (lagged and same-sample links, about 12 s), fits one equation per variable, and ranks variables by how much *their own* equation breaks after the fault. Downstream symptoms still follow their equations, because their causes explain them.
+
+**Protocol, fixed before the test run:**
+1. The ground truth (`ROOT_SITES` in `causaltwin/tep.py`: the variables at the equipment where each disturbance enters, from the Downs & Vogel disturbance table) was committed to git before any diagnosis was run. Faults with no measured variable at their location (3, 9, 10, 13) or an undocumented location (16–20) were excluded up front.
+2. The method was chosen on the training fault files (`dXX.dat`) and run once on the test files (`dXX_te.dat`), first 3 hours after the fault.
+
+| Method (test files, 12 faults) | True root cause ranked #1 | In top 3 |
+|---|---|---|
+| Loudest symptom (largest deviation from normal) | 3 | 4 |
+| First alarm (first variable outside its normal 99.9% band) | 5 | 7 |
+| **CausalTwin** (largest mechanism break) | **5** | **7** |
+
+CausalTwin beats the loudest-symptom rule and **ties** the first-alarm rule; it does not beat it. Misses are listed per fault in the app: faults 15 and 21 (a sticking or frozen valve) barely move the process in 3 hours, and no method ranks their cause in its top 10.
+
+Full disclosure of how the method was reached: a first version with lagged links only was run on both the training and test files and tied the baselines on both (test: 4 / 12 top 1). Same-sample links were then added for a physical reason (at 3-minute sampling a valve changes its flow within one sample), checked on the training files (7 / 12 top 1 there), and run once more on the test files. The test files had therefore been seen once before the final run.
+
 ## Stress tests
 
 `python scripts/stress_method.py` → `results/stress_method.json` reruns the whole method on fresh simulated machines: 20 random seeds with 2,000 steps, 10 seeds each with only 500 and 300 steps, and 10 seeds with double sensor noise. Each recommended fix is applied to that simulator and the real cut in failure probability is compared with the predicted one.
 
-| Setting | Decoy rejected | True causes found | Correlation flags decoy | Fix error, mean / max (pts) |
-|---|---|---|---|---|
-| 2,000 steps | 19 / 20 | 20 / 20 | 20 / 20 | 0.9 / 3.0 |
-| 500 steps | 10 / 10 | 10 / 10 | 10 / 10 | 2.9 / 5.9 |
-| 300 steps | 10 / 10 | 10 / 10 | 10 / 10 | 3.5 / 8.3 |
-| 2,000 steps, double noise | 9 / 10 | 10 / 10 | 10 / 10 | 1.3 / 2.7 |
+| Setting | Decoy rejected | True causes found | Correlation flags decoy | Fix error, mean / max (pts) | Simulator inside 90% range |
+|---|---|---|---|---|---|
+| 2,000 steps | 19 / 20 | 20 / 20 | 20 / 20 | 0.9 / 3.0 | 19 / 20 |
+| 500 steps | 10 / 10 | 10 / 10 | 10 / 10 | 2.9 / 5.9 | 10 / 10 |
+| 300 steps | 10 / 10 | 10 / 10 | 10 / 10 | 3.5 / 8.3 | 9 / 10 |
+| 2,000 steps, double noise | 9 / 10 | 10 / 10 | 10 / 10 | 1.3 / 2.7 | 9 / 9 |
 
 **Bug the stress test found, and the fix.** The first version had no background knowledge. On short data it sometimes found a false link *into* ambient temperature (for example `load → ambient_temp`). Ambient temperature is very persistent, so the fitted twin amplified that small false link, and for seed 5 with 500 steps it recommended *raising* load by 12%. Applied to the simulator, that would have made failures 55% more likely. Before the fix the fix error with 500 / 300 steps was 17.1 / 18.8 pts on average and up to 106 / 121 pts. Declaring the exogenous variables removed every wrong-direction recommendation (0 of 50 runs now). `tests/test_regressions.py` locks this in.
 
@@ -148,7 +171,8 @@ python scripts/day4_dynamic.py       # sliding-window dynamic graph (about 20 s)
 python scripts/ai4i_twin.py          # real data: learned rules + smallest fixes (< 1 s)
 streamlit run app.py                 # the app reads the precomputed results/
 python scripts/stress_method.py     # stress test, 50 simulated machines (about 80 s)
-pytest -q                            # 10 tests
+python scripts/tep_rca.py            # Tennessee Eastman root-cause benchmark (about 30 s)
+pytest -q                            # 12 tests
 ```
 
 No GPU, no LLM, no external API. Everything runs on a CPU.
@@ -163,9 +187,10 @@ causaltwin/discovery.py    PCMCI, bootstrap confidence, scoring vs truth
 causaltwin/dynamic.py      sliding-window graph
 causaltwin/twin.py         SCM fit, what-if, smallest fix, explanations
 causaltwin/ai4i.py         AI4I rule twin
+causaltwin/tep.py          Tennessee Eastman root-cause diagnosis
 causaltwin/viz.py          graph drawing (colour-blind-safe palette)
 scripts/                   reproducible pipeline that writes results/
-data/                      simulated data, truth.json, ai4i2020.csv
+data/                      simulated data, truth.json, ai4i2020.csv, tep/ (Braatz TEP files)
 results/                   every number shown in the app and this README
 CHECKPOINTS.md             known-good states and how to roll back
 ```
@@ -173,7 +198,7 @@ CHECKPOINTS.md             known-good states and how to roll back
 ## Disclosure
 
 - **Libraries:** numpy, pandas, scipy, tigramite, statsmodels, streamlit, plotly, matplotlib, joblib, numba, pytest.
-- **Datasets:** our own simulator (simulated data, labelled as such everywhere); AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, CC BY 4.0.
+- **Datasets:** our own simulator (simulated data, labelled as such everywhere); AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, CC BY 4.0; Tennessee Eastman Process data of Russell, Chiang & Braatz (University of Illinois), via github.com/camaramm/tennessee-eastman-profBraatz.
 - **AI assistance:** Claude (Anthropic) was used as a coding assistant to help write code and documentation.
 
 ## License

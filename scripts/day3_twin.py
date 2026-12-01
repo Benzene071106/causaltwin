@@ -46,15 +46,20 @@ for reg, dreg in zip(truth["regimes"], disc["regimes"]):
         p0 = df["fail_prob"].iloc[w].mean()
         p1 = sim["fail_prob"].iloc[w].mean()
         pred = twin.what_if(scm, fm, seg[kpi], kpi, {r["variable"]: d})
+        iv = twin.effect_interval(seg[V + ["failure"]], edges, kpi, {r["variable"]: d}, B=200)
+        sim_rr = float((p0 - p1) / p0)
         checks.append({"variable": r["variable"], "pct": pct,
                        "predicted_rel_reduction": pred["rel_reduction"],
-                       "simulated_rel_reduction": float((p0 - p1) / p0)})
+                       "interval_90": [iv["low"], iv["high"]],
+                       "simulated_rel_reduction": sim_rr,
+                       "simulated_inside_interval": bool(iv["low"] - 1e-3 <= sim_rr <= iv["high"] + 1e-3)})
 
     s = twin.sentence(rec, units)
     print(f"\n[{reg['name']}] {s}")
     for c in checks:
         print(f"   {c['variable']:>14} {c['pct']:+6.1f}%  predicted {100*c['predicted_rel_reduction']:6.1f}%"
-              f"   simulator {100*c['simulated_rel_reduction']:6.1f}%")
+              f" (90% range {100*c['interval_90'][0]:.1f}-{100*c['interval_90'][1]:.1f})"
+              f"   simulator {100*c['simulated_rel_reduction']:6.1f}%  inside={c['simulated_inside_interval']}")
     print(f"   fit + optimise latency: {latency_ms:.0f} ms")
     out["regimes"].append({"name": reg["name"], "sentence": s, "recommendations": rec,
                            "simulator_check": checks, "failure_model": vars(fm),
