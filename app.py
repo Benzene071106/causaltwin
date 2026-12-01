@@ -451,6 +451,49 @@ with tabs[2]:
     fig.add_vline(x=dyn["regime_change_t"], line_dash="dash", annotation_text="regime change")
     st.plotly_chart(fig, width="stretch")
 
+    st.divider()
+    st.markdown("#### Plant-change alarm: is yesterday's fix still good?")
+    SF = load_json("stale_fix.json")["summary"]
+    ta, ka = SF["twin_alarm"], SF["kpi_alarm"]
+    st.markdown(
+        "Every equation of the twin predicts its variable one step ahead. When a mechanism "
+        "changes, only the equations that changed start to miss, so the alarm also says "
+        "*where* the plant changed. After an alarm the twin re-learns from the next 800 steps "
+        f"and re-checks every fix it had offered. {SF['changing_machines']} fresh simulated "
+        "machines change at t = 2000; the threshold was set on 50 other machines that never change.")
+    a1, a2, a3 = st.columns(3)
+    a1.metric("Change caught", f"{ta['detected_after_change']} / {SF['changing_machines']}",
+              border=True,
+              help=f"Median {ta['delay_steps_median']:.0f} steps after the change (90% within "
+                   f"{ta['delay_steps_p90']:.0f}). A monitor on the KPI itself caught "
+                   f"{ka['detected_after_change']} / {SF['changing_machines']}.")
+    a2.metric("Changed mechanism named correctly",
+              f"{SF['equation_blamed'].get('motor_temp', 0)} / {SF['changing_machines']}", border=True,
+              help="Both changes enter the motor-temperature equation (coolant weaker, spindle "
+                   "speed now heats the motor).")
+    a3.metric("False alarms, machines that never change",
+              f"{ta['false_alarm_unchanged_machines']} / {SF['unchanged_machines']}", border=True,
+              help="Over 2,000 monitored steps each.")
+    bl = SF["by_lever"]
+    st.dataframe(pd.DataFrame([{
+        "fix offered before the change": f"{pretty(v)} {b['pct_change_mean']:+.1f}% (avg)",
+        "old twin promised": f"{b['old_twin_said_pct_mean']:.0f}%",
+        "real cut after the change": f"{b['real_cut_after_change_pct_mean']:.0f}%",
+        "re-learned twin says": f"{b['new_twin_says_pct_mean']:.0f}%"} for v, b in bl.items()]),
+        hide_index=True, width="stretch")
+    st.caption(
+        f"The coolant fix goes stale (promised {bl['coolant_flow']['old_twin_said_pct_mean']:.0f}%, "
+        f"delivers {bl['coolant_flow']['real_cut_after_change_pct_mean']:.0f}%), and the re-learned "
+        f"twin knows it. Its error on the old fixes drops from "
+        f"{SF['old_twin_abs_error_on_old_options_pts']:.0f} to "
+        f"{SF['new_twin_abs_error_on_old_options_pts']:.0f} points. Honest limits: the fix "
+        f"actually deployed (load) stayed valid here ({SF['old_fix_real_cut_after_change_pct_mean']:.0f}% "
+        f"real cut). The re-planned fix (spindle speed) is a smaller change "
+        f"({SF['new_fix_pct_mean_abs']:.1f}% vs. {SF['old_fix_pct_mean_abs']:.1f}%) but, learned "
+        f"from only 800 steps, lands further from the 50% target on average "
+        f"({SF['new_fix_abs_gap_to_target_pts_mean']:.1f} vs. "
+        f"{SF['old_fix_abs_gap_to_target_pts_mean']:.1f} pts).")
+
 # ---------------------------------------------------------------- 3 what-if
 with tabs[3]:
     st.subheader("What-if simulator: move a setpoint, see the failure risk")
