@@ -30,12 +30,13 @@ for reg in truth["regimes"]:
     true_edges = {(e["source"], e["target"], e["lag"]) for e in reg["edges"] if not e["self_lag"]}
 
     t0 = time.perf_counter()
-    res = run_pcmci(seg, tau_max=3, alpha=0.01)
+    res = run_pcmci(seg, tau_max=3, alpha=0.01, exogenous=truth["exogenous"])
     t_pcmci = time.perf_counter() - t0
     s = score(edge_set(res["edges"]), true_edges)
 
     t0 = time.perf_counter()
-    conf = bootstrap_confidence(seg, tau_max=3, alpha=0.01, boot_samples=B, blocklength=10)
+    conf = bootstrap_confidence(seg, tau_max=3, alpha=0.01, boot_samples=B, blocklength=10,
+                                exogenous=truth["exogenous"])
     t_boot = time.perf_counter() - t0
 
     # Stable graph: edges found in >= 90% of bootstrap resamples (threshold fixed in

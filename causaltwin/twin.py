@@ -15,11 +15,14 @@ own noise, which is how an operator changes a machine in practice.
 """
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
+from scipy.special import expit
+from statsmodels.tools.sm_exceptions import PerfectSeparationError
 
 
 @dataclass
@@ -58,6 +61,13 @@ def fit_scm(df: pd.DataFrame, edges: list[tuple[str, str, int]]) -> SCM:
     return SCM(names, A, coefs, b0, X.mean(axis=0), sd)
 
 
+def spectral_radius(scm: SCM) -> float:
+    """Largest |eigenvalue| of the long-run coefficient matrix. Close to 1 means a
+    variable barely forgets its past, so small fitted links get amplified many times
+    in the steady state and what-if answers become fragile."""
+    return float(np.max(np.abs(np.linalg.eigvals(scm.A))))
+
+
 def total_effect(scm: SCM, source: str, target: str) -> float:
     """d E[target] / d (mean level of source), with source's level set externally.
 
@@ -80,11 +90,25 @@ class FailureModel:
     b1: float
 
     def prob(self, kpi: np.ndarray) -> np.ndarray:
-        return 1.0 / (1.0 + np.exp(-(self.b0 + self.b1 * kpi)))
+        return expit(self.b0 + self.b1 * np.asarray(kpi, dtype=float))
 
 
 def fit_failure(kpi: pd.Series, failure: pd.Series) -> FailureModel:
-    fit = sm.Logit(failure.to_numpy(), sm.add_constant(kpi.to_numpy())).fit(disp=0)
+    """Logistic P(failure | KPI). Falls back to a lightly L2-penalised fit when the
+    classes are (almost) perfectly separated, where plain maximum likelihood diverges."""
+    y = failure.to_numpy().astype(int)
+    if y.min() == y.max():
+        raise ValueError("Failure model needs both failures and non-failures in the data.")
+    X = sm.add_constant(kpi.to_numpy())
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        try:
+            fit = sm.Logit(y, X).fit(disp=0)
+            ok = fit.mle_retvals["converged"] and np.all(np.abs(fit.params) < 50)
+        except (np.linalg.LinAlgError, PerfectSeparationError):
+            ok = False
+        if not ok:
+            fit = sm.Logit(y, X).fit_regularized(alpha=1.0, disp=0)
     return FailureModel(float(fit.params[0]), float(fit.params[1]))
 
 
@@ -137,6 +161,10 @@ def smallest_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
     return out
 
 
+def _name(v: str) -> str:
+    return v.replace("_", " ")
+
+
 def sentence(rec: list[dict], units: dict, negligible_below: float = 0.02) -> str:
     """The problem statement's output format."""
     best = next((r for r in rec if r["fix"]), None)
@@ -145,12 +173,12 @@ def sentence(rec: list[dict], units: dict, negligible_below: float = 0.02) -> st
         return "No single setpoint change within the allowed range reaches the target."
     f = best["fix"]
     verb = "Reducing" if f["pct"] < 0 else "Increasing"
-    s = (f"{verb} {best['variable']} by {abs(f['pct']):.1f}% is predicted to reduce failure "
+    s = (f"{verb} {_name(best['variable'])} by {abs(f['pct']):.1f}% is predicted to reduce failure "
          f"probability by {100 * f['rel_reduction']:.0f}% "
-         f"({100 * f['p_fail_before']:.1f}% -> {100 * f['p_fail_after']:.1f}%)")
+         f"({100 * f['p_fail_before']:.1f}% → {100 * f['p_fail_after']:.1f}%)")
     if neg:
         z = neg[0]
-        s += (f", while changing {z['variable']} produces negligible improvement "
+        s += (f", while changing {_name(z['variable'])} produces negligible improvement "
               f"({100 * z['rel_reduction_at_max_change']:.1f}% even at {z['max_pct']:.0f}% change)")
     return s + "."
 
@@ -186,11 +214,14 @@ def causal_paths(scm: SCM, source: str, target: str, max_len: int = 5) -> list[d
 def explain(scm: SCM, source: str, target: str) -> str:
     paths = causal_paths(scm, source, target)
     if not paths:
-        return (f"{source} has no causal path to {target} in the discovered graph, so changing "
-                f"it cannot move {target}, however strongly the two are correlated.")
+        return (f"**{_name(source)}** has no causal path to {_name(target)} in the discovered "
+                f"graph, so changing it cannot move {_name(target)}, however strongly the two "
+                f"are correlated.")
     parts = []
     for p in paths:
-        chain = " -> ".join(p["nodes"])
+        chain = " → ".join(_name(n) for n in p["nodes"])
         parts.append(f"{chain} (strength {p['effect']:+.2f})")
-    return (f"{source} affects {target} through {len(paths)} causal path(s): "
+    n = len(paths)
+    return (f"**{_name(source)}** affects {_name(target)} through {n} causal "
+            f"path{'s' if n != 1 else ''}: "
             + "; ".join(parts) + ".")

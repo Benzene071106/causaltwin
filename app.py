@@ -16,7 +16,23 @@ from causaltwin import simulator, twin
 from causaltwin.viz import KPI_COLOR, NEG_COLOR, POS_COLOR, ROLE_COLOR, graph_figure
 
 ROOT = Path(__file__).resolve().parent
-st.set_page_config(page_title="CausalTwin", page_icon="🧭", layout="wide")
+st.set_page_config(page_title="CausalTwin · causal digital twin", page_icon=":material/hub:",
+                   layout="wide", initial_sidebar_state="collapsed", menu_items={"About": "CausalTwin: SNH'26 AI track, problem SNH-AI-01."})
+
+CSS = """
+<style>
+.block-container {padding-top: 3rem; padding-bottom: 3rem; max-width: 1440px;}
+.ct-eyebrow {font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; color: #C2540A;
+             margin: 0 0 0.2rem 0;}
+.ct-legend {font-size: 0.85rem; color: #4A5568;}
+.ct-legend span.dot {font-size: 1.1rem; vertical-align: -1px;}
+.ct-lead {font-size: 1.2rem; color: #4A5568; max-width: 60rem; margin-top: -0.4rem;}
+div[data-testid="stMetric"] {background: #FFFFFF;}
+div[data-testid="stMetricLabel"] p {color: #4A5568;}
+.ct-new {color: #C2540A; font-weight: 600;}
+</style>
+"""
+st.markdown(CSS, unsafe_allow_html=True)
 
 
 @st.cache_data
@@ -27,6 +43,29 @@ def load():
     dyn = json.loads((ROOT / "results" / "dynamic.json").read_text())
     rec = json.loads((ROOT / "results" / "recommendations.json").read_text())
     return df, truth, disc, dyn, rec
+
+
+@st.cache_data
+def headline():
+    """Numbers for the summary strip, read from results/ (nothing hard-coded)."""
+    _, truth_, disc_, _, rec_ = load()
+    a4 = json.loads((ROOT / "results" / "ai4i.json").read_text())
+    regs = disc_["regimes"]
+    decoy = truth_["decoy"]
+    err = max(abs(c["predicted_rel_reduction"] - c["simulated_rel_reduction"])
+              for r in rec_["regimes"] for c in r["simulator_check"])
+    return {
+        "n_regimes": len(regs),
+        "decoy_rejected": sum(decoy not in r["kpi_parents"]["pcmci"] for r in regs),
+        "decoy_corr": sum(decoy in r["kpi_parents"]["lagged_corr"] for r in regs),
+        "decoy_granger": sum(decoy in r["kpi_parents"]["granger"] for r in regs),
+        "precision": min(r["stable_graph_score"]["precision"] for r in regs),
+        "recall": min(r["stable_graph_score"]["recall"] for r in regs),
+        "max_err_pts": 100 * err,
+        "ai4i_fixed": a4["verification_on_published_rules"]["no_tool_change"]["fixed_under_published_rules"],
+        "ai4i_at_risk": a4["at_risk_machines"],
+        "ai4i_naive": a4["naive_correlation_policy"]["fixed"],
+    }
 
 
 @st.cache_data
@@ -63,49 +102,91 @@ def cached_fix(regime_idx: int, target_pct: int):
 df, truth, disc, dyn, recj = load()
 V, KPI, UNITS = truth["variables"], truth["kpi"], truth["units"]
 CANDIDATES = truth["actionable"] + [truth["decoy"]]
-REGIME_LABELS = ["Regime 1: healthy coolant (t 0–2000)", "Regime 2: degraded coolant (t 2000–3000)"]
+REGIME_LABELS = ["Regime 1 · healthy (t < 2000)", "Regime 2 · degraded coolant (t ≥ 2000)"]
 
 
 def pretty(v):
     return v.replace("_", " ")
 
 
+@st.cache_data(max_entries=64)
+def cached_graph(edges, title, highlight=None):
+    """Building the arrow annotations is the slowest part of a rerun, so cache per input."""
+    return graph_figure(edges, truth, title, highlight=set(highlight) if highlight else None)
+
+
+@st.cache_data
+def csv_bytes():
+    return load()[0].to_csv().encode()
+
+
+def legend():
+    dots = " &nbsp; ".join(f"<span class='dot' style='color:{c}'>●</span> {role}"
+                           for role, c in ROLE_COLOR.items())
+    st.markdown(f"<p class='ct-legend'>{dots} &nbsp;|&nbsp; "
+                f"<span style='color:{POS_COLOR}'>➜</span> increases &nbsp; "
+                f"<span style='color:{NEG_COLOR}'>➜</span> decreases &nbsp;|&nbsp; "
+                f"thicker arrow = more confident</p>", unsafe_allow_html=True)
+
+
 def pct_label(v, pct):
     u = UNITS[v]
     phys = u["nominal"] * (1 + pct / 100)
-    return f"{pct:+.1f}% ({u['nominal']:g} → {phys:.4g} {u['unit']})"
+    sep = "" if u["unit"] == "%" else " "
+    return f"{pct:+.1f}% ({u['nominal']:g} → {phys:.4g}{sep}{u['unit']})"
 
 
 # ---------------------------------------------------------------- header
+H = headline()
+st.markdown('<p class="ct-eyebrow">SNH’26 · AI TRACK · SNH-AI-01</p>', unsafe_allow_html=True)
 st.title("CausalTwin")
-st.markdown(
-    "**Why is this machine heading for failure, and what is the smallest change that stops it?** "
-    "CausalTwin learns a cause-and-effect graph from sensor time series, separates true causes "
-    "from sensors that only move with the failure, simulates interventions, and recommends the "
-    "smallest fix.")
-st.info("Tabs 1–5 use a **simulated** machine (`causaltwin/simulator.py`), so the true causal "
-        "graph is known and every claim can be checked against it. Tab 6 also runs the twin on "
-        "**real** data: AI4I 2020 from the UCI repository.", icon="🧪")
+st.markdown('<p class="ct-lead">Why is this machine heading for failure, and what is the smallest '
+            'change that stops it? CausalTwin learns a cause-and-effect graph from sensor time '
+            'series, separates true causes from sensors that only move with the failure, simulates '
+            'interventions and recommends the smallest fix.</p>', unsafe_allow_html=True)
+
+k1, k2, k3, k4 = st.columns(4)
+k1.metric("Decoy sensor rejected (regimes)", f"{H['decoy_rejected']} / {H['n_regimes']}",
+          border=True,
+          help=f"Correlation flags it as a cause in {H['decoy_corr']} / {H['n_regimes']} regimes, "
+               f"Granger in {H['decoy_granger']} / {H['n_regimes']}.")
+k2.metric("Graph precision / recall vs. truth", f"{H['precision']:.2f} / {H['recall']:.2f}",
+          border=True, help="Precision and recall of the bootstrap-stable graph, worst regime.")
+k3.metric("Fix prediction error vs. simulator", f"≤ {H['max_err_pts']:.1f} pts", border=True,
+          help="Largest gap between the twin's predicted cut in failure probability and the cut "
+               "measured when the fix is applied to the simulator.")
+k4.metric("Real data (AI4I): machines fixed", f"{H['ai4i_fixed']} / {H['ai4i_at_risk']}",
+          border=True,
+          help=f"AI4I 2020, checked on the published failure rules. The correlation rule "
+               f"'reduce torque 10%' fixes {H['ai4i_naive']}.")
+
+c_reg, c_note = st.columns([5, 6], vertical_alignment="center", gap="large")
+with c_reg:
+    regime_idx = st.radio("Operating regime", [0, 1], format_func=lambda i: REGIME_LABELS[i],
+                          horizontal=True, key="regime")
+with c_note:
+    st.caption(":material/science: Tabs 1–5 use a **simulated** machine whose true causal graph "
+               "is known, so every claim can be checked. At t = 2000 the coolant loses half its "
+               "effect and spindle speed starts heating the motor. Tab 6 also runs the twin on "
+               "**real** data (AI4I 2020).")
 
 with st.sidebar:
-    st.header("Settings")
-    regime_idx = st.radio("Operating regime", [0, 1], format_func=lambda i: REGIME_LABELS[i])
-    st.caption("The machine changes behaviour at t = 2000: the coolant loses half its effect "
-               "and spindle speed starts heating the motor.")
+    st.markdown("### CausalTwin")
+    st.caption("A causal digital twin for predictive maintenance. Built from scratch for SNH’26, "
+               "1–6 Dec 2026.")
     st.divider()
-    st.markdown("**Legend**")
-    for role, c in ROLE_COLOR.items():
-        st.markdown(f"<span style='color:{c}'>●</span> {role}", unsafe_allow_html=True)
-    st.markdown(f"<span style='color:{POS_COLOR}'>→</span> increases &nbsp; "
-                f"<span style='color:{NEG_COLOR}'>→</span> decreases", unsafe_allow_html=True)
+    st.markdown("**Method**")
+    st.caption("PCMCI with partial-correlation tests (tigramite), max lag 3, α = 0.01; 100 "
+               "block-bootstrap resamples; linear structural causal model; smallest-fix search "
+               "over ±30%. Everything runs on a CPU, no LLM.")
+    st.markdown("[Source code](https://github.com/Benzene071106/causaltwin)")
 
 scm, fm, seg = fitted_twin(regime_idx)
 dreg = disc["regimes"][regime_idx]
 rreg = recj["regimes"][regime_idx]
 
 tabs = st.tabs(["1 · Causal AI engine", "2 · Dynamic causal graph", "3 · What-if simulator",
-                "4 · Intervention recommendation engine", "5 · Confidence & explanation",
-                "6 · Demo data"])
+                "4 · Recommendation engine", "5 · Confidence & explanation", "6 · Demo data"])
 
 # ---------------------------------------------------------------- 1 engine
 with tabs[0]:
@@ -113,7 +194,7 @@ with tabs[0]:
     kp = dreg["kpi_parents"]
     rows = []
     for v in [x for x in V if x != KPI]:
-        name = f"{v} (decoy)" if v == truth["decoy"] else v
+        name = f"{pretty(v)} (decoy)" if v == truth["decoy"] else pretty(v)
         rows.append({"sensor": name,
                      "truth": "cause" if v in kp["truth"] else "—",
                      "correlation": "cause" if v in kp["lagged_corr"] else "—",
@@ -126,14 +207,14 @@ with tabs[0]:
 
     c1, c2 = st.columns([3, 2])
     with c1:
-        st.markdown(f"**Direct causes of `{KPI}`: three methods vs. the ground truth**")
+        st.markdown(f"**Direct causes of {pretty(KPI)}: three methods vs. the ground truth**")
         st.dataframe(pd.DataFrame(rows).style.apply(_mark, subset=["correlation", "Granger", "CausalTwin"]),
                      hide_index=True, width="stretch")
         st.caption("Shaded cells disagree with the ground truth.")
         st.markdown(
-            f"Correlation and Granger both flag **`{truth['decoy']}`**, a fan that only spins up "
-            f"when the shop floor is hot. Changing it would do nothing. CausalTwin conditions on "
-            f"`{truth['confounder']}` and rejects it.")
+            f"Correlation and Granger both flag **{pretty(truth['decoy'])}**, a fan that only "
+            f"spins up when the shop floor is hot. Changing it would do nothing. CausalTwin "
+            f"conditions on {pretty(truth['confounder'])} and rejects it.")
     with c2:
         s, ss = dreg["pcmci_score"], dreg["stable_graph_score"]
         st.markdown("**Discovered graph vs. ground truth** (all lagged links)")
@@ -149,8 +230,9 @@ with tabs[0]:
               "weight": scm.coefs.get((e["source"], e["target"], e["lag"]), 0.0),
               "confidence": e["confidence"]}
              for e in dreg["bootstrap_confidence"] if e["confidence"] >= 0.9 and not e["self_lag"]]
-    st.plotly_chart(graph_figure(edges, truth, "Discovered causal graph (bootstrap-stable links)"),
+    st.plotly_chart(cached_graph(edges, "Discovered causal graph (bootstrap-stable links)"),
                     width="stretch")
+    legend()
 
 # ---------------------------------------------------------------- 2 dynamic
 with tabs[1]:
@@ -166,8 +248,10 @@ with tabs[1]:
     new = {("spindle_speed", "motor_temp")}
     c1, c2 = st.columns([3, 2])
     with c1:
-        st.plotly_chart(graph_figure(ed, truth, f"Window {labels[i]} ({w['regime']})",
-                                     highlight=new), width="stretch")
+        st.plotly_chart(cached_graph(sorted(ed, key=lambda e: (e["source"], e["target"], e["lag"])),
+                                     f"Window {labels[i]} ({pretty(w['regime'])})",
+                                     highlight=tuple(sorted(new))), width="stretch")
+        legend()
     with c2:
         if "score_persistent" in w:
             sp = w["score_persistent"]
@@ -175,8 +259,9 @@ with tabs[1]:
         else:
             st.metric("Precision / recall vs. truth", "window spans the change")
         has_new = ("spindle_speed", "motor_temp", 1) in pers
-        st.markdown(("🟠 **New link detected:** `spindle_speed → motor_temp`." if has_new else
-                     "No `spindle_speed → motor_temp` link in this window."))
+        st.markdown((":orange[:material/fiber_new:] **New link detected:** spindle speed → "
+                     "motor temp." if has_new else
+                     "No spindle speed → motor temp link in this window."))
         st.caption("Only links found in this window *and* a neighbouring one are shown, "
                    "which filters out one-off flickers. "
                    f"All {len(wins)} windows precomputed in {dyn['runtime_s']} s.")
@@ -187,7 +272,7 @@ with tabs[1]:
         m = {(e["source"], e["target"], e["lag"]): e["partial_corr"] for e in w2["edges"]}
         for k in focus:
             rows.append({"t (window centre)": (w2["t_start"] + w2["t_end"]) // 2,
-                         "link": f"{k[0]} → {k[1]}", "strength": m.get(k, 0.0)})
+                         "link": f"{pretty(k[0])} → {pretty(k[1])}", "strength": m.get(k, 0.0)})
     fig = px.line(pd.DataFrame(rows), x="t (window centre)", y="strength", color="link",
                   markers=True, title="Link strength over time (partial correlation, 0 = absent)",
                   color_discrete_sequence=["#D55E00", "#E69F00", "#999999", "#0072B2", "#009E73"])
@@ -209,17 +294,22 @@ with tabs[2]:
     m1, m2, m3 = st.columns(3)
     m1.metric("Failure probability now", f"{100 * r['p_fail_before']:.1f}%")
     m2.metric("After change", f"{100 * r['p_fail_after']:.1f}%",
-              delta=f"{-100 * r['rel_reduction']:+.0f}% relative", delta_color="inverse")
+              delta=f"{-100 * r['rel_reduction']:+.0f}% relative" if shifts else None,
+              delta_color="inverse")
     k = UNITS[KPI]
     m3.metric(f"{pretty(KPI)} shift", f"{r['kpi_shift'] * k['scale']:+.2f} {k['unit']}")
-    contrib = pd.DataFrame([{"setpoint": v,
+    contrib = pd.DataFrame([{"setpoint": pretty(v),
                              "effect on failure risk (pts)": 100 * twin.what_if(
                                  scm, fm, seg[KPI], KPI, {v: d})["abs_reduction"] * -1}
                             for v, d in shifts.items()])
     if not contrib.empty:
-        st.plotly_chart(px.bar(contrib, x="setpoint", y="effect on failure risk (pts)",
-                               color_discrete_sequence=[KPI_COLOR], height=300),
-                        width="stretch")
+        st.markdown("**Change in failure probability from each setpoint** (percentage points)")
+        bar = px.bar(contrib, y="setpoint", x="effect on failure risk (pts)", orientation="h",
+                     height=120 + 56 * len(contrib))
+        bar.update_traces(marker_color=[NEG_COLOR if x > 0 else POS_COLOR
+                                        for x in contrib["effect on failure risk (pts)"]])
+        bar.update_layout(bargap=0.35, yaxis_title=None, margin=dict(t=10, b=10))
+        st.plotly_chart(bar, width="stretch")
     if st.button("Check this prediction in the simulator", disabled=not shifts):
         reg = truth["regimes"][regime_idx]
         sim = simulator.simulate(simulator.SimConfig(), shift=shifts)
@@ -241,7 +331,7 @@ with tabs[3]:
     for r in rec:
         f = r["fix"]
         rows.append({
-            "setpoint": r["variable"],
+            "setpoint": pretty(r["variable"]),
             "smallest change that reaches target": pct_label(r["variable"], f["pct"]) if f else "not reachable within ±30%",
             "failure prob after": f"{100 * f['p_fail_after']:.1f}%" if f else "—",
             "best possible at ±30%": f"{100 * r['rel_reduction_at_max_change']:.0f}% lower",
@@ -253,14 +343,17 @@ with tabs[3]:
         chk = pd.DataFrame(rreg["simulator_check"])
         chk["predicted"] = (100 * chk["predicted_rel_reduction"]).round(1).astype(str) + "%"
         chk["simulator"] = (100 * chk["simulated_rel_reduction"]).round(1).astype(str) + "%"
-        st.dataframe(chk[["variable", "pct", "predicted", "simulator"]], hide_index=True,
+        chk["setpoint"] = chk["variable"].map(pretty)
+        chk["change"] = chk["pct"].map(lambda x: f"{x:+.1f}%")
+        st.dataframe(chk[["setpoint", "change", "predicted", "simulator"]], hide_index=True,
                      width="stretch")
 
 # ---------------------------------------------------------------- 5 confidence
 with tabs[4]:
     st.subheader("Confidence & explanation layer")
     conf = pd.DataFrame([e for e in dreg["bootstrap_confidence"] if not e["self_lag"]])
-    conf["link"] = conf["source"] + " → " + conf["target"] + " (lag " + conf["lag"].astype(str) + ")"
+    conf["link"] = (conf["source"].map(pretty) + " → " + conf["target"].map(pretty)
+                    + " (lag " + conf["lag"].astype(str) + ")")
     tset = {(e["source"], e["target"], e["lag"]) for e in truth["regimes"][regime_idx]["edges"]}
     conf["in ground truth"] = [("yes" if (a, b, c) in tset else "no")
                                for a, b, c in zip(conf.source, conf.target, conf.lag)]
@@ -273,7 +366,8 @@ with tabs[4]:
     st.plotly_chart(fig, width="stretch")
     st.markdown("**Why each setpoint matters (or doesn't)**")
     for v in CANDIDATES:
-        badge = "🟢" if abs(twin.total_effect(scm, v, KPI)) > 0.05 else "⚪"
+        badge = (":green[:material/check_circle:]" if abs(twin.total_effect(scm, v, KPI)) > 0.05
+                 else ":gray[:material/block:]")
         st.markdown(f"{badge} {twin.explain(scm, v, KPI)}")
 
 # ---------------------------------------------------------------- 6 data
@@ -283,10 +377,11 @@ with tabs[5]:
 with sim_tab:
     st.markdown(
         f"**{len(df):,} time steps × {len(V)} sensors**, simulated from a known linear lagged "
-        f"causal model. Traps built in: confounder `{truth['confounder']}`, decoy "
-        f"`{truth['decoy']}`, unrelated `{truth['distractor']}`, and a regime change at "
+        f"causal model. Traps built in: confounder {pretty(truth['confounder'])}, decoy "
+        f"{pretty(truth['decoy'])}, unrelated {pretty(truth['distractor'])}, and a regime change at "
         f"t = {truth['regime_change_t']}. Failure rate {100 * df['failure'].mean():.1f}%.")
-    show = st.multiselect("Sensors", V, default=[KPI, "motor_temp", truth["decoy"]])
+    show = st.multiselect("Sensors", V, default=[KPI, "motor_temp", truth["decoy"]],
+                          format_func=pretty)
     if show:
         long = df[show].iloc[::3].reset_index().melt("t", var_name="sensor", value_name="value")
         f = px.line(long, x="t", y="value", color="sensor", height=360)
@@ -296,7 +391,7 @@ with sim_tab:
     st.markdown("**Ground-truth causal links** (hidden from the engine; used only for scoring)")
     st.dataframe(pd.DataFrame([e for e in reg["edges"] if not e["self_lag"]]),
                  hide_index=True, width="stretch")
-    st.download_button("Download simulated data (CSV)", df.to_csv().encode(),
+    st.download_button("Download simulated data (CSV)", csv_bytes(),
                        "causaltwin_simulated.csv", "text/csv")
 
 with real_tab:
@@ -309,7 +404,7 @@ with real_tab:
         "exactly which physical thresholds cause each failure mode, which gives real data with "
         "a known mechanism.")
     st.caption("Integrity check: row and failure-mode counts match the published dataset "
-               f"({'✅ match' if res['counts']['ok'] else '❌ mismatch'}).")
+               f"({':green[match]' if res['counts']['ok'] else ':red[mismatch]'}).")
     c1, c2 = st.columns([3, 2])
     with c1:
         st.markdown("**Failure thresholds learned from data vs. the published mechanism**")
@@ -342,8 +437,14 @@ with real_tab:
                    f"{n['low_power_machines']}.")
     st.markdown("**Smallest fix for one machine**")
     ok = fixes.dropna(subset=["fix_cost"])
-    udi = st.selectbox("Machine (UDI)", ok["UDI"].tolist(),
-                       format_func=lambda u: f"{u} · {ok.set_index('UDI').loc[u, 'modes']}")
+    modes = dict(zip(ok["UDI"], ok["modes"]))
+    udi = st.selectbox("Machine (UDI)", ok["UDI"].tolist(), format_func=lambda u: f"{u} · {modes[u]}")
     row = ok.set_index("UDI").loc[udi].to_dict() | {"UDI": udi}
     st.success(ai4i_mod.sentence(row))
     st.dataframe(ok[ok.UDI == udi], hide_index=True, width="stretch")
+
+st.divider()
+st.caption("CausalTwin · SNH’26 AI track · Data: our own simulator (labelled as simulated "
+           "everywhere) and the AI4I 2020 Predictive Maintenance Dataset (UCI, CC BY 4.0). "
+           "Every number on this page is read from results/, which the scripts in the repository "
+           "regenerate.")

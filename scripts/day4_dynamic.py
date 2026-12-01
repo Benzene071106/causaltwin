@@ -25,7 +25,7 @@ true_sets = [{(e["source"], e["target"], e["lag"]) for e in r["edges"] if not e[
              for r in truth["regimes"]]
 
 t0 = time.perf_counter()
-wins = sliding_windows(df[V], window=600, step=200)
+wins = sliding_windows(df[V], window=600, step=200, exogenous=truth["exogenous"])
 runtime = time.perf_counter() - t0
 pers = persistent_edges(wins)
 

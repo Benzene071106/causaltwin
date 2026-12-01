@@ -156,6 +156,7 @@ def truth_dict(cfg: SimConfig | None = None) -> dict:
         "kpi": KPI,
         "units": UNITS,
         "actionable": ACTIONABLE,
+        "exogenous": ["ambient_temp"] + ACTIONABLE,
         "confounder": "ambient_temp",
         "decoy": "fan_current",
         "distractor": "lube_pressure",

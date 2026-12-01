@@ -7,11 +7,12 @@ from .discovery import run_pcmci
 
 
 def sliding_windows(df: pd.DataFrame, window: int = 600, step: int = 200,
-                    tau_max: int = 3, alpha: float = 0.01) -> list[dict]:
+                    tau_max: int = 3, alpha: float = 0.01,
+                    exogenous: list[str] | None = None) -> list[dict]:
     out = []
     for start in range(0, len(df) - window + 1, step):
         seg = df.iloc[start:start + window]
-        res = run_pcmci(seg, tau_max=tau_max, alpha=alpha)
+        res = run_pcmci(seg, tau_max=tau_max, alpha=alpha, exogenous=exogenous)
         out.append({"t_start": start, "t_end": start + window,
                     "edges": [e for e in res["edges"] if not e["self_lag"]]})
     return out

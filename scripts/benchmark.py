@@ -37,7 +37,7 @@ res = {"cpu": platform.processor() or platform.machine(), "cpu_count": os.cpu_co
 
 df, res["simulate_3000_steps_s"] = timed(lambda: simulator.simulate(simulator.SimConfig()))
 seg = df.iloc[:2000]
-r, res["pcmci_2000x9_s"] = timed(lambda: run_pcmci(seg[V], tau_max=3, alpha=0.01))
+r, res["pcmci_2000x9_s"] = timed(lambda: run_pcmci(seg[V], tau_max=3, alpha=0.01, exogenous=truth["exogenous"]))
 edges = [(e["source"], e["target"], e["lag"]) for e in r["edges"]]
 scm, res["fit_twin_ms"] = timed(lambda: twin.fit_scm(seg[V], edges), 5)
 res["fit_twin_ms"] *= 1000
@@ -50,7 +50,7 @@ res["smallest_fix_ms"] *= 1000
 
 
 def e2e():
-    rr = run_pcmci(seg[V], tau_max=3, alpha=0.01)
+    rr = run_pcmci(seg[V], tau_max=3, alpha=0.01, exogenous=truth["exogenous"])
     s = twin.fit_scm(seg[V], [(e["source"], e["target"], e["lag"]) for e in rr["edges"]])
     f = twin.fit_failure(seg[kpi], seg["failure"])
     return twin.sentence(twin.smallest_fix(s, f, seg[kpi], kpi, cands, units), units)

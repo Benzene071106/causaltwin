@@ -64,6 +64,12 @@
     "coolant_flow",
     "spindle_speed"
   ],
+  "exogenous": [
+    "ambient_temp",
+    "load",
+    "coolant_flow",
+    "spindle_speed"
+  ],
   "confounder": "ambient_temp",
   "decoy": "fan_current",
   "distractor": "lube_pressure",

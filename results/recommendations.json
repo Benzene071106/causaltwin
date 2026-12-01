@@ -4,7 +4,7 @@
   "regimes": [
     {
       "name": "regime_1_healthy_coolant",
-      "sentence": "Reducing load by 10.0% is predicted to reduce failure probability by 50% (18.9% -> 9.4%), while changing fan_current produces negligible improvement (0.0% even at 30% change).",
+      "sentence": "Reducing load by 10.0% is predicted to reduce failure probability by 50% (18.9% \u2192 9.4%), while changing fan current produces negligible improvement (0.0% even at 30% change).",
       "recommendations": [
         {
           "variable": "load",
@@ -95,11 +95,11 @@
         "b0": -4.81635397415947,
         "b1": 1.6455214182298348
       },
-      "latency_ms": 605.119344000002
+      "latency_ms": 24.65606700002354
     },
     {
       "name": "regime_2_degraded_coolant",
-      "sentence": "Reducing spindle_speed by 9.5% is predicted to reduce failure probability by 51% (19.2% -> 9.4%), while changing fan_current produces negligible improvement (0.0% even at 30% change).",
+      "sentence": "Reducing spindle speed by 9.5% is predicted to reduce failure probability by 51% (19.2% \u2192 9.4%), while changing fan current produces negligible improvement (0.0% even at 30% change).",
       "recommendations": [
         {
           "variable": "spindle_speed",
@@ -180,7 +180,7 @@
         "b0": -5.189567331207991,
         "b1": 1.7293330861640972
       },
-      "latency_ms": 19.941751000004615
+      "latency_ms": 21.705132000079175
     }
   ]
 }

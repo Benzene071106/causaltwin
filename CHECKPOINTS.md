@@ -11,6 +11,7 @@ work breaks, go back to the nearest checkpoint instead of debugging under time p
 | `checkpoint/day3-core-loop` | 1 Dec | End to end: data -> graph -> fitted twin -> what-if -> smallest fix -> problem-statement sentence; each fix re-run in the simulator, predicted vs simulated within ~3 pts | `python scripts/day3_twin.py`, `pytest` (4 pass) |
 | `checkpoint/day4-app` | 1 Dec | Sliding-window dynamic graph (new link caught at the change); Streamlit app with the 6 output tabs, no errors in either regime | `python scripts/day4_dynamic.py`, `streamlit run app.py`, `pytest` (5 pass) |
 | `checkpoint/day4b-ai4i` | 1 Dec | AI4I 2020 real data: learned failure rules match the published ones; 282/287 at-risk machines get a verified smallest fix; shown in the Demo data tab | `python scripts/ai4i_twin.py`, `pytest` (6 pass) |
+| `checkpoint/day4c-stress-ui` | 1 Dec | Stress-tested: exogenous background knowledge fixes wrong-direction fixes on short data (0 / 50 runs now); professional UI theme and headline strip; 30-session load test, 0 errors | `python scripts/stress_method.py`, `pytest` (10 pass) |
 
 Planned next checkpoints:
 

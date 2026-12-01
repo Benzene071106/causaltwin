@@ -5,28 +5,12 @@
   "tau_max": 3,
   "alpha": 0.01,
   "regime_change_t": 2000,
-  "runtime_s": 21.7,
+  "runtime_s": 14.1,
   "windows": [
     {
       "t_start": 0,
       "t_end": 600,
       "edges": [
-        {
-          "source": "ambient_temp",
-          "target": "load",
-          "lag": 2,
-          "p_value": 0.009073704818446068,
-          "partial_corr": -0.10715766265138703,
-          "self_lag": false
-        },
-        {
-          "source": "ambient_temp",
-          "target": "coolant_flow",
-          "lag": 1,
-          "p_value": 0.006551858058566942,
-          "partial_corr": -0.11181728133563913,
-          "self_lag": false
-        },
         {
           "source": "ambient_temp",
           "target": "motor_temp",
@@ -63,16 +47,16 @@
           "source": "coolant_flow",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 7.507143825098287e-55,
-          "partial_corr": -0.5839068844191565,
+          "p_value": 5.614308921164783e-55,
+          "partial_corr": -0.5828588653879997,
           "self_lag": false
         },
         {
           "source": "spindle_speed",
           "target": "vibration",
           "lag": 1,
-          "p_value": 3.4680680074354686e-35,
-          "partial_corr": 0.479810155721658,
+          "p_value": 4.9444191309900513e-36,
+          "partial_corr": 0.4847067215766691,
           "self_lag": false
         },
         {
@@ -163,56 +147,56 @@
           "source": "ambient_temp",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 2.0530270080239817e-13,
-          "partial_corr": 0.29718409758514613,
+          "p_value": 2.418140336365289e-13,
+          "partial_corr": 0.2958536006257757,
           "self_lag": false
         },
         {
           "source": "ambient_temp",
           "target": "fan_current",
           "lag": 1,
-          "p_value": 3.0189399579593955e-58,
-          "partial_corr": 0.5973678523588543,
+          "p_value": 3.5023218001934405e-59,
+          "partial_corr": 0.6004689787053262,
           "self_lag": false
         },
         {
           "source": "load",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 5.0128325148265545e-26,
-          "partial_corr": 0.4164443783034653,
+          "p_value": 8.933406118388832e-26,
+          "partial_corr": 0.4141713178268663,
           "self_lag": false
         },
         {
           "source": "load",
           "target": "lube_pressure",
           "lag": 1,
-          "p_value": 0.003913941481610377,
-          "partial_corr": 0.11870660265100956,
+          "p_value": 0.003642667431491835,
+          "partial_corr": 0.11952622172094794,
           "self_lag": false
         },
         {
           "source": "load",
           "target": "lube_pressure",
           "lag": 2,
-          "p_value": 0.004059662078389792,
-          "partial_corr": -0.11833584929847549,
+          "p_value": 0.0045911866324633175,
+          "partial_corr": -0.1166383224584599,
           "self_lag": false
         },
         {
           "source": "coolant_flow",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 6.35271799328319e-48,
-          "partial_corr": -0.5510415739788208,
+          "p_value": 1.2294676337564932e-49,
+          "partial_corr": -0.558623689243027,
           "self_lag": false
         },
         {
           "source": "spindle_speed",
           "target": "vibration",
           "lag": 1,
-          "p_value": 1.1057057973347149e-39,
-          "partial_corr": 0.506761416516718,
+          "p_value": 6.180760051787653e-40,
+          "partial_corr": 0.5078345392777918,
           "self_lag": false
         },
         {
@@ -237,22 +221,6 @@
           "lag": 1,
           "p_value": 1.3141237578555047e-28,
           "partial_corr": 0.43614480287357893,
-          "self_lag": false
-        },
-        {
-          "source": "fan_current",
-          "target": "load",
-          "lag": 1,
-          "p_value": 0.0035239881352779672,
-          "partial_corr": 0.12004986091786086,
-          "self_lag": false
-        },
-        {
-          "source": "lube_pressure",
-          "target": "coolant_flow",
-          "lag": 1,
-          "p_value": 0.0011140675084149486,
-          "partial_corr": -0.13400489066562773,
           "self_lag": false
         }
       ],
@@ -335,24 +303,24 @@
           "source": "load",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 1.9170983189228497e-25,
-          "partial_corr": 0.4112548856652405,
+          "p_value": 2.7017626893483427e-25,
+          "partial_corr": 0.4097633044996266,
           "self_lag": false
         },
         {
           "source": "coolant_flow",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 1.0403522282397936e-41,
-          "partial_corr": -0.5189195673682707,
+          "p_value": 4.190916093140664e-42,
+          "partial_corr": -0.5199591941203959,
           "self_lag": false
         },
         {
           "source": "spindle_speed",
           "target": "vibration",
           "lag": 1,
-          "p_value": 3.806500038789806e-36,
-          "partial_corr": 0.48685455642726255,
+          "p_value": 7.469291379997191e-38,
+          "partial_corr": 0.4953510743583029,
           "self_lag": false
         },
         {
@@ -438,48 +406,40 @@
           "source": "ambient_temp",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 5.843368265681685e-13,
-          "partial_corr": 0.2924434537584589,
+          "p_value": 4.950371842857252e-13,
+          "partial_corr": 0.291880956405698,
           "self_lag": false
         },
         {
           "source": "ambient_temp",
           "target": "fan_current",
           "lag": 1,
-          "p_value": 7.68647529300338e-66,
-          "partial_corr": 0.6288910934338258,
+          "p_value": 1.2633697321134777e-67,
+          "partial_corr": 0.6330726684267247,
           "self_lag": false
         },
         {
           "source": "load",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 6.204831518664601e-26,
-          "partial_corr": 0.416372844957768,
-          "self_lag": false
-        },
-        {
-          "source": "coolant_flow",
-          "target": "ambient_temp",
-          "lag": 2,
-          "p_value": 0.009138946661414377,
-          "partial_corr": 0.10778716741144931,
+          "p_value": 8.596914436656755e-26,
+          "partial_corr": 0.4139801438247336,
           "self_lag": false
         },
         {
           "source": "coolant_flow",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 1.31153446988827e-41,
-          "partial_corr": -0.5187417652966542,
+          "p_value": 1.0503747930954642e-41,
+          "partial_corr": -0.5177646462086588,
           "self_lag": false
         },
         {
           "source": "spindle_speed",
           "target": "vibration",
           "lag": 1,
-          "p_value": 8.278077785546736e-41,
-          "partial_corr": 0.5135239067901333,
+          "p_value": 7.520847683692482e-42,
+          "partial_corr": 0.5178131049776085,
           "self_lag": false
         },
         {
@@ -520,14 +480,6 @@
           "lag": 1,
           "p_value": 9.046007622494815e-38,
           "partial_corr": 0.49632245950573106,
-          "self_lag": false
-        },
-        {
-          "source": "lube_pressure",
-          "target": "coolant_flow",
-          "lag": 3,
-          "p_value": 0.0063232737055624304,
-          "partial_corr": -0.11267829579161104,
           "self_lag": false
         },
         {
@@ -618,24 +570,24 @@
           "source": "load",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 1.1908990368490337e-30,
-          "partial_corr": 0.45132710387691605,
+          "p_value": 3.9058440283470814e-31,
+          "partial_corr": 0.45362733658930104,
           "self_lag": false
         },
         {
           "source": "coolant_flow",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 1.6798524034882977e-41,
-          "partial_corr": -0.518905056220924,
+          "p_value": 2.3021046206079654e-42,
+          "partial_corr": -0.5225182534666369,
           "self_lag": false
         },
         {
           "source": "spindle_speed",
           "target": "vibration",
           "lag": 1,
-          "p_value": 4.997321886845215e-41,
-          "partial_corr": 0.5143770044359547,
+          "p_value": 3.0677348003378075e-42,
+          "partial_corr": 0.5203237368012787,
           "self_lag": false
         },
         {
@@ -732,14 +684,6 @@
       "edges": [
         {
           "source": "ambient_temp",
-          "target": "load",
-          "lag": 2,
-          "p_value": 0.0043229860810385405,
-          "partial_corr": -0.11732281111780911,
-          "self_lag": false
-        },
-        {
-          "source": "ambient_temp",
           "target": "motor_temp",
           "lag": 1,
           "p_value": 4.6828473776024195e-11,
@@ -758,40 +702,40 @@
           "source": "load",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 4.535146087438127e-35,
-          "partial_corr": 0.47943742498132824,
+          "p_value": 2.1182224443407329e-35,
+          "partial_corr": 0.48114943081482014,
           "self_lag": false
         },
         {
           "source": "coolant_flow",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 8.375935347012276e-45,
-          "partial_corr": -0.5363237992645202,
+          "p_value": 2.5551372243247315e-45,
+          "partial_corr": -0.5374626431599597,
           "self_lag": false
         },
         {
           "source": "coolant_flow",
           "target": "vibration",
           "lag": 3,
-          "p_value": 0.002481630361988036,
-          "partial_corr": -0.12529673305135675,
+          "p_value": 0.003698219153432974,
+          "partial_corr": -0.11973827352703116,
           "self_lag": false
         },
         {
           "source": "spindle_speed",
           "target": "vibration",
           "lag": 1,
-          "p_value": 1.8576545388428692e-40,
-          "partial_corr": 0.5130503797513092,
+          "p_value": 3.69880329825009e-40,
+          "partial_corr": 0.5102239662481168,
           "self_lag": false
         },
         {
           "source": "spindle_speed",
           "target": "bearing_stress",
           "lag": 2,
-          "p_value": 0.0010569401087112361,
-          "partial_corr": -0.13518399989059124,
+          "p_value": 0.0007294365298033302,
+          "partial_corr": -0.1389368710312606,
           "self_lag": false
         },
         {
@@ -893,48 +837,40 @@
           "source": "ambient_temp",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 5.134802291191721e-10,
-          "partial_corr": 0.2530854327059253,
+          "p_value": 1.5228683652936548e-10,
+          "partial_corr": 0.2598407511743624,
           "self_lag": false
         },
         {
           "source": "ambient_temp",
           "target": "fan_current",
           "lag": 1,
-          "p_value": 3.1792965845648615e-59,
-          "partial_corr": 0.6014541418712501,
-          "self_lag": false
-        },
-        {
-          "source": "load",
-          "target": "coolant_flow",
-          "lag": 2,
-          "p_value": 0.0032743221843638593,
-          "partial_corr": -0.1216016126982583,
+          "p_value": 2.4028752797769642e-60,
+          "partial_corr": 0.604852596076323,
           "self_lag": false
         },
         {
           "source": "load",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 9.57998186938948e-35,
-          "partial_corr": 0.47810586366390045,
+          "p_value": 1.1050240617285533e-34,
+          "partial_corr": 0.47628222465918857,
           "self_lag": false
         },
         {
           "source": "coolant_flow",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 3.090720901571943e-43,
-          "partial_corr": -0.528393460031571,
+          "p_value": 1.733256197935468e-44,
+          "partial_corr": -0.5331264795952527,
           "self_lag": false
         },
         {
           "source": "spindle_speed",
           "target": "vibration",
           "lag": 1,
-          "p_value": 4.6387479089877787e-32,
-          "partial_corr": 0.4595492227424043,
+          "p_value": 1.708325385021168e-32,
+          "partial_corr": 0.4620942290348426,
           "self_lag": false
         },
         {
@@ -962,27 +898,11 @@
           "self_lag": false
         },
         {
-          "source": "fan_current",
-          "target": "spindle_speed",
-          "lag": 1,
-          "p_value": 0.003969375989856577,
-          "partial_corr": 0.11832544054617863,
-          "self_lag": false
-        },
-        {
           "source": "lube_pressure",
           "target": "vibration",
           "lag": 2,
           "p_value": 0.004848529526232455,
           "partial_corr": 0.11621984603872848,
-          "self_lag": false
-        },
-        {
-          "source": "bearing_stress",
-          "target": "ambient_temp",
-          "lag": 1,
-          "p_value": 0.003528204574492632,
-          "partial_corr": -0.12023832785322908,
           "self_lag": false
         }
       ],
@@ -1049,48 +969,48 @@
           "source": "ambient_temp",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 1.037689589340665e-08,
-          "partial_corr": 0.23349738318048271,
+          "p_value": 5.331784997012211e-09,
+          "partial_corr": 0.23754171983271036,
           "self_lag": false
         },
         {
           "source": "ambient_temp",
           "target": "vibration",
           "lag": 2,
-          "p_value": 0.001177510364681772,
-          "partial_corr": -0.13381663965144916,
+          "p_value": 0.0013673891762430567,
+          "partial_corr": -0.13184168109427424,
           "self_lag": false
         },
         {
           "source": "ambient_temp",
           "target": "fan_current",
           "lag": 1,
-          "p_value": 1.938134880318669e-53,
-          "partial_corr": 0.5775752656777299,
+          "p_value": 2.520137541124874e-54,
+          "partial_corr": 0.5807610733147238,
           "self_lag": false
         },
         {
           "source": "load",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 3.714852020633005e-30,
-          "partial_corr": 0.4468541036242833,
+          "p_value": 7.145054706179719e-32,
+          "partial_corr": 0.45794251747769377,
           "self_lag": false
         },
         {
           "source": "coolant_flow",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 1.9275045972795525e-42,
-          "partial_corr": -0.5229391605216831,
+          "p_value": 3.521264753996748e-44,
+          "partial_corr": -0.5311226830914858,
           "self_lag": false
         },
         {
           "source": "spindle_speed",
           "target": "vibration",
           "lag": 1,
-          "p_value": 6.20913166159975e-33,
-          "partial_corr": 0.4653471618923588,
+          "p_value": 4.7714879122317095e-33,
+          "partial_corr": 0.465747432465901,
           "self_lag": false
         },
         {
@@ -1115,14 +1035,6 @@
           "lag": 1,
           "p_value": 2.370592060837513e-34,
           "partial_corr": 0.47668021514981457,
-          "self_lag": false
-        },
-        {
-          "source": "lube_pressure",
-          "target": "coolant_flow",
-          "lag": 3,
-          "p_value": 0.0012046648325875838,
-          "partial_corr": 0.13332433932225893,
           "self_lag": false
         },
         {
@@ -1170,11 +1082,6 @@
         ],
         [
           "lube_pressure",
-          "coolant_flow",
-          3
-        ],
-        [
-          "lube_pressure",
           "vibration",
           2
         ],
@@ -1201,10 +1108,10 @@
       ],
       "regime": "regime_1",
       "score_persistent": {
-        "precision": 0.7272727272727273,
+        "precision": 0.8,
         "recall": 1.0,
-        "f1": 0.8421052631578948,
-        "shd_summary": 3
+        "f1": 0.888888888888889,
+        "shd_summary": 2
       }
     },
     {
@@ -1239,16 +1146,24 @@
           "source": "load",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 1.1516655831451313e-30,
-          "partial_corr": 0.45039472045751755,
+          "p_value": 6.388844639702879e-32,
+          "partial_corr": 0.4582691567362849,
+          "self_lag": false
+        },
+        {
+          "source": "load",
+          "target": "vibration",
+          "lag": 3,
+          "p_value": 0.009239788032694768,
+          "partial_corr": 0.10744905556678243,
           "self_lag": false
         },
         {
           "source": "coolant_flow",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 2.6702904171933135e-25,
-          "partial_corr": -0.41075980441353427,
+          "p_value": 8.548191445216989e-26,
+          "partial_corr": -0.41399936827588074,
           "self_lag": false
         },
         {
@@ -1293,14 +1208,6 @@
         },
         {
           "source": "lube_pressure",
-          "target": "coolant_flow",
-          "lag": 3,
-          "p_value": 0.005696953858141877,
-          "partial_corr": 0.11369406227737919,
-          "self_lag": false
-        },
-        {
-          "source": "lube_pressure",
           "target": "vibration",
           "lag": 1,
           "p_value": 0.008416049508983434,
@@ -1333,11 +1240,6 @@
           "load",
           "motor_temp",
           1
-        ],
-        [
-          "lube_pressure",
-          "coolant_flow",
-          3
         ],
         [
           "lube_pressure",
@@ -1396,8 +1298,8 @@
           "source": "load",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 2.761607447742949e-30,
-          "partial_corr": 0.44775451330593946,
+          "p_value": 1.0533067239559437e-30,
+          "partial_corr": 0.44997768994293486,
           "self_lag": false
         },
         {
@@ -1544,14 +1446,6 @@
       "t_start": 2000,
       "t_end": 2600,
       "edges": [
-        {
-          "source": "ambient_temp",
-          "target": "spindle_speed",
-          "lag": 2,
-          "p_value": 0.00984344953054982,
-          "partial_corr": -0.10601493600973765,
-          "self_lag": false
-        },
         {
           "source": "ambient_temp",
           "target": "motor_temp",
@@ -1709,24 +1603,24 @@
           "source": "ambient_temp",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 1.342855029940422e-12,
-          "partial_corr": 0.2872946657896661,
+          "p_value": 1.1502903223924187e-12,
+          "partial_corr": 0.2878884138606439,
           "self_lag": false
         },
         {
           "source": "ambient_temp",
           "target": "fan_current",
           "lag": 1,
-          "p_value": 1.6838897258321293e-63,
-          "partial_corr": 0.6186633032285205,
+          "p_value": 3.31412622678131e-64,
+          "partial_corr": 0.6205847334929555,
           "self_lag": false
         },
         {
           "source": "load",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 4.8607186728594425e-34,
-          "partial_corr": 0.47431904450385004,
+          "p_value": 2.794177164661396e-35,
+          "partial_corr": 0.4807569666500147,
           "self_lag": false
         },
         {
@@ -1741,16 +1635,16 @@
           "source": "spindle_speed",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 5.523209482009679e-18,
-          "partial_corr": 0.3466122525577241,
+          "p_value": 5.366055406418065e-18,
+          "partial_corr": 0.3464580282350438,
           "self_lag": false
         },
         {
           "source": "spindle_speed",
           "target": "vibration",
           "lag": 1,
-          "p_value": 1.0397145333151506e-31,
-          "partial_corr": 0.45649939381724464,
+          "p_value": 8.696695889637656e-32,
+          "partial_corr": 0.4566775230307158,
           "self_lag": false
         },
         {
@@ -1767,14 +1661,6 @@
           "lag": 1,
           "p_value": 4.271231253932486e-15,
           "partial_corr": 0.3167103670262396,
-          "self_lag": false
-        },
-        {
-          "source": "vibration",
-          "target": "coolant_flow",
-          "lag": 1,
-          "p_value": 0.005450254577992895,
-          "partial_corr": -0.11428279386694733,
           "self_lag": false
         },
         {
@@ -1831,19 +1717,14 @@
           "vibration",
           "bearing_stress",
           1
-        ],
-        [
-          "vibration",
-          "coolant_flow",
-          1
         ]
       ],
       "regime": "regime_2",
       "score_persistent": {
-        "precision": 0.9,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.9473684210526316,
-        "shd_summary": 1
+        "f1": 1.0,
+        "shd_summary": 0
       }
     },
     {
@@ -1854,56 +1735,56 @@
           "source": "ambient_temp",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 4.184860011814897e-12,
-          "partial_corr": 0.2811152259714714,
+          "p_value": 3.1652882737979276e-12,
+          "partial_corr": 0.28241549373425207,
           "self_lag": false
         },
         {
           "source": "ambient_temp",
           "target": "fan_current",
           "lag": 1,
-          "p_value": 1.5240032270253495e-66,
-          "partial_corr": 0.6294691195211727,
+          "p_value": 7.363194925311741e-67,
+          "partial_corr": 0.6302371554512807,
           "self_lag": false
         },
         {
           "source": "load",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 1.6718336058290717e-31,
-          "partial_corr": 0.4571829442301553,
+          "p_value": 2.082668351074842e-32,
+          "partial_corr": 0.4622207025336549,
           "self_lag": false
         },
         {
           "source": "load",
           "target": "lube_pressure",
           "lag": 2,
-          "p_value": 0.00201572216139576,
-          "partial_corr": 0.12731263026005613,
+          "p_value": 0.0020720610110653744,
+          "partial_corr": 0.12665468970527777,
           "self_lag": false
         },
         {
           "source": "coolant_flow",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 1.4995045067491533e-11,
-          "partial_corr": -0.2753530552150341,
+          "p_value": 4.730658424003145e-12,
+          "partial_corr": -0.28067040739510707,
           "self_lag": false
         },
         {
           "source": "spindle_speed",
           "target": "motor_temp",
           "lag": 1,
-          "p_value": 7.68895736813497e-19,
-          "partial_corr": 0.3552380894023244,
+          "p_value": 7.245497255640366e-19,
+          "partial_corr": 0.3549171479512303,
           "self_lag": false
         },
         {
           "source": "spindle_speed",
           "target": "vibration",
           "lag": 1,
-          "p_value": 6.748345865756918e-35,
-          "partial_corr": 0.47799235665525264,
+          "p_value": 1.9104738691043015e-35,
+          "partial_corr": 0.48071210222842853,
           "self_lag": false
         },
         {
@@ -1920,14 +1801,6 @@
           "lag": 1,
           "p_value": 1.0353264283241109e-19,
           "partial_corr": 0.3634794887267952,
-          "self_lag": false
-        },
-        {
-          "source": "vibration",
-          "target": "coolant_flow",
-          "lag": 1,
-          "p_value": 0.008924519095951189,
-          "partial_corr": -0.10821348436863963,
           "self_lag": false
         },
         {
@@ -1984,19 +1857,14 @@
           "vibration",
           "bearing_stress",
           1
-        ],
-        [
-          "vibration",
-          "coolant_flow",
-          1
         ]
       ],
       "regime": "regime_2",
       "score_persistent": {
-        "precision": 0.9,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.9473684210526316,
-        "shd_summary": 1
+        "f1": 1.0,
+        "shd_summary": 0
       }
     }
   ]

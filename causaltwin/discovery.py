@@ -10,12 +10,28 @@ from tigramite.pcmci import PCMCI
 Edge = tuple[str, str, int]  # (source, target, lag)
 
 
-def run_pcmci(df: pd.DataFrame, tau_max: int = 3, alpha: float = 0.01) -> dict:
-    """Run PCMCI on a (T x N) frame. Returns edges with p-values and partial correlations."""
+def link_assumptions(names: list[str], tau_max: int, exogenous: list[str] | None) -> dict | None:
+    """Background knowledge: an exogenous variable (weather, an operator setpoint) has no
+    parents except its own past. Everything else may have any lagged parent."""
+    if not exogenous:
+        return None
+    la = {}
+    for j, tgt in enumerate(names):
+        allowed = [j] if tgt in exogenous else range(len(names))
+        la[j] = {(i, -tau): "-?>" for i in allowed for tau in range(1, tau_max + 1)}
+    return la
+
+
+def run_pcmci(df: pd.DataFrame, tau_max: int = 3, alpha: float = 0.01,
+              exogenous: list[str] | None = None) -> dict:
+    """Run PCMCI on a (T x N) frame. Returns edges with p-values and partial correlations.
+
+    `exogenous`: variables that nothing in the machine can cause (see link_assumptions)."""
     names = list(df.columns)
     pcmci = PCMCI(dataframe=pp.DataFrame(df.to_numpy(), var_names=names),
                   cond_ind_test=ParCorr(), verbosity=0)
-    res = pcmci.run_pcmci(tau_min=1, tau_max=tau_max, pc_alpha=None, alpha_level=alpha)
+    res = pcmci.run_pcmci(tau_min=1, tau_max=tau_max, pc_alpha=None, alpha_level=alpha,
+                          link_assumptions=link_assumptions(names, tau_max, exogenous))
     pm, vm = res["p_matrix"], res["val_matrix"]
     edges = []
     for i, src in enumerate(names):
@@ -55,7 +71,7 @@ def parents_of(edges: list[dict], target: str) -> list[str]:
 
 def bootstrap_confidence(df: pd.DataFrame, tau_max: int = 3, alpha: float = 0.01,
                          boot_samples: int = 100, blocklength: int = 10,
-                         seed: int = 0) -> list[dict]:
+                         seed: int = 0, exogenous: list[str] | None = None) -> list[dict]:
     """Block-bootstrap PCMCI; return how often each lagged edge is found (0-1).
 
     Block bootstrap keeps short-range time dependence inside each resampled block.
@@ -65,7 +81,8 @@ def bootstrap_confidence(df: pd.DataFrame, tau_max: int = 3, alpha: float = 0.01
                   cond_ind_test=ParCorr(), verbosity=0)
     out = pcmci.run_bootstrap_of(
         method="run_pcmci",
-        method_args={"tau_min": 1, "tau_max": tau_max, "pc_alpha": None, "alpha_level": alpha},
+        method_args={"tau_min": 1, "tau_max": tau_max, "pc_alpha": None, "alpha_level": alpha,
+                     "link_assumptions": link_assumptions(names, tau_max, exogenous)},
         boot_samples=boot_samples, boot_blocklength=blocklength, seed=seed)
     graphs = out["boot_results"]["graph"]  # (B, N, N, tau_max+1) of link strings
     freq = (graphs == "-->").mean(axis=0)
