@@ -13,8 +13,8 @@ Predictive-maintenance models say *"this machine will fail, 82%"*. Operators the
 
 1. **It picks the lever that actually works, and we measured it.** On 200 fresh simulated machines, each method picked one change of 10% and the simulator judged it. CausalTwin picked the best possible change on 200 / 200 machines (average real cut in failure probability **46%**). A SHAP explanation of an XGBoost failure model picked it on 60 / 200 (**21%**), and made failures *worse* on 24. Correlation picked the look-alike sensor every time (**0%**). [Details and the cases where a baseline ties us.](#head-to-head-200-machines-per-condition)
 2. **It says how sure it is.** Every prediction has a 90% range; the simulator outcome fell inside it on 47 of 49 stress-test machines.
-3. **When the data cannot decide, it designs the next experiment.** With a hidden confounder, the twin proposes a short switchback test per lever. On 10 fresh machines the test refuted the look-alike sensor 8 times and never confirmed it.
-4. **It notices when the plant changes.** A sliding-window graph shows the new `spindle_speed → motor_temp` link in the first window after the regime change, and the best lever switches from load to spindle speed.
+3. **When the data cannot decide, it chooses the next experiment.** With a hidden confounder, a short switchback test refuted the look-alike sensor on 8 of 10 machines and never confirmed it. For sizing the fix, CausalTwin spends plant time on the lever the decision depends on: after 1,200 test steps its fix is 8.2 points from target, against 10.7 for testing every lever in turn and 11.5 for random tests (50 machines). [Details.](#which-test-next-decision-focused-experiments)
+4. **It notices when the plant changes, and says where.** Each twin equation checks its own one-step predictions. On 100 machines whose plant changes, the alarm caught 99 (median 149 steps later) and named the changed mechanism in 98; a monitor on the KPI alone caught 2. After re-learning, the twin knows which old fixes went stale: a coolant fix that promised 51% now delivers 27%, and the re-learned twin says 28%. [Details.](#plant-change-alarm-is-yesterdays-fix-still-good)
 5. **It is checked beyond our own simulator.** AI4I 2020 (real, 10,000 machines) and the Tennessee Eastman process benchmark (52 variables, 12 faults).
 
 The foundation under all of this (PCMCI discovery, a decoy sensor in the simulator, what-if and smallest fix) is described in [How it works](#how-it-works).
@@ -32,6 +32,9 @@ The foundation under all of this (PCMCI discovery, a decoy sensor in the simulat
 | Simulator outcome inside the twin's 90% range (50 stress-test machines) | n/a | n/a | n/a | **47 / 49** |
 | Confounder hidden: decoy caught by the twin's own experiment (10 fresh machines) | n/a | n/a | n/a | **8 / 10** refuted, **0 / 10** wrongly confirmed |
 | Confounder hidden: average real cut from the recommendation (target 50%, 10 machines) | n/a | n/a | n/a | 36% → 40% after the experiments (modest, see below) |
+| Scaling, 100 sensors: live what-if / smallest fix / discovery (one core) | n/a | n/a | n/a | 0.5 ms / 65 ms / 19 min; precision 0.97 with FDR control |
+| Plant change caught / mechanism named (100 machines; KPI monitor catches 2) | n/a | n/a | n/a | **99 / 98**, median 149 steps |
+| Confounder hidden: gap to target after 6,000 test steps, decision-focused vs. round-robin vs. random tests (50 machines) | n/a | n/a | n/a | **4.9** vs. 7.1 vs. 8.8 pts (from 12.8) |
 | Single-failure explanation: "would load −10% have avoided it?" vs. the simulator (334 failures) | n/a | n/a | n/a | **predicted 48%, actual 49%** |
 | Same, on regime 2 (not used to build the method): "spindle speed −10%" (188 failures) | n/a | n/a | n/a | **predicted 52%, actual 54%** |
 
@@ -154,6 +157,34 @@ CausalTwin never made failures worse in any of the 600 episodes. Its predicted c
 - **SHAP is one reasonable configuration** (200 trees, depth 3, direction from summed SHAP over a lever's lags), not a tuned one. Its failures come from two places: the look-alike sensor predicts failure well (45 / 200 picks in regime 1), and in 24 / 200 machines the SHAP direction pointed the wrong way, so following it raised the failure risk.
 - **Fixed change size.** Every method moves its lever by 10%. The smallest-fix search, which sizes the change, is checked separately in the stress tests below.
 
+## Plant-change alarm: is yesterday's fix still good?
+
+`python scripts/stale_fix.py` → `results/stale_fix.json` (simulated, about 2 minutes). Code: `causaltwin/drift.py`.
+
+Every equation of the twin predicts its variable one step ahead. While the plant is unchanged, the standardised prediction errors have a mean square of about 1. When a mechanism changes, only the equations that changed start to miss; downstream variables still follow their own equations. So the alarm says **that** the plant changed and **where**. After an alarm, the twin re-learns from the next 800 steps and re-checks every fix it had offered.
+
+**Protocol, fixed before the run.** Twin learned on steps 0–1,500, monitoring from 1,500, and the plant changes at 2,000 (coolant loses half its effect, spindle speed starts heating the motor). Window 200 steps, checked every 25. The threshold is the largest statistic seen on 50 machines that never change (seeds 4000–4049). It was then evaluated on 100 new changing machines (3000–3099) and 100 new unchanged ones (5000–5099). Baseline: the same monitor on the KPI alone, calibrated the same way.
+
+| | **CausalTwin equation monitor** | KPI monitor |
+|---|---|---|
+| Change caught (100 machines) | **99** | 2 |
+| Median / 90th-percentile delay | **149 / 249 steps** | 1,199 steps (2 caught) |
+| False alarm on 100 machines that never change (2,000 steps each) | 5 | 1 |
+| False alarm before the change on the 100 changing machines | 1 | 0 |
+| Changed mechanism named (motor temperature equation) | **98 / 100** | n/a |
+
+Every fix the old twin had offered, re-checked after the change (99 machines):
+
+| Fix offered before the change | Old twin promised | Real cut after the change | Re-learned twin says |
+|---|---|---|---|
+| load −11.8% (average) | 51% | 49% | 50% |
+| coolant flow +14.7% | 51% | **27%** (stale) | **28%** |
+| spindle speed −16.8% | 51% | 81% | 81% |
+
+The re-learned twin's error on these fixes is **5.8 points**, against 19.2 for the old twin. It flags 98 of the 99 stale coolant fixes (real cut below 40%), and wrongly flags 13 of 198 fixes that were still fine.
+
+**Limits.** The fix that was actually deployed, load, stayed valid in this simulator: 49% real cut after the change. So the alarm's value here is knowing *which* options went stale and *why*, not rescuing the deployed fix. The re-planned fix (spindle speed, a smaller change: 8.2% against 11.7%) is learned from only 800 steps and lands further from the 50% target on average (6.5 against 3.5 points). The monitor watches the twin's equations, so a change in a mechanism the twin never learned (for example a link it missed) shows up only through its effects. The false-alarm rate (5 in 100 machines per 2,000 steps) is set by one threshold; a stricter threshold trades it for delay.
+
 ## Results: real data (AI4I 2020)
 
 AI4I 2020 Predictive Maintenance (UCI, CC BY 4.0): 10,000 machines, 339 failures. Its documented generator states which physical thresholds cause each failure mode, so the true mechanism is known. Row and failure-mode counts are checked against the published ones on load. `python scripts/ai4i_twin.py` → `results/ai4i.json`.
@@ -233,6 +264,26 @@ Dropping the refuted fan link raises the real cut from 37% to 42%. Using the mea
 
 What this means: a test sized to *detect* an effect reliably separates a cause from a look-alike, and it never confirmed the decoy. It does not measure the *size* of the effect precisely (in the demo above the 95% interval is about ±45% of the effect), so the corrected recommendation improves only modestly on average. Halving that uncertainty needs 4× longer tests. The app shows the experiment as a way to **rule out a false lever**, not as a guaranteed better fix.
 
+### Which test next? Decision-focused experiments
+
+`python scripts/experiment_curve.py` → `results/experiment_curve.json` (simulated, about 40 s).
+
+The screening tests above answer "is this lever real?". The next question is how to spend a limited test budget so that the **fix** gets right. The recommended fix is sized from one lever's effect, so that effect decides whether the fix hits its target. CausalTwin therefore tests the lever its current fix is built on, combines the measurement with the twin's belief (precision-weighted, `experiment.posterior_effect`), re-plans, and moves to the runner-up once the effect is known to within 10% (`experiment.next_lever`).
+
+**Protocol, fixed before the run.** 50 fresh machines (seeds 2000–2049), confounder hidden, so the twin overestimates the effect of load and coolant by about 38% on average and its fix undershoots. Rounds of 600 plant steps (10 switchback cycles), 10 rounds. Every policy gets the same noise in each round. Prior uncertainty of every effect: 50% of the twin's estimate. After each round the fix is re-planned and applied to the machine's simulator.
+
+| Plant steps spent on tests | 0 | 1,200 | 3,000 | 6,000 |
+|---|---|---|---|---|
+| **Decision-focused (CausalTwin)**: average gap to the 50% target | 12.8 pts | **8.2** | **6.7** | **4.9** |
+| Round-robin over all four levers | 12.8 | 10.7 | 8.2 | 7.1 |
+| Random lever each round | 12.8 | 11.5 | 9.4 | 8.8 |
+| No experiments | 12.8 | 12.8 | 12.8 | 12.8 |
+| Decision-focused: machines within 5 pts of target | 4 / 50 | 18 / 50 | 25 / 50 | 27 / 50 |
+
+Averaged over rounds 1–10, decision-focused is closer to target than round-robin on 35 of 50 machines (Wilcoxon p = 0.0006) and than random on 37 (p = 0.00007). Average real cut after 6,000 steps: 47% against 44% (round-robin), 43% (random) and 37% (no experiments). No policy ever produced a fix that made failures worse.
+
+**Limits.** The curve is not smooth: an unlucky round can move the fix away from target before the next one corrects it. 23 of 50 machines are still not within 5 points after 6,000 steps. The policy almost never spends a round on the decoy (0.04 rounds per machine), because the decoy never carries the fix; refuting it is what the screening tests above are for. The 50% prior uncertainty was set from the head-to-head result, not tuned on this run.
+
 ## Industrial benchmark: Tennessee Eastman Process
 
 The Tennessee Eastman Process (TEP) is the standard benchmark for fault diagnosis in process plants: a simulator of a real chemical plant written by Eastman Chemical (Downs & Vogel 1993), here with the closed-loop data of Russell, Chiang & Braatz (2000). 52 sensors and valves, one sample every 3 minutes. **It is not our simulator, and it is not real plant data.** `python scripts/tep_rca.py` → `results/tep.json` (downloads the files if missing).
@@ -263,6 +314,27 @@ CausalTwin beats the loudest-symptom rule and **ties** the first-alarm rule; it 
 The first-alarm rule is steadier than CausalTwin across windows. With longer windows, faults spread through the control loops and CausalTwin's top 1 drops; it matches first alarm only at 3 h. The honest claim is: comparable to first alarm on root-cause ranking, clearly better than the loudest symptom, with the added benefit that it also explains *which equation* broke. Misses are listed per fault in the app: faults 15 and 21 (a sticking or frozen valve) barely move the process in 3 hours, and no method ranks their cause in its top 10.
 
 Full disclosure of how the method was reached: a first version with lagged links only was run on both the training and test files and tied the baselines on both (test: 4 / 12 top 1). Same-sample links were then added for a physical reason (at 3-minute sampling a valve changes its flow within one sample), checked on the training files (7 / 12 top 1 there), and run once more on the test files. The test files had therefore been seen once before the final run.
+
+## Scaling: more sensors
+
+`python scripts/scaling.py` → `results/scaling.json` (simulated random sparse lagged models, 2,000 steps, one seed per size, one CPU core).
+
+| Sensors | PCMCI discovery | Links found / true (α = 0.01) | Precision | **With false-discovery-rate control** | Twin fit | Smallest-fix search | Change monitor, 2,000 steps |
+|---|---|---|---|---|---|---|---|
+| 9 | 2.4 s | 15 / 13 | 0.87 | **13 / 13, precision 1.00** | 4 ms | 22 ms | 7 ms |
+| 20 | 15.5 s | 39 / 27 | 0.69 | **27 / 27, precision 1.00** | 10 ms | 29 ms | 8 ms |
+| 52 | 164 s | 152 / 75 | 0.49 | **75 / 75, precision 1.00** | 33 ms | 27 ms | 9 ms |
+| 100 | 1,148 s (19 min) | 444 / 148 | 0.33 | **152 found, 148 true, precision 0.97** | 67 ms | 65 ms | 14 ms |
+
+Peak memory of the whole run: 807 MB.
+
+Recall was 1.00 at every size.
+
+What this shows:
+- **The live parts do not grow with the plant.** What-if, smallest fix and the change monitor stay in milliseconds at 52+ sensors, so the app stays interactive. Only discovery is heavy, and it runs offline (once per plant, then again after a change alarm).
+- **Discovery is the bottleneck.** PCMCI time grows roughly with the cube of the number of sensors on one core. Each target variable's parent search is independent, so it parallelises across cores and machines; that is not implemented here.
+- **Many sensors means many tests, so false links appear by chance.** At α = 0.01 without correction, half the links found at 52 sensors were false. Benjamini–Hochberg false-discovery-rate control on the same run removed every false link up to 52 sensors and left 4 false links among 152 at 100 sensors, while keeping every true link. `run_pcmci(..., fdr_method="fdr_bh")` turns it on. The 9-sensor demo machine keeps the uncorrected setting its published results were produced with; on that machine both settings give the same causes of the KPI (`tests/test_core.py`).
+- **Limits.** One seed per size, random sparse linear graphs with 1–2 parents per variable. Dense or non-linear plants will be slower and harder.
 
 ## Stress tests
 
@@ -312,8 +384,11 @@ python scripts/counterfactual_eval.py   # single-failure explanations vs. simula
 python scripts/counterfactual_eval.py 1 # same on regime 2 (out-of-sample check)
 python scripts/stress_experiment.py     # next-best experiment on 10 fresh machines
 python scripts/tep_window_sensitivity.py # TEP result vs. window length
+python scripts/scaling.py              # runtime and false links vs. number of sensors (about 25 min with 100)
+python scripts/stale_fix.py            # plant-change alarm on 200 machines (about 2 min)
+python scripts/experiment_curve.py      # which test next: 4 policies on 50 machines (about 40 s)
 python scripts/head_to_head.py         # 600 episodes vs. correlation, Granger, SHAP (about 5 min, needs xgboost + shap)
-pytest -q                            # 24 tests
+pytest -q                            # 39 tests
 python scripts/day3_twin.py          # (re)writes the 90% ranges used by the app
 ```
 
@@ -327,6 +402,7 @@ causaltwin/simulator.py    simulated machine + ground truth
 causaltwin/baselines.py    lagged correlation, pairwise Granger, XGBoost + SHAP
 causaltwin/discovery.py    PCMCI, bootstrap confidence, scoring vs truth
 causaltwin/dynamic.py      sliding-window graph
+causaltwin/drift.py        plant-change alarm (equation monitor)
 causaltwin/twin.py         SCM fit, what-if, smallest fix, explanations
 causaltwin/ai4i.py         AI4I rule twin
 causaltwin/tep.py          Tennessee Eastman root-cause diagnosis

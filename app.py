@@ -233,9 +233,14 @@ k2.metric("Real cut in failures: CausalTwin vs. SHAP",
                f"simulator. Following SHAP made failures more likely on "
                f"{hh['shap']['worse_than_doing_nothing']} / {hh['episodes']} machines; "
                f"CausalTwin on {hh['causaltwin']['worse_than_doing_nothing']}.")
-k3.metric("Fix prediction error vs. simulator", f"≤ {H['max_err_pts']:.1f} pts", border=True,
-          help="Largest gap between the twin's predicted cut in failure probability and the cut "
-               "measured when the fix is applied to the simulator.")
+SFh = load_json("stale_fix.json")["summary"]
+k3.metric("Plant change caught (alarm)",
+          f"{SFh['twin_alarm']['detected_after_change']} / {SFh['changing_machines']}", border=True,
+          help=f"Median {SFh['twin_alarm']['delay_steps_median']:.0f} steps after the change; the "
+               f"changed mechanism was named on {SFh['equation_blamed'].get('motor_temp', 0)}. A "
+               f"monitor on the KPI alone caught {SFh['kpi_alarm']['detected_after_change']}. "
+               f"False alarms: {SFh['twin_alarm']['false_alarm_unchanged_machines']} / "
+               f"{SFh['unchanged_machines']} machines that never change. Tab 2.")
 k4.metric("Real data (AI4I): machines fixed", f"{H['ai4i_fixed']} / {H['ai4i_at_risk']}",
           border=True,
           help=f"AI4I 2020, checked on the published failure rules. The correlation rule "
@@ -249,7 +254,9 @@ with c_note:
     st.caption(":material/science: Tabs 1–5 use a **simulated** machine whose true causal graph "
                "is known, so every claim can be checked. At t = 2000 the coolant loses half its "
                "effect and spindle speed starts heating the motor. Tab 6 adds **real** data (AI4I "
-               "2020) and the Tennessee Eastman industrial benchmark (52 variables).")
+               "2020) and the Tennessee Eastman industrial benchmark (52 variables). "
+               "Evidence: head-to-head vs. SHAP in tab 1, plant-change alarm in tab 2, which "
+               "test to run next in tab 5.")
 
 with st.sidebar:
     st.markdown("### CausalTwin")
@@ -266,9 +273,9 @@ scm, fm, seg = fitted_twin(regime_idx)
 dreg = disc["regimes"][regime_idx]
 rreg = recj["regimes"][regime_idx]
 
-tabs = st.tabs([":material/flag: Start here · Operator view", "1 · Causal AI engine",
-                "2 · Dynamic causal graph", "3 · What-if simulator", "4 · Recommendation engine",
-                "5 · Confidence & explanation", "6 · Demo data"])
+tabs = st.tabs([":material/flag: Start here · Operator view", "1 · Causal AI engine · head-to-head",
+                "2 · Dynamic graph · change alarm", "3 · What-if simulator", "4 · Recommendation engine",
+                "5 · Confidence · next experiment", "6 · Demo data"])
 
 # ---------------------------------------------------------------- 0 operator view
 with tabs[0]:
@@ -450,6 +457,49 @@ with tabs[2]:
                   color_discrete_sequence=["#D55E00", "#E69F00", "#999999", "#0072B2", "#009E73"])
     fig.add_vline(x=dyn["regime_change_t"], line_dash="dash", annotation_text="regime change")
     st.plotly_chart(fig, width="stretch")
+
+    st.divider()
+    st.markdown("#### Plant-change alarm: is yesterday's fix still good?")
+    SF = load_json("stale_fix.json")["summary"]
+    ta, ka = SF["twin_alarm"], SF["kpi_alarm"]
+    st.markdown(
+        "Every equation of the twin predicts its variable one step ahead. When a mechanism "
+        "changes, only the equations that changed start to miss, so the alarm also says "
+        "*where* the plant changed. After an alarm the twin re-learns from the next 800 steps "
+        f"and re-checks every fix it had offered. {SF['changing_machines']} fresh simulated "
+        "machines change at t = 2000; the threshold was set on 50 other machines that never change.")
+    a1, a2, a3 = st.columns(3)
+    a1.metric("Change caught", f"{ta['detected_after_change']} / {SF['changing_machines']}",
+              border=True,
+              help=f"Median {ta['delay_steps_median']:.0f} steps after the change (90% within "
+                   f"{ta['delay_steps_p90']:.0f}). A monitor on the KPI itself caught "
+                   f"{ka['detected_after_change']} / {SF['changing_machines']}.")
+    a2.metric("Changed mechanism named correctly",
+              f"{SF['equation_blamed'].get('motor_temp', 0)} / {SF['changing_machines']}", border=True,
+              help="Both changes enter the motor-temperature equation (coolant weaker, spindle "
+                   "speed now heats the motor).")
+    a3.metric("False alarms, machines that never change",
+              f"{ta['false_alarm_unchanged_machines']} / {SF['unchanged_machines']}", border=True,
+              help="Over 2,000 monitored steps each.")
+    bl = SF["by_lever"]
+    st.dataframe(pd.DataFrame([{
+        "fix offered before the change": f"{pretty(v)} {b['pct_change_mean']:+.1f}% (avg)",
+        "old twin promised": f"{b['old_twin_said_pct_mean']:.0f}%",
+        "real cut after the change": f"{b['real_cut_after_change_pct_mean']:.0f}%",
+        "re-learned twin says": f"{b['new_twin_says_pct_mean']:.0f}%"} for v, b in bl.items()]),
+        hide_index=True, width="stretch")
+    st.caption(
+        f"The coolant fix goes stale (promised {bl['coolant_flow']['old_twin_said_pct_mean']:.0f}%, "
+        f"delivers {bl['coolant_flow']['real_cut_after_change_pct_mean']:.0f}%), and the re-learned "
+        f"twin knows it. Its error on the old fixes drops from "
+        f"{SF['old_twin_abs_error_on_old_options_pts']:.0f} to "
+        f"{SF['new_twin_abs_error_on_old_options_pts']:.0f} points. Honest limits: the fix "
+        f"actually deployed (load) stayed valid here ({SF['old_fix_real_cut_after_change_pct_mean']:.0f}% "
+        f"real cut). The re-planned fix (spindle speed) is a smaller change "
+        f"({SF['new_fix_pct_mean_abs']:.1f}% vs. {SF['old_fix_pct_mean_abs']:.1f}%) but, learned "
+        f"from only 800 steps, lands further from the 50% target on average "
+        f"({SF['new_fix_abs_gap_to_target_pts_mean']:.1f} vs. "
+        f"{SF['old_fix_abs_gap_to_target_pts_mean']:.1f} pts).")
 
 # ---------------------------------------------------------------- 3 what-if
 with tabs[3]:
@@ -639,6 +689,38 @@ with tabs[5]:
         "tests are sized to *detect* an effect, not to *measure* its size precisely. Use the "
         "experiment to rule out a false lever, not as a guaranteed better fix.",
         icon=":material/science:")
+
+    st.markdown("#### Which test next? Spend plant time where it changes the decision")
+    XC = load_json("experiment_curve.json")["summary"]
+    st.markdown(
+        "Tests cost plant time, so the order matters. CausalTwin tests the lever its current "
+        "fix is built on, because that lever's effect size decides whether the fix hits the "
+        "target, and moves to the runner-up once it is precise. After each round of "
+        f"{XC['steps_per_round']} steps it updates its belief and re-plans. Same budget, "
+        f"{XC['machines']} fresh simulated machines with the confounder hidden:")
+    gaps = XC["mean_gap_to_target_pts_by_round"]
+    long = pd.DataFrame([{"plant steps spent on tests": r * XC["steps_per_round"], "policy": p,
+                          "gap to 50% target (pts)": g}
+                         for p, gs in gaps.items() for r, g in enumerate(gs)])
+    fg = px.line(long, x="plant steps spent on tests", y="gap to 50% target (pts)",
+                 color="policy", markers=True, height=380,
+                 color_discrete_map={"decision-focused": POS_COLOR, "round-robin": "#7A869A",
+                                     "random": "#BBBBBB", "no experiments": NEG_COLOR})
+    st.plotly_chart(fg, width="stretch")
+    rr = XC["decision_focused_vs_round-robin"]
+    st.caption(
+        f"Gap = |real cut − 50%| when the re-planned fix is applied to the machine's simulator, "
+        f"averaged over machines. Averaged over rounds 1–10: decision-focused "
+        f"{XC['mean_gap_rounds_1_to_10_pts']['decision-focused']:.1f} pts, round-robin "
+        f"{XC['mean_gap_rounds_1_to_10_pts']['round-robin']:.1f}, random "
+        f"{XC['mean_gap_rounds_1_to_10_pts']['random']:.1f}, none "
+        f"{XC['mean_gap_rounds_1_to_10_pts']['no experiments']:.1f}; better than round-robin on "
+        f"{rr['better_worse_tied'][0]} of {XC['machines']} machines (Wilcoxon p = "
+        f"{rr['wilcoxon_p']:.4f}). Honest limits: the curve is not smooth, "
+        f"{XC['rounds_to_stay_within_5pts']['decision-focused']['never']} machines never settle "
+        f"within 5 points in 6,000 steps, and this policy almost never tests the decoy, because "
+        f"the decoy never carries the fix. Ruling the decoy out is the job of the screening tests "
+        f"above.")
 
 # ---------------------------------------------------------------- 6 data
 with tabs[6]:

@@ -59,3 +59,26 @@ def test_ai4i_rules_learned_and_fixes_verified():
     fx = ai4i.fix_table(df, learned)
     v = ai4i.verify_fixes(df, fx)["no_tool_change"]
     assert v["fixed_under_published_rules"] == v["fix_found"] >= 0.95 * len(fx)
+
+
+def test_fdr_control_drops_links_but_keeps_true_causes():
+    df, truth = _data()
+    r1 = df[truth["variables"]].iloc[: truth["regime_change_t"]]
+    plain = run_pcmci(r1, tau_max=3, alpha=0.01, exogenous=truth["exogenous"])
+    fdr = run_pcmci(r1, tau_max=3, alpha=0.01, exogenous=truth["exogenous"], fdr_method="fdr_bh")
+    assert edge_set(fdr["edges"]) <= edge_set(plain["edges"])
+    kp = parents_of(fdr["edges"], truth["kpi"])
+    assert set(truth["true_causes_of_kpi"]) <= set(kp) and truth["decoy"] not in kp
+
+
+def test_scaling_results_are_consistent():
+    import json
+    r = json.loads((Path(__file__).resolve().parents[1] / "results" / "scaling.json").read_text())
+    for n, row in r["by_size"].items():
+        assert row["recall"] == 1.0 and row["recall_fdr"] == 1.0
+        assert row["precision_fdr"] >= row["precision"]
+        assert row["found_links_fdr"] <= row["found_links"]
+    sizes = sorted(int(k) for k in r["by_size"])
+    times = [r["by_size"][str(k)]["pcmci_s"] for k in sizes]
+    assert times == sorted(times)                     # discovery cost grows with sensors
+    assert max(row["smallest_fix_s"] for row in r["by_size"].values()) < 1.0  # live part stays fast

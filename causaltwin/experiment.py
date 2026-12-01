@@ -107,3 +107,36 @@ def analyse(d: np.ndarray, predicted: float, detect_fraction: float = 2 / 3) -> 
         verdict = "no effect" if not (lo <= bound <= hi) else "inconclusive"
     return {"estimate": est, "ci95": [float(lo), float(hi)], "p_value": p,
             "predicted": predicted, "verdict": verdict, "cycles": int(len(d))}
+
+
+# ------------------------------------------------------------------ decision-focused loop
+def posterior_effect(prior_mean: float, prior_sd: float, diffs: np.ndarray,
+                     delta: float) -> dict:
+    """Combine the twin's belief about a lever's effect (per model unit) with switchback
+    measurements (per-cycle KPI differences for a change of `delta`), weighting each by
+    its precision. With no usable data the prior is returned unchanged."""
+    if len(diffs) < 3 or abs(delta) < 1e-12:
+        return {"mean": prior_mean, "sd": prior_sd, "n_cycles": int(len(diffs))}
+    est = float(np.mean(diffs)) / delta
+    se = float(np.std(diffs, ddof=1) / math.sqrt(len(diffs))) / abs(delta)
+    if se <= 0:
+        return {"mean": est, "sd": 0.0, "n_cycles": int(len(diffs))}
+    w0, w1 = 1 / prior_sd ** 2, 1 / se ** 2
+    mean = (w0 * prior_mean + w1 * est) / (w0 + w1)
+    return {"mean": float(mean), "sd": float(math.sqrt(1 / (w0 + w1))),
+            "n_cycles": int(len(diffs)), "measured": est, "measured_se": se}
+
+
+def next_lever(rec: list[dict], post: dict[str, dict], precise: float = 0.1) -> str | None:
+    """Decision-focused choice of the next test. The recommended fix is sized from one
+    lever's effect, so that effect is what decides whether the fix hits its target.
+    Test the recommended lever until its effect is known to within `precise` (relative
+    sd); then the runner-up, and so on. Returns None when every lever with a fix is
+    already precise."""
+    for r in rec:
+        if not r["fix"]:
+            continue
+        p = post[r["variable"]]
+        if p["sd"] > precise * max(abs(p["mean"]), 1e-9):
+            return r["variable"]
+    return None

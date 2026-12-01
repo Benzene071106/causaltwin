@@ -1,0 +1,5571 @@
+{
+  "data": "SIMULATED",
+  "protocol": "Stale-fix alarm (SIMULATED): when the plant changes, does CausalTwin notice, say\nwhere, and replace a fix that no longer works?\n\nProtocol, fixed before the run:\n  * Twin learned on steps 0-1500 (regime 1); its smallest fix (target: halve failures)\n    is deployed. Monitoring starts at 1500. The plant changes at 2000 (regime 2: the\n    coolant loses half its effect, spindle speed starts heating the motor).\n  * Alarm threshold: calibrated on 50 machines that never change (seeds 4000-4049): the\n    largest statistic seen in 2,000 monitored steps on any of them. Then evaluated on\n    100 new changing machines (seeds 3000-3099) and 100 new unchanged ones (5000-5099).\n  * Baseline monitor: the KPI's own trailing-window mean square, calibrated the same way.\n  * After an alarm, the twin is re-learned from the 800 steps that follow it and re-plans\n    the fix. Old and new fixes are both applied to the changed machine's simulator.\nWrites results/stale_fix.json.",
+  "summary": {
+    "threshold_twin": 1.45104635451366,
+    "threshold_kpi": 3.206425906064161,
+    "changing_machines": 100,
+    "unchanged_machines": 100,
+    "twin_alarm": {
+      "detected_after_change": 99,
+      "false_alarm_before_change": 1,
+      "false_alarm_unchanged_machines": 5,
+      "delay_steps_median": 149.0,
+      "delay_steps_p90": 249.0,
+      "missed": 0
+    },
+    "kpi_alarm": {
+      "detected_after_change": 2,
+      "false_alarm_before_change": 0,
+      "false_alarm_unchanged_machines": 1,
+      "delay_steps_median": 1199.0,
+      "missed": 98
+    },
+    "equation_blamed": {
+      "motor_temp": 98,
+      "vibration": 1,
+      "lube_pressure": 1
+    },
+    "old_fix_levers": {
+      "load": 100,
+      "coolant_flow": 0,
+      "spindle_speed": 0,
+      "fan_current": 0
+    },
+    "old_fix_real_cut_after_change_pct_mean": 48.6,
+    "old_fix_below_40pct": 0,
+    "refit_done": 99,
+    "new_fix_levers": {
+      "load": 0,
+      "coolant_flow": 0,
+      "spindle_speed": 99,
+      "fan_current": 0
+    },
+    "new_fix_real_cut_pct_mean": 50.3,
+    "new_fix_abs_gap_to_target_pts_mean": 6.5,
+    "old_fix_abs_gap_to_target_pts_mean": 3.5,
+    "old_options_checked": 297,
+    "old_options_stale_real_below_40pct": 99,
+    "old_twin_abs_error_on_old_options_pts": 19.2,
+    "new_twin_abs_error_on_old_options_pts": 5.8,
+    "stale_options_flagged_by_new_twin": 98,
+    "fresh_options_wrongly_flagged": 13,
+    "by_lever": {
+      "load": {
+        "real_cut_after_change_pct_mean": 48.7,
+        "old_twin_said_pct_mean": 50.8,
+        "new_twin_says_pct_mean": 50.3,
+        "pct_change_mean": -11.8
+      },
+      "coolant_flow": {
+        "real_cut_after_change_pct_mean": 26.9,
+        "old_twin_said_pct_mean": 50.7,
+        "new_twin_says_pct_mean": 28.0,
+        "pct_change_mean": 14.7
+      },
+      "spindle_speed": {
+        "real_cut_after_change_pct_mean": 80.5,
+        "old_twin_said_pct_mean": 50.5,
+        "new_twin_says_pct_mean": 81.3,
+        "pct_change_mean": -16.8
+      }
+    },
+    "old_fix_pct_mean_abs": 11.7,
+    "new_fix_pct_mean_abs": 8.2,
+    "new_closer_than_old": 28
+  },
+  "runtime_s": 110.7,
+  "runs": [
+    {
+      "seed": 3000,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "vibration",
+        "coolant_flow"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -13.0,
+        "predicted": 0.5138749751476658,
+        "real_cut_after_change": 0.5479204991087409
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -13.0,
+          "old_twin_predicted": 0.5138749751476658,
+          "new_twin_predicted": 0.5671004012834957,
+          "real_cut_after_change": 0.5479204991087409
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.5,
+          "old_twin_predicted": 0.503227505477323,
+          "new_twin_predicted": 0.32979956829223545,
+          "real_cut_after_change": 0.2946372905300437
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.5,
+          "old_twin_predicted": 0.5076840909091128,
+          "new_twin_predicted": 0.8513008958589434,
+          "real_cut_after_change": 0.8611405677917813
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.5,
+        "predicted": 0.5198387462405524,
+        "real_cut_after_change": 0.48866371316935847
+      }
+    },
+    {
+      "seed": 3001,
+      "changes": true,
+      "alarm_t": 2124,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "bearing_stress",
+        "ambient_temp"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -10.0,
+        "predicted": 0.5099139407415832,
+        "real_cut_after_change": 0.5414962511397104
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -10.0,
+          "old_twin_predicted": 0.5099139407415832,
+          "new_twin_predicted": 0.5307405521754187,
+          "real_cut_after_change": 0.5414962511397104
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.0,
+          "old_twin_predicted": 0.5055206501976935,
+          "new_twin_predicted": 0.28918725614172236,
+          "real_cut_after_change": 0.3209519630618647
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -14.0,
+          "old_twin_predicted": 0.5071832997726605,
+          "new_twin_predicted": 0.8375419452291673,
+          "real_cut_after_change": 0.8288475515424971
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -6.5,
+        "predicted": 0.5163071994873641,
+        "real_cut_after_change": 0.5311494808472225
+      }
+    },
+    {
+      "seed": 3002,
+      "changes": true,
+      "alarm_t": 2124,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "bearing_stress",
+        "coolant_flow"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.5169556328425251,
+        "real_cut_after_change": 0.4825389311543001
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.5169556328425251,
+          "new_twin_predicted": 0.4197322397061534,
+          "real_cut_after_change": 0.4825389311543001
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.0,
+          "old_twin_predicted": 0.5095616187448887,
+          "new_twin_predicted": 0.21496570462918402,
+          "real_cut_after_change": 0.25165300129611873
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.0,
+          "old_twin_predicted": 0.5043434582760766,
+          "new_twin_predicted": 0.7498217451929092,
+          "real_cut_after_change": 0.8248917115667188
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.0,
+        "predicted": 0.5138626100055078,
+        "real_cut_after_change": 0.5658271635760947
+      }
+    },
+    {
+      "seed": 3003,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "vibration",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": 3199,
+      "old_fix": {
+        "variable": "load",
+        "pct": -9.0,
+        "predicted": 0.5123703028516741,
+        "real_cut_after_change": 0.42901385287259963
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -9.0,
+          "old_twin_predicted": 0.5123703028516741,
+          "new_twin_predicted": 0.3521621499644667,
+          "real_cut_after_change": 0.42901385287259963
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 11.5,
+          "old_twin_predicted": 0.5143173079598993,
+          "new_twin_predicted": 0.18964059319315588,
+          "real_cut_after_change": 0.23710428478395587
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -13.0,
+          "old_twin_predicted": 0.5136139148655985,
+          "new_twin_predicted": 0.6387932710348481,
+          "real_cut_after_change": 0.7575060340788338
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.5,
+        "predicted": 0.5153092894106669,
+        "real_cut_after_change": 0.6148457791920598
+      }
+    },
+    {
+      "seed": 3004,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "ambient_temp",
+        "vibration"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -8.5,
+        "predicted": 0.517147748837767,
+        "real_cut_after_change": 0.43135191735301637
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -8.5,
+          "old_twin_predicted": 0.517147748837767,
+          "new_twin_predicted": 0.39406618587552283,
+          "real_cut_after_change": 0.43135191735301637
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 10.5,
+          "old_twin_predicted": 0.5092204224412996,
+          "new_twin_predicted": 0.20805468034593477,
+          "real_cut_after_change": 0.2338971426991708
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5117321780240535,
+          "new_twin_predicted": 0.7667568740544455,
+          "real_cut_after_change": 0.7563735617797697
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.5,
+        "predicted": 0.5160082309271041,
+        "real_cut_after_change": 0.5364519512793924
+      }
+    },
+    {
+      "seed": 3005,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "load",
+        "lube_pressure"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.5044168560442193,
+        "real_cut_after_change": 0.42641520201641175
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.5044168560442193,
+          "new_twin_predicted": 0.4584552253457381,
+          "real_cut_after_change": 0.42641520201641175
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.0,
+          "old_twin_predicted": 0.506118884900078,
+          "new_twin_predicted": 0.23371935434799412,
+          "real_cut_after_change": 0.2405216215003609
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.5,
+          "old_twin_predicted": 0.5027795761845965,
+          "new_twin_predicted": 0.8136739573759341,
+          "real_cut_after_change": 0.7638664436170128
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.50915883885447,
+        "real_cut_after_change": 0.4564481205640527
+      }
+    },
+    {
+      "seed": 3006,
+      "changes": true,
+      "alarm_t": 2124,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "spindle_speed",
+        "lube_pressure"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5099198294646543,
+        "real_cut_after_change": 0.5693543196646763
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5099198294646543,
+          "new_twin_predicted": 0.417074844967641,
+          "real_cut_after_change": 0.5693543196646763
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.5,
+          "old_twin_predicted": 0.513253534827753,
+          "new_twin_predicted": 0.23929648270341228,
+          "real_cut_after_change": 0.29783035753292836
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.5,
+          "old_twin_predicted": 0.5041118906057461,
+          "new_twin_predicted": 0.6710999987547691,
+          "real_cut_after_change": 0.8592920577939507
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -11.0,
+        "predicted": 0.5078226883802822,
+        "real_cut_after_change": 0.6905539389580413
+      }
+    },
+    {
+      "seed": 3007,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "load",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.0,
+        "predicted": 0.5024386501908958,
+        "real_cut_after_change": 0.4701310310862289
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.0,
+          "old_twin_predicted": 0.5024386501908958,
+          "new_twin_predicted": 0.42301322533985103,
+          "real_cut_after_change": 0.4701310310862289
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.5,
+          "old_twin_predicted": 0.5080798650339353,
+          "new_twin_predicted": 0.22929715291129762,
+          "real_cut_after_change": 0.2552893450760566
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.0,
+          "old_twin_predicted": 0.504546247562746,
+          "new_twin_predicted": 0.7664327646719369,
+          "real_cut_after_change": 0.8138003213994309
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -10.0,
+        "predicted": 0.5160346378524968,
+        "real_cut_after_change": 0.5663499973825828
+      }
+    },
+    {
+      "seed": 3008,
+      "changes": true,
+      "alarm_t": 2124,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "spindle_speed",
+        "lube_pressure"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.5,
+        "predicted": 0.5109514064935089,
+        "real_cut_after_change": 0.434525656050755
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.5,
+          "old_twin_predicted": 0.5109514064935089,
+          "new_twin_predicted": 0.6723316433071984,
+          "real_cut_after_change": 0.434525656050755
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.5,
+          "old_twin_predicted": 0.502895222569014,
+          "new_twin_predicted": 0.35367766928360495,
+          "real_cut_after_change": 0.22482812923159093
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.5,
+          "old_twin_predicted": 0.5047479950025924,
+          "new_twin_predicted": 0.9078407240216979,
+          "real_cut_after_change": 0.754277534918764
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -6.0,
+        "predicted": 0.5089273830809263,
+        "real_cut_after_change": 0.3536246371269317
+      }
+    },
+    {
+      "seed": 3009,
+      "changes": true,
+      "alarm_t": 2124,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "coolant_flow",
+        "ambient_temp"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.5,
+        "predicted": 0.5058014237079964,
+        "real_cut_after_change": 0.4707547094566365
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.5,
+          "old_twin_predicted": 0.5058014237079964,
+          "new_twin_predicted": 0.46076610547946484,
+          "real_cut_after_change": 0.4707547094566365
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.5,
+          "old_twin_predicted": 0.5050166473268358,
+          "new_twin_predicted": 0.2641530436641215,
+          "real_cut_after_change": 0.2598854929303539
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.0,
+          "old_twin_predicted": 0.5096351854372683,
+          "new_twin_predicted": 0.7658777881256025,
+          "real_cut_after_change": 0.7782016438315899
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.5,
+        "predicted": 0.5208076791730291,
+        "real_cut_after_change": 0.5100475228529812
+      }
+    },
+    {
+      "seed": 3010,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "vibration",
+        "lube_pressure"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -13.0,
+        "predicted": 0.5088609772477899,
+        "real_cut_after_change": 0.46990481137480955
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -13.0,
+          "old_twin_predicted": 0.5088609772477899,
+          "new_twin_predicted": 0.5169890043756241,
+          "real_cut_after_change": 0.46990481137480955
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.5,
+          "old_twin_predicted": 0.5025173382398433,
+          "new_twin_predicted": 0.2868666020552244,
+          "real_cut_after_change": 0.26392987003266055
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -19.0,
+          "old_twin_predicted": 0.5008994212683262,
+          "new_twin_predicted": 0.8432225100959745,
+          "real_cut_after_change": 0.7886399857808728
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.5,
+        "predicted": 0.50236396378257,
+        "real_cut_after_change": 0.46215535528607843
+      }
+    },
+    {
+      "seed": 3011,
+      "changes": true,
+      "alarm_t": 2074,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "coolant_flow",
+        "vibration"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -9.5,
+        "predicted": 0.5087645382184965,
+        "real_cut_after_change": 0.4579101799953967
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -9.5,
+          "old_twin_predicted": 0.5087645382184965,
+          "new_twin_predicted": 0.4198080109832182,
+          "real_cut_after_change": 0.4579101799953967
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 12.0,
+          "old_twin_predicted": 0.5006906764169761,
+          "new_twin_predicted": 0.1849080883506513,
+          "real_cut_after_change": 0.256709864985612
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -14.5,
+          "old_twin_predicted": 0.5099139868480788,
+          "new_twin_predicted": 0.794900039936922,
+          "real_cut_after_change": 0.7845517595699592
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.5149462258611207,
+        "real_cut_after_change": 0.5453086453367496
+      }
+    },
+    {
+      "seed": 3012,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "ambient_temp",
+        "vibration"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5045452101083675,
+        "real_cut_after_change": 0.5792011425528967
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5045452101083675,
+          "new_twin_predicted": 0.653851088878332,
+          "real_cut_after_change": 0.5792011425528967
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.5,
+          "old_twin_predicted": 0.5010349823758437,
+          "new_twin_predicted": 0.34067519075584474,
+          "real_cut_after_change": 0.2973753154352326
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.5,
+          "old_twin_predicted": 0.5048339076805947,
+          "new_twin_predicted": 0.8848168081796691,
+          "real_cut_after_change": 0.8579933382824321
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -6.0,
+        "predicted": 0.5036049541375025,
+        "real_cut_after_change": 0.44008512966909386
+      }
+    },
+    {
+      "seed": 3013,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "bearing_stress",
+        "ambient_temp"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -10.0,
+        "predicted": 0.5047178877169526,
+        "real_cut_after_change": 0.47311445060834506
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -10.0,
+          "old_twin_predicted": 0.5047178877169526,
+          "new_twin_predicted": 0.42351916084137664,
+          "real_cut_after_change": 0.47311445060834506
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 12.5,
+          "old_twin_predicted": 0.5121254240407518,
+          "new_twin_predicted": 0.2175581294502794,
+          "real_cut_after_change": 0.2610046276810422
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -14.5,
+          "old_twin_predicted": 0.5016674155127185,
+          "new_twin_predicted": 0.7211853954313486,
+          "real_cut_after_change": 0.7878629195755579
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.5,
+        "predicted": 0.5185392462616552,
+        "real_cut_after_change": 0.6121356261045777
+      }
+    },
+    {
+      "seed": 3014,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "vibration",
+        "load"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.50944210282225,
+        "real_cut_after_change": 0.4319957640857388
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.50944210282225,
+          "new_twin_predicted": 0.37091200427518395,
+          "real_cut_after_change": 0.4319957640857388
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.0,
+          "old_twin_predicted": 0.5013992903473162,
+          "new_twin_predicted": 0.20769051121132434,
+          "real_cut_after_change": 0.25103362752701075
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.0,
+          "old_twin_predicted": 0.5027428509958447,
+          "new_twin_predicted": 0.7286160333771168,
+          "real_cut_after_change": 0.7979412388158741
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -10.5,
+        "predicted": 0.5043710555939035,
+        "real_cut_after_change": 0.5772968358227432
+      }
+    },
+    {
+      "seed": 3015,
+      "changes": true,
+      "alarm_t": 2049,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "spindle_speed",
+        "coolant_flow"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -10.5,
+        "predicted": 0.5047042594997211,
+        "real_cut_after_change": 0.4389264481928378
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -10.5,
+          "old_twin_predicted": 0.5047042594997211,
+          "new_twin_predicted": 0.413438903805939,
+          "real_cut_after_change": 0.4389264481928378
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 12.5,
+          "old_twin_predicted": 0.5069937379580992,
+          "new_twin_predicted": 0.19511582979878275,
+          "real_cut_after_change": 0.23429703074737543
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.0,
+          "old_twin_predicted": 0.5062235932557554,
+          "new_twin_predicted": 0.696008305698807,
+          "real_cut_after_change": 0.7507239219161755
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.5,
+        "predicted": 0.5107211190520088,
+        "real_cut_after_change": 0.5534487517112305
+      }
+    },
+    {
+      "seed": 3016,
+      "changes": true,
+      "alarm_t": 2074,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "load",
+        "lube_pressure"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5131469848368773,
+        "real_cut_after_change": 0.4496124530753605
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5131469848368773,
+          "new_twin_predicted": 0.5415457786329252,
+          "real_cut_after_change": 0.4496124530753605
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.0,
+          "old_twin_predicted": 0.5099181707717695,
+          "new_twin_predicted": 0.33307445443334055,
+          "real_cut_after_change": 0.251939259503402
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.5,
+          "old_twin_predicted": 0.5036087665201288,
+          "new_twin_predicted": 0.8859151312790492,
+          "real_cut_after_change": 0.7833951832998776
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.521362451230319,
+        "real_cut_after_change": 0.4340910895015772
+      }
+    },
+    {
+      "seed": 3017,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "bearing_stress",
+        "ambient_temp"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5000738981478557,
+        "real_cut_after_change": 0.492532822329194
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5000738981478557,
+          "new_twin_predicted": 0.5194330847684925,
+          "real_cut_after_change": 0.492532822329194
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.5,
+          "old_twin_predicted": 0.5093301313999803,
+          "new_twin_predicted": 0.26881554473879227,
+          "real_cut_after_change": 0.25429007983857194
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -18.0,
+          "old_twin_predicted": 0.5055266143763656,
+          "new_twin_predicted": 0.855438227252234,
+          "real_cut_after_change": 0.8211516819477434
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.5080034871564056,
+        "real_cut_after_change": 0.47627345530197057
+      }
+    },
+    {
+      "seed": 3018,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "ambient_temp",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.0,
+        "predicted": 0.5010652567995114,
+        "real_cut_after_change": 0.47402290332583763
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.0,
+          "old_twin_predicted": 0.5010652567995114,
+          "new_twin_predicted": 0.4847568040396681,
+          "real_cut_after_change": 0.47402290332583763
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.0,
+          "old_twin_predicted": 0.5080227879857996,
+          "new_twin_predicted": 0.30117952878349136,
+          "real_cut_after_change": 0.25962268183576354
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -18.0,
+          "old_twin_predicted": 0.5072682700219219,
+          "new_twin_predicted": 0.85088747371046,
+          "real_cut_after_change": 0.8253403502710283
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.5,
+        "predicted": 0.516379388583138,
+        "real_cut_after_change": 0.49711789688101665
+      }
+    },
+    {
+      "seed": 3019,
+      "changes": true,
+      "alarm_t": 2199,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "fan_current",
+        "load"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -10.5,
+        "predicted": 0.5164678036618915,
+        "real_cut_after_change": 0.4791968983415713
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -10.5,
+          "old_twin_predicted": 0.5164678036618915,
+          "new_twin_predicted": 0.5708841472459333,
+          "real_cut_after_change": 0.4791968983415713
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 12.5,
+          "old_twin_predicted": 0.5133034005074866,
+          "new_twin_predicted": 0.3164124368069868,
+          "real_cut_after_change": 0.2519719866387064
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.0,
+          "old_twin_predicted": 0.505049728682996,
+          "new_twin_predicted": 0.8638792111916613,
+          "real_cut_after_change": 0.793965314251304
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -6.5,
+        "predicted": 0.5208148798951452,
+        "real_cut_after_change": 0.4508076347459458
+      }
+    },
+    {
+      "seed": 3020,
+      "changes": true,
+      "alarm_t": 2024,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "spindle_speed",
+        "bearing_stress"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -13.5,
+        "predicted": 0.5039676046600039,
+        "real_cut_after_change": 0.554954405764404
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -13.5,
+          "old_twin_predicted": 0.5039676046600039,
+          "new_twin_predicted": 0.606996945997743,
+          "real_cut_after_change": 0.554954405764404
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.0,
+          "old_twin_predicted": 0.5042971405594513,
+          "new_twin_predicted": 0.3358434466982976,
+          "real_cut_after_change": 0.2991588564625075
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -19.0,
+          "old_twin_predicted": 0.5037853151746474,
+          "new_twin_predicted": 0.8589261989979438,
+          "real_cut_after_change": 0.8456372379452773
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.0,
+        "predicted": 0.5122564921605862,
+        "real_cut_after_change": 0.4569297297750858
+      }
+    },
+    {
+      "seed": 3021,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "fan_current",
+        "ambient_temp"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -10.5,
+        "predicted": 0.5168268310090075,
+        "real_cut_after_change": 0.5233389375334785
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -10.5,
+          "old_twin_predicted": 0.5168268310090075,
+          "new_twin_predicted": 0.5178483056261334,
+          "real_cut_after_change": 0.5233389375334785
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.0,
+          "old_twin_predicted": 0.5032132264478921,
+          "new_twin_predicted": 0.3071716585415515,
+          "real_cut_after_change": 0.29178086723685814
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.0,
+          "old_twin_predicted": 0.5068645504012731,
+          "new_twin_predicted": 0.8443239367106314,
+          "real_cut_after_change": 0.8132725883214518
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.0,
+        "predicted": 0.5047233000663313,
+        "real_cut_after_change": 0.5227328986394273
+      }
+    },
+    {
+      "seed": 3022,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "ambient_temp",
+        "vibration"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -10.0,
+        "predicted": 0.5083204034574047,
+        "real_cut_after_change": 0.5407478298681604
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -10.0,
+          "old_twin_predicted": 0.5083204034574047,
+          "new_twin_predicted": 0.44751939331371016,
+          "real_cut_after_change": 0.5407478298681604
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 12.5,
+          "old_twin_predicted": 0.5013747544280416,
+          "new_twin_predicted": 0.2577167023041925,
+          "real_cut_after_change": 0.3099354359003024
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -14.5,
+          "old_twin_predicted": 0.5099549956930902,
+          "new_twin_predicted": 0.7481685280952787,
+          "real_cut_after_change": 0.8382007961942436
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.5100209107602935,
+        "real_cut_after_change": 0.612288898328635
+      }
+    },
+    {
+      "seed": 3023,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "load",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5130863554786204,
+        "real_cut_after_change": 0.48209423648259453
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5130863554786204,
+          "new_twin_predicted": 0.4796818316838999,
+          "real_cut_after_change": 0.48209423648259453
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.5,
+          "old_twin_predicted": 0.5076284766116478,
+          "new_twin_predicted": 0.2613968396578457,
+          "real_cut_after_change": 0.27426716569484194
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.0,
+          "old_twin_predicted": 0.5048273140050841,
+          "new_twin_predicted": 0.7439674124802864,
+          "real_cut_after_change": 0.7737280970300591
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.5,
+        "predicted": 0.5142580190535575,
+        "real_cut_after_change": 0.5296698016632065
+      }
+    },
+    {
+      "seed": 3024,
+      "changes": true,
+      "alarm_t": 2249,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "coolant_flow",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.5,
+        "predicted": 0.5044374858703774,
+        "real_cut_after_change": 0.4054365302476084
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.5,
+          "old_twin_predicted": 0.5044374858703774,
+          "new_twin_predicted": 0.5059748190270787,
+          "real_cut_after_change": 0.4054365302476084
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.5,
+          "old_twin_predicted": 0.5113247394421834,
+          "new_twin_predicted": 0.28234984119652523,
+          "real_cut_after_change": 0.2143922004427498
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -18.0,
+          "old_twin_predicted": 0.5097627116954222,
+          "new_twin_predicted": 0.8882824506834739,
+          "real_cut_after_change": 0.7925299084329646
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.5173542896410515,
+        "real_cut_after_change": 0.42052474980386595
+      }
+    },
+    {
+      "seed": 3025,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "ambient_temp",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.5085963371309312,
+        "real_cut_after_change": 0.4951173852255299
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.5085963371309312,
+          "new_twin_predicted": 0.40744495833280864,
+          "real_cut_after_change": 0.4951173852255299
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.0,
+          "old_twin_predicted": 0.5093273134425382,
+          "new_twin_predicted": 0.21603005359583433,
+          "real_cut_after_change": 0.25573169979829596
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.0,
+          "old_twin_predicted": 0.5042658919341109,
+          "new_twin_predicted": 0.7304837858102051,
+          "real_cut_after_change": 0.7852670744549775
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.0,
+        "predicted": 0.5191829320706131,
+        "real_cut_after_change": 0.5780387483846035
+      }
+    },
+    {
+      "seed": 3026,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "lube_pressure",
+        "ambient_temp"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -14.0,
+        "predicted": 0.5042298475847262,
+        "real_cut_after_change": 0.5002346222246606
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -14.0,
+          "old_twin_predicted": 0.5042298475847262,
+          "new_twin_predicted": 0.5795182774569652,
+          "real_cut_after_change": 0.5002346222246606
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 17.5,
+          "old_twin_predicted": 0.5057027022851028,
+          "new_twin_predicted": 0.25921257883818677,
+          "real_cut_after_change": 0.27522713097831386
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -19.0,
+          "old_twin_predicted": 0.5046300930633212,
+          "new_twin_predicted": 0.8484595305926873,
+          "real_cut_after_change": 0.8119481062856883
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.5,
+        "predicted": 0.5067733702289551,
+        "real_cut_after_change": 0.46327853606565306
+      }
+    },
+    {
+      "seed": 3027,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "lube_pressure",
+        "bearing_stress"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.5,
+        "predicted": 0.5081979233359702,
+        "real_cut_after_change": 0.4837267753936071
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.5,
+          "old_twin_predicted": 0.5081979233359702,
+          "new_twin_predicted": 0.41284393545387005,
+          "real_cut_after_change": 0.4837267753936071
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.5,
+          "old_twin_predicted": 0.5061974853263854,
+          "new_twin_predicted": 0.21976248607607068,
+          "real_cut_after_change": 0.2595814582707156
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.0,
+          "old_twin_predicted": 0.5004304078573365,
+          "new_twin_predicted": 0.7405355533237996,
+          "real_cut_after_change": 0.8309103991334967
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -10.0,
+        "predicted": 0.5115426407855894,
+        "real_cut_after_change": 0.5993283694578597
+      }
+    },
+    {
+      "seed": 3028,
+      "changes": true,
+      "alarm_t": 2124,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "fan_current",
+        "coolant_flow"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -13.0,
+        "predicted": 0.5113753557886631,
+        "real_cut_after_change": 0.5297427373454079
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -13.0,
+          "old_twin_predicted": 0.5113753557886631,
+          "new_twin_predicted": 0.62563654993694,
+          "real_cut_after_change": 0.5297427373454079
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.0,
+          "old_twin_predicted": 0.5124032008921517,
+          "new_twin_predicted": 0.3673911201060094,
+          "real_cut_after_change": 0.29649788057305687
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.5,
+          "old_twin_predicted": 0.5037868802659494,
+          "new_twin_predicted": 0.8876888876488354,
+          "real_cut_after_change": 0.81076518584083
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -6.5,
+        "predicted": 0.5122637374208594,
+        "real_cut_after_change": 0.42214099296731383
+      }
+    },
+    {
+      "seed": 3029,
+      "changes": true,
+      "alarm_t": 2124,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "vibration",
+        "bearing_stress"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.5088333791028706,
+        "real_cut_after_change": 0.4766199908581715
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.5088333791028706,
+          "new_twin_predicted": 0.3944323908224889,
+          "real_cut_after_change": 0.4766199908581715
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.0,
+          "old_twin_predicted": 0.5046385545203532,
+          "new_twin_predicted": 0.2128760365464234,
+          "real_cut_after_change": 0.2546323908595382
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.5,
+          "old_twin_predicted": 0.5030147877232481,
+          "new_twin_predicted": 0.7016976416760503,
+          "real_cut_after_change": 0.75090617442525
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -10.0,
+        "predicted": 0.5133312844502566,
+        "real_cut_after_change": 0.5917433817039823
+      }
+    },
+    {
+      "seed": 3030,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "ambient_temp",
+        "bearing_stress"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -13.5,
+        "predicted": 0.5102502239643371,
+        "real_cut_after_change": 0.5329367747188998
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -13.5,
+          "old_twin_predicted": 0.5102502239643371,
+          "new_twin_predicted": 0.5066576916155745,
+          "real_cut_after_change": 0.5329367747188998
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.0,
+          "old_twin_predicted": 0.5074276084008285,
+          "new_twin_predicted": 0.2606764197807542,
+          "real_cut_after_change": 0.2756834062850684
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.0,
+          "old_twin_predicted": 0.5032820516770579,
+          "new_twin_predicted": 0.756295641047789,
+          "real_cut_after_change": 0.806475016546141
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.5,
+        "predicted": 0.5180149770313824,
+        "real_cut_after_change": 0.5554012829793167
+      }
+    },
+    {
+      "seed": 3031,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "ambient_temp",
+        "vibration"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -8.5,
+        "predicted": 0.5086362136408762,
+        "real_cut_after_change": 0.46811259238100006
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -8.5,
+          "old_twin_predicted": 0.5086362136408762,
+          "new_twin_predicted": 0.41146719364487944,
+          "real_cut_after_change": 0.46811259238100006
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 11.5,
+          "old_twin_predicted": 0.5085015029126388,
+          "new_twin_predicted": 0.2288785661448649,
+          "real_cut_after_change": 0.2773076265275006
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -12.0,
+          "old_twin_predicted": 0.5131453765077849,
+          "new_twin_predicted": 0.7071978645969258,
+          "real_cut_after_change": 0.7854388682998271
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.5,
+        "predicted": 0.5107803834743438,
+        "real_cut_after_change": 0.5792806666773483
+      }
+    },
+    {
+      "seed": 3032,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "coolant_flow",
+        "load"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.5019338989303891,
+        "real_cut_after_change": 0.44287185909598376
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.5019338989303891,
+          "new_twin_predicted": 0.5540004206540913,
+          "real_cut_after_change": 0.44287185909598376
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.5,
+          "old_twin_predicted": 0.5070502677702994,
+          "new_twin_predicted": 0.31123213768591007,
+          "real_cut_after_change": 0.2532997659960426
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.0,
+          "old_twin_predicted": 0.5040460332909342,
+          "new_twin_predicted": 0.8588175809721003,
+          "real_cut_after_change": 0.8089535129413206
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.0,
+        "predicted": 0.5243184673882987,
+        "real_cut_after_change": 0.4254621718640337
+      }
+    },
+    {
+      "seed": 3033,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "load",
+        "ambient_temp"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.5049941001084295,
+        "real_cut_after_change": 0.4137657998219387
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.5049941001084295,
+          "new_twin_predicted": 0.49037109704126747,
+          "real_cut_after_change": 0.4137657998219387
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.0,
+          "old_twin_predicted": 0.5098783172801583,
+          "new_twin_predicted": 0.2547198290640905,
+          "real_cut_after_change": 0.2279369054509359
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.0,
+          "old_twin_predicted": 0.5009515542324235,
+          "new_twin_predicted": 0.8022461032031165,
+          "real_cut_after_change": 0.7028880917385354
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.0,
+        "predicted": 0.5101401532356564,
+        "real_cut_after_change": 0.3973684095354525
+      }
+    },
+    {
+      "seed": 3034,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "ambient_temp",
+        "load"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.5,
+        "predicted": 0.5023820850359115,
+        "real_cut_after_change": 0.5306828094498285
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.5,
+          "old_twin_predicted": 0.5023820850359115,
+          "new_twin_predicted": 0.4396209636549546,
+          "real_cut_after_change": 0.5306828094498285
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.5,
+          "old_twin_predicted": 0.5128150443935818,
+          "new_twin_predicted": 0.211255333751225,
+          "real_cut_after_change": 0.31294336658476857
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.0,
+          "old_twin_predicted": 0.506670410188708,
+          "new_twin_predicted": 0.7116367282677949,
+          "real_cut_after_change": 0.8139987734629296
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -10.0,
+        "predicted": 0.5065803952582453,
+        "real_cut_after_change": 0.6326968381044876
+      }
+    },
+    {
+      "seed": 3035,
+      "changes": true,
+      "alarm_t": 2124,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "bearing_stress",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.5080331331052456,
+        "real_cut_after_change": 0.4803417762528693
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.5080331331052456,
+          "new_twin_predicted": 0.4319169166562328,
+          "real_cut_after_change": 0.4803417762528693
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.5,
+          "old_twin_predicted": 0.512136576239476,
+          "new_twin_predicted": 0.264563526332508,
+          "real_cut_after_change": 0.2642702544903469
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.5,
+          "old_twin_predicted": 0.5070819349160718,
+          "new_twin_predicted": 0.7565405482437706,
+          "real_cut_after_change": 0.781863403241931
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.0,
+        "predicted": 0.5198523790481429,
+        "real_cut_after_change": 0.5581204362891208
+      }
+    },
+    {
+      "seed": 3036,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "ambient_temp",
+        "bearing_stress"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.5105829983826344,
+        "real_cut_after_change": 0.5177312120802496
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.5105829983826344,
+          "new_twin_predicted": 0.5118366260335522,
+          "real_cut_after_change": 0.5177312120802496
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.5,
+          "old_twin_predicted": 0.5054413626770135,
+          "new_twin_predicted": 0.27143823905958414,
+          "real_cut_after_change": 0.28151270157361397
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.5,
+          "old_twin_predicted": 0.5086662453258454,
+          "new_twin_predicted": 0.8628928531909776,
+          "real_cut_after_change": 0.8467876900731803
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.0,
+        "predicted": 0.5086474604124818,
+        "real_cut_after_change": 0.49824439587144664
+      }
+    },
+    {
+      "seed": 3037,
+      "changes": true,
+      "alarm_t": 2199,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "vibration",
+        "load"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.5,
+        "predicted": 0.5019633499451986,
+        "real_cut_after_change": 0.522193084791117
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.5,
+          "old_twin_predicted": 0.5019633499451986,
+          "new_twin_predicted": 0.5945166119519305,
+          "real_cut_after_change": 0.522193084791117
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.0,
+          "old_twin_predicted": 0.5063303121291071,
+          "new_twin_predicted": 0.31790691609485444,
+          "real_cut_after_change": 0.31372754910635514
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.5,
+          "old_twin_predicted": 0.5054715553042979,
+          "new_twin_predicted": 0.8859032118915348,
+          "real_cut_after_change": 0.8130234655888376
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.0,
+        "predicted": 0.5217741610725872,
+        "real_cut_after_change": 0.4891152669192051
+      }
+    },
+    {
+      "seed": 3038,
+      "changes": true,
+      "alarm_t": 2249,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -13.5,
+        "predicted": 0.5119756278249676,
+        "real_cut_after_change": 0.5386824120154003
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -13.5,
+          "old_twin_predicted": 0.5119756278249676,
+          "new_twin_predicted": 0.7134944900370147,
+          "real_cut_after_change": 0.5386824120154003
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 17.0,
+          "old_twin_predicted": 0.5088764039802639,
+          "new_twin_predicted": 0.442402397562024,
+          "real_cut_after_change": 0.3040265522591523
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -18.5,
+          "old_twin_predicted": 0.5065786274825074,
+          "new_twin_predicted": 0.9793594895836056,
+          "real_cut_after_change": 0.8373630015181819
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -5.5,
+        "predicted": 0.5115946558872082,
+        "real_cut_after_change": 0.3599512396833562
+      }
+    },
+    {
+      "seed": 3039,
+      "changes": true,
+      "alarm_t": 2074,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "spindle_speed",
+        "vibration"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -10.0,
+        "predicted": 0.5128266402761001,
+        "real_cut_after_change": 0.4402038391221357
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -10.0,
+          "old_twin_predicted": 0.5128266402761001,
+          "new_twin_predicted": 0.3990325403390155,
+          "real_cut_after_change": 0.4402038391221357
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.0,
+          "old_twin_predicted": 0.5071966263611221,
+          "new_twin_predicted": 0.21288459875471386,
+          "real_cut_after_change": 0.24976917913791685
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.0,
+          "old_twin_predicted": 0.5039512944799117,
+          "new_twin_predicted": 0.7038082000175385,
+          "real_cut_after_change": 0.7648138309376483
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.5,
+        "predicted": 0.507994067160307,
+        "real_cut_after_change": 0.5742597114589736
+      }
+    },
+    {
+      "seed": 3040,
+      "changes": true,
+      "alarm_t": 2124,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "vibration",
+        "bearing_stress"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.5053312368629053,
+        "real_cut_after_change": 0.5033441943117941
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.5053312368629053,
+          "new_twin_predicted": 0.45637292016330927,
+          "real_cut_after_change": 0.5033441943117941
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.0,
+          "old_twin_predicted": 0.5110600443673616,
+          "new_twin_predicted": 0.27786686517471965,
+          "real_cut_after_change": 0.2848065099981534
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.5,
+          "old_twin_predicted": 0.5050692119053718,
+          "new_twin_predicted": 0.7923796230749168,
+          "real_cut_after_change": 0.8076634131374892
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.5126029193002081,
+        "real_cut_after_change": 0.5372037331147955
+      }
+    },
+    {
+      "seed": 3041,
+      "changes": true,
+      "alarm_t": 2074,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "fan_current",
+        "vibration"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.0,
+        "predicted": 0.5082712101462914,
+        "real_cut_after_change": 0.4444565609894439
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.0,
+          "old_twin_predicted": 0.5082712101462914,
+          "new_twin_predicted": 0.4577211405921296,
+          "real_cut_after_change": 0.4444565609894439
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.0,
+          "old_twin_predicted": 0.5049230454084542,
+          "new_twin_predicted": 0.2534797040375308,
+          "real_cut_after_change": 0.243864530657338
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -18.0,
+          "old_twin_predicted": 0.5027091337197053,
+          "new_twin_predicted": 0.8110003066910084,
+          "real_cut_after_change": 0.7661452764743014
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.5,
+        "predicted": 0.5113868683103866,
+        "real_cut_after_change": 0.507575434779684
+      }
+    },
+    {
+      "seed": 3042,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "coolant_flow",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5127593332481236,
+        "real_cut_after_change": 0.5325317452918699
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5127593332481236,
+          "new_twin_predicted": 0.5762617508146415,
+          "real_cut_after_change": 0.5325317452918699
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.0,
+          "old_twin_predicted": 0.5010326773949366,
+          "new_twin_predicted": 0.29979762731654247,
+          "real_cut_after_change": 0.2899676341840581
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.0,
+          "old_twin_predicted": 0.5007621770743333,
+          "new_twin_predicted": 0.8468864895921149,
+          "real_cut_after_change": 0.8161275181003714
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.5,
+        "predicted": 0.5042151110264271,
+        "real_cut_after_change": 0.4909064246048391
+      }
+    },
+    {
+      "seed": 3043,
+      "changes": true,
+      "alarm_t": 2199,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "coolant_flow",
+        "lube_pressure"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5049946213995239,
+        "real_cut_after_change": 0.4877323560208575
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5049946213995239,
+          "new_twin_predicted": 0.552709297447569,
+          "real_cut_after_change": 0.4877323560208575
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.0,
+          "old_twin_predicted": 0.5019838509105232,
+          "new_twin_predicted": 0.3919043082634887,
+          "real_cut_after_change": 0.2756854199661281
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.5,
+          "old_twin_predicted": 0.5009801955423804,
+          "new_twin_predicted": 0.8677596853258357,
+          "real_cut_after_change": 0.8076682354715529
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.0,
+        "predicted": 0.5073837439533287,
+        "real_cut_after_change": 0.42308501876037624
+      }
+    },
+    {
+      "seed": 3044,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "bearing_stress",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.0,
+        "predicted": 0.5088266871060149,
+        "real_cut_after_change": 0.44964855757949035
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.0,
+          "old_twin_predicted": 0.5088266871060149,
+          "new_twin_predicted": 0.44784513020216704,
+          "real_cut_after_change": 0.44964855757949035
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.0,
+          "old_twin_predicted": 0.512204276250441,
+          "new_twin_predicted": 0.19633569360364733,
+          "real_cut_after_change": 0.23167100626822396
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.0,
+          "old_twin_predicted": 0.5057170202606155,
+          "new_twin_predicted": 0.7029920169444621,
+          "real_cut_after_change": 0.7263098872696533
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.5,
+        "predicted": 0.5143515763415063,
+        "real_cut_after_change": 0.5133761046238038
+      }
+    },
+    {
+      "seed": 3045,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "fan_current",
+        "coolant_flow"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.5175744175990482,
+        "real_cut_after_change": 0.4664260141800426
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.5175744175990482,
+          "new_twin_predicted": 0.6400833821828947,
+          "real_cut_after_change": 0.4664260141800426
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.5,
+          "old_twin_predicted": 0.5129333915062168,
+          "new_twin_predicted": 0.3801220658659858,
+          "real_cut_after_change": 0.2505632852427161
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.0,
+          "old_twin_predicted": 0.5002946087019527,
+          "new_twin_predicted": 0.9367841273480031,
+          "real_cut_after_change": 0.7974397845243111
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -5.5,
+        "predicted": 0.5193708300881992,
+        "real_cut_after_change": 0.36586122359316064
+      }
+    },
+    {
+      "seed": 3046,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "fan_current",
+        "ambient_temp"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5131549405275999,
+        "real_cut_after_change": 0.47268790671850563
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5131549405275999,
+          "new_twin_predicted": 0.4757383088096274,
+          "real_cut_after_change": 0.47268790671850563
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.0,
+          "old_twin_predicted": 0.5068433525056868,
+          "new_twin_predicted": 0.29271529515307126,
+          "real_cut_after_change": 0.2640331866586974
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.5,
+          "old_twin_predicted": 0.5041708529045148,
+          "new_twin_predicted": 0.7747893028441328,
+          "real_cut_after_change": 0.7577871353976446
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.0,
+        "predicted": 0.5106428076415086,
+        "real_cut_after_change": 0.501855912928318
+      }
+    },
+    {
+      "seed": 3047,
+      "changes": true,
+      "alarm_t": 2374,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "ambient_temp",
+        "bearing_stress"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -9.5,
+        "predicted": 0.5196183172072151,
+        "real_cut_after_change": 0.4853613869804095
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -9.5,
+          "old_twin_predicted": 0.5196183172072151,
+          "new_twin_predicted": 0.48047537948494407,
+          "real_cut_after_change": 0.4853613869804095
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 11.5,
+          "old_twin_predicted": 0.5110656913289837,
+          "new_twin_predicted": 0.2582102271879556,
+          "real_cut_after_change": 0.2669335431301905
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -13.5,
+          "old_twin_predicted": 0.5054361076279604,
+          "new_twin_predicted": 0.7392979589272581,
+          "real_cut_after_change": 0.784241920739828
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.0,
+        "predicted": 0.5095229514337601,
+        "real_cut_after_change": 0.5221554372448106
+      }
+    },
+    {
+      "seed": 3048,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "spindle_speed",
+        "coolant_flow"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.0,
+        "predicted": 0.5020103393328149,
+        "real_cut_after_change": 0.48772259300319254
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.0,
+          "old_twin_predicted": 0.5020103393328149,
+          "new_twin_predicted": 0.49247368577387124,
+          "real_cut_after_change": 0.48772259300319254
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.5,
+          "old_twin_predicted": 0.5052843335345494,
+          "new_twin_predicted": 0.26923962488604036,
+          "real_cut_after_change": 0.28318133214163066
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.5,
+          "old_twin_predicted": 0.5012893827233426,
+          "new_twin_predicted": 0.7809375000089435,
+          "real_cut_after_change": 0.7698963202506997
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.5093122518376583,
+        "real_cut_after_change": 0.4871573815867718
+      }
+    },
+    {
+      "seed": 3049,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "bearing_stress",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.5,
+        "predicted": 0.5130883426964057,
+        "real_cut_after_change": 0.4969514521413893
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.5,
+          "old_twin_predicted": 0.5130883426964057,
+          "new_twin_predicted": 0.49058593345439117,
+          "real_cut_after_change": 0.4969514521413893
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.0,
+          "old_twin_predicted": 0.5134613359331599,
+          "new_twin_predicted": 0.29840108607155263,
+          "real_cut_after_change": 0.2814364203928538
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.0,
+          "old_twin_predicted": 0.5104159051661675,
+          "new_twin_predicted": 0.8027079566021827,
+          "real_cut_after_change": 0.8538284414438584
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.5,
+        "predicted": 0.5053755970357937,
+        "real_cut_after_change": 0.5394938056596027
+      }
+    },
+    {
+      "seed": 3050,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "vibration",
+        "load"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -15.0,
+        "predicted": 0.5077492666207601,
+        "real_cut_after_change": 0.4913902826412935
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -15.0,
+          "old_twin_predicted": 0.5077492666207601,
+          "new_twin_predicted": 0.6191981171757184,
+          "real_cut_after_change": 0.4913902826412935
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 18.5,
+          "old_twin_predicted": 0.5011267970737688,
+          "new_twin_predicted": 0.3014753818581987,
+          "real_cut_after_change": 0.2729844836922222
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -21.0,
+          "old_twin_predicted": 0.5047370644091966,
+          "new_twin_predicted": 0.8315410066898168,
+          "real_cut_after_change": 0.805095215038785
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.5052658113981264,
+        "real_cut_after_change": 0.41196717883789663
+      }
+    },
+    {
+      "seed": 3051,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "fan_current",
+        "coolant_flow"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -10.0,
+        "predicted": 0.5052012929987278,
+        "real_cut_after_change": 0.4504378487803726
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -10.0,
+          "old_twin_predicted": 0.5052012929987278,
+          "new_twin_predicted": 0.6160331490558563,
+          "real_cut_after_change": 0.4504378487803726
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.5,
+          "old_twin_predicted": 0.515047519187002,
+          "new_twin_predicted": 0.3273043728018628,
+          "real_cut_after_change": 0.25782037038268557
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.0,
+          "old_twin_predicted": 0.5086794265715476,
+          "new_twin_predicted": 0.8830998853974869,
+          "real_cut_after_change": 0.8123850341579381
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -5.5,
+        "predicted": 0.5016709006274933,
+        "real_cut_after_change": 0.3797408539573851
+      }
+    },
+    {
+      "seed": 3052,
+      "changes": true,
+      "alarm_t": 2124,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "lube_pressure",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -10.5,
+        "predicted": 0.5116125472815128,
+        "real_cut_after_change": 0.4475805104087118
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -10.5,
+          "old_twin_predicted": 0.5116125472815128,
+          "new_twin_predicted": 0.42263761831411084,
+          "real_cut_after_change": 0.4475805104087118
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.5,
+          "old_twin_predicted": 0.5107824759009693,
+          "new_twin_predicted": 0.28527582004963786,
+          "real_cut_after_change": 0.2584060137756686
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -14.5,
+          "old_twin_predicted": 0.5000309618811515,
+          "new_twin_predicted": 0.7504172440126903,
+          "real_cut_after_change": 0.7414847004869087
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.5,
+        "predicted": 0.5080745150829344,
+        "real_cut_after_change": 0.5177403657057263
+      }
+    },
+    {
+      "seed": 3053,
+      "changes": true,
+      "alarm_t": 2324,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "fan_current",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.0,
+        "predicted": 0.5146985224604365,
+        "real_cut_after_change": 0.5162097575627672
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.0,
+          "old_twin_predicted": 0.5146985224604365,
+          "new_twin_predicted": 0.4475887116221567,
+          "real_cut_after_change": 0.5162097575627672
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.5,
+          "old_twin_predicted": 0.5071502314446281,
+          "new_twin_predicted": 0.22954067562992403,
+          "real_cut_after_change": 0.2858982274999966
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.5,
+          "old_twin_predicted": 0.5003161184803354,
+          "new_twin_predicted": 0.8231350985948747,
+          "real_cut_after_change": 0.8282607992019013
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.0,
+        "predicted": 0.5239192690426059,
+        "real_cut_after_change": 0.5613834476604957
+      }
+    },
+    {
+      "seed": 3054,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "ambient_temp",
+        "coolant_flow"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -13.0,
+        "predicted": 0.5138747139001144,
+        "real_cut_after_change": 0.4516869846636837
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -13.0,
+          "old_twin_predicted": 0.5138747139001144,
+          "new_twin_predicted": 0.43359942768212895,
+          "real_cut_after_change": 0.4516869846636837
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 17.0,
+          "old_twin_predicted": 0.5034882448512417,
+          "new_twin_predicted": 0.28194273887371746,
+          "real_cut_after_change": 0.2505705909347373
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -20.5,
+          "old_twin_predicted": 0.5010473561132014,
+          "new_twin_predicted": 0.7903048450371902,
+          "real_cut_after_change": 0.8178803405378194
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -11.0,
+        "predicted": 0.5160337631872886,
+        "real_cut_after_change": 0.548590438148738
+      }
+    },
+    {
+      "seed": 3055,
+      "changes": true,
+      "alarm_t": 2124,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "bearing_stress",
+        "lube_pressure"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.5001699833882959,
+        "real_cut_after_change": 0.5671032959870589
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.5001699833882959,
+          "new_twin_predicted": 0.4938793437259264,
+          "real_cut_after_change": 0.5671032959870589
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.0,
+          "old_twin_predicted": 0.5128698653220538,
+          "new_twin_predicted": 0.24474439414546037,
+          "real_cut_after_change": 0.3326852382265296
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.0,
+          "old_twin_predicted": 0.5072159808606259,
+          "new_twin_predicted": 0.8504881847562304,
+          "real_cut_after_change": 0.8548001491243694
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.5,
+        "predicted": 0.5133698852036076,
+        "real_cut_after_change": 0.5753118127832265
+      }
+    },
+    {
+      "seed": 3056,
+      "changes": true,
+      "alarm_t": 2224,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "load",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -14.0,
+        "predicted": 0.5114345292447721,
+        "real_cut_after_change": 0.5248652230748608
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -14.0,
+          "old_twin_predicted": 0.5114345292447721,
+          "new_twin_predicted": 0.4633199352057455,
+          "real_cut_after_change": 0.5248652230748608
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 17.5,
+          "old_twin_predicted": 0.512217530569986,
+          "new_twin_predicted": 0.267531531198875,
+          "real_cut_after_change": 0.2853525029878575
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -18.5,
+          "old_twin_predicted": 0.5013897829399153,
+          "new_twin_predicted": 0.821132704543719,
+          "real_cut_after_change": 0.8315696461506003
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.5,
+        "predicted": 0.5052809209688248,
+        "real_cut_after_change": 0.5317934699728253
+      }
+    },
+    {
+      "seed": 3057,
+      "changes": true,
+      "alarm_t": 2199,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "spindle_speed",
+        "bearing_stress"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.5,
+        "predicted": 0.5068610969287444,
+        "real_cut_after_change": 0.48296395849517776
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.5,
+          "old_twin_predicted": 0.5068610969287444,
+          "new_twin_predicted": 0.6276510223219605,
+          "real_cut_after_change": 0.48296395849517776
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.0,
+          "old_twin_predicted": 0.503533878892731,
+          "new_twin_predicted": 0.3893769318978872,
+          "real_cut_after_change": 0.2650259116356849
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.5,
+          "old_twin_predicted": 0.5086848862638268,
+          "new_twin_predicted": 0.8373247666620384,
+          "real_cut_after_change": 0.7616076400356582
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -6.0,
+        "predicted": 0.5056715863070053,
+        "real_cut_after_change": 0.39781394021986527
+      }
+    },
+    {
+      "seed": 3058,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "spindle_speed",
+        "load"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -10.5,
+        "predicted": 0.503591970446451,
+        "real_cut_after_change": 0.4795877156887767
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -10.5,
+          "old_twin_predicted": 0.503591970446451,
+          "new_twin_predicted": 0.4346986405778951,
+          "real_cut_after_change": 0.4795877156887767
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 12.0,
+          "old_twin_predicted": 0.5032469640748204,
+          "new_twin_predicted": 0.22436655844964085,
+          "real_cut_after_change": 0.24992227748642412
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -14.5,
+          "old_twin_predicted": 0.5004092685971177,
+          "new_twin_predicted": 0.7559162334271603,
+          "real_cut_after_change": 0.759153252849399
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.5,
+        "predicted": 0.5161033469988703,
+        "real_cut_after_change": 0.5511959083580086
+      }
+    },
+    {
+      "seed": 3059,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "ambient_temp",
+        "coolant_flow"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5154050205745382,
+        "real_cut_after_change": 0.471861048868834
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5154050205745382,
+          "new_twin_predicted": 0.4752769796367291,
+          "real_cut_after_change": 0.471861048868834
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 17.0,
+          "old_twin_predicted": 0.5107766432401347,
+          "new_twin_predicted": 0.21897251036850496,
+          "real_cut_after_change": 0.2784810735494988
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -19.5,
+          "old_twin_predicted": 0.5052044708284618,
+          "new_twin_predicted": 0.7947806323058755,
+          "real_cut_after_change": 0.8480915129330198
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -10.0,
+        "predicted": 0.5049595643926608,
+        "real_cut_after_change": 0.5448148082169161
+      }
+    },
+    {
+      "seed": 3060,
+      "changes": true,
+      "alarm_t": 2199,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "fan_current",
+        "load"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -9.5,
+        "predicted": 0.520813600665866,
+        "real_cut_after_change": 0.46697551621188343
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -9.5,
+          "old_twin_predicted": 0.520813600665866,
+          "new_twin_predicted": 0.36421727469175696,
+          "real_cut_after_change": 0.46697551621188343
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 12.5,
+          "old_twin_predicted": 0.5158457100104382,
+          "new_twin_predicted": 0.19316952619736524,
+          "real_cut_after_change": 0.2694936616433985
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -13.0,
+          "old_twin_predicted": 0.5090777534911315,
+          "new_twin_predicted": 0.6409157118791172,
+          "real_cut_after_change": 0.7651942355939069
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.5,
+        "predicted": 0.5068819031804125,
+        "real_cut_after_change": 0.628883518192272
+      }
+    },
+    {
+      "seed": 3061,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "coolant_flow",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -13.0,
+        "predicted": 0.5021404180667924,
+        "real_cut_after_change": 0.4783286212328391
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -13.0,
+          "old_twin_predicted": 0.5021404180667924,
+          "new_twin_predicted": 0.4885235937083098,
+          "real_cut_after_change": 0.4783286212328391
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.5,
+          "old_twin_predicted": 0.5104698152101677,
+          "new_twin_predicted": 0.2769876497747478,
+          "real_cut_after_change": 0.2660304149416296
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -18.0,
+          "old_twin_predicted": 0.5072885644614595,
+          "new_twin_predicted": 0.7923595735460012,
+          "real_cut_after_change": 0.8087861966267879
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.5,
+        "predicted": 0.5081859878936164,
+        "real_cut_after_change": 0.5144019758669239
+      }
+    },
+    {
+      "seed": 3062,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "spindle_speed",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.50906198565279,
+        "real_cut_after_change": 0.4628622700780649
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.50906198565279,
+          "new_twin_predicted": 0.5515339002318607,
+          "real_cut_after_change": 0.4628622700780649
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.0,
+          "old_twin_predicted": 0.5096482008584768,
+          "new_twin_predicted": 0.3511595774897769,
+          "real_cut_after_change": 0.2503104218480704
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.5,
+          "old_twin_predicted": 0.5000579755689426,
+          "new_twin_predicted": 0.8263551272112033,
+          "real_cut_after_change": 0.8319504720072581
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.5,
+        "predicted": 0.5243153400823335,
+        "real_cut_after_change": 0.47127733064391675
+      }
+    },
+    {
+      "seed": 3063,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "load",
+        "ambient_temp"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -13.5,
+        "predicted": 0.5088615352337362,
+        "real_cut_after_change": 0.5126107305323349
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -13.5,
+          "old_twin_predicted": 0.5088615352337362,
+          "new_twin_predicted": 0.5233691941755856,
+          "real_cut_after_change": 0.5126107305323349
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.0,
+          "old_twin_predicted": 0.5007329928850516,
+          "new_twin_predicted": 0.2834438280903304,
+          "real_cut_after_change": 0.27279968275081035
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -19.0,
+          "old_twin_predicted": 0.5083353068589935,
+          "new_twin_predicted": 0.8423247919761626,
+          "real_cut_after_change": 0.8261901254131241
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.5,
+        "predicted": 0.5191497487549388,
+        "real_cut_after_change": 0.5331465897899081
+      }
+    },
+    {
+      "seed": 3064,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "coolant_flow",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.5,
+        "predicted": 0.5030660986919734,
+        "real_cut_after_change": 0.531314501121895
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.5,
+          "old_twin_predicted": 0.5030660986919734,
+          "new_twin_predicted": 0.5577903723263166,
+          "real_cut_after_change": 0.531314501121895
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.0,
+          "old_twin_predicted": 0.5050973653676891,
+          "new_twin_predicted": 0.2975988809691749,
+          "real_cut_after_change": 0.27499827014691813
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.0,
+          "old_twin_predicted": 0.5038110811340036,
+          "new_twin_predicted": 0.8529802925343161,
+          "real_cut_after_change": 0.8157444104251339
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -6.5,
+        "predicted": 0.5151402287989673,
+        "real_cut_after_change": 0.46702426253321033
+      }
+    },
+    {
+      "seed": 3065,
+      "changes": true,
+      "alarm_t": 2274,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "fan_current",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.0,
+        "predicted": 0.5096615679500777,
+        "real_cut_after_change": 0.5015136797463742
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.0,
+          "old_twin_predicted": 0.5096615679500777,
+          "new_twin_predicted": 0.5761241397589005,
+          "real_cut_after_change": 0.5015136797463742
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.5,
+          "old_twin_predicted": 0.5097831810425866,
+          "new_twin_predicted": 0.3168188304426536,
+          "real_cut_after_change": 0.2689965406583664
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.0,
+          "old_twin_predicted": 0.5019681914845106,
+          "new_twin_predicted": 0.9225679742337196,
+          "real_cut_after_change": 0.7921167428308876
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -6.5,
+        "predicted": 0.5295926303283148,
+        "real_cut_after_change": 0.42345511183280843
+      }
+    },
+    {
+      "seed": 3066,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "spindle_speed",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -10.5,
+        "predicted": 0.5112825801268175,
+        "real_cut_after_change": 0.5113717397162397
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -10.5,
+          "old_twin_predicted": 0.5112825801268175,
+          "new_twin_predicted": 0.35030609152882325,
+          "real_cut_after_change": 0.5113717397162397
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.0,
+          "old_twin_predicted": 0.510277403864118,
+          "new_twin_predicted": 0.18665184267960427,
+          "real_cut_after_change": 0.2774177672095375
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.0,
+          "old_twin_predicted": 0.5015261205899694,
+          "new_twin_predicted": 0.6845791091170528,
+          "real_cut_after_change": 0.8546746581510817
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -10.5,
+        "predicted": 0.5149142669169989,
+        "real_cut_after_change": 0.6952026780504357
+      }
+    },
+    {
+      "seed": 3067,
+      "changes": true,
+      "alarm_t": 2074,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -16.0,
+        "predicted": 0.5085262407133455,
+        "real_cut_after_change": 0.5853699559061329
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -16.0,
+          "old_twin_predicted": 0.5085262407133455,
+          "new_twin_predicted": 0.6850125215607251,
+          "real_cut_after_change": 0.5853699559061329
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 20.5,
+          "old_twin_predicted": 0.5084830291309218,
+          "new_twin_predicted": 0.3692210934230642,
+          "real_cut_after_change": 0.340786800258639
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -22.5,
+          "old_twin_predicted": 0.5060339463442162,
+          "new_twin_predicted": 0.9640688457590493,
+          "real_cut_after_change": 0.873537261563735
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.5256221567176339,
+        "real_cut_after_change": 0.46929337412492556
+      }
+    },
+    {
+      "seed": 3068,
+      "changes": true,
+      "alarm_t": 2124,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "vibration",
+        "bearing_stress"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -13.0,
+        "predicted": 0.5016086805402005,
+        "real_cut_after_change": 0.4730228156666324
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -13.0,
+          "old_twin_predicted": 0.5016086805402005,
+          "new_twin_predicted": 0.5897900147460112,
+          "real_cut_after_change": 0.4730228156666324
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 17.0,
+          "old_twin_predicted": 0.5010039548572347,
+          "new_twin_predicted": 0.342453262595753,
+          "real_cut_after_change": 0.27878504669395365
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -19.0,
+          "old_twin_predicted": 0.500985099131671,
+          "new_twin_predicted": 0.868406282709569,
+          "real_cut_after_change": 0.7787482414164749
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.5035066305480114,
+        "real_cut_after_change": 0.44459585846052047
+      }
+    },
+    {
+      "seed": 3069,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "vibration",
+        "load"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5003548879389098,
+        "real_cut_after_change": 0.47983885671385984
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5003548879389098,
+          "new_twin_predicted": 0.5824047956969116,
+          "real_cut_after_change": 0.47983885671385984
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.5,
+          "old_twin_predicted": 0.5127102139401595,
+          "new_twin_predicted": 0.3219261531703454,
+          "real_cut_after_change": 0.24343637102352395
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -18.0,
+          "old_twin_predicted": 0.5021469809717588,
+          "new_twin_predicted": 0.8482899297559263,
+          "real_cut_after_change": 0.8104650102466563
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.0,
+        "predicted": 0.5145978617572845,
+        "real_cut_after_change": 0.4145966209567793
+      }
+    },
+    {
+      "seed": 3070,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "fan_current",
+        "vibration"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -13.0,
+        "predicted": 0.5041495441278471,
+        "real_cut_after_change": 0.5108376251415647
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -13.0,
+          "old_twin_predicted": 0.5041495441278471,
+          "new_twin_predicted": 0.5739284824780515,
+          "real_cut_after_change": 0.5108376251415647
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.5,
+          "old_twin_predicted": 0.5035989951900194,
+          "new_twin_predicted": 0.29697385506353186,
+          "real_cut_after_change": 0.29037295719279754
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -19.5,
+          "old_twin_predicted": 0.5087427775136496,
+          "new_twin_predicted": 0.8975659270678777,
+          "real_cut_after_change": 0.8695663982973314
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.5112218178592522,
+        "real_cut_after_change": 0.4794479641949628
+      }
+    },
+    {
+      "seed": 3071,
+      "changes": true,
+      "alarm_t": 2399,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "coolant_flow",
+        "load"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -10.5,
+        "predicted": 0.5031678255831794,
+        "real_cut_after_change": 0.4277067407461767
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -10.5,
+          "old_twin_predicted": 0.5031678255831794,
+          "new_twin_predicted": 0.36321245043765416,
+          "real_cut_after_change": 0.4277067407461767
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.5,
+          "old_twin_predicted": 0.5069104712399025,
+          "new_twin_predicted": 0.19178892960586266,
+          "real_cut_after_change": 0.23814324187313235
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -15.0,
+          "old_twin_predicted": 0.511470941135155,
+          "new_twin_predicted": 0.6817116663713471,
+          "real_cut_after_change": 0.7504504352259076
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -10.5,
+        "predicted": 0.5111885436089136,
+        "real_cut_after_change": 0.5898972398939696
+      }
+    },
+    {
+      "seed": 3072,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "fan_current",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -15.5,
+        "predicted": 0.5088621525453552,
+        "real_cut_after_change": 0.4924065544166185
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -15.5,
+          "old_twin_predicted": 0.5088621525453552,
+          "new_twin_predicted": 0.6125353639319735,
+          "real_cut_after_change": 0.4924065544166185
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 19.0,
+          "old_twin_predicted": 0.5041221137729178,
+          "new_twin_predicted": 0.3355232771426352,
+          "real_cut_after_change": 0.2661015559624748
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -22.5,
+          "old_twin_predicted": 0.5084255798291469,
+          "new_twin_predicted": 0.9462031894456004,
+          "real_cut_after_change": 0.8433912052623892
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.5,
+        "predicted": 0.5035398000224004,
+        "real_cut_after_change": 0.376242130632936
+      }
+    },
+    {
+      "seed": 3073,
+      "changes": true,
+      "alarm_t": 2124,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "spindle_speed",
+        "vibration"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -14.5,
+        "predicted": 0.5098106503128195,
+        "real_cut_after_change": 0.5647732176872892
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -14.5,
+          "old_twin_predicted": 0.5098106503128195,
+          "new_twin_predicted": 0.5881313364285599,
+          "real_cut_after_change": 0.5647732176872892
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.5,
+          "old_twin_predicted": 0.5066506678820978,
+          "new_twin_predicted": 0.3093515789245893,
+          "real_cut_after_change": 0.2819999302157311
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -19.5,
+          "old_twin_predicted": 0.5018242866800373,
+          "new_twin_predicted": 0.9178891484228396,
+          "real_cut_after_change": 0.8651583234263728
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.5,
+        "predicted": 0.5218931184334693,
+        "real_cut_after_change": 0.45794304193614466
+      }
+    },
+    {
+      "seed": 3074,
+      "changes": true,
+      "alarm_t": 2249,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "ambient_temp",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5125910338827114,
+        "real_cut_after_change": 0.48154460586870584
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5125910338827114,
+          "new_twin_predicted": 0.49252791288088577,
+          "real_cut_after_change": 0.48154460586870584
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.0,
+          "old_twin_predicted": 0.5044035029528511,
+          "new_twin_predicted": 0.3290166500139169,
+          "real_cut_after_change": 0.26926380293836166
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -19.0,
+          "old_twin_predicted": 0.5045004355668261,
+          "new_twin_predicted": 0.8161791560587296,
+          "real_cut_after_change": 0.833055153045985
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.5137376807810502,
+        "real_cut_after_change": 0.46546902096679416
+      }
+    },
+    {
+      "seed": 3075,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "bearing_stress",
+        "lube_pressure"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.5,
+        "predicted": 0.5026250228964697,
+        "real_cut_after_change": 0.5440614057750466
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.5,
+          "old_twin_predicted": 0.5026250228964697,
+          "new_twin_predicted": 0.347507518972122,
+          "real_cut_after_change": 0.5440614057750466
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.5,
+          "old_twin_predicted": 0.5006195482413038,
+          "new_twin_predicted": 0.18842076346747547,
+          "real_cut_after_change": 0.3152626641741211
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -18.0,
+          "old_twin_predicted": 0.5019335985549508,
+          "new_twin_predicted": 0.7182974311818041,
+          "real_cut_after_change": 0.8489831366909845
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -12.0,
+        "predicted": 0.5146250256640099,
+        "real_cut_after_change": 0.7143184127669102
+      }
+    },
+    {
+      "seed": 3076,
+      "changes": true,
+      "alarm_t": 2199,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "bearing_stress",
+        "ambient_temp"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5139329111648165,
+        "real_cut_after_change": 0.4479474826993561
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5139329111648165,
+          "new_twin_predicted": 0.5776429581891344,
+          "real_cut_after_change": 0.4479474826993561
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 17.0,
+          "old_twin_predicted": 0.5097345702905257,
+          "new_twin_predicted": 0.3622015975093941,
+          "real_cut_after_change": 0.2623281617893122
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -18.5,
+          "old_twin_predicted": 0.5037142015446723,
+          "new_twin_predicted": 0.9461494317436432,
+          "real_cut_after_change": 0.7992130691289842
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -6.5,
+        "predicted": 0.5313325314182006,
+        "real_cut_after_change": 0.36163058883099275
+      }
+    },
+    {
+      "seed": 3077,
+      "changes": true,
+      "alarm_t": 2274,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "bearing_stress",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -14.5,
+        "predicted": 0.5068116300204432,
+        "real_cut_after_change": 0.5163803539563303
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -14.5,
+          "old_twin_predicted": 0.5068116300204432,
+          "new_twin_predicted": 0.5215081106153048,
+          "real_cut_after_change": 0.5163803539563303
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 18.0,
+          "old_twin_predicted": 0.50493051674153,
+          "new_twin_predicted": 0.2982377919500784,
+          "real_cut_after_change": 0.29005027066871897
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -23.0,
+          "old_twin_predicted": 0.5047908429748064,
+          "new_twin_predicted": 0.7800380158833192,
+          "real_cut_after_change": 0.8742242853971529
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -10.5,
+        "predicted": 0.5109264457673338,
+        "real_cut_after_change": 0.5484161655826614
+      }
+    },
+    {
+      "seed": 3078,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "load",
+        "coolant_flow"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5018966319725673,
+        "real_cut_after_change": 0.4959093641559252
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5018966319725673,
+          "new_twin_predicted": 0.5953081918026997,
+          "real_cut_after_change": 0.4959093641559252
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.5,
+          "old_twin_predicted": 0.5105704911438044,
+          "new_twin_predicted": 0.37624854254101,
+          "real_cut_after_change": 0.2696563548741
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.5,
+          "old_twin_predicted": 0.5110341064047685,
+          "new_twin_predicted": 0.8691850606474942,
+          "real_cut_after_change": 0.80752016096869
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.0,
+        "predicted": 0.515199729962587,
+        "real_cut_after_change": 0.4300132444990538
+      }
+    },
+    {
+      "seed": 3079,
+      "changes": true,
+      "alarm_t": 2074,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "bearing_stress",
+        "ambient_temp"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5077177324707516,
+        "real_cut_after_change": 0.48481593954091756
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5077177324707516,
+          "new_twin_predicted": 0.5263849766131073,
+          "real_cut_after_change": 0.48481593954091756
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.5,
+          "old_twin_predicted": 0.5063437315010746,
+          "new_twin_predicted": 0.26465706716760684,
+          "real_cut_after_change": 0.2551569014914958
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -19.5,
+          "old_twin_predicted": 0.507700450365381,
+          "new_twin_predicted": 0.8668693462696698,
+          "real_cut_after_change": 0.8617009537443276
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.5,
+        "predicted": 0.5113675684246024,
+        "real_cut_after_change": 0.49250340286720173
+      }
+    },
+    {
+      "seed": 3080,
+      "changes": true,
+      "alarm_t": 1924,
+      "alarm_equation": "vibration",
+      "alarm_ranking": [
+        "vibration",
+        "coolant_flow",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -10.5,
+        "predicted": 0.5015288783885556,
+        "real_cut_after_change": 0.4678801308757133
+      }
+    },
+    {
+      "seed": 3081,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "lube_pressure",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.50223343753489,
+        "real_cut_after_change": 0.47681540549775253
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.50223343753489,
+          "new_twin_predicted": 0.472357644283611,
+          "real_cut_after_change": 0.47681540549775253
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.5,
+          "old_twin_predicted": 0.5038354800453797,
+          "new_twin_predicted": 0.26643790398062184,
+          "real_cut_after_change": 0.26063944328585253
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.5,
+          "old_twin_predicted": 0.503883886806368,
+          "new_twin_predicted": 0.8184148434037153,
+          "real_cut_after_change": 0.8052800773216764
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.522815056769827,
+        "real_cut_after_change": 0.5091357558396009
+      }
+    },
+    {
+      "seed": 3082,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "spindle_speed",
+        "coolant_flow"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -13.0,
+        "predicted": 0.5017424469311552,
+        "real_cut_after_change": 0.5054268494089604
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -13.0,
+          "old_twin_predicted": 0.5017424469311552,
+          "new_twin_predicted": 0.5447077135591895,
+          "real_cut_after_change": 0.5054268494089604
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.5,
+          "old_twin_predicted": 0.5074025047182197,
+          "new_twin_predicted": 0.3226045994905085,
+          "real_cut_after_change": 0.2960425525653022
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -19.5,
+          "old_twin_predicted": 0.5053111442306134,
+          "new_twin_predicted": 0.8367772508124257,
+          "real_cut_after_change": 0.826647407795888
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.0,
+        "predicted": 0.513408936364594,
+        "real_cut_after_change": 0.5185324868437117
+      }
+    },
+    {
+      "seed": 3083,
+      "changes": true,
+      "alarm_t": 2124,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "spindle_speed",
+        "vibration"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5071588156765059,
+        "real_cut_after_change": 0.528678332475111
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5071588156765059,
+          "new_twin_predicted": 0.6284085484194536,
+          "real_cut_after_change": 0.528678332475111
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.5,
+          "old_twin_predicted": 0.5020623764039365,
+          "new_twin_predicted": 0.3813689169663716,
+          "real_cut_after_change": 0.28160828631468443
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.5,
+          "old_twin_predicted": 0.501519350225357,
+          "new_twin_predicted": 0.9114035902015333,
+          "real_cut_after_change": 0.8193835693207365
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -6.0,
+        "predicted": 0.5039483007020753,
+        "real_cut_after_change": 0.4090358982099204
+      }
+    },
+    {
+      "seed": 3084,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "lube_pressure",
+        "bearing_stress"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.5,
+        "predicted": 0.5033276765324304,
+        "real_cut_after_change": 0.4775822353514522
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.5,
+          "old_twin_predicted": 0.5033276765324304,
+          "new_twin_predicted": 0.3742823930892232,
+          "real_cut_after_change": 0.4775822353514522
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.0,
+          "old_twin_predicted": 0.513706454131225,
+          "new_twin_predicted": 0.20624072725946485,
+          "real_cut_after_change": 0.23605992215782984
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.5,
+          "old_twin_predicted": 0.5090351036365267,
+          "new_twin_predicted": 0.7209016068050819,
+          "real_cut_after_change": 0.8011327073688517
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -10.5,
+        "predicted": 0.5101012610756694,
+        "real_cut_after_change": 0.6075819687381704
+      }
+    },
+    {
+      "seed": 3085,
+      "changes": true,
+      "alarm_t": 2274,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "vibration",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -13.0,
+        "predicted": 0.5142941395785957,
+        "real_cut_after_change": 0.5356973041140906
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -13.0,
+          "old_twin_predicted": 0.5142941395785957,
+          "new_twin_predicted": 0.5618321978620665,
+          "real_cut_after_change": 0.5356973041140906
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.5,
+          "old_twin_predicted": 0.5099774376324789,
+          "new_twin_predicted": 0.30701347061958817,
+          "real_cut_after_change": 0.28024125819365847
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -18.0,
+          "old_twin_predicted": 0.5011336823777948,
+          "new_twin_predicted": 0.8563247608557871,
+          "real_cut_after_change": 0.859839928525458
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.5215384977693321,
+        "real_cut_after_change": 0.5014105349228113
+      }
+    },
+    {
+      "seed": 3086,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "load",
+        "vibration"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.0,
+        "predicted": 0.502416265749353,
+        "real_cut_after_change": 0.503126874367073
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.0,
+          "old_twin_predicted": 0.502416265749353,
+          "new_twin_predicted": 0.5608493974808778,
+          "real_cut_after_change": 0.503126874367073
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.0,
+          "old_twin_predicted": 0.5088442848790629,
+          "new_twin_predicted": 0.30988138965037715,
+          "real_cut_after_change": 0.28914356528191143
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -18.5,
+          "old_twin_predicted": 0.5057840740986513,
+          "new_twin_predicted": 0.9005750200051861,
+          "real_cut_after_change": 0.8790033960289563
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.5,
+        "predicted": 0.5156454584246281,
+        "real_cut_after_change": 0.4762318582770718
+      }
+    },
+    {
+      "seed": 3087,
+      "changes": true,
+      "alarm_t": 2274,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "fan_current",
+        "coolant_flow"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -13.5,
+        "predicted": 0.5057403576255847,
+        "real_cut_after_change": 0.558504950146112
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -13.5,
+          "old_twin_predicted": 0.5057403576255847,
+          "new_twin_predicted": 0.6077773591098595,
+          "real_cut_after_change": 0.558504950146112
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.0,
+          "old_twin_predicted": 0.5048297171721317,
+          "new_twin_predicted": 0.3250826005891503,
+          "real_cut_after_change": 0.31169258095497004
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -19.0,
+          "old_twin_predicted": 0.5036711540713754,
+          "new_twin_predicted": 0.9002109069820062,
+          "real_cut_after_change": 0.866545161841942
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.0,
+        "predicted": 0.5052200617008481,
+        "real_cut_after_change": 0.46500028825833123
+      }
+    },
+    {
+      "seed": 3088,
+      "changes": true,
+      "alarm_t": 2149,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "load",
+        "vibration"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -9.5,
+        "predicted": 0.5045825332922452,
+        "real_cut_after_change": 0.4395242321729953
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -9.5,
+          "old_twin_predicted": 0.5045825332922452,
+          "new_twin_predicted": 0.6294582007767198,
+          "real_cut_after_change": 0.4395242321729953
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 12.5,
+          "old_twin_predicted": 0.5102640626823092,
+          "new_twin_predicted": 0.3058945547884581,
+          "real_cut_after_change": 0.24979615068442845
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -14.0,
+          "old_twin_predicted": 0.507324456670986,
+          "new_twin_predicted": 0.8969494364437686,
+          "real_cut_after_change": 0.7749749611842316
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -5.5,
+        "predicted": 0.5331009286572223,
+        "real_cut_after_change": 0.3895490523279662
+      }
+    },
+    {
+      "seed": 3089,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "lube_pressure",
+        "coolant_flow"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.504406236038315,
+        "real_cut_after_change": 0.4733371128073997
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.504406236038315,
+          "new_twin_predicted": 0.46191038446704585,
+          "real_cut_after_change": 0.4733371128073997
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 16.0,
+          "old_twin_predicted": 0.5092077175992925,
+          "new_twin_predicted": 0.2676215506866274,
+          "real_cut_after_change": 0.2593307652196028
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.0,
+          "old_twin_predicted": 0.5036073656407685,
+          "new_twin_predicted": 0.8034966326354298,
+          "real_cut_after_change": 0.7946082533345576
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.0,
+        "predicted": 0.5205896603590722,
+        "real_cut_after_change": 0.5038933371569022
+      }
+    },
+    {
+      "seed": 3090,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "fan_current",
+        "lube_pressure"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -9.0,
+        "predicted": 0.5150733020037924,
+        "real_cut_after_change": 0.42773797274556624
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -9.0,
+          "old_twin_predicted": 0.5150733020037924,
+          "new_twin_predicted": 0.3438795787992712,
+          "real_cut_after_change": 0.42773797274556624
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 11.5,
+          "old_twin_predicted": 0.5119995408183681,
+          "new_twin_predicted": 0.1944381602362402,
+          "real_cut_after_change": 0.23697824798988912
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5115160002251834,
+          "new_twin_predicted": 0.6239675168087044,
+          "real_cut_after_change": 0.7317581702267588
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -9.5,
+        "predicted": 0.5069212819090064,
+        "real_cut_after_change": 0.6111841215926374
+      }
+    },
+    {
+      "seed": 3091,
+      "changes": true,
+      "alarm_t": 2024,
+      "alarm_equation": "lube_pressure",
+      "alarm_ranking": [
+        "lube_pressure",
+        "motor_temp",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.5113007259582039,
+        "real_cut_after_change": 0.46601183569156923
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.5113007259582039,
+          "new_twin_predicted": 0.3466901738971424,
+          "real_cut_after_change": 0.46601183569156923
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.5,
+          "old_twin_predicted": 0.5122382419525645,
+          "new_twin_predicted": 0.18202524472634207,
+          "real_cut_after_change": 0.26314726730976823
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.0,
+          "old_twin_predicted": 0.5063293658273911,
+          "new_twin_predicted": 0.6798014972906002,
+          "real_cut_after_change": 0.7961079157252325
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -11.5,
+        "predicted": 0.5162779607176611,
+        "real_cut_after_change": 0.6554677090602375
+      }
+    },
+    {
+      "seed": 3092,
+      "changes": true,
+      "alarm_t": 2224,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "vibration",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": 3199,
+      "old_fix": {
+        "variable": "load",
+        "pct": -9.5,
+        "predicted": 0.5050435197482337,
+        "real_cut_after_change": 0.42775899969484926
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -9.5,
+          "old_twin_predicted": 0.5050435197482337,
+          "new_twin_predicted": 0.47222662423702605,
+          "real_cut_after_change": 0.42775899969484926
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 12.0,
+          "old_twin_predicted": 0.5031276781417324,
+          "new_twin_predicted": 0.286115815315062,
+          "real_cut_after_change": 0.2326546220312977
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -14.5,
+          "old_twin_predicted": 0.5034854688778855,
+          "new_twin_predicted": 0.8107410533110135,
+          "real_cut_after_change": 0.7755651478904244
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -6.5,
+        "predicted": 0.5090890575051638,
+        "real_cut_after_change": 0.4366150185975742
+      }
+    },
+    {
+      "seed": 3093,
+      "changes": true,
+      "alarm_t": 2124,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "fan_current",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.500733537718354,
+        "real_cut_after_change": 0.4507304794332164
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.500733537718354,
+          "new_twin_predicted": 0.5111639593494967,
+          "real_cut_after_change": 0.4507304794332164
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.5,
+          "old_twin_predicted": 0.5051938493772472,
+          "new_twin_predicted": 0.32204184233134503,
+          "real_cut_after_change": 0.2426070878013151
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -18.0,
+          "old_twin_predicted": 0.5080637102262108,
+          "new_twin_predicted": 0.850826946421204,
+          "real_cut_after_change": 0.7653108410923048
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.5,
+        "predicted": 0.5052255398545009,
+        "real_cut_after_change": 0.4122131147035908
+      }
+    },
+    {
+      "seed": 3094,
+      "changes": true,
+      "alarm_t": 2049,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "ambient_temp",
+        "load"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.5,
+        "predicted": 0.5018133503483839,
+        "real_cut_after_change": 0.483919294918812
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.5,
+          "old_twin_predicted": 0.5018133503483839,
+          "new_twin_predicted": 0.5110198532502526,
+          "real_cut_after_change": 0.483919294918812
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.5,
+          "old_twin_predicted": 0.511411104452074,
+          "new_twin_predicted": 0.33760569531268525,
+          "real_cut_after_change": 0.28844423509939515
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.5,
+          "old_twin_predicted": 0.5099347496832047,
+          "new_twin_predicted": 0.8396132123973744,
+          "real_cut_after_change": 0.7520674952555755
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.0,
+        "predicted": 0.5032830000766374,
+        "real_cut_after_change": 0.45047973549438614
+      }
+    },
+    {
+      "seed": 3095,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "lube_pressure",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.5,
+        "predicted": 0.5091112142100762,
+        "real_cut_after_change": 0.4389653183872893
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.5,
+          "old_twin_predicted": 0.5091112142100762,
+          "new_twin_predicted": 0.5482290936549358,
+          "real_cut_after_change": 0.4389653183872893
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.5,
+          "old_twin_predicted": 0.5014811981188091,
+          "new_twin_predicted": 0.2877519918155707,
+          "real_cut_after_change": 0.2252255904056656
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -18.5,
+          "old_twin_predicted": 0.5097518146831541,
+          "new_twin_predicted": 0.8971934602362492,
+          "real_cut_after_change": 0.8131799659414587
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.0,
+        "predicted": 0.5185321087306003,
+        "real_cut_after_change": 0.3728354222948621
+      }
+    },
+    {
+      "seed": 3096,
+      "changes": true,
+      "alarm_t": 2199,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "vibration",
+        "load"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.0,
+        "predicted": 0.5138438256272876,
+        "real_cut_after_change": 0.4869120044907293
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.0,
+          "old_twin_predicted": 0.5138438256272876,
+          "new_twin_predicted": 0.47364956597938107,
+          "real_cut_after_change": 0.4869120044907293
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.5,
+          "old_twin_predicted": 0.5013406063574319,
+          "new_twin_predicted": 0.28401800873207805,
+          "real_cut_after_change": 0.2791703649330144
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.0,
+          "old_twin_predicted": 0.5054317024146657,
+          "new_twin_predicted": 0.8523740134652237,
+          "real_cut_after_change": 0.8186380557195918
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -8.0,
+        "predicted": 0.5229755483909984,
+        "real_cut_after_change": 0.4863162453140031
+      }
+    },
+    {
+      "seed": 3097,
+      "changes": true,
+      "alarm_t": 2174,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "ambient_temp",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -10.5,
+        "predicted": 0.5026994185488433,
+        "real_cut_after_change": 0.4714614340495792
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -10.5,
+          "old_twin_predicted": 0.5026994185488433,
+          "new_twin_predicted": 0.3724478697729676,
+          "real_cut_after_change": 0.4714614340495792
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 13.5,
+          "old_twin_predicted": 0.5006511870307744,
+          "new_twin_predicted": 0.19812401787519246,
+          "real_cut_after_change": 0.26207451415935173
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.0,
+          "old_twin_predicted": 0.5037371840628688,
+          "new_twin_predicted": 0.6840548112214374,
+          "real_cut_after_change": 0.8487153468392942
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -10.5,
+        "predicted": 0.5128855825766209,
+        "real_cut_after_change": 0.6450971820153452
+      }
+    },
+    {
+      "seed": 3098,
+      "changes": true,
+      "alarm_t": 2249,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "load",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -11.0,
+        "predicted": 0.5130947698256859,
+        "real_cut_after_change": 0.4522566069762242
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -11.0,
+          "old_twin_predicted": 0.5130947698256859,
+          "new_twin_predicted": 0.5473883045622605,
+          "real_cut_after_change": 0.4522566069762242
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 14.5,
+          "old_twin_predicted": 0.5100912319765992,
+          "new_twin_predicted": 0.3140896426752579,
+          "real_cut_after_change": 0.2615944612528812
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -16.5,
+          "old_twin_predicted": 0.5080016610313667,
+          "new_twin_predicted": 0.8723064517363542,
+          "real_cut_after_change": 0.7799619993515006
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -7.0,
+        "predicted": 0.5198864051471116,
+        "real_cut_after_change": 0.43516319871230574
+      }
+    },
+    {
+      "seed": 3099,
+      "changes": true,
+      "alarm_t": 2099,
+      "alarm_equation": "motor_temp",
+      "alarm_ranking": [
+        "motor_temp",
+        "spindle_speed",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null,
+      "old_fix": {
+        "variable": "load",
+        "pct": -12.0,
+        "predicted": 0.5124916153967045,
+        "real_cut_after_change": 0.46054610330516776
+      },
+      "old_options": [
+        {
+          "variable": "load",
+          "pct": -12.0,
+          "old_twin_predicted": 0.5124916153967045,
+          "new_twin_predicted": 0.5939328886184185,
+          "real_cut_after_change": 0.46054610330516776
+        },
+        {
+          "variable": "coolant_flow",
+          "pct": 15.5,
+          "old_twin_predicted": 0.5019584042853734,
+          "new_twin_predicted": 0.3541811697164817,
+          "real_cut_after_change": 0.2628117130197535
+        },
+        {
+          "variable": "spindle_speed",
+          "pct": -17.0,
+          "old_twin_predicted": 0.5088414579132696,
+          "new_twin_predicted": 0.9167133265614379,
+          "real_cut_after_change": 0.7604917014622251
+        }
+      ],
+      "new_fix": {
+        "variable": "spindle_speed",
+        "pct": -6.5,
+        "predicted": 0.5036964805612402,
+        "real_cut_after_change": 0.3883496652488957
+      }
+    },
+    {
+      "seed": 5000,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5001,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5002,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5003,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5004,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5005,
+      "changes": false,
+      "alarm_t": 2599,
+      "alarm_equation": "vibration",
+      "alarm_ranking": [
+        "vibration",
+        "ambient_temp",
+        "load"
+      ],
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5006,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5007,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5008,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5009,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5010,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5011,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5012,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5013,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5014,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5015,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5016,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5017,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5018,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5019,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5020,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5021,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5022,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5023,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5024,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5025,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5026,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5027,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5028,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5029,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5030,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5031,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5032,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5033,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5034,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5035,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5036,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5037,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5038,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5039,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5040,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5041,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5042,
+      "changes": false,
+      "alarm_t": 2024,
+      "alarm_equation": "coolant_flow",
+      "alarm_ranking": [
+        "coolant_flow",
+        "lube_pressure",
+        "spindle_speed"
+      ],
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5043,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5044,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5045,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5046,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5047,
+      "changes": false,
+      "alarm_t": 1799,
+      "alarm_equation": "lube_pressure",
+      "alarm_ranking": [
+        "lube_pressure",
+        "coolant_flow",
+        "bearing_stress"
+      ],
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5048,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5049,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5050,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5051,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5052,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5053,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5054,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5055,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5056,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5057,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5058,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5059,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5060,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5061,
+      "changes": false,
+      "alarm_t": 2774,
+      "alarm_equation": "load",
+      "alarm_ranking": [
+        "load",
+        "spindle_speed",
+        "fan_current"
+      ],
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5062,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5063,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5064,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5065,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5066,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5067,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5068,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5069,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5070,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5071,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5072,
+      "changes": false,
+      "alarm_t": 2699,
+      "alarm_equation": "vibration",
+      "alarm_ranking": [
+        "vibration",
+        "bearing_stress",
+        "motor_temp"
+      ],
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5073,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5074,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5075,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5076,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5077,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5078,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5079,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5080,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5081,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5082,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": 2574
+    },
+    {
+      "seed": 5083,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5084,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5085,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5086,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5087,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5088,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5089,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5090,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5091,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5092,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5093,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5094,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5095,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5096,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5097,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5098,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    },
+    {
+      "seed": 5099,
+      "changes": false,
+      "alarm_t": null,
+      "alarm_equation": null,
+      "alarm_ranking": null,
+      "kpi_alarm_t": null
+    }
+  ]
+}

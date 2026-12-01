@@ -18,6 +18,7 @@ work breaks, go back to the nearest checkpoint instead of debugging under time p
 | `checkpoint/day4g-operator-view` | 1 Dec | Operator view first screen + user-entered cost panel; keep-alive workflow for judging week; 597 app interactions, 0 errors | `streamlit run app.py`, `pytest` (14 pass) |
 | `checkpoint/day4h-stress2` | 1 Dec | Stress round 2: next-best experiment on 10 fresh machines (decoy refuted 8/10, never confirmed; avg real cut only 36%→40%, claims corrected), counterfactuals hold on regime 2, TEP window sensitivity, 30-user load test, explanation time-step fix | `pytest` (14 pass), `scripts/stress_experiment.py` |
 | `checkpoint/day5a-head-to-head` | 1 Dec | Head-to-head on 600 simulated machines vs correlation, Granger, SHAP (XGBoost), random, oracle, incl. held-out regime and hidden confounder; pitch reframed around it | `python scripts/head_to_head.py`, `pytest` (24 pass) |
+| `checkpoint/day5b-experiment-alarm-scaling` | 1 Dec | Decision-focused next experiment (50 machines), plant-change alarm (200 machines), scaling to 100 sensors with FDR control | `python scripts/experiment_curve.py`, `scripts/stale_fix.py`, `scripts/scaling.py`, `pytest` (39 pass) |
 
 Planned next checkpoints:
 
