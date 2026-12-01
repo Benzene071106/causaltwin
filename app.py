@@ -65,7 +65,14 @@ def headline():
         "ai4i_fixed": a4["verification_on_published_rules"]["no_tool_change"]["fixed_under_published_rules"],
         "ai4i_at_risk": a4["at_risk_machines"],
         "ai4i_naive": a4["naive_correlation_policy"]["fixed"],
+        "h2h": load_h2h()["regime 1 (method built here)"],
     }
+
+
+@st.cache_data
+def load_h2h():
+    """Summary of scripts/head_to_head.py (200 simulated machines per condition)."""
+    return json.loads((ROOT / "results" / "head_to_head.json").read_text())["summary"]
 
 
 @st.cache_data
@@ -205,18 +212,27 @@ def pct_label(v, pct):
 H = headline()
 st.markdown('<p class="ct-eyebrow">SNH’26 · AI TRACK · SNH-AI-01</p>', unsafe_allow_html=True)
 st.title("CausalTwin")
-st.markdown('<p class="ct-lead">Why is this machine heading for failure, and what is the smallest '
-            'change that stops it? CausalTwin learns a cause-and-effect graph from sensor time '
-            'series, separates true causes from sensors that only move with the failure, simulates '
-            'interventions and recommends the smallest fix.</p>', unsafe_allow_html=True)
+st.markdown('<p class="ct-lead">A failure predictor tells you a machine will fail. CausalTwin '
+            'tells you which change actually prevents it, how sure it is, and which experiment '
+            'to run when the data cannot decide. It learns a cause-and-effect graph from sensor '
+            'time series, simulates interventions and recommends the smallest fix.</p>',
+            unsafe_allow_html=True)
 
 k1, k2, k3, k4 = st.columns(4)
-k1.metric("Decoy sensor rejected (regimes)", f"{H['decoy_rejected']} / {H['n_regimes']}",
+hh = H["h2h"]
+k1.metric("Best lever picked, 200 fresh machines",
+          f"{hh['causaltwin']['matched_oracle']} / {hh['episodes']}", border=True,
+          help=f"Each method picks one 10% change; the simulator judges it. SHAP on an XGBoost "
+               f"failure model: {hh['shap']['matched_oracle']} / {hh['episodes']}, correlation: "
+               f"{hh['correlation']['matched_oracle']} / {hh['episodes']}. Simulated, regime 1; "
+               f"held-out regime and hidden-confounder results in tab 1.")
+k2.metric("Real cut in failures: CausalTwin vs. SHAP",
+          f"{hh['causaltwin']['mean_real_cut_pct']:.0f}% vs. {hh['shap']['mean_real_cut_pct']:.0f}%",
           border=True,
-          help=f"Correlation flags it as a cause in {H['decoy_corr']} / {H['n_regimes']} regimes, "
-               f"Granger in {H['decoy_granger']} / {H['n_regimes']}.")
-k2.metric("Graph precision / recall vs. truth", f"{H['precision']:.2f} / {H['recall']:.2f}",
-          border=True, help="Precision and recall of the bootstrap-stable graph, worst regime.")
+          help=f"Average relative cut in failure probability when the advice is applied in the "
+               f"simulator. Following SHAP made failures more likely on "
+               f"{hh['shap']['worse_than_doing_nothing']} / {hh['episodes']} machines; "
+               f"CausalTwin on {hh['causaltwin']['worse_than_doing_nothing']}.")
 k3.metric("Fix prediction error vs. simulator", f"≤ {H['max_err_pts']:.1f} pts", border=True,
           help="Largest gap between the twin's predicted cut in failure probability and the cut "
                "measured when the fix is applied to the simulator.")
@@ -357,6 +373,31 @@ with tabs[1]:
                    f"Bootstrap-stable graph (≥90% of {disc['bootstrap_samples']} block resamples) "
                    f"shown above. α = {disc['alpha']}, max lag {disc['tau_max']}. "
                    f"PCMCI runtime {dreg['runtime_s']['pcmci']} s.")
+    st.markdown("#### Head-to-head: does following each method's advice reduce failures?")
+    st.caption("200 fresh simulated machines per condition (seeds never used before). Each method "
+               "picks one lever and a direction; the change is fixed at 10% and applied in the "
+               "simulator, which measures the real cut in failure probability. SHAP = TreeSHAP on "
+               "an XGBoost failure classifier, the usual explainable-maintenance recipe.")
+    H2 = load_h2h()
+    meth = [("correlation", "Correlation"), ("granger", "Granger"), ("shap", "SHAP"),
+            ("causaltwin", "CausalTwin"), ("random", "Random"), ("oracle", "Oracle (best)")]
+    h_rows = []
+    for cond, r in H2.items():
+        row = {"condition": cond}
+        for k, lab in meth:
+            m = r[k]
+            row[lab] = (f"{m['mean_real_cut_pct']:.0f}%" if k in ("random", "oracle") else
+                        f"{m['mean_real_cut_pct']:.0f}% · best {m['matched_oracle']}/{r['episodes']}")
+        h_rows.append(row)
+    st.dataframe(pd.DataFrame(h_rows), hide_index=True, width="stretch")
+    r_hid = H2["regime 1, confounder hidden"]
+    st.caption(f"Average real cut · machines where the best possible lever was picked. Honest "
+               f"limits: this simulator is linear, which is what the twin assumes. In the "
+               f"held-out regime Granger ties CausalTwin on every machine. With the confounder "
+               f"hidden, CausalTwin still picks a helpful lever but its predicted cut is off by "
+               f"{r_hid['causaltwin_prediction_abs_error_pts_mean']:.0f} points on average "
+               f"(1 point when it is measured), which is why the next-best experiment exists "
+               f"(tab 5).")
     edges = [{"source": e["source"], "target": e["target"], "lag": e["lag"],
               "weight": scm.coefs.get((e["source"], e["target"], e["lag"]), 0.0),
               "confidence": e["confidence"]}
