@@ -1,0 +1,36 @@
+# Checkpoints
+
+Each checkpoint is a pushed git tag on a state that was run and verified. If later
+work breaks, go back to the nearest checkpoint instead of debugging under time pressure.
+
+| Tag | Date (IST) | What works at this tag | Verified by |
+|-----|-----------|------------------------|-------------|
+| `cp-day1-simulator` | 1 Dec | Simulator with ground truth (`data/truth.json`), naive lagged-correlation baseline flags the decoy | `python scripts/day1_generate.py`, `pytest` |
+| `cp-day2-discovery` | 1 Dec | PCMCI per regime scored vs truth; bootstrap B=100: edges with confidence >= 0.9 equal the true graph in both regimes; Granger + correlation flag the decoy, PCMCI does not | `python scripts/day2_discovery.py 100` |
+| `cp-day3-core-loop` | 1 Dec | End to end: data -> graph -> fitted twin -> what-if -> smallest fix -> problem-statement sentence; each fix re-run in the simulator, predicted vs simulated within ~3 pts | `python scripts/day3_twin.py`, `pytest` (4 pass) |
+
+Planned next checkpoints:
+
+| Tag | Gate |
+|-----|------|
+| `cp-day4-app` | Dynamic graph windows precomputed; Streamlit app with the 6 output tabs clicks through locally |
+| `cp-day5-submittable` | README, deck, form texts done; links tested in incognito. Nothing new after this |
+| `v1.0-submission` | Final, submitted |
+
+## Rolling back
+
+Look at a checkpoint without losing anything:
+
+```bash
+git fetch --tags
+git switch -c try-cp cp-day3-core-loop
+```
+
+Make `main` go back to a checkpoint (keeps the abandoned work on a branch):
+
+```bash
+git branch abandoned-$(date +%m%d-%H%M) main
+git switch main
+git reset --hard cp-day3-core-loop
+git push --force-with-lease origin main
+```
