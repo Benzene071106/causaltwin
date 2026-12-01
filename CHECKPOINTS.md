@@ -12,6 +12,8 @@ work breaks, go back to the nearest checkpoint instead of debugging under time p
 | `checkpoint/day4-app` | 1 Dec | Sliding-window dynamic graph (new link caught at the change); Streamlit app with the 6 output tabs, no errors in either regime | `python scripts/day4_dynamic.py`, `streamlit run app.py`, `pytest` (5 pass) |
 | `checkpoint/day4b-ai4i` | 1 Dec | AI4I 2020 real data: learned failure rules match the published ones; 282/287 at-risk machines get a verified smallest fix; shown in the Demo data tab | `python scripts/ai4i_twin.py`, `pytest` (6 pass) |
 | `checkpoint/day4c-stress-ui` | 1 Dec | Stress-tested: exogenous background knowledge fixes wrong-direction fixes on short data (0 / 50 runs now); professional UI theme and headline strip; 30-session load test, 0 errors | `python scripts/stress_method.py`, `pytest` (10 pass) |
+| `checkpoint/day4d-tep-uncertainty` | 1 Dec | Tennessee Eastman root-cause benchmark (pre-registered ground truth); 90% ranges on every prediction | `python scripts/tep_rca.py`, `pytest` (12 pass) |
+| `checkpoint/day4e-experiment` | 1 Dec | Hidden confounder + next-best experiment: real cut 37% → 52% | `python scripts/experiment_demo.py`, `pytest` (13 pass) |
 
 Planned next checkpoints:
 

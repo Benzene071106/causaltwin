@@ -90,3 +90,17 @@ def test_tep_ground_truth_is_well_formed():
     root = Path(__file__).resolve().parents[1] / "data" / "tep"
     assert tep.load_normal(root).shape == (500, 52)
     assert tep.load_fault(root, 6).shape == (960, 52)
+
+
+def test_switchback_design_measures_a_known_shift():
+    from causaltwin import experiment as ex
+    sched = ex.schedule(start=10, cycles=4, block=5)
+    assert sched[10:15].all() and not sched[15:20].any()      # cycle 0: ON then OFF
+    assert not sched[20:25].any() and sched[25:30].all()      # cycle 1: OFF then ON
+    kpi = 2.0 * sched.astype(float) + 7.0                      # effect +2, linear-free
+    d = ex.cycle_differences(kpi, 10, 4, 5, settle=1)
+    assert np.allclose(d, 2.0)
+    drift = np.arange(len(sched), dtype=float)                 # pure drift, no effect
+    assert abs(ex.cycle_differences(drift, 10, 4, 5, 1).mean()) < 1e-9
+    assert ex.analyse(np.array([0.1, -0.1, 0.05, -0.05, 0.0]), predicted=-3.0)["verdict"] == "no effect"
+    assert ex.analyse(np.array([-2.9, -3.1, -3.0, -2.8, -3.2]), predicted=-3.0)["verdict"] == "confirmed"

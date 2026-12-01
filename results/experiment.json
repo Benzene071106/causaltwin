@@ -1,0 +1,348 @@
+{
+  "data": "SIMULATED",
+  "hidden_variable": "ambient_temp",
+  "decoy_links_found": [
+    [
+      "fan_current",
+      "motor_temp",
+      1
+    ]
+  ],
+  "before": {
+    "sentence": "Reducing load by 6.5% is predicted to reduce failure probability by 51% (18.9% \u2192 9.3%).",
+    "variable": "load",
+    "pct": -6.5,
+    "predicted_cut": 0.5066658569738942,
+    "real_cut": 0.37067901269391135,
+    "decoy_effect": 0.972261209673287
+  },
+  "tests": [
+    {
+      "plan": {
+        "variable": "load",
+        "twin_total_effect": 1.5261920556593283,
+        "placebo_sd": 3.8543202820945908,
+        "block": 30,
+        "power": 0.9,
+        "detect_fraction": 0.6666666666666666,
+        "settle": 15,
+        "max_steps": 3000,
+        "options": [
+          {
+            "pct": -2.0,
+            "delta": -0.3,
+            "predicted_kpi_change": -0.45785761669779845,
+            "cycles": 1678,
+            "steps": 100680
+          },
+          {
+            "pct": -5.0,
+            "delta": -0.75,
+            "predicted_kpi_change": -1.1446440417444963,
+            "cycles": 271,
+            "steps": 16260
+          },
+          {
+            "pct": -10.0,
+            "delta": -1.5,
+            "predicted_kpi_change": -2.2892880834889926,
+            "cycles": 70,
+            "steps": 4200
+          },
+          {
+            "pct": -15.0,
+            "delta": -2.25,
+            "predicted_kpi_change": -3.4339321252334885,
+            "cycles": 32,
+            "steps": 1920
+          },
+          {
+            "pct": -20.0,
+            "delta": -3.0,
+            "predicted_kpi_change": -4.578576166977985,
+            "cycles": 19,
+            "steps": 1140
+          },
+          {
+            "pct": -30.0,
+            "delta": -4.5,
+            "predicted_kpi_change": -6.867864250466977,
+            "cycles": 10,
+            "steps": 600
+          }
+        ],
+        "chosen": {
+          "pct": -15.0,
+          "delta": -2.25,
+          "predicted_kpi_change": -3.4339321252334885,
+          "cycles": 32,
+          "steps": 1920
+        }
+      },
+      "result": {
+        "estimate": -2.2746394124720664,
+        "ci95": [
+          -3.3196955950982385,
+          -1.2295832298458944
+        ],
+        "p_value": 0.0001063877790092973,
+        "predicted": -3.4339321252334885,
+        "verdict": "confirmed",
+        "cycles": 32,
+        "peak_fail_prob_during_test": 0.9999966845753203,
+        "peak_fail_prob_without_test": 0.9999966848683228
+      }
+    },
+    {
+      "plan": {
+        "variable": "coolant_flow",
+        "twin_total_effect": -1.88239071029214,
+        "placebo_sd": 3.8543202820945908,
+        "block": 30,
+        "power": 0.9,
+        "detect_fraction": 0.6666666666666666,
+        "settle": 15,
+        "max_steps": 3000,
+        "options": [
+          {
+            "pct": 2.0,
+            "delta": 0.2,
+            "predicted_kpi_change": -0.376478142058428,
+            "cycles": 2480,
+            "steps": 148800
+          },
+          {
+            "pct": 5.0,
+            "delta": 0.5,
+            "predicted_kpi_change": -0.94119535514607,
+            "cycles": 399,
+            "steps": 23940
+          },
+          {
+            "pct": 10.0,
+            "delta": 1.0,
+            "predicted_kpi_change": -1.88239071029214,
+            "cycles": 102,
+            "steps": 6120
+          },
+          {
+            "pct": 15.0,
+            "delta": 1.5,
+            "predicted_kpi_change": -2.82358606543821,
+            "cycles": 47,
+            "steps": 2820
+          },
+          {
+            "pct": 20.0,
+            "delta": 2.0,
+            "predicted_kpi_change": -3.76478142058428,
+            "cycles": 27,
+            "steps": 1620
+          },
+          {
+            "pct": 30.0,
+            "delta": 3.0,
+            "predicted_kpi_change": -5.64717213087642,
+            "cycles": 14,
+            "steps": 840
+          }
+        ],
+        "chosen": {
+          "pct": 15.0,
+          "delta": 1.5,
+          "predicted_kpi_change": -2.82358606543821,
+          "cycles": 47,
+          "steps": 2820
+        }
+      },
+      "result": {
+        "estimate": -1.8034070453532036,
+        "ci95": [
+          -2.65629908096978,
+          -0.9505150097366273
+        ],
+        "p_value": 0.000101248239559677,
+        "predicted": -2.82358606543821,
+        "verdict": "confirmed",
+        "cycles": 47,
+        "peak_fail_prob_during_test": 0.9999998053673845,
+        "peak_fail_prob_without_test": 0.9999998098732144
+      }
+    },
+    {
+      "plan": {
+        "variable": "spindle_speed",
+        "twin_total_effect": 0.4865619152684985,
+        "placebo_sd": 3.8543202820945908,
+        "block": 30,
+        "power": 0.9,
+        "detect_fraction": 0.6666666666666666,
+        "settle": 15,
+        "max_steps": 3000,
+        "options": [
+          {
+            "pct": -2.0,
+            "delta": -0.3,
+            "predicted_kpi_change": -0.14596857458054954,
+            "cycles": Infinity,
+            "steps": Infinity
+          },
+          {
+            "pct": -5.0,
+            "delta": -0.75,
+            "predicted_kpi_change": -0.36492143645137387,
+            "cycles": 2640,
+            "steps": 158400
+          },
+          {
+            "pct": -10.0,
+            "delta": -1.5,
+            "predicted_kpi_change": -0.7298428729027477,
+            "cycles": 662,
+            "steps": 39720
+          },
+          {
+            "pct": -15.0,
+            "delta": -2.25,
+            "predicted_kpi_change": -1.0947643093541217,
+            "cycles": 296,
+            "steps": 17760
+          },
+          {
+            "pct": -20.0,
+            "delta": -3.0,
+            "predicted_kpi_change": -1.4596857458054955,
+            "cycles": 167,
+            "steps": 10020
+          },
+          {
+            "pct": -30.0,
+            "delta": -4.5,
+            "predicted_kpi_change": -2.1895286187082434,
+            "cycles": 76,
+            "steps": 4560
+          }
+        ],
+        "chosen": null
+      },
+      "result": null
+    },
+    {
+      "plan": {
+        "variable": "fan_current",
+        "twin_total_effect": 0.972261209673287,
+        "placebo_sd": 3.8543202820945908,
+        "block": 30,
+        "power": 0.9,
+        "detect_fraction": 0.6666666666666666,
+        "settle": 15,
+        "max_steps": 3000,
+        "options": [
+          {
+            "pct": -2.0,
+            "delta": -0.19999999999999998,
+            "predicted_kpi_change": -0.19445224193465738,
+            "cycles": 9291,
+            "steps": 557460
+          },
+          {
+            "pct": -5.0,
+            "delta": -0.5,
+            "predicted_kpi_change": -0.4861306048366435,
+            "cycles": 1489,
+            "steps": 89340
+          },
+          {
+            "pct": -10.0,
+            "delta": -1.0,
+            "predicted_kpi_change": -0.972261209673287,
+            "cycles": 374,
+            "steps": 22440
+          },
+          {
+            "pct": -15.0,
+            "delta": -1.4999999999999998,
+            "predicted_kpi_change": -1.4583918145099304,
+            "cycles": 168,
+            "steps": 10080
+          },
+          {
+            "pct": -20.0,
+            "delta": -2.0,
+            "predicted_kpi_change": -1.944522419346574,
+            "cycles": 95,
+            "steps": 5700
+          },
+          {
+            "pct": -30.0,
+            "delta": -2.9999999999999996,
+            "predicted_kpi_change": -2.9167836290198608,
+            "cycles": 44,
+            "steps": 2640
+          }
+        ],
+        "chosen": {
+          "pct": -30.0,
+          "delta": -2.9999999999999996,
+          "predicted_kpi_change": -2.9167836290198608,
+          "cycles": 44,
+          "steps": 2640
+        }
+      },
+      "result": {
+        "estimate": 0.0416368544551702,
+        "ci95": [
+          -1.2107470637501272,
+          1.2940207726604676
+        ],
+        "p_value": 0.9468549850763118,
+        "predicted": -2.9167836290198608,
+        "verdict": "no effect",
+        "cycles": 44,
+        "peak_fail_prob_during_test": 0.9999999015194508,
+        "peak_fail_prob_without_test": 0.9999999015194508
+      }
+    }
+  ],
+  "repeatability_50_seeds": {
+    "load": {
+      "confirmed": 47,
+      "inconclusive": 2,
+      "no effect": 1
+    },
+    "coolant_flow": {
+      "confirmed": 47,
+      "inconclusive": 2,
+      "no effect": 1
+    },
+    "fan_current": {
+      "no effect": 44,
+      "inconclusive": 1,
+      "confirmed": 4,
+      "opposite": 1
+    }
+  },
+  "refuted": [
+    "fan_current"
+  ],
+  "after_dropping_refuted_links": {
+    "sentence": "Reducing load by 7.5% is predicted to reduce failure probability by 51% (18.9% \u2192 9.2%), while changing fan current produces negligible improvement (0.0% even at 30% change).",
+    "variable": "load",
+    "pct": -7.5,
+    "predicted_cut": 0.5094584339436298,
+    "real_cut": 0.41746742763078043,
+    "decoy_effect": -0.0
+  },
+  "measured_effects": {
+    "load": 1.010950849987585,
+    "coolant_flow": -1.2022713635688025
+  },
+  "after": {
+    "sentence": "Reducing load by 10.0% is predicted to reduce failure probability by 51% (18.9% \u2192 9.2%), while changing fan current produces negligible improvement (0.0% even at 30% change).",
+    "variable": "load",
+    "pct": -10.0,
+    "predicted_cut": 0.5140223573598575,
+    "real_cut": 0.5229839565423512,
+    "decoy_effect": -0.0
+  }
+}

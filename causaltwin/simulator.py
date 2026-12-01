@@ -104,13 +104,16 @@ def _max_lag(edges: EdgeMap) -> int:
     return max(lag for (_, _, lag) in edges)
 
 
-def simulate(cfg: SimConfig | None = None, shift: dict[str, float] | None = None) -> pd.DataFrame:
+def simulate(cfg: SimConfig | None = None, shift: dict[str, float] | None = None,
+             shift_from: int | None = None, schedule=None) -> pd.DataFrame:
     """Generate a linear lagged SCM time series with one regime change.
 
     `shift` = {variable: delta} applies a sustained intervention that moves the
     variable's mean level by `delta` (model units) while keeping its own noise,
     like changing a machine setpoint. Same seed -> same noise, so a shifted run
-    is the exact counterfactual of the unshifted one.
+    is the exact counterfactual of the unshifted one. `shift_from` = t applies the
+    shift only from time t on (an experiment started mid-run). `schedule` = array of
+    0/1 per time step switches the shift on and off (a switchback experiment).
     """
     cfg = cfg or SimConfig()
     shift = shift or {}
@@ -128,7 +131,12 @@ def simulate(cfg: SimConfig | None = None, shift: dict[str, float] | None = None
     for t in range(L, T):
         edges = cfg.regimes[0] if t - burn < cfg.regime_change_t else cfg.regimes[1]
         x = noise[t].copy()
-        for v, d in shift.items():  # intercept that moves the mean of v by d
+        tt = t - burn
+        if schedule is not None:
+            active = 0 <= tt < len(schedule) and bool(schedule[tt])
+        else:
+            active = shift_from is None or tt >= shift_from
+        for v, d in (shift.items() if active else ()):  # intercept that moves v's mean by d
             x[idx[v]] += d * (1.0 - edges.get((v, v, 1), 0.0))
         for (src, tgt, lag), c in edges.items():
             x[idx[tgt]] += c * X[t - lag, idx[src]]

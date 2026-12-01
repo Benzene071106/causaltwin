@@ -19,6 +19,7 @@ Predictive-maintenance models say *"this machine will fail, 82%"*. Operators the
 | AI4I 2020 (real): at-risk machines fixed, checked on the published failure rules | 109 / 287 ("reduce torque 10%") | n/a | **282 / 287** |
 | Tennessee Eastman (52 variables, 12 faults): true root cause ranked in top 3 | 4 / 12 (loudest symptom) | n/a | **7 / 12** (ties a first-alarm rule) |
 | Simulator outcome inside the twin's 90% range (50 stress-test machines) | n/a | n/a | **47 / 49** |
+| Confounder hidden: real cut from the recommendation (target 50%) | n/a | n/a | **37% → 52%** after the twin's own experiments |
 
 Every number in this README comes from `results/*.json`, which the scripts below regenerate.
 
@@ -110,6 +111,28 @@ AI4I 2020 Predictive Maintenance (UCI, CC BY 4.0): 10,000 machines, 339 failures
 - A smallest speed/torque fix within ±30% exists for 282 of them. All 282 clear the **published** rules, not just the learned ones. Median total change: 5%.
 - 144 of the fixes need speed or torque to go **up**. Torque has the highest correlation with failure, so a correlation-driven rule says "reduce torque". Applied as "reduce torque 10%", it fixes 109 of 287, and none of the 31 low-power machines.
 
+## Hidden confounders and the next-best experiment
+
+`python scripts/experiment_demo.py` → `results/experiment.json` (simulated).
+
+Observational data cannot always separate a cause from a look-alike. If ambient temperature is **hidden** from the engine, PCMCI finds `fan_current → motor_temp`, the twin believes the fan matters, and it overestimates the effect of load. Its recommendation (reduce load 6.5%) gives a real cut of only 37%. A latent-confounder method (LPCMCI) did not fix this here: it also oriented the fan link as causal.
+
+CausalTwin instead **designs the smallest safe test** for each lever (`causaltwin/experiment.py`):
+- **Switchback design.** The change is switched on and off in blocks of 30 steps, in alternating order (on-off, off-on, ...), so slow drifts such as the weather cancel out. The first 15 steps of each block are skipped while the process responds.
+- **Sized from data.** The per-cycle noise is measured on past data with a placebo split. The number of cycles gives 90% power to detect an effect two thirds as large as the twin predicts, because a twin with a hidden confounder can overestimate.
+- **Safe direction.** Each lever is moved in the direction the twin says lowers risk.
+
+Each test is run on the simulated plant with fresh noise:
+
+| Lever | Test | Twin predicted | Measured (95% interval) | Verdict | Same verdict in 50 reruns |
+|---|---|---|---|---|---|
+| load | −15%, 32 cycles (1,920 steps) | −3.43 | −2.27 (−3.32 to −1.23) | confirmed | 47 / 50 |
+| coolant_flow | +15%, 47 cycles (2,820 steps) | −2.82 | −1.80 (−2.66 to −0.95) | confirmed | 47 / 50 |
+| fan_current | −30%, 44 cycles (2,640 steps) | −2.92 | +0.04 (−1.21 to +1.29) | **no effect** | 44 / 50 |
+| spindle_speed | needs more than 3,000 steps | | | not tested | |
+
+Dropping the refuted fan link raises the real cut from 37% to 42%. Using the measured effect sizes for the confirmed levers moves the recommendation to "reduce load 10%", the same fix the full twin finds, with a real cut of **52%**. In the 50 reruns the fan test wrongly reported an effect 5 times (4 confirmed, 1 opposite sign), and each real lever was wrongly reported as having no effect once.
+
 ## Industrial benchmark: Tennessee Eastman Process
 
 The Tennessee Eastman Process (TEP) is the standard benchmark for fault diagnosis in process plants: a simulator of a real chemical plant written by Eastman Chemical (Downs & Vogel 1993), here with the closed-loop data of Russell, Chiang & Braatz (2000). 52 sensors and valves, one sample every 3 minutes. **It is not our simulator, and it is not real plant data.** `python scripts/tep_rca.py` → `results/tep.json` (downloads the files if missing).
@@ -150,7 +173,7 @@ When the decoy is accepted (1 run at 2,000 steps, 1 with double noise), its fitt
 ## Limits (read before judging)
 
 - **Linear and lagged only.** ParCorr assumes linear dependence. Non-linear effects would need a different test (for example CMIknn), which is much slower.
-- **Hidden confounders.** PCMCI assumes all common causes are measured. The confounder here is observed on purpose. An unmeasured one could still create a false link.
+- **Hidden confounders.** PCMCI assumes all common causes are measured. An unmeasured one does create a false link (shown above). The switchback test catches it, but it takes plant time: 2,000–3,000 steps per lever here, and spindle speed needed more than the 3,000-step budget.
 - **The decoy is not fully dead in regime 2.** With only 1,000 steps, `fan_current → bearing_stress` (lag 2) appears in 57% of bootstrap resamples. That is below the 90% trust threshold, so it is excluded, but it is not zero. In regime 1 its highest frequency is 23%.
 - **The simulator is ours.** It shows the method recovers a known graph. It does not show the method works on every plant.
 - **AI4I thresholds are learned with each failure mode's label,** on physically meaningful features (temperature difference, power, wear × torque). This recovers the mechanism from labelled data; it is not unsupervised discovery. Tool-wear failure is random within 200–240 min in the generator, so it has no single threshold. Overstrain for type H rests on only 2 failures.
@@ -172,7 +195,8 @@ python scripts/ai4i_twin.py          # real data: learned rules + smallest fixes
 streamlit run app.py                 # the app reads the precomputed results/
 python scripts/stress_method.py     # stress test, 50 simulated machines (about 80 s)
 python scripts/tep_rca.py            # Tennessee Eastman root-cause benchmark (about 30 s)
-pytest -q                            # 12 tests
+python scripts/experiment_demo.py    # hidden confounder + next-best experiment (about 20 s)
+pytest -q                            # 13 tests
 ```
 
 No GPU, no LLM, no external API. Everything runs on a CPU.
@@ -188,6 +212,7 @@ causaltwin/dynamic.py      sliding-window graph
 causaltwin/twin.py         SCM fit, what-if, smallest fix, explanations
 causaltwin/ai4i.py         AI4I rule twin
 causaltwin/tep.py          Tennessee Eastman root-cause diagnosis
+causaltwin/experiment.py   next-best experiment: switchback design, sizing, analysis
 causaltwin/viz.py          graph drawing (colour-blind-safe palette)
 scripts/                   reproducible pipeline that writes results/
 data/                      simulated data, truth.json, ai4i2020.csv, tep/ (Braatz TEP files)

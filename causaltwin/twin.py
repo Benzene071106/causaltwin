@@ -113,13 +113,14 @@ def fit_failure(kpi: pd.Series, failure: pd.Series) -> FailureModel:
 
 
 def what_if(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
-            shifts: dict[str, float]) -> dict:
+            shifts: dict[str, float], effects: dict[str, float] | None = None) -> dict:
     """Failure probability before/after shifting setpoints (model units).
 
     Linear SCM: a sustained shift moves the whole KPI series by sum(effect * delta)
     while its fluctuations are unchanged, so we re-score the observed KPI series.
     """
-    d_kpi = sum(total_effect(scm, v, kpi) * d for v, d in shifts.items())
+    effects = effects or {}  # measured effects (e.g. from an experiment) override the model
+    d_kpi = sum(effects.get(v, total_effect(scm, v, kpi)) * d for v, d in shifts.items())
     k = kpi_series.to_numpy()
     p0 = float(fm.prob(k).mean())
     p1 = float(fm.prob(k + d_kpi).mean())
@@ -135,17 +136,19 @@ def to_model_delta(var: str, pct: float, units: dict) -> float:
 
 def smallest_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
                  candidates: list[str], units: dict, target_rel_reduction: float = 0.5,
-                 max_pct: float = 30.0, step: float = 0.5) -> list[dict]:
+                 max_pct: float = 30.0, step: float = 0.5,
+                 effects: dict[str, float] | None = None) -> list[dict]:
     """For each candidate setpoint, the smallest |% change| that cuts failure
     probability by `target_rel_reduction`, searching both directions."""
     out = []
     grid = np.arange(step, max_pct + 1e-9, step)
     for v in candidates:
-        eff = total_effect(scm, v, kpi)
+        eff = (effects or {}).get(v, total_effect(scm, v, kpi))
         best = None
         for pct in grid:
             for sign in (-1, 1):
-                r = what_if(scm, fm, kpi_series, kpi, {v: to_model_delta(v, sign * pct, units)})
+                r = what_if(scm, fm, kpi_series, kpi, {v: to_model_delta(v, sign * pct, units)},
+                            effects)
                 if r["rel_reduction"] >= target_rel_reduction:
                     best = {"pct": sign * pct, **r}
                     break
@@ -153,7 +156,8 @@ def smallest_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
                 break
         # effect of the max allowed change, to show "negligible" variables
         sign = -1 if eff > 0 else 1
-        at_max = what_if(scm, fm, kpi_series, kpi, {v: to_model_delta(v, sign * max_pct, units)})
+        at_max = what_if(scm, fm, kpi_series, kpi, {v: to_model_delta(v, sign * max_pct, units)},
+                         effects)
         out.append({"variable": v, "total_effect_on_kpi": eff, "fix": best,
                     "rel_reduction_at_max_change": at_max["rel_reduction"],
                     "max_pct": max_pct})
@@ -252,3 +256,8 @@ def effect_interval(df: pd.DataFrame, edges: list[tuple[str, str, int]], kpi: st
     lo, hi = np.quantile(vals, q)
     return {"low": float(lo), "high": float(hi), "median": float(np.median(vals)),
             "level": q[1] - q[0], "B": int(len(vals))}
+
+
+def total_effect_safe(rec: list[dict], var: str) -> float:
+    """Total effect of `var` on the KPI as stored in a smallest_fix result (0 if absent)."""
+    return next((r["total_effect_on_kpi"] for r in rec if r["variable"] == var), 0.0)

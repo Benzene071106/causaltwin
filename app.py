@@ -127,6 +127,11 @@ def cached_interval(regime_idx: int, var: str, pct: float):
 
 
 @st.cache_data
+def load_experiment():
+    return json.loads((ROOT / "results" / "experiment.json").read_text())
+
+
+@st.cache_data
 def load_tep():
     return json.loads((ROOT / "results" / "tep.json").read_text())
 
@@ -394,6 +399,48 @@ with tabs[4]:
         badge = (":green[:material/check_circle:]" if abs(twin.total_effect(scm, v, KPI)) > 0.05
                  else ":gray[:material/block:]")
         st.markdown(f"{badge} {twin.explain(scm, v, KPI)}")
+
+    st.divider()
+    st.markdown("#### When the data cannot decide: the next-best experiment")
+    X = load_experiment()
+    st.markdown(
+        f"Observational data has a blind spot: a cause nobody measures. Here we **hide "
+        f"{pretty(X['hidden_variable'])}** from the engine. The fan then looks like a cause of "
+        f"{pretty(KPI)} (link found: fan current → motor temp), and the twin is wrong. Instead of "
+        "trusting it, CausalTwin designs the smallest safe test for each lever: switch the change "
+        "on and off in alternating blocks, sized from the noise in past data to have 90% power. "
+        "The test is run on the simulated plant with fresh noise.")
+    e1, e2, e3 = st.columns(3)
+    e1.metric("Real cut, twin with hidden confounder", f"{100 * X['before']['real_cut']:.0f}%",
+              border=True, help=X["before"]["sentence"])
+    e2.metric("After the test drops the fan link", f"{100 * X['after_dropping_refuted_links']['real_cut']:.0f}%",
+              border=True, help=X["after_dropping_refuted_links"]["sentence"])
+    e3.metric("After using the measured effect sizes", f"{100 * X['after']['real_cut']:.0f}%",
+              border=True, help=X["after"]["sentence"])
+    st.caption("Target: a 50% cut in failure probability. 'Real cut' = the cut measured when the "
+               "recommendation is applied to the simulated plant.")
+    rows = []
+    for t in X["tests"]:
+        pl, r = t["plan"], t["result"]
+        if not r:
+            rows.append({"lever": pretty(pl["variable"]), "test": f"needs more than {pl['max_steps']} steps",
+                         "twin predicted": "—", "measured (95% interval)": "—", "verdict": "not tested",
+                         "same verdict in 50 reruns": "—"})
+            continue
+        c = pl["chosen"]
+        rep_ = X["repeatability_50_seeds"].get(pl["variable"], {})
+        rows.append({"lever": pretty(pl["variable"]),
+                     "test": f"{c['pct']:+.0f}%, {c['cycles']} on/off cycles ({c['steps']} steps)",
+                     "twin predicted": f"{r['predicted']:+.2f}",
+                     "measured (95% interval)": f"{r['estimate']:+.2f} ({r['ci95'][0]:+.2f} to {r['ci95'][1]:+.2f})",
+                     "verdict": r["verdict"],
+                     "same verdict in 50 reruns": f"{rep_.get(r['verdict'], 0)} / 50"})
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    st.caption(f"Change in {pretty(KPI)} (index units). Each test is sized to detect an effect two "
+               "thirds as large as the twin predicts, because a twin with a hidden confounder can "
+               "overestimate. The tests also correct the size: load works, but less than the twin "
+               f"thought, so the recommendation moves from {X['before']['pct']:+.1f}% to "
+               f"{X['after']['pct']:+.1f}% {pretty(X['after']['variable'])}.")
 
 # ---------------------------------------------------------------- 6 data
 with tabs[5]:
