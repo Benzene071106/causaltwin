@@ -1,0 +1,20 @@
+{
+  "cpu": "x86_64",
+  "cpu_count": 4,
+  "python": "3.12.3",
+  "gpu": "none",
+  "llm": "none",
+  "vector_db": "none",
+  "simulate_3000_steps_s": 0.06,
+  "pcmci_2000x9_s": 3.224,
+  "fit_twin_ms": 5.961,
+  "what_if_ms": 0.086,
+  "smallest_fix_ms": 14.55,
+  "end_to_end_data_to_recommendation_s": 3.369,
+  "ai4i_learn_rules_s": 0.048,
+  "ai4i_fix_287_machines_s": 0.101,
+  "bootstrap_100_regime1_s": 85.67,
+  "bootstrap_100_regime2_s": 61.65,
+  "dynamic_13_windows_s": 21.7,
+  "peak_ram_mb": 207.2
+}
