@@ -4,25 +4,36 @@
 
 **SNH'26 · AI track · Problem SNH-AI-01 (CausalTwin).** Built from scratch during the hackathon, starting 1 Dec 2026. The repository history starts on that date.
 
-Predictive-maintenance models say *"this machine will fail, 82%"*. Operators then ask two more questions: **why**, and **what is the smallest change that stops it?** A sensor that rises with failures is not necessarily a cause, and "fixing" it does nothing. CausalTwin learns a cause-and-effect graph from sensor time series, separates real causes from look-alikes, simulates interventions, and recommends the smallest fix in the format the problem statement asks for:
+Predictive-maintenance models say *"this machine will fail, 82%"*. Operators then ask two more questions: **which change actually prevents it, and how sure are you?** A sensor that rises with failures is not necessarily a cause, and "fixing" it does nothing. CausalTwin learns a cause-and-effect graph from sensor time series, simulates interventions and recommends the smallest fix in the format the problem statement asks for:
 
 > *"Reducing load by 10.0% is predicted to reduce failure probability by 50% (18.9% → 9.4%), while changing fan current produces negligible improvement."*
 > (actual output on the simulated machine, regime 1)
 
+## What CausalTwin does that a failure predictor cannot
+
+1. **It picks the lever that actually works, and we measured it.** On 200 fresh simulated machines, each method picked one change of 10% and the simulator judged it. CausalTwin picked the best possible change on 200 / 200 machines (average real cut in failure probability **46%**). A SHAP explanation of an XGBoost failure model picked it on 60 / 200 (**21%**), and made failures *worse* on 24. Correlation picked the look-alike sensor every time (**0%**). [Details and the cases where a baseline ties us.](#head-to-head-200-machines-per-condition)
+2. **It says how sure it is.** Every prediction has a 90% range; the simulator outcome fell inside it on 47 of 49 stress-test machines.
+3. **When the data cannot decide, it designs the next experiment.** With a hidden confounder, the twin proposes a short switchback test per lever. On 10 fresh machines the test refuted the look-alike sensor 8 times and never confirmed it.
+4. **It notices when the plant changes.** A sliding-window graph shows the new `spindle_speed → motor_temp` link in the first window after the regime change, and the best lever switches from load to spindle speed.
+5. **It is checked beyond our own simulator.** AI4I 2020 (real, 10,000 machines) and the Tennessee Eastman process benchmark (52 variables, 12 faults).
+
+The foundation under all of this (PCMCI discovery, a decoy sensor in the simulator, what-if and smallest fix) is described in [How it works](#how-it-works).
+
 ## Headline results
 
-| | Correlation | Granger | **CausalTwin** |
-|---|---|---|---|
-| Flags the decoy sensor as a cause of the KPI (simulated, both regimes) | yes | yes | **no** |
-| Causal graph vs. ground truth, bootstrap-stable links (regime 1 / regime 2) | n/a | n/a | **precision 1.00 / 1.00, recall 1.00 / 1.00** |
-| Recommended fix, predicted vs. actually simulated failure reduction | n/a | n/a | **within 3 points** |
-| AI4I 2020 (real): at-risk machines fixed, checked on the published failure rules | 109 / 287 ("reduce torque 10%") | n/a | **282 / 287** |
-| Tennessee Eastman (52 variables, 12 faults): true root cause ranked in top 3 | 4 / 12 (loudest symptom) | n/a | **7 / 12** (ties a first-alarm rule) |
-| Simulator outcome inside the twin's 90% range (50 stress-test machines) | n/a | n/a | **47 / 49** |
-| Confounder hidden: decoy caught by the twin's own experiment (10 fresh machines) | n/a | n/a | **8 / 10** refuted, **0 / 10** wrongly confirmed |
-| Confounder hidden: average real cut from the recommendation (target 50%, 10 machines) | n/a | n/a | 36% → 40% after the experiments (modest, see below) |
-| Single-failure explanation: "would load −10% have avoided it?" vs. the simulator (334 failures) | n/a | n/a | **predicted 48%, actual 49%** |
-| Same, on regime 2 (not used to build the method): "spindle speed −10%" (188 failures) | n/a | n/a | **predicted 52%, actual 54%** |
+| | Correlation | Granger | SHAP | **CausalTwin** |
+|---|---|---|---|---|
+| Head-to-head, 200 fresh machines: best possible lever picked (regime 1 / held-out regime 2) | 0 / 27 | 10 / 200 | 60 / 83 | **200 / 200** |
+| Flags the decoy sensor as a cause of the KPI (simulated, both regimes) | yes | yes | n/a | **no** |
+| Causal graph vs. ground truth, bootstrap-stable links (regime 1 / regime 2) | n/a | n/a | n/a | **precision 1.00 / 1.00, recall 1.00 / 1.00** |
+| Recommended fix, predicted vs. actually simulated failure reduction | n/a | n/a | n/a | **within 3 points** |
+| AI4I 2020 (real): at-risk machines fixed, checked on the published failure rules | 109 / 287 ("reduce torque 10%") | n/a | n/a | **282 / 287** |
+| Tennessee Eastman (52 variables, 12 faults): true root cause ranked in top 3 | 4 / 12 (loudest symptom) | n/a | n/a | **7 / 12** (ties a first-alarm rule) |
+| Simulator outcome inside the twin's 90% range (50 stress-test machines) | n/a | n/a | n/a | **47 / 49** |
+| Confounder hidden: decoy caught by the twin's own experiment (10 fresh machines) | n/a | n/a | n/a | **8 / 10** refuted, **0 / 10** wrongly confirmed |
+| Confounder hidden: average real cut from the recommendation (target 50%, 10 machines) | n/a | n/a | n/a | 36% → 40% after the experiments (modest, see below) |
+| Single-failure explanation: "would load −10% have avoided it?" vs. the simulator (334 failures) | n/a | n/a | n/a | **predicted 48%, actual 49%** |
+| Same, on regime 2 (not used to build the method): "spindle speed −10%" (188 failures) | n/a | n/a | n/a | **predicted 52%, actual 54%** |
 
 Every number in this README comes from `results/*.json`, which the scripts below regenerate.
 
@@ -102,6 +113,46 @@ Recommendations, `python scripts/day3_twin.py` → `results/recommendations.json
 After the regime change the best lever switches from load to spindle speed, and coolant can no longer reach the target. The twin picks this up from the data alone.
 
 Dynamic graph, `python scripts/day4_dynamic.py` → `results/dynamic.json`: recall 1.00 in every window inside a single regime (precision 0.80–1.00). The new `spindle_speed → motor_temp` link appears in the first window that overlaps regime 2 and in none before it.
+
+## Head-to-head: 200 machines per condition
+
+`python scripts/head_to_head.py` → `results/head_to_head.json` (simulated, about 5 minutes on 4 cores).
+
+**Question:** if an operator follows each method's advice, do failures actually go down? Explaining which sensor *predicts* failure is not the same as knowing which change *prevents* it, so we measured the second one.
+
+**Protocol, fixed before the run.** 200 new machines (seeds 1000–1199, never used before), 2,000 steps of observational data each. Every method sees the same data and picks one lever and a direction among load, coolant flow, spindle speed and the look-alike fan current. The change size is fixed at 10% of nominal, so methods differ only in *which* lever and *which way*. The change is applied in the simulator with the same random noise, and the real relative cut in failure probability is measured.
+
+- **Correlation:** strongest lagged correlation with bearing stress, moved against its sign.
+- **Granger:** smallest pairwise Granger p-value, direction from a lagged regression.
+- **SHAP:** an XGBoost failure classifier on 1–3-step-lagged sensors, explained with TreeSHAP. The lever with the highest mean |SHAP| is moved in the direction its SHAP values say lowers risk. This is the usual "explainable predictive maintenance" recipe.
+- **CausalTwin:** one PCMCI run (no bootstrap, for speed), the linear twin, and the lever with the largest predicted cut.
+- **Random:** the average over every lever and direction. **Oracle:** the best lever, read from the simulator (upper bound).
+
+Average real cut in failure probability (median in brackets), and how often the method picked the best possible lever:
+
+| Condition | Correlation | Granger | SHAP | **CausalTwin** | Random | Oracle |
+|---|---|---|---|---|---|---|
+| Regime 1 (method built here) | 0% (0%) · 0 / 200 | 33% (38%) · 10 / 200 | 21% (37%) · 60 / 200 | **46% (46%) · 200 / 200** | −5% | 46% |
+| Regime 2, held out | 8% (0%) · 27 / 200 | **60% (60%) · 200 / 200** | 29% (44%) · 83 / 200 | **60% (60%) · 200 / 200** | −6% | 60% |
+| Regime 1, confounder hidden from every method | 0% (0%) · 0 / 200 | 33% (38%) · 10 / 200 | 18% (33%) · 48 / 200 | **45% (45%) · 165 / 200** | −5% | 46% |
+
+| | Correlation | Granger | SHAP |
+|---|---|---|---|
+| Picked the look-alike sensor (regime 1 / 2 / hidden) | 200 / 173 / 200 | 29 / 0 / 29 | 45 / 28 / 68 |
+| Made failures *more* likely (regime 1 / 2 / hidden) | 0 / 0 / 0 | 0 / 0 / 0 | 24 / 23 / 19 |
+| CausalTwin better / worse / tied, regime 1 | 200 / 0 / 0 | 190 / 0 / 10 | 140 / 0 / 60 |
+| CausalTwin better / worse / tied, regime 2 | 173 / 0 / 27 | **0 / 0 / 200** | 117 / 0 / 83 |
+| CausalTwin better / worse / tied, hidden confounder | 200 / 0 / 0 | 164 / 3 / 33 | 148 / 11 / 41 |
+| Paired Wilcoxon p, CausalTwin vs. this (worst of the three conditions) | < 10⁻²⁹ | < 10⁻²⁶ (regime 2: identical) | < 10⁻²⁰ |
+
+CausalTwin never made failures worse in any of the 600 episodes. Its predicted cut was within 1.0 point of the real one on average in regimes 1 and 2.
+
+**Read these limits before quoting the numbers:**
+- **This is our simulator, and it is linear, which is exactly what the twin assumes.** Picking the best lever 200 / 200 times shows the method does what it claims when its assumptions hold. It does not show it would on every plant. The AI4I and Tennessee Eastman sections are the checks outside our simulator.
+- **Granger ties us completely in regime 2.** There one lever (spindle speed) dominates so clearly that a pairwise test finds it every time.
+- **Hiding the confounder hurts the size, not the choice.** CausalTwin still chose a lever that helped on 200 / 200 machines (best one on 165), but its predicted cut was off by **17 points** on average, against 1 point when the confounder is measured. That is why the next-best experiment below exists.
+- **SHAP is one reasonable configuration** (200 trees, depth 3, direction from summed SHAP over a lever's lags), not a tuned one. Its failures come from two places: the look-alike sensor predicts failure well (45 / 200 picks in regime 1), and in 24 / 200 machines the SHAP direction pointed the wrong way, so following it raised the failure risk.
+- **Fixed change size.** Every method moves its lever by 10%. The smallest-fix search, which sizes the change, is checked separately in the stress tests below.
 
 ## Results: real data (AI4I 2020)
 
@@ -261,7 +312,8 @@ python scripts/counterfactual_eval.py   # single-failure explanations vs. simula
 python scripts/counterfactual_eval.py 1 # same on regime 2 (out-of-sample check)
 python scripts/stress_experiment.py     # next-best experiment on 10 fresh machines
 python scripts/tep_window_sensitivity.py # TEP result vs. window length
-pytest -q                            # 14 tests
+python scripts/head_to_head.py         # 600 episodes vs. correlation, Granger, SHAP (about 5 min, needs xgboost + shap)
+pytest -q                            # 24 tests
 python scripts/day3_twin.py          # (re)writes the 90% ranges used by the app
 ```
 
@@ -272,7 +324,7 @@ No GPU, no LLM, no external API. Everything runs on a CPU.
 ```
 app.py                     Streamlit app, one tab per expected output
 causaltwin/simulator.py    simulated machine + ground truth
-causaltwin/baselines.py    lagged correlation, pairwise Granger
+causaltwin/baselines.py    lagged correlation, pairwise Granger, XGBoost + SHAP
 causaltwin/discovery.py    PCMCI, bootstrap confidence, scoring vs truth
 causaltwin/dynamic.py      sliding-window graph
 causaltwin/twin.py         SCM fit, what-if, smallest fix, explanations
@@ -289,7 +341,7 @@ CHECKPOINTS.md             known-good states and how to roll back
 
 ## Disclosure
 
-- **Libraries:** numpy, pandas, scipy, tigramite, statsmodels, streamlit, plotly, matplotlib, joblib, numba, pytest.
+- **Libraries:** numpy, pandas, scipy, tigramite, statsmodels, streamlit, plotly, matplotlib, joblib, numba, pytest; xgboost and shap for the SHAP baseline only (offline).
 - **Datasets:** our own simulator (simulated data, labelled as such everywhere); AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, CC BY 4.0; Tennessee Eastman Process data of Russell, Chiang & Braatz (University of Illinois), via github.com/camaramm/tennessee-eastman-profBraatz.
 - **AI assistance:** Claude (Anthropic) was used as a coding assistant to help write code and documentation.
 
