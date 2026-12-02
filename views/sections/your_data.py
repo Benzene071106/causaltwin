@@ -1,0 +1,154 @@
+"""Your data & events: run the causal engine on uploaded sensors plus an event log."""
+import io
+import json
+
+import pandas as pd
+import streamlit as st
+
+from causaltwin import events, pipeline, twin
+from ctui import components as C
+from ctui import data as D
+
+MAX_ROWS, MAX_COLS = 6000, 16
+DEMO_DIR = D.ROOT / "data" / "events_demo"
+
+
+def P(c: str) -> str:
+    """Readable name; event intensities read as '<type> (event)'."""
+    return c[len(events.EVENT_PREFIX):].replace("_", " ") + " (event)" if c.startswith(events.EVENT_PREFIX) \
+        else D.pretty(c)
+
+
+C.page_header("Data", "Your data & events",
+              "Sensors are sampled on a clock; events happen at irregular times (maintenance, alarms, shift "
+              "changes, failures). CausalTwin aligns both, turns each event type into a fading **event "
+              "intensity**, and asks which of them actually drive your KPI.",
+              badges=[("Sensors + event log", "accent")])
+
+ev_sum = D.load_json("events.json")["summary"]
+s1, s2, s3, s4 = st.columns(4)
+with s1:
+    C.stat("Maintenance found as a cause", f"{ev_sum['maintenance_found_as_cause']} / {ev_sum['machines']}",
+           "demo machines, simulated", tone="good")
+with s2:
+    C.stat("Fan alarm rejected", f"{ev_sum['fan_alarm_rejected']} / {ev_sum['machines']}",
+           f"correlation calls it a cause on {ev_sum['fan_alarm_flagged_by_correlation']}", tone="good")
+with s3:
+    C.stat("Shift change rejected", f"{ev_sum['shift_change_rejected']} / {ev_sum['machines']}",
+           "a distractor event that does nothing")
+with s4:
+    C.stat("“Maintenance 30% more often”",
+           f"{ev_sum['more_maintenance_pred_pct_mean']:.1f}% vs {ev_sum['more_maintenance_real_pct_mean']:.1f}%",
+           "twin's predicted cut vs real (simulated)")
+st.markdown("")
+
+C.section("1 · Load data", "Sensor CSV: one row per sample, a `timestamp` column and numeric sensors. "
+          "Event CSV (optional): `timestamp` and `event` columns. Events named `failure` become the "
+          "failure label. Without one, failure = KPI in its top 10%.")
+src = st.radio("Source", ["Demo machine with an event log (simulated)", "Upload my own CSV files"],
+               horizontal=True, key="yd_src")
+sensors = evs = None
+if src.startswith("Demo"):
+    sensors = pd.read_csv(DEMO_DIR / "sensors.csv")
+    evs = pd.read_csv(DEMO_DIR / "events.csv")
+    d1, d2 = st.columns(2)
+    d1.download_button("Download demo sensors.csv", (DEMO_DIR / "sensors.csv").read_bytes(),
+                       "sensors.csv", "text/csv", icon=":material/download:")
+    d2.download_button("Download demo events.csv", (DEMO_DIR / "events.csv").read_bytes(),
+                       "events.csv", "text/csv", icon=":material/download:")
+else:
+    u1, u2 = st.columns(2)
+    fs = u1.file_uploader("Sensor CSV", type="csv", key="yd_sensors")
+    fe = u2.file_uploader("Event CSV (optional)", type="csv", key="yd_events")
+    if fs is not None:
+        sensors = pd.read_csv(io.BytesIO(fs.getvalue()))
+    if fe is not None:
+        evs = pd.read_csv(io.BytesIO(fe.getvalue()))
+    if sensors is None:
+        C.empty("Upload a sensor CSV to start, or switch to the demo machine.")
+        st.stop()
+
+if len(sensors) > MAX_ROWS:
+    st.warning(f"Using the first {MAX_ROWS:,} of {len(sensors):,} rows to keep the analysis interactive.")
+    sensors = sensors.iloc[:MAX_ROWS]
+half_life = st.slider("Event effect half-life (samples)", 5, 120, 30, 5, key="yd_hl",
+                      help="How long an event's influence is assumed to last before fading by half.")
+try:
+    frame, rep = events.ingest(sensors, evs, half_life=half_life)
+except ValueError as e:
+    st.error(str(e))
+    st.stop()
+if frame.shape[1] > MAX_COLS:
+    st.error(f"{frame.shape[1]} columns after adding events; at most {MAX_COLS} are analysed live. "
+             "Drop some columns and upload again.")
+    st.stop()
+
+ec = rep["event_types"]
+C.ledger([("", f"{rep['samples']:,} samples × {len(rep['sensors'])} sensors", ", ".join(map(P, rep["sensors"])), "sensors")]
+         + [("warn" if t == "failure" else "", f"{n} × {t.replace('_', ' ')}",
+             "used as the failure label" if t == "failure" else f"becomes input evt_{t}", "event")
+            for t, n in ec.items()]
+         + ([("bad", f"{rep['events_outside_range']} events outside the sensor time range", "ignored", "")]
+            if rep["events_outside_range"] else []))
+
+C.section("2 · Choose the question")
+cols = [c for c in frame.columns if c != "failure"]
+is_demo = src.startswith("Demo")
+kpi_default = cols.index("bearing_stress") if "bearing_stress" in cols else len(cols) - 1
+c1, c2 = st.columns([1, 2])
+kpi = c1.selectbox("KPI (what fails)", cols, index=kpi_default, format_func=P, key="yd_kpi")
+others = [c for c in cols if c != kpi]
+lev_default = ([c for c in ("load", "coolant_flow", "spindle_speed", "evt_maintenance", "fan_current") if c in others]
+               if is_demo else others[:4])
+levers = c2.multiselect("Levers you could change", others, default=lev_default, format_func=P,
+                        key="yd_levers")
+exo_default = ([c for c in ("ambient_temp", "load", "coolant_flow", "spindle_speed", "evt_maintenance",
+                            "evt_shift_change") if c in others] if is_demo else [])
+exo = st.multiselect("Set from outside (nothing in the plant can cause them: setpoints, weather, scheduled events)",
+                     others, default=exo_default, format_func=P, key="yd_exo")
+if not levers:
+    C.empty("Pick at least one lever.")
+    st.stop()
+
+
+@st.cache_resource(show_spinner="Discovering causes (PCMCI)…")
+def run(frame_json: str, kpi: str, levers: tuple, exo: tuple):
+    f = pd.read_json(io.StringIO(frame_json), orient="split")
+    return pipeline.analyse(f, kpi, list(levers), list(exo) or None)
+
+
+r = run(frame.to_json(orient="split"), kpi, tuple(levers), tuple(exo))
+
+C.section("3 · What drives the KPI, and what only moves with it")
+rows = []
+for c in others:
+    is_cause = c in r["kpi_causes"]
+    corr = c in r["correlation_flags"]
+    eff = r["scm"] and abs(twin.total_effect(r["scm"], c, kpi)) > 1e-6
+    verdict = ("direct cause" if is_cause else "indirect cause" if eff else
+               "look-alike: correlated, no causal path" if corr else "no link")
+    rows.append({"variable": P(c), "kind": "event" if c.startswith("evt_") else "sensor",
+                 "correlation says": "cause" if corr else "—", "CausalTwin says": verdict})
+st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+if r["look_alikes"]:
+    C.callout("Don't act on these", ", ".join(P(c) for c in r["look_alikes"]),
+              "They move with the KPI, so a dashboard would flag them, but nothing in the discovered graph "
+              "connects them to it. Changing them should do nothing.", tone="warn")
+
+C.section("4 · Smallest fix")
+C.callout("Recommendation", r["sentence"],
+          ("Failure label derived from the KPI's top 10%, because no failure events were given. "
+           if r["failure_derived"] else "") + "A change of an event lever means doing that event more or less "
+          "often (e.g. +20% maintenance intensity = maintenance about 20% more often).", tone="good")
+rec_rows = [{"lever": P(x["variable"]),
+             "smallest change for a 50% cut": f"{x['fix']['pct']:+.1f}%" if x["fix"] else "not reachable within ±30%",
+             "cut at ±30%": f"{100 * x['rel_reduction_at_max_change']:.0f}%"} for x in r["recommendation"]]
+st.dataframe(pd.DataFrame(rec_rows), hide_index=True, width="stretch")
+with st.expander("All discovered links"):
+    st.dataframe(pd.DataFrame([e for e in r["edges"] if not e["self_lag"]])[
+        ["source", "target", "lag", "partial_corr", "p_value"]], hide_index=True, width="stretch")
+if is_demo:
+    fc = ", ".join(f"{P(k)} {v}×" for k, v in ev_sum["false_cause_counts"].items())
+    st.caption("Demo truth (hidden from the engine): maintenance lowers bearing stress; the fan alarm fires "
+               "on high fan current, a symptom of heat; shift changes do nothing. This demo is a typical one "
+               f"of 20 simulated machines; across all 20, false causes appeared {fc}.")

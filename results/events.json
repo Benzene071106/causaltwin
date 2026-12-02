@@ -1,0 +1,841 @@
+{
+  "data": "SIMULATED",
+  "protocol": "Event data demo and check (SIMULATED). Writes the demo upload files\ndata/events_demo/{sensors.csv,events.csv,truth.json} and results/events.json.\n\nQuestion: given sensors plus an event log (maintenance, alarms, shift changes,\nfailures), does CausalTwin find that maintenance is a real cause, that the fan alarm\nis a symptom, and that shift changes do nothing? Does its prediction for \"maintenance\n30% more often\" match the simulated plant? Checked on the demo machine and 20 more\nmachines (seeds 11-30).",
+  "summary": {
+    "machines": 20,
+    "maintenance_found_as_cause": 20,
+    "maintenance_effect_negative": 20,
+    "fan_alarm_rejected": 20,
+    "fan_alarm_flagged_by_correlation": 16,
+    "shift_change_rejected": 18,
+    "more_maintenance_pred_pct_mean": 5.2,
+    "more_maintenance_real_pct_mean": 6.0,
+    "more_maintenance_abs_err_pts_mean": 1.7,
+    "more_maintenance_abs_err_pts_max": 4.5,
+    "false_causes_seen": [
+      "evt_shift_change",
+      "fan_current",
+      "lube_pressure"
+    ],
+    "false_cause_counts": {
+      "evt_shift_change": 2,
+      "fan_current": 1,
+      "lube_pressure": 2
+    }
+  },
+  "demo": {
+    "seed": 13,
+    "events": {
+      "failure": 512,
+      "fan_alarm": 64,
+      "maintenance": 18,
+      "shift_change": 7
+    },
+    "kpi_causes": [
+      "evt_maintenance",
+      "motor_temp",
+      "vibration"
+    ],
+    "correlation_flags": [
+      "motor_temp",
+      "vibration",
+      "fan_current",
+      "ambient_temp",
+      "coolant_flow",
+      "evt_fan_alarm",
+      "load"
+    ],
+    "look_alikes": [
+      "fan_current",
+      "evt_fan_alarm"
+    ],
+    "maintenance_found": true,
+    "maintenance_effect": -8.623635028293217,
+    "alarm_rejected": true,
+    "alarm_flagged_by_correlation": true,
+    "shift_rejected": true,
+    "more_maintenance_predicted": 0.04974271488178369,
+    "more_maintenance_real": 0.043803862997850995,
+    "best_fix": {
+      "variable": "load",
+      "pct": -10.5
+    },
+    "sentence": "Reducing load by 10.5% is predicted to reduce failure probability by 50% (17.1% \u2192 8.5%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+  },
+  "runs": [
+    {
+      "seed": 11,
+      "events": {
+        "failure": 513,
+        "fan_alarm": 68,
+        "maintenance": 21,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "lube_pressure",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "load",
+        "coolant_flow",
+        "evt_fan_alarm"
+      ],
+      "look_alikes": [
+        "fan_current",
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -8.649833095544288,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.05285936488358204,
+      "more_maintenance_real": 0.03568881754736456,
+      "best_fix": {
+        "variable": "load",
+        "pct": -11.5
+      },
+      "sentence": "Reducing load by 11.5% is predicted to reduce failure probability by 50% (17.1% \u2192 8.5%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 12,
+      "events": {
+        "failure": 672,
+        "fan_alarm": 59,
+        "maintenance": 19,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "evt_shift_change",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "coolant_flow",
+        "load",
+        "evt_fan_alarm",
+        "spindle_speed"
+      ],
+      "look_alikes": [
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -9.166974611013003,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": false,
+      "more_maintenance_predicted": 0.04808933096137816,
+      "more_maintenance_real": 0.03446889180013079,
+      "best_fix": {
+        "variable": "load",
+        "pct": -12.5
+      },
+      "sentence": "Reducing load by 12.5% is predicted to reduce failure probability by 51% (22.4% \u2192 11.0%)."
+    },
+    {
+      "seed": 13,
+      "events": {
+        "failure": 512,
+        "fan_alarm": 64,
+        "maintenance": 18,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "fan_current",
+        "ambient_temp",
+        "coolant_flow",
+        "evt_fan_alarm",
+        "load"
+      ],
+      "look_alikes": [
+        "fan_current",
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -8.623635028293217,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.04974271488178369,
+      "more_maintenance_real": 0.043803862997850995,
+      "best_fix": {
+        "variable": "load",
+        "pct": -10.5
+      },
+      "sentence": "Reducing load by 10.5% is predicted to reduce failure probability by 50% (17.1% \u2192 8.5%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 14,
+      "events": {
+        "failure": 646,
+        "fan_alarm": 65,
+        "maintenance": 19,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "coolant_flow",
+        "load"
+      ],
+      "look_alikes": [
+        "fan_current"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -8.639881208129294,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": false,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.042520376851259874,
+      "more_maintenance_real": 0.0512212822232881,
+      "best_fix": {
+        "variable": "load",
+        "pct": -14.0
+      },
+      "sentence": "Reducing load by 14.0% is predicted to reduce failure probability by 51% (21.5% \u2192 10.5%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 15,
+      "events": {
+        "failure": 691,
+        "fan_alarm": 75,
+        "maintenance": 20,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "coolant_flow",
+        "evt_fan_alarm",
+        "spindle_speed",
+        "load"
+      ],
+      "look_alikes": [
+        "fan_current",
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -9.019159197926502,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.04763003511582987,
+      "more_maintenance_real": 0.08200523845453965,
+      "best_fix": {
+        "variable": "load",
+        "pct": -13.0
+      },
+      "sentence": "Reducing load by 13.0% is predicted to reduce failure probability by 51% (23.0% \u2192 11.3%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 16,
+      "events": {
+        "failure": 434,
+        "fan_alarm": 77,
+        "maintenance": 21,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "evt_shift_change",
+        "lube_pressure",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "coolant_flow",
+        "spindle_speed"
+      ],
+      "look_alikes": [
+        "fan_current"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -9.376148480618191,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": false,
+      "shift_rejected": false,
+      "more_maintenance_predicted": 0.06323992746588204,
+      "more_maintenance_real": 0.059577044116444995,
+      "best_fix": {
+        "variable": "load",
+        "pct": -11.0
+      },
+      "sentence": "Reducing load by 11.0% is predicted to reduce failure probability by 51% (14.5% \u2192 7.2%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 17,
+      "events": {
+        "failure": 498,
+        "fan_alarm": 58,
+        "maintenance": 19,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "fan_current",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "coolant_flow",
+        "load",
+        "evt_fan_alarm"
+      ],
+      "look_alikes": [
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -9.001733122204676,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.05311502093906037,
+      "more_maintenance_real": 0.08436796648678319,
+      "best_fix": {
+        "variable": "load",
+        "pct": -11.0
+      },
+      "sentence": "Reducing load by 11.0% is predicted to reduce failure probability by 51% (16.6% \u2192 8.1%), while changing fan current produces negligible improvement (0.7% even at 30% change)."
+    },
+    {
+      "seed": 18,
+      "events": {
+        "failure": 415,
+        "fan_alarm": 63,
+        "maintenance": 19,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "coolant_flow",
+        "evt_fan_alarm",
+        "load"
+      ],
+      "look_alikes": [
+        "fan_current",
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -7.9471770371738994,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.04680871141897359,
+      "more_maintenance_real": 0.06731254101741826,
+      "best_fix": {
+        "variable": "load",
+        "pct": -11.5
+      },
+      "sentence": "Reducing load by 11.5% is predicted to reduce failure probability by 51% (13.8% \u2192 6.8%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 19,
+      "events": {
+        "failure": 629,
+        "fan_alarm": 67,
+        "maintenance": 22,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "evt_fan_alarm",
+        "coolant_flow"
+      ],
+      "look_alikes": [
+        "fan_current",
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -8.705387339281247,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.051438499245047384,
+      "more_maintenance_real": 0.07873187152247753,
+      "best_fix": {
+        "variable": "load",
+        "pct": -13.0
+      },
+      "sentence": "Reducing load by 13.0% is predicted to reduce failure probability by 51% (21.0% \u2192 10.3%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 20,
+      "events": {
+        "failure": 502,
+        "fan_alarm": 60,
+        "maintenance": 19,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "load",
+        "coolant_flow",
+        "spindle_speed"
+      ],
+      "look_alikes": [
+        "fan_current"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -10.082547492680922,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": false,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.058395512854310494,
+      "more_maintenance_real": 0.08084548722727548,
+      "best_fix": {
+        "variable": "load",
+        "pct": -11.0
+      },
+      "sentence": "Reducing load by 11.0% is predicted to reduce failure probability by 51% (16.7% \u2192 8.2%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 21,
+      "events": {
+        "failure": 558,
+        "fan_alarm": 71,
+        "maintenance": 21,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "fan_current",
+        "ambient_temp",
+        "coolant_flow",
+        "spindle_speed",
+        "evt_fan_alarm"
+      ],
+      "look_alikes": [
+        "fan_current",
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -9.388744662434345,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.05818689050345974,
+      "more_maintenance_real": 0.05278448320929636,
+      "best_fix": {
+        "variable": "load",
+        "pct": -12.0
+      },
+      "sentence": "Reducing load by 12.0% is predicted to reduce failure probability by 51% (18.6% \u2192 9.0%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 22,
+      "events": {
+        "failure": 667,
+        "fan_alarm": 71,
+        "maintenance": 21,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "coolant_flow",
+        "evt_fan_alarm"
+      ],
+      "look_alikes": [
+        "fan_current",
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -8.637012586536095,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.04799279161329917,
+      "more_maintenance_real": 0.06399546020036907,
+      "best_fix": {
+        "variable": "load",
+        "pct": -12.5
+      },
+      "sentence": "Reducing load by 12.5% is predicted to reduce failure probability by 51% (22.2% \u2192 11.0%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 23,
+      "events": {
+        "failure": 545,
+        "fan_alarm": 81,
+        "maintenance": 20,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "coolant_flow",
+        "evt_fan_alarm"
+      ],
+      "look_alikes": [
+        "fan_current",
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -7.644678575916636,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.04246141352951869,
+      "more_maintenance_real": 0.03569176681474573,
+      "best_fix": {
+        "variable": "load",
+        "pct": -12.5
+      },
+      "sentence": "Reducing load by 12.5% is predicted to reduce failure probability by 51% (18.2% \u2192 8.9%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 24,
+      "events": {
+        "failure": 554,
+        "fan_alarm": 82,
+        "maintenance": 22,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "coolant_flow",
+        "evt_fan_alarm",
+        "load"
+      ],
+      "look_alikes": [
+        "fan_current",
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -9.917680562980948,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.06037221920357654,
+      "more_maintenance_real": 0.07698090082569761,
+      "best_fix": {
+        "variable": "load",
+        "pct": -12.5
+      },
+      "sentence": "Reducing load by 12.5% is predicted to reduce failure probability by 51% (18.5% \u2192 9.0%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 25,
+      "events": {
+        "failure": 671,
+        "fan_alarm": 82,
+        "maintenance": 20,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "coolant_flow",
+        "evt_fan_alarm",
+        "load"
+      ],
+      "look_alikes": [
+        "fan_current",
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -8.224495593693751,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.04615191917899055,
+      "more_maintenance_real": 0.030089917380605274,
+      "best_fix": {
+        "variable": "load",
+        "pct": -13.0
+      },
+      "sentence": "Reducing load by 13.0% is predicted to reduce failure probability by 51% (22.4% \u2192 10.9%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 26,
+      "events": {
+        "failure": 578,
+        "fan_alarm": 79,
+        "maintenance": 20,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "coolant_flow",
+        "load",
+        "evt_fan_alarm"
+      ],
+      "look_alikes": [
+        "fan_current",
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -8.974991687428394,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.05052175438490232,
+      "more_maintenance_real": 0.03901596957924635,
+      "best_fix": {
+        "variable": "load",
+        "pct": -12.5
+      },
+      "sentence": "Reducing load by 12.5% is predicted to reduce failure probability by 52% (19.3% \u2192 9.3%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 27,
+      "events": {
+        "failure": 485,
+        "fan_alarm": 58,
+        "maintenance": 19,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "coolant_flow",
+        "load",
+        "evt_fan_alarm"
+      ],
+      "look_alikes": [
+        "fan_current",
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -8.625097946072646,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.050179945567661116,
+      "more_maintenance_real": 0.09535155061253535,
+      "best_fix": {
+        "variable": "load",
+        "pct": -11.5
+      },
+      "sentence": "Reducing load by 11.5% is predicted to reduce failure probability by 51% (16.2% \u2192 8.0%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 28,
+      "events": {
+        "failure": 425,
+        "fan_alarm": 77,
+        "maintenance": 21,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "coolant_flow",
+        "load",
+        "evt_fan_alarm"
+      ],
+      "look_alikes": [
+        "fan_current",
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -8.335917971181532,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.05948624538315203,
+      "more_maintenance_real": 0.05048515537597038,
+      "best_fix": {
+        "variable": "load",
+        "pct": -10.0
+      },
+      "sentence": "Reducing load by 10.0% is predicted to reduce failure probability by 51% (14.2% \u2192 6.9%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 29,
+      "events": {
+        "failure": 517,
+        "fan_alarm": 84,
+        "maintenance": 20,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "evt_fan_alarm",
+        "load",
+        "coolant_flow"
+      ],
+      "look_alikes": [
+        "fan_current",
+        "evt_fan_alarm"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -9.228581255277279,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": true,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.060314282714030325,
+      "more_maintenance_real": 0.08088388342549874,
+      "best_fix": {
+        "variable": "load",
+        "pct": -10.5
+      },
+      "sentence": "Reducing load by 10.5% is predicted to reduce failure probability by 51% (17.2% \u2192 8.4%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    },
+    {
+      "seed": 30,
+      "events": {
+        "failure": 598,
+        "fan_alarm": 70,
+        "maintenance": 21,
+        "shift_change": 7
+      },
+      "kpi_causes": [
+        "evt_maintenance",
+        "motor_temp",
+        "vibration"
+      ],
+      "correlation_flags": [
+        "motor_temp",
+        "vibration",
+        "ambient_temp",
+        "fan_current",
+        "coolant_flow"
+      ],
+      "look_alikes": [
+        "fan_current"
+      ],
+      "maintenance_found": true,
+      "maintenance_effect": -8.546465211949913,
+      "alarm_rejected": true,
+      "alarm_flagged_by_correlation": false,
+      "shift_rejected": true,
+      "more_maintenance_predicted": 0.05146034845290954,
+      "more_maintenance_real": 0.049995140179877086,
+      "best_fix": {
+        "variable": "load",
+        "pct": -12.0
+      },
+      "sentence": "Reducing load by 12.0% is predicted to reduce failure probability by 51% (19.9% \u2192 9.8%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    }
+  ]
+}

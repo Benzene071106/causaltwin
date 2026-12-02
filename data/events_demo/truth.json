@@ -1,0 +1,23 @@
+{
+  "data_label": "SIMULATED - causaltwin/events.py, not real plant data",
+  "kpi": "bearing_stress",
+  "cause_events": [
+    "maintenance"
+  ],
+  "symptom_events": [
+    "fan_alarm"
+  ],
+  "distractor_events": [
+    "shift_change"
+  ],
+  "scheduled_events": [
+    "maintenance",
+    "shift_change"
+  ],
+  "maintenance_effect": -1.2,
+  "maintenance_tau": 40.0,
+  "maintenance_every": 150.0,
+  "seed": 13,
+  "T": 3000,
+  "fail_prob_mean": 0.1760107885308305
+}

@@ -112,3 +112,31 @@ def test_components_escape_html():
     out = C._md("<script>x</script> **bold**")
     assert "<script>" not in out and "<b>bold</b>" in out
     assert "&lt;b&gt;" in C.badge("<b>")
+
+
+def test_your_data_demo_separates_causes_from_look_alikes():
+    at = AppTest.from_file(str(ROOT / "views" / "sections" / "your_data.py"), default_timeout=300).run()
+    assert not at.exception
+    v = {r["variable"]: r["CausalTwin says"] for r in at.dataframe[0].value.to_dict("records")}
+    assert v["maintenance (event)"] == "direct cause"
+    assert v["fan alarm (event)"].startswith("look-alike")
+    assert v["shift change (event)"] == "no link"
+    assert v["fan current"].startswith("look-alike")
+
+
+def test_your_data_upload_mode_waits_for_a_file():
+    at = AppTest.from_file(str(ROOT / "views" / "sections" / "your_data.py"), default_timeout=300).run()
+    at.radio(key="yd_src").set_value("Upload my own CSV files").run()
+    assert not at.exception and not at.dataframe       # empty state, nothing analysed yet
+
+
+def test_live_monitor_alarms_and_replans_through_the_ui():
+    at = AppTest.from_file(str(ROOT / "views" / "sections" / "live.py"), default_timeout=300).run()
+    assert not at.exception and at.session_state.lv_mon.status() == "monitoring"
+    for _ in range(4):
+        at.button(key="lv_jump").click().run()
+    m = at.session_state.lv_mon
+    assert not at.exception and m.alarm is not None and m.alarm["t"] >= 2000
+    assert m.status() == "re-planned" and "spindle speed" in m.plan.sentence
+    at.button(key="lv_reset").click().run()
+    assert at.session_state.lv_mon.t == 1500 and at.session_state.lv_mon.alarm is None
