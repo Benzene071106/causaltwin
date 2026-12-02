@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="32" viewBox="0 0 168 32" fill="none">
+  <rect x="1" y="1" width="30" height="30" rx="8" fill="#6366F1"/>
+  <circle cx="10" cy="11" r="3" fill="#fff"/>
+  <circle cx="10" cy="22" r="3" fill="#C7D2FE"/>
+  <circle cx="22.5" cy="16.5" r="3.4" fill="#fff"/>
+  <path d="M12.6 12.3 19.4 15.4M12.6 20.8 19.4 17.7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="40" y="21.5" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="16.5" font-weight="650" fill="#E5E7EB" letter-spacing="-0.3">CausalTwin</text>
+</svg>

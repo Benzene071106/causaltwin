@@ -1,14 +1,17 @@
-"""Plotly figures for the app. Colour-blind-safe (Okabe-Ito) palette."""
+"""Plotly figures for the app. Colour-blind-aware palette tuned for the dark UI."""
 from __future__ import annotations
 
 import plotly.graph_objects as go
 
-POS_COLOR = "#0072B2"   # blue: increases
-NEG_COLOR = "#D55E00"   # vermillion: decreases
-MUTED = "#999999"
-KPI_COLOR = "#CC79A7"
-ROLE_COLOR = {"actionable": "#009E73", "decoy": "#E69F00", "confounder": "#56B4E9",
-              "kpi": KPI_COLOR, "state": "#8C8C8C", "distractor": "#BBBBBB"}
+POS_COLOR = "#60A5FA"   # blue: increases
+NEG_COLOR = "#FB923C"   # orange: decreases
+MUTED = "#64748B"
+KPI_COLOR = "#F472B6"
+ROLE_COLOR = {"actionable": "#34D399", "decoy": "#FBBF24", "confounder": "#A78BFA",
+              "kpi": KPI_COLOR, "state": "#94A3B8", "distractor": "#475569"}
+NODE_EDGE = "#0B0F19"
+LABEL_COLOR = "#E5E7EB"
+LABEL_BG = "rgba(11,15,25,0.82)"
 
 LAYOUT = {
     "ambient_temp": (0.0, 2.2), "load": (0.0, 1.0), "coolant_flow": (0.0, 0.0),
@@ -55,12 +58,12 @@ def graph_figure(edges: list[dict], truth: dict, title: str = "", height: int = 
     cols = [ROLE_COLOR[role_of(v, truth)] for v in truth["variables"]]
     fig.add_trace(go.Scatter(
         x=xs, y=ys, mode="markers",
-        marker=dict(size=30, color=cols, line=dict(width=2, color="white")),
+        marker=dict(size=30, color=cols, line=dict(width=3, color=NODE_EDGE)),
         hovertext=[f"{v} ({role_of(v, truth)})" for v in truth["variables"]],
         hoverinfo="text", showlegend=False))
     for v, x, y in zip(truth["variables"], xs, ys):
         fig.add_annotation(x=x, y=y + 0.32, text=v.replace("_", " "), showarrow=False,
-                           font=dict(size=12, color="#222"), bgcolor="rgba(255,255,255,0.85)")
+                           font=dict(size=12, color=LABEL_COLOR), bgcolor=LABEL_BG)
     fig.update_layout(title=title, height=height, margin=dict(l=10, r=10, t=40, b=10),
                       xaxis=dict(visible=False, range=[-0.6, 3.9]),
                       yaxis=dict(visible=False, range=[-2.4, 2.8]),
