@@ -136,6 +136,13 @@ div[data-testid="stPageLink"] a span {{color: {TEXT}; font-weight: 500;}}
 .ct-header {{padding-bottom: 1.1rem; margin-bottom: 1.3rem; border-bottom: 1px solid {BORDER_SOFT};}}
 .ct-header-row {{display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
   flex-wrap: wrap;}}
+.ct-intro {{display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: flex-start;
+  margin: 0.4rem 0 1rem;}}
+.ct-intro .ct-sub {{margin: 0;}}
+.ct-step {{display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem;
+  border-radius: 50%; background: rgba(99,102,241,0.16); color: {ACCENT_SOFT}; font-size: 0.8rem;
+  font-weight: 700; margin-right: 0.55rem; vertical-align: 1px;}}
+div[data-testid="stTabs"] button[role="tab"] p {{font-weight: 500;}}
 .ct-section {{margin: 1.6rem 0 0.7rem 0;}}
 .ct-section .ct-h {{font-size: 1.05rem; font-weight: 600; color: {TEXT}; margin: 0; padding: 0;
   letter-spacing: -0.01em;}}

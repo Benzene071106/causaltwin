@@ -63,30 +63,3 @@ with g2:
               f"Correlation and Granger both flag **{D.pretty(truth['decoy'])}**, a fan that only spins up "
               f"when the shop floor is hot. Changing it would do nothing. CausalTwin conditions on "
               f"{D.pretty(truth['confounder'])} and rejects it.", tone="warn")
-
-# ---------------------------------------------------------------- head-to-head
-st.divider()
-C.section("Head-to-head: does following each method's advice reduce failures?",
-          "200 fresh simulated machines per condition (seeds never used before). Each method picks one "
-          "lever and a direction; the change is fixed at 10% and applied in the simulator, which measures "
-          "the real cut in failure probability. SHAP = TreeSHAP on an XGBoost failure classifier, the "
-          "usual explainable-maintenance recipe.")
-H2 = D.load_h2h()
-meth = [("correlation", "Correlation"), ("granger", "Granger"), ("shap", "SHAP"),
-        ("causaltwin", "CausalTwin"), ("random", "Random"), ("oracle", "Oracle (best)")]
-h_rows = []
-for cond, r in H2.items():
-    row = {"condition": cond}
-    for k, lab in meth:
-        m = r[k]
-        row[lab] = (f"{m['mean_real_cut_pct']:.0f}%" if k in ("random", "oracle") else
-                    f"{m['mean_real_cut_pct']:.0f}% · best {m['matched_oracle']}/{r['episodes']}")
-    h_rows.append(row)
-st.dataframe(pd.DataFrame(h_rows), hide_index=True, width="stretch")
-r_hid = H2["regime 1, confounder hidden"]
-st.caption(f"Average real cut · machines where the best possible lever was picked. Honest "
-           f"limits: this simulator is linear, which is what the twin assumes. In the "
-           f"held-out regime Granger ties CausalTwin on every machine. With the confounder "
-           f"hidden, CausalTwin still picks a helpful lever but its predicted cut is off by "
-           f"{r_hid['causaltwin_prediction_abs_error_pts_mean']:.0f} points on average "
-           f"(1 point when it is measured), which is why the next-best experiment exists.")

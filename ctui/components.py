@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import html
 import re
+import runpy
+from pathlib import Path
 
 import streamlit as st
 
@@ -10,6 +12,19 @@ from ctui import theme
 from causaltwin.viz import NEG_COLOR, POS_COLOR, ROLE_COLOR
 
 _BOLD = re.compile(r"\*\*(.+?)\*\*")
+SECTIONS = Path(__file__).resolve().parents[1] / "views" / "sections"
+_embedded = False
+
+
+def run_section(name: str):
+    """Render views/sections/<name>.py inside the current page (e.g. inside a tab). Its page
+    header shrinks to an intro line, because the page already has a title."""
+    global _embedded
+    _embedded = True
+    try:
+        runpy.run_path(str(SECTIONS / f"{name}.py"), run_name="__section__")
+    finally:
+        _embedded = False
 
 
 def _md(text: str) -> str:
@@ -25,6 +40,10 @@ def badge(text: str, tone: str = "") -> str:
 
 def page_header(eyebrow: str, title: str, subtitle: str, badges: list[tuple[str, str]] | None = None):
     b = "".join(badge(t, tone) for t, tone in (badges or []))
+    if _embedded:
+        st.markdown(f"<div class='ct-intro'><div class='ct-sub'>{_md(subtitle)}</div>"
+                    f"<div class='ct-badges'>{b}</div></div>", unsafe_allow_html=True)
+        return
     st.markdown(
         f"<div class='ct-header'><div class='ct-header-row'><div>"
         f"<div class='ct-eyebrow'>{html.escape(eyebrow)}</div>"
@@ -33,9 +52,10 @@ def page_header(eyebrow: str, title: str, subtitle: str, badges: list[tuple[str,
         f"<div class='ct-sub'>{_md(subtitle)}</div></div>", unsafe_allow_html=True)
 
 
-def section(title: str, desc: str | None = None):
+def section(title: str, desc: str | None = None, step: int | None = None):
     d = f"<div class='ct-desc'>{_md(desc)}</div>" if desc else ""
-    st.markdown(f"<div class='ct-section'><div class='ct-h'>{html.escape(title)}</div>{d}</div>",
+    n = f"<span class='ct-step'>{step}</span>" if step else ""
+    st.markdown(f"<div class='ct-section'><div class='ct-h'>{n}{html.escape(title)}</div>{d}</div>",
                 unsafe_allow_html=True)
 
 
