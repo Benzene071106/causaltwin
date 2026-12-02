@@ -109,7 +109,8 @@ def _max_lag(edges: EdgeMap) -> int:
 
 
 def simulate(cfg: SimConfig | None = None, shift: dict[str, float] | None = None,
-             shift_from: int | None = None, schedule=None) -> pd.DataFrame:
+             shift_from: int | None = None, schedule=None,
+             exog: dict[str, np.ndarray] | None = None) -> pd.DataFrame:
     """Generate a linear lagged SCM time series with one regime change.
 
     `shift` = {variable: delta} applies a sustained intervention that moves the
@@ -142,6 +143,10 @@ def simulate(cfg: SimConfig | None = None, shift: dict[str, float] | None = None
             active = shift_from is None or tt >= shift_from
         for v, d in (shift.items() if active else ()):  # intercept that moves v's mean by d
             x[idx[v]] += d * (1.0 - edges.get((v, v, 1), 0.0))
+        if exog:
+            for v, arr in exog.items():
+                if 0 <= tt < len(arr):
+                    x[idx[v]] += arr[tt]
         for (src, tgt, lag), c in edges.items():
             xs = X[t - lag, idx[src]]
             if cfg.nonlinear and tgt == KPI and src != tgt:
