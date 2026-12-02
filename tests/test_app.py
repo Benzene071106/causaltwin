@@ -9,6 +9,7 @@ from streamlit.testing.v1 import AppTest
 ROOT = Path(__file__).resolve().parents[1]
 APP = str(ROOT / "app.py")
 PAGES = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "views").glob("*.py"))
+SECTIONS = sorted(p.stem for p in (ROOT / "views" / "sections").glob("*.py"))
 
 
 @pytest.fixture(scope="module")
@@ -18,7 +19,7 @@ def at():
 
 def test_every_page_runs_in_both_regimes(at):
     assert not at.exception
-    assert len(PAGES) == 11
+    assert len(PAGES) == 5  # user rule: no more than 5 sidebar tabs
     for regime in (0, 1):
         for p in PAGES:
             at.switch_page(p).run()
@@ -32,15 +33,33 @@ def test_every_page_file_is_in_the_navigation():
     assert registered == {Path(p).name for p in PAGES}
 
 
-def test_dashboard_and_head_to_head_read_results():
-    """The dashboard KPIs and the head-to-head table come from results/head_to_head.json."""
+def test_every_section_is_used_by_a_page():
+    src = "".join((ROOT / p).read_text() for p in PAGES)
+    used = set(re.findall(r'run_section\("([a-z_0-9]+)"\)', src))
+    assert used == set(SECTIONS)
+
+
+def test_main_page_is_problem_why_fix_without_comparisons():
+    at = AppTest.from_file(APP, default_timeout=180).run()
+    assert not at.exception
+    text = " ".join(m.value for m in at.markdown)
+    for h in ("The problem", "Why it is happening", "How to fix it"):
+        assert h in text
+    assert text.index("The problem") < text.index("Why it is happening") < text.index("How to fix it")
+    assert "Do this" in text and ("Don&#x27;t touch" in text or "Don't touch" in text)
+    for word in ("SHAP", "Granger", "head-to-head", "Oracle"):
+        assert word not in text, word
+
+
+def test_evidence_reads_results():
+    """The benchmark KPIs and the head-to-head table come from results/head_to_head.json."""
     s = json.loads((ROOT / "results" / "head_to_head.json").read_text())["summary"]
     r1 = s["regime 1 (method built here)"]
     at = AppTest.from_file(APP, default_timeout=180).run()
+    at.switch_page("views/evidence.py").run()
     assert not at.exception
     vals = [m.value for m in at.metric]
     assert f"{r1['causaltwin']['matched_oracle']} / {r1['episodes']}" in vals
-    at.switch_page("views/discovery.py").run()
     tables = [d.value for d in at.dataframe]
     h2h = next(t for t in tables if "condition" in t.columns)
     assert list(h2h["condition"]) == list(s)
@@ -50,12 +69,12 @@ def test_dashboard_and_head_to_head_read_results():
 def test_regime_survives_page_switch_and_icon_only_sidebar():
     at = AppTest.from_file(APP, default_timeout=180).run()
     at.radio(key="regime").set_value(1).run()
-    at.switch_page("views/what_if.py").run()
+    at.switch_page("views/simulate.py").run()
     assert at.session_state["regime"] == 1
     at.button(key="collapse_sidebar").click().run()
     assert at.session_state["compact"] is True
     assert not at.radio  # workspace hidden in icon-only mode
-    at.switch_page("views/recommendation.py").run()
+    at.switch_page("views/causes.py").run()
     assert at.session_state["regime"] == 1 and not at.exception
     at.button(key="expand_sidebar").click().run()
     assert at.session_state["compact"] is False
@@ -64,9 +83,10 @@ def test_regime_survives_page_switch_and_icon_only_sidebar():
 
 def test_what_if_empty_state_and_simulator_check():
     at = AppTest.from_file(APP, default_timeout=180).run()
-    at.switch_page("views/what_if.py").run()
+    at.switch_page("views/simulate.py").run()
     for s in at.slider:
-        s.set_value(0.0)
+        if s.key and s.key.startswith("wi_"):
+            s.set_value(0.0)
     at.run()
     assert any("All setpoints are at nominal" in m.value for m in at.markdown)
     btn = next(b for b in at.button if b.label.startswith("Check this prediction"))
