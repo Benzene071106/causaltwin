@@ -185,6 +185,24 @@ The re-learned twin's error on these fixes is **5.8 points**, against 19.2 for t
 
 **Limits.** The fix that was actually deployed, load, stayed valid in this simulator: 49% real cut after the change. So the alarm's value here is knowing *which* options went stale and *why*, not rescuing the deployed fix. The re-planned fix (spindle speed, a smaller change: 8.2% against 11.7%) is learned from only 800 steps and lands further from the 50% target on average (6.5 against 3.5 points). The monitor watches the twin's equations, so a change in a mechanism the twin never learned (for example a link it missed) shows up only through its effects. The false-alarm rate (5 in 100 machines per 2,000 steps) is set by one threshold; a stricter threshold trades it for delay.
 
+## Event data and live updating
+
+The challenge asks the twin to ingest **event data** as well as time series, and to keep **updating continuously**. Both are in the app under Data.
+
+**Your data & events.** Upload a sensor CSV (`timestamp` + numeric columns) and, optionally, an event log (`timestamp`, `event`). Each event is aligned to the first sensor sample at or after it, and each event type becomes an *event intensity*: it jumps by 1 when the event happens and fades with a chosen half-life. "Maintenance 20% more often" is then a 20% higher mean intensity, which the twin simulates like any setpoint. Events named `failure` become the failure label. The page then runs the same engine (PCMCI, twin, smallest fix) and labels every input as direct cause, indirect cause, look-alike or no link. Code: `causaltwin/events.py`, `causaltwin/pipeline.py`.
+
+The demo machine (SIMULATED, `scripts/events_demo.py`, seeds 11–30) logs three event types, each a different trap:
+
+| Event | Truth | Result on 20 machines |
+|---|---|---|
+| maintenance | lowers bearing stress for a while (real cause) | found as a cause 20/20, right direction 20/20 |
+| fan alarm | fires on high fan current, a symptom of heat | rejected 20/20 (correlation calls it a cause on 16) |
+| shift change | every 8 hours, does nothing | rejected 18/20 |
+
+"Maintenance 30% more often": the twin predicts a 5.2% cut in failure probability on average, the re-simulated machine gives 6.0% (mean error 1.7 points, max 4.5). False causes seen across the 20: shift change 2, lube pressure 2, fan current 1. The demo shown in the app is a typical machine (seed 13), not the best one.
+
+**Live monitor.** The twin is learned from the first 1,500 steps, then follows the stream. Each step it tracks failure risk and runs the plant-change alarm above on every equation. After an alarm it collects 800 new steps, re-learns the graph and the twin, re-plans the smallest fix, and reports which links appeared or vanished and what the old fix is now predicted to do. On the simulated machine the alarm fires after the change at t = 2000 on the motor temperature equation, and the re-plan switches from load to spindle speed. Code: `causaltwin/live.py`. Limits: the 800-step refit is a fixed wait, and the alarm misses most half-size changes (see stress round 3).
+
 ## Results: real data (AI4I 2020)
 
 AI4I 2020 Predictive Maintenance (UCI, CC BY 4.0): 10,000 machines, 339 failures. Its documented generator states which physical thresholds cause each failure mode, so the true mechanism is known. Row and failure-mode counts are checked against the published ones on load. `python scripts/ai4i_twin.py` → `results/ai4i.json`.
@@ -429,7 +447,8 @@ python scripts/scaling.py              # runtime and false links vs. number of s
 python scripts/stale_fix.py            # plant-change alarm on 200 machines (about 2 min)
 python scripts/experiment_curve.py      # which test next: 4 policies on 50 machines (about 40 s)
 python scripts/head_to_head.py         # 600 episodes vs. correlation, Granger, SHAP (about 5 min, needs xgboost + shap)
-pytest -q                            # 42 tests
+python scripts/events_demo.py          # event-log demo machine + 20-machine check (about 25 s)
+pytest -q                            # 62 tests
 python scripts/day3_twin.py          # (re)writes the 90% ranges used by the app
 ```
 
@@ -444,6 +463,9 @@ causaltwin/baselines.py    lagged correlation, pairwise Granger, XGBoost + SHAP
 causaltwin/discovery.py    PCMCI, bootstrap confidence, scoring vs truth
 causaltwin/dynamic.py      sliding-window graph
 causaltwin/drift.py        plant-change alarm (equation monitor)
+causaltwin/events.py       event log -> event intensities, demo machine with events
+causaltwin/pipeline.py     one call: any frame -> graph, look-alikes, smallest fix
+causaltwin/live.py         live monitor: follow, alarm, re-learn, re-plan
 causaltwin/twin.py         SCM fit, what-if, smallest fix, explanations
 causaltwin/ai4i.py         AI4I rule twin
 causaltwin/tep.py          Tennessee Eastman root-cause diagnosis

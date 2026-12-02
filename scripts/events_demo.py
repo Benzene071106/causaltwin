@@ -24,6 +24,7 @@ KPI = "bearing_stress"
 LEVERS = ["load", "coolant_flow", "spindle_speed", "evt_maintenance", "fan_current"]
 EXO = ["ambient_temp", "load", "coolant_flow", "spindle_speed", "evt_maintenance", "evt_shift_change"]
 MORE = 1.3   # maintenance 30% more often
+DEMO_SEED = 13  # a typical machine of the 20 (17 of 20 have no false cause); the spread is reported
 
 
 def one(seed):
@@ -53,7 +54,7 @@ def one(seed):
 if __name__ == "__main__":
     out_dir = ROOT / "data" / "events_demo"
     out_dir.mkdir(parents=True, exist_ok=True)
-    s, e, t = events.generate(11)
+    s, e, t = events.generate(DEMO_SEED)
     s.to_csv(out_dir / "sensors.csv", index=False, float_format="%.4f")
     e.to_csv(out_dir / "events.csv", index=False)
     (out_dir / "truth.json").write_text(json.dumps(t, indent=2))
@@ -72,7 +73,7 @@ if __name__ == "__main__":
                "false_causes_seen": sorted({c for r in runs for c in r["kpi_causes"]
                                             if c not in ("motor_temp", "vibration", "evt_maintenance")})}
     summary["false_cause_counts"] = {c: sum(c in r["kpi_causes"] for r in runs) for c in summary["false_causes_seen"]}
-    demo = next(r for r in runs if r["seed"] == 11)
+    demo = next(r for r in runs if r["seed"] == DEMO_SEED)
     out = {"data": "SIMULATED", "protocol": __doc__.strip(), "summary": summary, "demo": demo, "runs": runs}
     (ROOT / "results" / "events.json").write_text(json.dumps(out, indent=2, default=float))
     print(json.dumps(summary, indent=2)); print(demo["sentence"])

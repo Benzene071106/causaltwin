@@ -20,6 +20,7 @@ work breaks, go back to the nearest checkpoint instead of debugging under time p
 | `checkpoint/day5a-head-to-head` | 1 Dec | Head-to-head on 600 simulated machines vs correlation, Granger, SHAP (XGBoost), random, oracle, incl. held-out regime and hidden confounder; pitch reframed around it | `python scripts/head_to_head.py`, `pytest` (24 pass) |
 | `checkpoint/day5b-experiment-alarm-scaling` | 1 Dec | Decision-focused next experiment (50 machines), plant-change alarm (200 machines), scaling to 100 sensors with FDR control | `python scripts/experiment_curve.py`, `scripts/stale_fix.py`, `scripts/scaling.py`, `pytest` (39 pass) |
 | `checkpoint/day5c-stress3` | 2 Dec | Stress round 3: head-to-head holds on short/noisy/non-linear plants; experiment-loop crash fixed; alarm weak on half-size change (CUSUM option 69/100); app 337 interactions 0 errors; 30-session load test | `scripts/stress_round3.py`, `scripts/drive_app.py`, `pytest` (42 pass) |
+| `checkpoint/day5d-events-live` | 2 Dec | Event-log ingestion + CSV upload (maintenance found 20/20, fan alarm rejected 20/20), live monitor that alarms, re-learns and re-plans; both as Data tabs on the 5-page UI | `scripts/events_demo.py`, `scripts/drive_app.py`, `pytest` (62 pass) |
 
 Planned next checkpoints:
 

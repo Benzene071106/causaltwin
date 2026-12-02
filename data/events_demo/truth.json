@@ -17,7 +17,7 @@
   "maintenance_effect": -1.2,
   "maintenance_tau": 40.0,
   "maintenance_every": 150.0,
-  "seed": 11,
+  "seed": 13,
   "T": 3000,
-  "fail_prob_mean": 0.175438281916803
+  "fail_prob_mean": 0.1760107885308305
 }
