@@ -44,12 +44,12 @@ C.section("The problem", f"Failures are {D.pretty(KPI)} events: the bearing is o
           "machine has to stop.", step=1)
 a1, a2 = st.columns([1.1, 2], gap="medium")
 with a1:
-    C.health(1 - rate, f"{100 * (1 - rate):.0f}%", "steps without failure",
+    C.health(1 - rate, f"{100 * (1 - rate):.0f}%", "failure-free steps",
              theme.GOOD if rate < 0.05 else (theme.WARN if rate < 0.15 else theme.BAD),
-             [("Failure risk per step", f"{100 * p_base:.1f}%"),
-              ("Failures in this period", f"{len(fail_pos):,} of {len(seg):,}"),
-              ("Most recent failure", f"t = {reg['t_start'] + fail_pos[-1]}" if fail_pos else "none"),
-              ("Last 200 steps vs before", f"{100 * trend:+.0f}%")],
+             [("Risk per step", f"{100 * p_base:.1f}%"),
+              ("Failures", f"{len(fail_pos):,} / {len(seg):,}"),
+              ("Last failure", f"t={reg['t_start'] + fail_pos[-1]}" if fail_pos else "none"),
+              ("Trend, last 200", f"{100 * trend:+.0f}%")],
              "Machine health", C.badge("rising" if trend > 0.1 else ("falling" if trend < -0.1 else "steady"),
                                        "bad" if trend > 0.1 else ("good" if trend < -0.1 else "")))
 with a2:

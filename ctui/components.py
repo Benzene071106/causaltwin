@@ -151,7 +151,7 @@ def sparkline(values, color: str = theme.ACCENT, w: int = 220, h: int = 36, fill
             f"vector-effect='non-scaling-stroke' stroke-linejoin='round'/>{ticks}</svg>")
 
 
-def gauge(frac: float, center: str, sub: str, color: str, size: int = 148) -> str:
+def gauge(frac: float, center: str, sub: str, color: str, size: int = 132) -> str:
     """Ring gauge (270° arc) filled to `frac` in [0, 1]."""
     frac = max(0.0, min(1.0, float(frac)))
     r, cx = size / 2 - 10, size / 2

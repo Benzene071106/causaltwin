@@ -307,7 +307,7 @@ div[data-testid="stTooltipContent"] {{background: #1C212C; border: 1px solid {BO
 
 /* ---------- health gauge + risk card */
 .ct-health {{display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; align-items: center;}}
-.ct-health .ct-kv span {{white-space: nowrap;}}
+.ct-kv b {{white-space: nowrap;}}
 .ct-health svg .arc {{stroke-dasharray: var(--len); animation: ct-draw 900ms cubic-bezier(.2,.7,.2,1) both;}}
 .ct-health .lines {{display: flex; flex-direction: column; gap: 0.55rem;}}
 .ct-kv {{display: flex; justify-content: space-between; gap: 1rem; font-size: 0.82rem; color: {TEXT_MUTED};
