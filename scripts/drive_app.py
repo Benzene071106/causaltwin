@@ -31,54 +31,48 @@ for regime in (0, 1):
         check(at, f"r{regime} page {p.name}")
 
     # what-if sliders: corners and centre of each, one at a time, then the simulator check
-    at.switch_page("views/what_if.py").run()
-    for i in range(len(at.slider)):
-        s = at.slider[i]
+    at.switch_page("views/simulate.py").run()
+    wi = [sl.key for sl in at.slider if sl.key and sl.key.startswith("wi_")]
+    for k in wi:
+        s = at.slider(key=k)
         lo, hi = s.min, s.max
-        for v in (lo, 0 if lo < 0 < hi else lo, hi):
-            at.slider[i].set_value(v).run()
-            check(at, f"r{regime} slider {s.label}={v}")
-        at.slider[i].set_value(0 if lo < 0 < hi else lo).run()
+        for v in (lo, 0.0, hi):
+            at.slider(key=k).set_value(v).run()
+            check(at, f"r{regime} slider {k}={v}")
+        at.slider(key=k).set_value(0.0).run()
     at.slider(key="wi_load").set_value(-10.0).run()
     for b in at.button:
         if b.label.startswith("Check this prediction") and not b.disabled:
             b.click().run()
             check(at, f"r{regime} simulator check")
 
-    # recommendation target across its range
-    at.switch_page("views/recommendation.py").run()
-    tgt = at.slider[0]
+    # recommendation target across its range (same page, second tab)
+    tgt = next(sl for sl in at.slider if sl.label.startswith("Target"))
     for v in range(int(tgt.min), int(tgt.max) + 1, 10):
-        at.slider[0].set_value(v).run()
+        next(sl for sl in at.slider if sl.label.startswith("Target")).set_value(v).run()
         check(at, f"r{regime} target {v}")
 
-    # failure-event picker: first, middle, last
-    at.switch_page("views/explain.py").run()
-    opts = list(at.selectbox[0].options)
+    # failure-event picker (first, middle, last) and every dynamic-graph window
+    at.switch_page("views/causes.py").run()
+    opts = list(at.selectbox(key=f"cf_{regime}").options)
     for o in {opts[0], opts[len(opts) // 2], opts[-1]}:
-        at.selectbox[0].set_value(o).run()
+        at.selectbox(key=f"cf_{regime}").set_value(o).run()
         check(at, f"r{regime} failure {o}")
-
-    # dynamic graph: every window
-    at.switch_page("views/dynamic.py").run()
     for o in range(len(at.select_slider[0].options)):
         at.select_slider[0].set_value(o).run()
         check(at, f"r{regime} window {o}")
 
-# AI4I machines: every machine
-at.switch_page("views/data_ai4i.py").run()
+# AI4I machines: every machine; simulated data: empty and full sensor selection
+at.switch_page("views/data.py").run()
 for o in list(at.selectbox[0].options):
     at.selectbox[0].set_value(o).run()
     check(at, f"ai4i {o}")
-
-# simulated data: empty and full sensor selection
-at.switch_page("views/data_sim.py").run()
 for sel in ([], list(at.multiselect[0].options)):
     at.multiselect[0].set_value(sel).run()
     check(at, f"sensors {len(sel)}")
 
-# cost panel number inputs: zero and large values
-at.switch_page("views/action_plan.py").run()
+# cost panel number inputs on the main page: zero and large values
+at.switch_page("views/diagnosis.py").run()
 for i, v in itertools.product(range(len(at.number_input)), (0, 1e6)):
     if at.number_input[i].disabled:
         continue

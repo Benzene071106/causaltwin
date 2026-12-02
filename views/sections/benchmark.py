@@ -1,0 +1,121 @@
+"""Benchmark: CausalTwin against the usual methods, plus the evidence ledger and scaling.
+Every number is read from results/."""
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+
+from ctui import components as C
+from ctui import data as D
+from ctui import theme
+
+H = D.headline()
+hh = H["h2h"]
+SF = D.load_json("stale_fix.json")["summary"]
+
+C.page_header("Evidence", "Benchmark",
+              "Does following each method's advice actually reduce failures? Tested on fresh simulated machines "
+              "where the right answer is known, and on real data.")
+
+k1, k2, k3, k4 = st.columns(4)
+k1.metric("Best lever picked, 200 fresh machines",
+          f"{hh['causaltwin']['matched_oracle']} / {hh['episodes']}", border=True,
+          help=f"Each method picks one 10% change; the simulator judges it. SHAP on an XGBoost "
+               f"failure model: {hh['shap']['matched_oracle']} / {hh['episodes']}, correlation: "
+               f"{hh['correlation']['matched_oracle']} / {hh['episodes']}. Simulated, regime 1.")
+k2.metric("Real cut in failures: CausalTwin vs. SHAP",
+          f"{hh['causaltwin']['mean_real_cut_pct']:.0f}% vs. {hh['shap']['mean_real_cut_pct']:.0f}%",
+          border=True,
+          help=f"Average relative cut in failure probability when the advice is applied in the "
+               f"simulator. Following SHAP made failures more likely on "
+               f"{hh['shap']['worse_than_doing_nothing']} / {hh['episodes']} machines; "
+               f"CausalTwin on {hh['causaltwin']['worse_than_doing_nothing']}.")
+k3.metric("Plant change caught (alarm)",
+          f"{SF['twin_alarm']['detected_after_change']} / {SF['changing_machines']}", border=True,
+          help=f"Median {SF['twin_alarm']['delay_steps_median']:.0f} steps after the change. A monitor on "
+               f"the KPI alone caught {SF['kpi_alarm']['detected_after_change']}. False alarms: "
+               f"{SF['twin_alarm']['false_alarm_unchanged_machines']} / {SF['unchanged_machines']}.")
+k4.metric("Real data (AI4I): machines fixed", f"{H['ai4i_fixed']} / {H['ai4i_at_risk']}",
+          border=True,
+          help=f"AI4I 2020, checked on the published failure rules. The correlation rule "
+               f"'reduce torque 10%' fixes {H['ai4i_naive']}.")
+
+C.section("Head-to-head: real cut in failures",
+          "200 fresh simulated machines per condition (seeds never used before). Each method picks one lever "
+          "and a direction; the change is fixed at 10% and applied in the simulator, which measures the real "
+          "cut in failure probability. SHAP = TreeSHAP on an XGBoost failure classifier. Higher is better.")
+H2 = D.load_h2h()
+meth = [("causaltwin", "CausalTwin", theme.ACCENT), ("granger", "Granger", "#64748B"),
+        ("shap", "SHAP (XGBoost)", "#94A3B8"), ("correlation", "Correlation", "#475569"),
+        ("random", "Random", "#334155")]
+conds = list(H2)
+fig = go.Figure()
+for k, lab, col in meth:
+    fig.add_bar(name=lab, x=conds, y=[H2[c][k]["mean_real_cut_pct"] for c in conds], marker_color=col,
+                hovertemplate=f"{lab}<br>%{{x}}<br>real cut %{{y:.1f}}%<extra></extra>")
+fig.add_scatter(name="Oracle (best possible)", x=conds, y=[H2[c]["oracle"]["mean_real_cut_pct"] for c in conds],
+                mode="markers", marker=dict(symbol="line-ew-open", size=46, color=theme.TEXT,
+                                            line=dict(width=2)),
+                hovertemplate="Oracle<br>%{x}<br>%{y:.1f}%<extra></extra>")
+fig.add_hline(y=0, line_color=theme.BORDER)
+fig.update_layout(barmode="group", bargap=0.25, bargroupgap=0.08, yaxis_title="mean real cut in failures (%)")
+C.chart(fig, height=360, legend_bottom=True)
+
+meth_t = [("correlation", "Correlation"), ("granger", "Granger"), ("shap", "SHAP"),
+          ("causaltwin", "CausalTwin"), ("random", "Random"), ("oracle", "Oracle (best)")]
+h_rows = []
+for cond, r in H2.items():
+    row = {"condition": cond}
+    for k, lab in meth_t:
+        m = r[k]
+        row[lab] = (f"{m['mean_real_cut_pct']:.0f}%" if k in ("random", "oracle") else
+                    f"{m['mean_real_cut_pct']:.0f}% · best {m['matched_oracle']}/{r['episodes']}")
+    h_rows.append(row)
+st.dataframe(pd.DataFrame(h_rows), hide_index=True, width="stretch")
+r_hid = H2["regime 1, confounder hidden"]
+st.caption(f"Average real cut · machines where the best possible lever was picked. Honest "
+           f"limits: this simulator is linear, which is what the twin assumes. In the "
+           f"held-out regime Granger ties CausalTwin on every machine. With the confounder "
+           f"hidden, CausalTwin still picks a helpful lever but its predicted cut is off by "
+           f"{r_hid['causaltwin_prediction_abs_error_pts_mean']:.0f} points on average "
+           f"(1 point when it is measured), which is why the next-best experiment exists.")
+
+l1, l2 = st.columns([2, 1], gap="large")
+with l1:
+    C.section("Evidence ledger", "Every evaluation behind the claims in this app. Weak spots are listed next "
+              "to the wins.")
+    CF = D.load_json("counterfactual.json")["summary"]["load"]
+    SX = D.load_json("stress_experiment.json")["summary"]
+    XC = D.load_json("experiment_curve.json")["summary"]
+    tt = D.load_json("tep.json")["splits"]["test"]
+    rr = XC["decision_focused_vs_round-robin"]
+    C.ledger([
+        ("good", "Head-to-head vs. correlation, Granger, SHAP",
+         f"{3 * hh['episodes']} fresh simulated machines, three conditions",
+         f"{hh['causaltwin']['matched_oracle']}/{hh['episodes']} best lever"),
+        ("good", "Plant-change alarm",
+         f"{SF['changing_machines']} changing + {SF['unchanged_machines']} unchanged machines",
+         f"{SF['twin_alarm']['detected_after_change']} caught · {SF['twin_alarm']['false_alarm_unchanged_machines']} false"),
+        ("good", "Counterfactual explanation of single failures",
+         f"All {CF['failures']} failures of regime 1, 'load −10%'",
+         f"pred {100 * CF['mean_predicted_p_avoided']:.0f}% vs real {100 * CF['actually_avoided_rate']:.0f}%"),
+        ("good", "Decision-focused next experiment",
+         f"{XC['machines']} machines, confounder hidden; better than round-robin on {rr['better_worse_tied'][0]}",
+         f"p = {rr['wilcoxon_p']:.4f}"),
+        ("warn", "Next-best experiment, stress test",
+         f"{SX['machines']} fresh machines: rules out the decoy, but only a small average gain",
+         f"{100 * SX['mean_real_cut_before']:.0f}% → {100 * SX['mean_real_cut_after']:.0f}% real cut"),
+        ("good", "Real data: AI4I 2020", "Checked on the published failure rules",
+         f"{H['ai4i_fixed']}/{H['ai4i_at_risk']} fixed (corr. {H['ai4i_naive']})"),
+        ("warn", "Tennessee Eastman root cause",
+         f"{tt['faults']} faults, 52 variables; ties the first-alarm rule at 3 h, behind at longer windows",
+         f"top-3 {tt['summary']['causal']['top3']}/{tt['faults']}"),
+    ])
+with l2:
+    C.section("Scale")
+    sc = D.load_json("scaling.json")["by_size"]
+    big = max(sc, key=int)
+    C.stat("Tested up to", f"{big} sensors",
+           foot=f"What-if answer in **{sc[big]['what_if_ms']:.1f} ms**, smallest fix in "
+                f"**{sc[big]['smallest_fix_s'] * 1000:.0f} ms**. Graph discovery (offline) "
+                f"{sc[big]['pcmci_s'] / 60:.0f} min on a CPU; FDR control keeps precision at "
+                f"{sc[big]['precision_fdr']:.2f}.")

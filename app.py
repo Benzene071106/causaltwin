@@ -1,6 +1,6 @@
 """CausalTwin Streamlit app: entrypoint, theme and sidebar navigation.
 
-Each feature lives on its own page in views/. Shared data access and the live
+Five pages in views/ (Diagnosis is the main page); their tabs render views/sections/. Shared data access and the live
 twin computations are in ctui/data.py; the design system is in ctui/theme.py and
 ctui/components.py. Heavy work (PCMCI, bootstrap, sliding windows) is precomputed
 by scripts/ into results/. The app fits the small linear twin and answers what-if
@@ -35,29 +35,15 @@ def page(path, title, icon, default=False):
     return st.Page(str(ROOT / "views" / path), title=title, icon=f":material/{icon}:", default=default)
 
 
-PAGES = {
-    "Overview": [
-        page("dashboard.py", "Dashboard", "space_dashboard", default=True),
-        page("action_plan.py", "Action plan", "task_alt"),
-    ],
-    "Causal engine": [
-        page("discovery.py", "Causal discovery", "hub"),
-        page("dynamic.py", "Dynamic graph & alarm", "timeline"),
-    ],
-    "Decide": [
-        page("what_if.py", "What-if simulator", "tune"),
-        page("recommendation.py", "Smallest fix", "recommend"),
-    ],
-    "Trust": [
-        page("explain.py", "Explain a failure", "manage_search"),
-        page("experiment.py", "Next experiment", "science"),
-    ],
-    "Data": [
-        page("data_sim.py", "Simulated machine", "precision_manufacturing"),
-        page("data_ai4i.py", "AI4I 2020 · real", "database"),
-        page("data_tep.py", "Tennessee Eastman", "factory"),
-    ],
-}
+# Five pages. Diagnosis (problem -> why -> how to fix) is the main page; everything else sits
+# in tabs inside the other four.
+PAGES = [
+    page("diagnosis.py", "Diagnosis", "stethoscope", default=True),
+    page("causes.py", "Causes", "hub"),
+    page("simulate.py", "Simulate & fix", "tune"),
+    page("evidence.py", "Evidence", "verified"),
+    page("data.py", "Data", "database"),
+]
 nav = st.navigation(PAGES, position="sidebar", expanded=True)
 
 with st.sidebar:
