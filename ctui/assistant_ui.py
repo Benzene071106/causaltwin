@@ -61,8 +61,8 @@ def _user(text: str):
 
 def _render_answer(m: dict):
     st.markdown(m["text"])
-    meta = [_badge("AI answer · Claude" if m["mode"] == "ai" else "Template answer",
-                   "accent" if m["mode"] == "ai" else "")]
+    meta = [_badge("AI answer · Claude" if m["mode"] == "ai" else "Fallback answer (AI unavailable)",
+                   "accent" if m["mode"] == "ai" else "warn")]
     n = len(m["trace"])
     if m["checked"]:
         if m["unverified"]:
@@ -94,10 +94,10 @@ def _render_answer(m: dict):
 def ask_dialog():
     st.markdown(CSS, unsafe_allow_html=True)
     ai = A.api_key() is not None
-    mode = (_badge("Claude + 7 twin tools", "accent") if ai else _badge("Template mode", "warn"))
+    mode = (_badge("Claude + 7 twin tools", "accent") if ai else _badge("AI offline · fallback answers", "warn"))
     expl = ("Claude chooses which twin computations to run and writes the answer from their results."
-            if ai else "No language model is configured on this server, so answers use fixed templates. "
-                       "The numbers still come from the twin.")
+            if ai else "The AI is not connected on this server (no API key), so answers are emergency "
+                       "fallback sentences. The numbers still come from the twin.")
     st.markdown(f"<div class='ct-ask-mode'>{mode}<span>{html.escape(expl)} Every number is checked against "
                 f"the tool results.</span></div>", unsafe_allow_html=True)
 
