@@ -1,0 +1,978 @@
+{
+  "data": "SIMULATED",
+  "protocol": "Do the new safeguards hold on machines they were not built on?\n\nOn 50 fresh simulated machines (seeds 21000-21049, regime 1, 2,000 steps), with the\ngraph DISCOVERED by PCMCI (not the true graph):\n\n  combined fix   For a 50% target, the gentlest combination of the three setpoints\n                 is applied in the simulator with the same noise. Reports predicted vs\n                 real cut and the largest single move vs the single-lever fix.\n  maintenance    For a 95% target with moves capped at 3%, does the twin say \"call\n                 maintenance\" (it should: no allowed change can get there)?\n  refutation     All three real setpoints should survive. As a negative control, the\n                 distractor sensor (lube pressure, no effect on the KPI) is forced into\n                 the KPI equation on a 300-step window; the placebo should flag it.\nALL DATA SIMULATED. Writes results/fix_checks.json.",
+  "seeds": [
+    21000,
+    21049
+  ],
+  "runtime_s": 28.2,
+  "summary": {
+    "machines": 50,
+    "gentler_combination_found": 50,
+    "combined_largest_move_pct_mean": 4.6,
+    "single_fix_pct_mean": 11.7,
+    "combined_real_cut_pct_mean": 50.7,
+    "combined_predicted_cut_pct_mean": 50.3,
+    "combined_abs_error_pts_mean": 0.8,
+    "combined_abs_error_pts_max": 3.5,
+    "maintenance_called_when_unreachable": 50,
+    "real_levers_survived": [
+      150,
+      150
+    ],
+    "fluke_link_flagged": 49,
+    "fluke_link_placebo_failed": 49
+  },
+  "machines": [
+    {
+      "seed": 21000,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 5.3500000000000005,
+        "single_pct": 13.5,
+        "predicted": 0.5029537263005334,
+        "real": 0.4980771937457199
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21001,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.6000000000000005,
+        "single_pct": 12.0,
+        "predicted": 0.5038889579917782,
+        "real": 0.5059296200417894
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21002,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.3500000000000005,
+        "single_pct": 11.0,
+        "predicted": 0.5046904426300612,
+        "real": 0.5003996868451428
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21003,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 5.3500000000000005,
+        "single_pct": 14.0,
+        "predicted": 0.5015006852439329,
+        "real": 0.5068077531273282
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21004,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.7,
+        "single_pct": 12.0,
+        "predicted": 0.5022128706435207,
+        "real": 0.5017743275149674
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21005,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.800000000000001,
+        "single_pct": 12.5,
+        "predicted": 0.5023330780178906,
+        "real": 0.5222442587561144
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21006,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.95,
+        "single_pct": 12.0,
+        "predicted": 0.5046217611711907,
+        "real": 0.5054175078134678
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21007,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 5.45,
+        "single_pct": 13.5,
+        "predicted": 0.5016495140486091,
+        "real": 0.5116343159014101
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21008,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.7,
+        "single_pct": 12.0,
+        "predicted": 0.5024816600223883,
+        "real": 0.5077895445012073
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21009,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 5.800000000000001,
+        "single_pct": 14.5,
+        "predicted": 0.5035376443650461,
+        "real": 0.5046395057837658
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21010,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 5.2,
+        "single_pct": 13.5,
+        "predicted": 0.5043123336784467,
+        "real": 0.5039205091405159
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21011,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.45,
+        "single_pct": 11.0,
+        "predicted": 0.5048892344923048,
+        "real": 0.5161814802679418
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21012,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.7,
+        "single_pct": 12.0,
+        "predicted": 0.5037168810924889,
+        "real": 0.5101939248051856
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21013,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.5,
+        "single_pct": 11.5,
+        "predicted": 0.5049587612528172,
+        "real": 0.48169843539629636
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21014,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 3.8000000000000003,
+        "single_pct": 9.5,
+        "predicted": 0.5025392248113346,
+        "real": 0.5069597871398823
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21015,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 5.65,
+        "single_pct": 14.0,
+        "predicted": 0.5033264536359912,
+        "real": 0.5000171346387042
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21016,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 5.1000000000000005,
+        "single_pct": 13.0,
+        "predicted": 0.5009069167316647,
+        "real": 0.5140836263120213
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21017,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 5.25,
+        "single_pct": 12.5,
+        "predicted": 0.5014241617566575,
+        "real": 0.49470468852223265
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21018,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.15,
+        "single_pct": 10.5,
+        "predicted": 0.5038299999571889,
+        "real": 0.5189313731225863
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21019,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 3.95,
+        "single_pct": 10.0,
+        "predicted": 0.5051222509814939,
+        "real": 0.5158717097201297
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21020,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.6000000000000005,
+        "single_pct": 11.5,
+        "predicted": 0.5010714801060904,
+        "real": 0.49939205668100595
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21021,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 5.1000000000000005,
+        "single_pct": 13.0,
+        "predicted": 0.5019310932343161,
+        "real": 0.4950962223780041
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21022,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.4,
+        "single_pct": 11.0,
+        "predicted": 0.5022559476717157,
+        "real": 0.5210950489647438
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21023,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.25,
+        "single_pct": 11.0,
+        "predicted": 0.5028614776156902,
+        "real": 0.5001009705537603
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21024,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 3.7,
+        "single_pct": 9.5,
+        "predicted": 0.5058429190559487,
+        "real": 0.5045889370324079
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21025,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.75,
+        "single_pct": 11.5,
+        "predicted": 0.505005835648135,
+        "real": 0.5035390713898578
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21026,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 5.9,
+        "single_pct": 15.0,
+        "predicted": 0.5017072165325811,
+        "real": 0.5252037964713101
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21027,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.5,
+        "single_pct": 11.5,
+        "predicted": 0.5043923567717449,
+        "real": 0.5170854698163561
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21028,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.1000000000000005,
+        "single_pct": 10.0,
+        "predicted": 0.5051939910849205,
+        "real": 0.5399235659072166
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21029,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 5.300000000000001,
+        "single_pct": 13.5,
+        "predicted": 0.5023034546910444,
+        "real": 0.5182556795861528
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21030,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.7,
+        "single_pct": 12.0,
+        "predicted": 0.5019002238833931,
+        "real": 0.4989621175019346
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21031,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.7,
+        "single_pct": 11.5,
+        "predicted": 0.5016761354146293,
+        "real": 0.499532896076767
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21032,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.15,
+        "single_pct": 10.5,
+        "predicted": 0.505305477624851,
+        "real": 0.5305602540312885
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21033,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.6000000000000005,
+        "single_pct": 11.5,
+        "predicted": 0.5015606595949136,
+        "real": 0.513036101247418
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21034,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.2,
+        "single_pct": 11.0,
+        "predicted": 0.5043520556348413,
+        "real": 0.5086862406679827
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21035,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.1000000000000005,
+        "single_pct": 10.0,
+        "predicted": 0.5040547609699162,
+        "real": 0.5042577467215668
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21036,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.4,
+        "single_pct": 11.5,
+        "predicted": 0.5018678892929881,
+        "real": 0.5034220968820161
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21037,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 3.9000000000000004,
+        "single_pct": 10.0,
+        "predicted": 0.5028786910163512,
+        "real": 0.49682530298903466
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21038,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 5.0,
+        "single_pct": 12.5,
+        "predicted": 0.5054065656276553,
+        "real": 0.5143706719799476
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21039,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.1000000000000005,
+        "single_pct": 10.0,
+        "predicted": 0.5052036398710372,
+        "real": 0.4910109185343349
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21040,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.95,
+        "single_pct": 12.5,
+        "predicted": 0.5038248530831004,
+        "real": 0.5136175714390944
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21041,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 5.050000000000001,
+        "single_pct": 12.5,
+        "predicted": 0.5014747635778256,
+        "real": 0.4986037950084508
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21042,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.3500000000000005,
+        "single_pct": 11.0,
+        "predicted": 0.5059164915809952,
+        "real": 0.5192956038172633
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21043,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.3,
+        "single_pct": 11.5,
+        "predicted": 0.5030758736724322,
+        "real": 0.5114244788990293
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21044,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.55,
+        "single_pct": 11.5,
+        "predicted": 0.5026521945564065,
+        "real": 0.5024343250635032
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": false,
+      "fluke_placebo_failed": false
+    },
+    {
+      "seed": 21045,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 5.2,
+        "single_pct": 13.0,
+        "predicted": 0.5020539918258897,
+        "real": 0.49842482448041453
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21046,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.55,
+        "single_pct": 11.5,
+        "predicted": 0.5015968406333738,
+        "real": 0.5036788666316078
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21047,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 3.5,
+        "single_pct": 9.0,
+        "predicted": 0.5064127213291556,
+        "real": 0.5049525848728738
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21048,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.15,
+        "single_pct": 10.5,
+        "predicted": 0.5039046450347557,
+        "real": 0.5036041739043056
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    },
+    {
+      "seed": 21049,
+      "plan_kind": "single",
+      "combined": {
+        "levers": [
+          "load",
+          "coolant_flow",
+          "spindle_speed"
+        ],
+        "pct_each": 4.0,
+        "single_pct": 10.0,
+        "predicted": 0.5033082777813133,
+        "real": 0.5012550738886696
+      },
+      "maintenance_called": true,
+      "real_levers_survived": 3,
+      "fluke_flagged": true,
+      "fluke_placebo_failed": true
+    }
+  ]
+}

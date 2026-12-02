@@ -9,6 +9,8 @@ Pipeline
   4. what_if         - failure probability after shifting one or more setpoints.
   5. smallest_fix    - smallest % change of an actionable setpoint that reaches a
                        target failure probability.
+  6. combined_fix    - several setpoints together, smallest largest move.
+  7. fix_plan        - one verdict: single change, combined change, or call maintenance.
 
 Interventions are "shift" interventions: a setpoint moves by delta and keeps its
 own noise, which is how an operator changes a machine in practice.
@@ -163,6 +165,123 @@ def smallest_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
                     "max_pct": max_pct})
     out.sort(key=lambda r: abs(r["fix"]["pct"]) if r["fix"] else np.inf)
     return out
+
+
+def _per_pct_kpi_effect(scm: SCM, kpi: str, v: str, units: dict,
+                        effects: dict[str, float] | None) -> float:
+    """KPI shift (model units) caused by a +1% change of setpoint v."""
+    eff = (effects or {}).get(v, total_effect(scm, v, kpi))
+    return eff * to_model_delta(v, 1.0, units)
+
+
+def combined_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
+                 levers: list[str], units: dict, target_rel_reduction: float = 0.5,
+                 max_pct: float = 30.0, max_size: int = 2,
+                 effects: dict[str, float] | None = None, tol: float = 0.05) -> list[dict]:
+    """Fixes that move SEVERAL setpoints at once, each by the same (smallest) % in
+    its helpful direction.
+
+    Why the same %: in a linear twin the cheapest fix in total % moved is always a
+    single lever, so a combination only helps when (a) no single setpoint can reach
+    the target within +-max_pct, or (b) the plant prefers several small moves to one
+    large one. Both are answered by minimising the LARGEST single move, which puts
+    every lever in the combination at the same |%|.
+
+    Returns one entry per combination of 2..max_size levers that can move the KPI,
+    sorted by the % needed (unreachable ones last). Each reachable entry is
+    re-scored with what_if, so the numbers come from the same twin as everything else.
+    """
+    from itertools import combinations
+
+    per = {v: _per_pct_kpi_effect(scm, kpi, v, units, effects) for v in levers}
+    useful = [v for v in levers if abs(per[v]) > 1e-12]
+
+    def apply(combo, pct):
+        shifts = {v: to_model_delta(v, -np.sign(per[v]) * pct, units) for v in combo}
+        return what_if(scm, fm, kpi_series, kpi, shifts, effects)
+
+    out = []
+    for k in range(2, max_size + 1):
+        for combo in combinations(useful, k):
+            at_max = apply(combo, max_pct)
+            entry = {"levers": list(combo), "rel_reduction_at_max_change": at_max["rel_reduction"],
+                     "max_pct": max_pct, "fix": None}
+            if at_max["rel_reduction"] >= target_rel_reduction:
+                lo, hi = 0.0, max_pct
+                while hi - lo > tol:  # failure risk falls monotonically as every lever moves further
+                    mid = (lo + hi) / 2
+                    if apply(combo, mid)["rel_reduction"] >= target_rel_reduction:
+                        hi = mid
+                    else:
+                        lo = mid
+                pct = float(np.ceil(hi / tol) * tol)
+                r = apply(combo, pct)
+                entry["fix"] = {"pct_each": pct,
+                                "moves": {v: float(-np.sign(per[v]) * pct) for v in combo},
+                                **{k2: r[k2] for k2 in ("p_fail_before", "p_fail_after",
+                                                        "abs_reduction", "rel_reduction")}}
+            out.append(entry)
+    out.sort(key=lambda e: e["fix"]["pct_each"] if e["fix"] else np.inf)
+    return out
+
+
+def fix_plan(rec: list[dict], combos: list[dict], scm: SCM, kpi: str,
+             not_actionable: list[str]) -> dict:
+    """One verdict for the operator.
+
+    single      - one setpoint change reaches the target (the usual answer);
+                  `gentler` is the best combination, if it needs a smaller largest move.
+    combined    - no single setpoint can, but moving several together can.
+    maintenance - no allowed setpoint change reaches the target. The remaining risk
+                  comes from causes the operator cannot set, so the right action is an
+                  inspection or maintenance call, not a setpoint change. `drivers`
+                  lists those causes by the size of their effect on the KPI.
+    """
+    best = next((r for r in rec if r["fix"]), None)
+    combo = next((c for c in combos if c["fix"]), None)
+    if best:
+        gentler = combo if combo and combo["fix"]["pct_each"] < abs(best["fix"]["pct"]) - 1e-9 else None
+        return {"kind": "single", "single": best, "gentler": gentler}
+    if combo:
+        return {"kind": "combined", "combined": combo}
+    drivers = []
+    for v in not_actionable:
+        if v in scm.names and v != kpi:
+            e = total_effect(scm, v, kpi)
+            if abs(e) > 0.05:
+                drivers.append({"variable": v, "total_effect_on_kpi": e})
+    drivers.sort(key=lambda d: -abs(d["total_effect_on_kpi"]))
+    best_any = max([r["rel_reduction_at_max_change"] for r in rec] +
+                   [c["rel_reduction_at_max_change"] for c in combos], default=0.0)
+    return {"kind": "maintenance", "best_reachable": best_any, "drivers": drivers}
+
+
+def plan_sentence(plan: dict, units: dict, target_rel_reduction: float) -> str:
+    """Plain-language verdict that matches fix_plan."""
+    def move(v, pct):
+        return f"{'reduce' if pct < 0 else 'increase'} {_name(v)} by {abs(pct):.1f}%"
+
+    if plan["kind"] == "single":
+        g = plan["gentler"]
+        if not g:
+            return "One setpoint change is enough; no combination needs a smaller move."
+        f = g["fix"]
+        moves = " and ".join(move(v, p) for v, p in f["moves"].items())
+        return (f"Gentler alternative: {moves} at the same time. No setpoint moves more than "
+                f"{f['pct_each']:.1f}% (instead of {abs(plan['single']['fix']['pct']):.1f}% on one), "
+                f"for a {100 * f['rel_reduction']:.0f}% cut.")
+    if plan["kind"] == "combined":
+        f = plan["combined"]["fix"]
+        moves = " and ".join(move(v, p) for v, p in f["moves"].items())
+        return (f"No single setpoint reaches a {100 * target_rel_reduction:.0f}% cut, but together they "
+                f"can: {moves}. Failure probability {100 * f['p_fail_before']:.1f}% → "
+                f"{100 * f['p_fail_after']:.1f}% ({100 * f['rel_reduction']:.0f}% cut).")
+    s = (f"Call maintenance: no allowed setpoint change reaches a {100 * target_rel_reduction:.0f}% cut "
+         f"(the best any change or combination can do is {100 * plan['best_reachable']:.0f}%).")
+    if plan["drivers"]:
+        names = ", ".join(_name(d["variable"]) for d in plan["drivers"][:3])
+        s += f" The remaining risk is driven by causes the operator cannot set: {names}."
+    return s
 
 
 def _name(v: str) -> str:

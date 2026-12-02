@@ -101,10 +101,12 @@ def test_theme_is_dark_with_brief_colours():
     cfg = tomllib.loads((ROOT / ".streamlit" / "config.toml").read_text())
     t = cfg["theme"]
     assert t["base"] == "dark"
-    assert t["backgroundColor"].upper() == "#0B0F19"
-    assert t["secondaryBackgroundColor"].upper() == "#161E2D"
-    assert cfg["theme"]["sidebar"]["backgroundColor"].upper() == "#111827"
-    assert "Inter" in t["font"]
+    from ctui import theme
+    # the Streamlit theme and the design tokens must agree, so native widgets match custom components
+    assert t["backgroundColor"].upper() == theme.BG.upper()
+    assert t["primaryColor"].upper() == theme.ACCENT.upper()
+    assert cfg["theme"]["sidebar"]["backgroundColor"].upper() == theme.SIDEBAR.upper()
+    assert "Geist" in t["font"] and "Geist Mono" in t["codeFont"]
 
 
 def test_components_escape_html():
@@ -140,3 +142,35 @@ def test_live_monitor_alarms_and_replans_through_the_ui():
     assert m.status() == "re-planned" and "spindle speed" in m.plan.sentence
     at.button(key="lv_reset").click().run()
     assert at.session_state.lv_mon.t == 1500 and at.session_state.lv_mon.alarm is None
+
+
+def test_diagnosis_offers_refutation_and_incident_report():
+    at = AppTest.from_file(APP, default_timeout=180).run()
+    assert not at.exception
+    assert any("refutation checks passed" in e.label for e in at.expander)
+    assert [b.key for b in at.get("download_button")] == ["incident_report"]
+
+
+def test_recommendation_shows_combined_fixes_for_every_target():
+    at = AppTest.from_file(APP, default_timeout=180).run()
+    at.switch_page("views/simulate.py").run()
+    sl = next(s for s in at.slider if "Target" in s.label)
+    for v in (10, 50, 80):
+        sl.set_value(v).run()
+        assert not at.exception, v
+        tables = [d.value for d in at.dataframe]
+        combo = next(t for t in tables if "largest single move" in t.columns)
+        assert len(combo) == 4  # 3 pairs + all three setpoints
+
+
+def test_evidence_shows_sealed_rerun_and_fix_checks_from_results():
+    hs = json.loads((ROOT / "results" / "head_to_head_sealed.json").read_text())
+    fx = json.loads((ROOT / "results" / "fix_checks.json").read_text())["summary"]
+    r1 = hs["summary"]["regime 1 (method built here)"]
+    at = AppTest.from_file(APP, default_timeout=180).run()
+    at.switch_page("views/evidence.py").run()
+    assert not at.exception
+    html = " ".join(m.value for m in at.markdown)
+    assert hs["method_commit"][:7] in html
+    assert f"{r1['causaltwin']['matched_oracle']}/{r1['episodes']}" in html
+    assert f"{fx['fluke_link_flagged']}/{fx['machines']} flukes caught" in html

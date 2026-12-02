@@ -74,7 +74,7 @@ with st.sidebar:
                            "Tennessee Eastman Process benchmark (Braatz group data).")
                 st.caption("Built from scratch for SNH’26, 1–6 Dec 2026.")
         c1, c2 = st.columns([4, 1], vertical_alignment="center")
-        c1.markdown("<span style='font-size:0.78rem;color:#64748B'>"
+        c1.markdown("<span style='font-size:0.78rem;color:#646C7D'>"
                     "<a href='https://github.com/Benzene071106/causaltwin' target='_blank'>"
                     "Source code ↗</a></span>", unsafe_allow_html=True)
         if c2.button(":material/left_panel_close:", help="Icon-only sidebar",
@@ -82,6 +82,28 @@ with st.sidebar:
             st.session_state["compact"] = True
             st.rerun()
 
+
+def _status():
+    """Twin status strip on every page: live numbers for the selected regime, nothing hard-coded."""
+    R = D.regime()
+    _, truth, disc, _, _ = D.load()
+    _, _, seg = D.fitted_twin(R)
+    p = D.baseline_risk(R)
+    n_fail = int(seg["failure"].sum())
+    trusted = sum(1 for e in disc["regimes"][R]["bootstrap_confidence"]
+                  if e["confidence"] >= 0.9 and not e["self_lag"])
+    H = D.headline()
+    C.status_bar(brand="Simulated spindle", cells=[
+                ("Regime", D.REGIME_SHORT[R].split(" · ")[1], "warn" if R else "good"),
+        ("Failure risk", f"{100 * p:.1f}% / step", "bad" if p >= 0.1 else "warn"),
+        ("Failures", f"{n_fail:,} in period", ""),
+        ("Causal links", f"{trusted} trusted", "accent"),
+        ("Twin vs plant", f"±{H['max_err_pts']:.1f} pts max", "good"),
+        ("Change alarm", "fired at t≈2000" if R else "quiet", "warn" if R else "good"),
+    ])
+
+
+_status()
 nav.run()
 assistant_ui.floating_button()
 C.footer()

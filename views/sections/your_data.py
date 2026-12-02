@@ -1,11 +1,11 @@
 """Your data & events: run the causal engine on uploaded sensors plus an event log."""
 import io
-import json
+import logging
 
 import pandas as pd
 import streamlit as st
 
-from causaltwin import events, pipeline, twin
+from causaltwin import events, pipeline, twin, validate
 from ctui import components as C
 from ctui import data as D
 
@@ -60,21 +60,26 @@ else:
     u1, u2 = st.columns(2)
     fs = u1.file_uploader("Sensor CSV", type="csv", key="yd_sensors")
     fe = u2.file_uploader("Event CSV (optional)", type="csv", key="yd_events")
-    if fs is not None:
-        sensors = pd.read_csv(io.BytesIO(fs.getvalue()))
-    if fe is not None:
-        evs = pd.read_csv(io.BytesIO(fe.getvalue()))
+    try:
+        if fs is not None:
+            sensors = validate.read_csv(fs.getvalue(), "sensor", max_rows=MAX_ROWS)
+        if fe is not None:
+            evs = validate.read_csv(fe.getvalue(), "event")
+    except ValueError as e:
+        st.error(str(e))
+        st.stop()
     if sensors is None:
         C.empty("Upload a sensor CSV to start, or switch to the demo machine.")
         st.stop()
 
 if len(sensors) > MAX_ROWS:
-    st.warning(f"Using the first {MAX_ROWS:,} of {len(sensors):,} rows to keep the analysis interactive.")
+    st.warning(f"Using the first {MAX_ROWS:,} rows to keep the analysis interactive.")
     sensors = sensors.iloc[:MAX_ROWS]
 half_life = st.slider("Event effect half-life (samples)", 5, 120, 30, 5, key="yd_hl",
                       help="How long an event's influence is assumed to last before fading by half.")
 try:
     frame, rep = events.ingest(sensors, evs, half_life=half_life)
+    frame, fixes = validate.clean_frame(frame)
 except ValueError as e:
     st.error(str(e))
     st.stop()
@@ -89,35 +94,49 @@ C.ledger([("", f"{rep['samples']:,} samples × {len(rep['sensors'])} sensors", "
              "used as the failure label" if t == "failure" else f"becomes input evt_{t}", "event")
             for t, n in ec.items()]
          + ([("bad", f"{rep['events_outside_range']} events outside the sensor time range", "ignored", "")]
-            if rep["events_outside_range"] else []))
+            if rep["events_outside_range"] else [])
+         + [("warn", note, "", "") for note in fixes])
 
 C.section("2 · Choose the question")
 cols = [c for c in frame.columns if c != "failure"]
+# Widget keys carry the column set: when a new file brings different columns, the choices
+# start again from sensible defaults instead of keeping the old file's (now invalid) picks.
+sig = abs(hash(tuple(cols))) % 10**8
 is_demo = src.startswith("Demo")
 kpi_default = cols.index("bearing_stress") if "bearing_stress" in cols else len(cols) - 1
 c1, c2 = st.columns([1, 2])
-kpi = c1.selectbox("KPI (what fails)", cols, index=kpi_default, format_func=P, key="yd_kpi")
+kpi = c1.selectbox("KPI (what fails)", cols, index=kpi_default, format_func=P, key=f"yd_kpi_{sig}")
 others = [c for c in cols if c != kpi]
 lev_default = ([c for c in ("load", "coolant_flow", "spindle_speed", "evt_maintenance", "fan_current") if c in others]
                if is_demo else others[:4])
 levers = c2.multiselect("Levers you could change", others, default=lev_default, format_func=P,
-                        key="yd_levers")
+                        key=f"yd_levers_{sig}")
 exo_default = ([c for c in ("ambient_temp", "load", "coolant_flow", "spindle_speed", "evt_maintenance",
                             "evt_shift_change") if c in others] if is_demo else [])
 exo = st.multiselect("Set from outside (nothing in the plant can cause them: setpoints, weather, scheduled events)",
-                     others, default=exo_default, format_func=P, key="yd_exo")
+                     others, default=exo_default, format_func=P, key=f"yd_exo_{sig}")
 if not levers:
     C.empty("Pick at least one lever.")
     st.stop()
 
 
-@st.cache_resource(show_spinner="Discovering causes (PCMCI)…")
+# Bounded: every distinct upload/choice is one entry, and the server has little memory.
+@st.cache_resource(show_spinner="Discovering causes (PCMCI)…", max_entries=8, ttl=3600)
 def run(frame_json: str, kpi: str, levers: tuple, exo: tuple):
     f = pd.read_json(io.StringIO(frame_json), orient="split")
     return pipeline.analyse(f, kpi, list(levers), list(exo) or None)
 
 
-r = run(frame.to_json(orient="split"), kpi, tuple(levers), tuple(exo))
+try:
+    r = run(frame.to_json(orient="split"), kpi, tuple(levers), tuple(exo))
+except ValueError as e:
+    st.error(f"The analysis could not run on this data: {e}")
+    st.stop()
+except Exception:  # noqa: BLE001 - never show a stack trace for user data; log it instead
+    logging.getLogger(__name__).exception("analysis failed on uploaded data")
+    st.error("The analysis failed on this data. Check that the columns are numeric sensor readings "
+             "sampled over time, then try another KPI or fewer columns.")
+    st.stop()
 
 C.section("3 · What drives the KPI, and what only moves with it")
 rows = []
@@ -136,6 +155,12 @@ if r["look_alikes"]:
               "connects them to it. Changing them should do nothing.", tone="warn")
 
 C.section("4 · Smallest fix")
+_kind = r["plan"]["kind"]
+if _kind != "single":
+    C.callout("Verdict", "Change several levers together" if _kind == "combined" else "Call maintenance",
+              r["plan_sentence"], tone="warn" if _kind == "combined" else "bad")
+elif r["plan"]["gentler"]:
+    st.caption(f":material/call_split: {r['plan_sentence']}")
 C.callout("Recommendation", r["sentence"],
           ("Failure label derived from the KPI's top 10%, because no failure events were given. "
            if r["failure_derived"] else "") + "A change of an event lever means doing that event more or less "

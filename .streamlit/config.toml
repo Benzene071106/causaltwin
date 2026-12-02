@@ -4,37 +4,45 @@ gatherUsageStats = false
 [client]
 toolbarMode = "minimal"
 showSidebarNavigation = true
+# Visitors see the error type only, never a stack trace with server paths (logs keep the full trace).
+showErrorDetails = "type"
 
 [theme]
 base = "dark"
-primaryColor = "#6366F1"
-backgroundColor = "#0B0F19"
-secondaryBackgroundColor = "#161E2D"
-textColor = "#E5E7EB"
-linkColor = "#818CF8"
-borderColor = "#232D3F"
-dataframeBorderColor = "#232D3F"
-dataframeHeaderBackgroundColor = "#111827"
+primaryColor = "#8B7BF0"
+backgroundColor = "#08090C"
+secondaryBackgroundColor = "#141821"
+textColor = "#ECEEF3"
+linkColor = "#B3A8FF"
+borderColor = "#232835"
+dataframeBorderColor = "#232835"
+dataframeHeaderBackgroundColor = "#0E1117"
 showWidgetBorder = true
-font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
-headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
-codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap, monospace"
+font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap, Inter, sans-serif"
+headingFont = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap, Inter, sans-serif"
+codeFont = "Geist Mono:https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap, monospace"
 headingFontWeights = [650, 600, 600, 600, 600, 600]
 headingFontSizes = ["1.75rem", "1.3rem", "1.1rem", "1rem", "0.95rem", "0.9rem"]
 baseFontSize = 15
-baseRadius = "0.6rem"
+baseRadius = "0.7rem"
 buttonRadius = "0.5rem"
 metricValueFontWeight = 600
 metricValueFontSize = "1.75rem"
-greenColor = "#22C55E"
-redColor = "#EF4444"
-orangeColor = "#F59E0B"
-blueColor = "#6366F1"
-violetColor = "#A78BFA"
-grayColor = "#94A3B8"
-chartCategoricalColors = ["#818CF8", "#F59E0B", "#34D399", "#F472B6", "#38BDF8", "#A78BFA", "#94A3B8"]
+greenColor = "#34D399"
+redColor = "#F2555A"
+orangeColor = "#F5B54A"
+blueColor = "#3F95EE"
+violetColor = "#B3A8FF"
+grayColor = "#9BA3B4"
+chartCategoricalColors = ["#8B7BF0", "#E8702F", "#3F95EE", "#00A888", "#E24D8B", "#D28E05", "#9BA3B4"]
 
 [theme.sidebar]
-backgroundColor = "#111827"
-secondaryBackgroundColor = "#161E2D"
-borderColor = "#1F2937"
+backgroundColor = "#0B0D11"
+secondaryBackgroundColor = "#11141B"
+borderColor = "#1A1E28"
+
+[server]
+# Uploads are small CSVs (at most 6,000 rows are analysed); the free server has 512 MB.
+maxUploadSize = 10
+maxMessageSize = 50
+enableXsrfProtection = true
