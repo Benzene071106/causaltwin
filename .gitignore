@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
+
+# secrets: never commit
+.env
+.streamlit/secrets.toml
