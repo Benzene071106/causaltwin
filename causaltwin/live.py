@@ -11,6 +11,7 @@ The state is plain Python, so a Streamlit session can keep it between reruns.
 """
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -63,6 +64,15 @@ class LiveMonitor:
         fm = twin.fit_failure(seg[self.kpi], seg["failure"])
         rec = twin.smallest_fix(scm, fm, seg[self.kpi], self.kpi, self.levers, self.units)
         return Plan((a, b), edges, scm, fm, rec, twin.sentence(rec, self.units))
+
+    def fresh(self) -> "LiveMonitor":
+        """An independent monitor at the starting point, without re-learning the first twin.
+        The stream and the first plan are shared read-only; everything advance() changes
+        (position, alarm, plans, log) is the copy's own. Assumes `self` has not advanced."""
+        m = copy.copy(self)
+        m.t, m.alarm = self.train, None
+        m.plans, m.log = self.plans[:1], self.log[:1]
+        return m
 
     @property
     def plan(self) -> Plan:

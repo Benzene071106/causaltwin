@@ -20,8 +20,10 @@ import numpy as np
 import pandas as pd
 
 from . import simulator
+from .validate import to_naive_utc
 
 EVENT_PREFIX = "evt_"
+MAX_EVENT_TYPES = 12          # each type becomes a model input; more is not analysable live
 START = pd.Timestamp("2026-11-01 00:00")
 STEP = pd.Timedelta(minutes=1)
 MAINT_EFFECT, MAINT_TAU = -1.2, 40.0       # model units on bearing stress, decay in steps
@@ -106,7 +108,7 @@ def ingest(sensors: pd.DataFrame, events: pd.DataFrame | None = None,
     Returns (frame indexed by step, report)."""
     s = sensors.copy()
     if time_col in s.columns:
-        s[time_col] = pd.to_datetime(s[time_col])
+        s[time_col] = to_naive_utc(s[time_col], "sensor")
         s = s.sort_values(time_col).reset_index(drop=True)
     num = s.drop(columns=[time_col], errors="ignore")
     bad = [c for c in num.columns if not pd.api.types.is_numeric_dtype(num[c])]
@@ -119,8 +121,16 @@ def ingest(sensors: pd.DataFrame, events: pd.DataFrame | None = None,
         return out, report
     if time_col not in s.columns:
         raise ValueError(f"Sensor file needs a '{time_col}' column to align events.")
-    e = events.copy()
-    e[time_col] = pd.to_datetime(e[time_col])
+    missing = [c for c in (time_col, event_col) if c not in events.columns]
+    if missing:
+        raise ValueError(f"The event file needs columns '{time_col}' and '{event_col}'; "
+                         f"missing: {', '.join(missing)}.")
+    e = events[[time_col, event_col]].dropna().copy()
+    e[time_col] = to_naive_utc(e[time_col], "event")
+    n_types = e[event_col].astype(str).nunique()
+    if n_types > MAX_EVENT_TYPES + 1:
+        raise ValueError(f"{n_types} different event types; at most {MAX_EVENT_TYPES} (plus 'failure') "
+                         "can be analysed live. Merge rare types or drop them.")
     times = s[time_col].to_numpy()
     pos = np.searchsorted(times, e[time_col].to_numpy(), side="left")
     inside = pos < len(s)

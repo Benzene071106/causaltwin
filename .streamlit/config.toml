@@ -4,6 +4,8 @@ gatherUsageStats = false
 [client]
 toolbarMode = "minimal"
 showSidebarNavigation = true
+# Visitors see the error type only, never a stack trace with server paths (logs keep the full trace).
+showErrorDetails = "type"
 
 [theme]
 base = "dark"
@@ -38,3 +40,9 @@ chartCategoricalColors = ["#818CF8", "#F59E0B", "#34D399", "#F472B6", "#38BDF8",
 backgroundColor = "#111827"
 secondaryBackgroundColor = "#161E2D"
 borderColor = "#1F2937"
+
+[server]
+# Uploads are small CSVs (at most 6,000 rows are analysed); the free server has 512 MB.
+maxUploadSize = 10
+maxMessageSize = 50
+enableXsrfProtection = true

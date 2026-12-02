@@ -21,16 +21,22 @@ C.page_header("Data", "Live monitor",
               badges=[("Continuous update", "accent")])
 
 
-def new_monitor() -> live.LiveMonitor:
+@st.cache_resource(show_spinner="Learning the first twin from steps 0–1500…")
+def _start() -> live.LiveMonitor:
+    """The first twin is the same for every visitor: learn it once per server, not per session
+    (PCMCI takes seconds, and every visit to the Data page used to repeat it)."""
     df = pd.read_csv(STREAM, index_col="t")
     return live.LiveMonitor(df, TRUTH["variables"], TRUTH["kpi"],
                             TRUTH["actionable"] + [TRUTH["decoy"]], TRUTH["units"],
                             TRUTH["exogenous"], THR)
 
 
+def new_monitor() -> live.LiveMonitor:
+    return _start().fresh()
+
+
 if "lv_mon" not in st.session_state:
-    with st.spinner("Learning the first twin from steps 0–1500…"):
-        st.session_state.lv_mon = new_monitor()
+    st.session_state.lv_mon = new_monitor()
 
 b1, b2, b3, b4 = st.columns([1, 1, 1, 2])
 step = b1.button("Step +100", icon=":material/skip_next:", key="lv_step")
@@ -41,8 +47,7 @@ st.caption("Stream: the simulated machine from the Data tab (SIMULATED). Its coo
            "the monitor is not told when. Alarm threshold calibrated on 50 machines that never change.")
 
 if reset:
-    with st.spinner("Re-learning the first twin…"):
-        st.session_state.lv_mon = new_monitor()
+    st.session_state.lv_mon = new_monitor()
 if step or jump:
     with st.spinner("Updating the twin…"):
         st.session_state.lv_mon.advance(100 if step else 500)

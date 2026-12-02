@@ -448,7 +448,11 @@ python scripts/stale_fix.py            # plant-change alarm on 200 machines (abo
 python scripts/experiment_curve.py      # which test next: 4 policies on 50 machines (about 40 s)
 python scripts/head_to_head.py         # 600 episodes vs. correlation, Granger, SHAP (about 5 min, needs xgboost + shap)
 python scripts/events_demo.py          # event-log demo machine + 20-machine check (about 25 s)
-pytest -q                            # 62 tests
+pytest -q                            # 82 tests (74 run without xgboost/shap)
+# QA against a running app (streamlit run app.py), see docs/QA-REPORT.md:
+python scripts/qa/e2e_browser.py       # every page x 6 viewports x every tab (Playwright)
+python scripts/qa/e2e_upload.py        # 9 good, broken, hostile and oversized uploads
+python scripts/qa/ws_load.py ws://localhost:8501/_stcore/stream 25   # 25 concurrent sessions
 python scripts/day3_twin.py          # (re)writes the 90% ranges used by the app
 ```
 

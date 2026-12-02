@@ -63,3 +63,17 @@ def test_advance_is_cumulative_and_clamped(changing):
     assert m.t == 1700
     m.advance(10**6)
     assert m.t == len(changing) and m.done
+
+
+def test_fresh_copies_are_independent_and_match_a_new_monitor(changing):
+    base = _mon(changing)
+    a, b = base.fresh(), base.fresh()
+    for _ in range(16):                               # past the change: alarm + re-plan
+        a.advance(100)
+    assert a.alarm is not None and len(a.plans) == 2
+    assert b.t == 1500 and b.alarm is None and len(b.plans) == 1 and len(b.log) == 1
+    assert base.t == 1500 and base.alarm is None and len(base.plans) == 1 and len(base.log) == 1
+    ref = _mon(changing)
+    for _ in range(16):
+        ref.advance(100)
+    assert [e["text"] for e in a.log] == [e["text"] for e in ref.log]
