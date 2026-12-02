@@ -24,7 +24,7 @@ C.section("Task: which of the 52 variables is the root cause?",
           "their equations, because their causes explain them.")
 names = {"loudest": "Loudest symptom (largest deviation)", "first_alarm": "First alarm",
          "causal": "CausalTwin (largest mechanism break)"}
-c1, c2 = st.columns([2, 3], gap="large")
+c1, c2 = st.columns([1, 1], gap="large")
 with c1:
     summ = pd.DataFrame([{"method": names[m], "root cause ranked #1": f"{v['top1']} / {test['faults']}",
                           "in top 3": f"{v['top3']} / {test['faults']}"}

@@ -76,7 +76,7 @@ def empty(text: str):
 def chart(fig, height: int | None = None, legend_bottom: bool = False, key: str | None = None):
     theme.style_fig(fig, height=height, legend_bottom=legend_bottom)
     st.plotly_chart(fig, width="stretch", theme=None, key=key,
-                    config={"displaylogo": False, "modeBarButtonsToRemove": ["lasso2d", "select2d"]})
+                    config={"displayModeBar": False})
 
 
 def graph_legend():

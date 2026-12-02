@@ -29,7 +29,7 @@ with st.spinner("Replaying history and checking each change in the simulator…"
     ex = D.explain_one(R, pos)
 C.callout(f"Failure at t = {ex['t_abs']}", "Counterfactual explanation", ex["sentence"])
 
-cA, cB = st.columns([3, 2], gap="large")
+cA, cB = st.columns([1, 1], gap="large")
 with cA:
     b = ex["actions"][0]
     wdf = pd.DataFrame({"t": ex["window"]["t"] * 2,
