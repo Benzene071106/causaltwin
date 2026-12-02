@@ -167,7 +167,7 @@ CausalTwin never made failures worse in any of the 600 episodes. Its predicted c
 
 ### Sealed re-run: was the method tuned until it won?
 
-Every number above was produced while the method was being built, on seeds 1000–1199. To answer the obvious question, the method was frozen first (the last commit touching `causaltwin/` is `421f126`, committed 2026-12-03 03:08 IST), the script `scripts/head_to_head_sealed.py` was committed next, and only then was the unchanged protocol run **once** on 200 seeds no script had used (20000–20199). Results are in `results/head_to_head_sealed.json` and were not re-run.
+Every number above was produced while the method was being built, on seeds 1000–1199. To answer the obvious question, the method was frozen first (the run used `causaltwin/` exactly as at commit `421f126`, committed 2026-12-03 03:08 IST), the script `scripts/head_to_head_sealed.py` was committed next, and only then was the unchanged protocol run **once** on 200 seeds no script had used (20000–20199). Results are in `results/head_to_head_sealed.json` and were not re-run.
 
 | Condition (sealed seeds) | Correlation | Granger | SHAP | **CausalTwin** | Oracle |
 |---|---|---|---|---|---|
