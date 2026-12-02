@@ -44,9 +44,9 @@ C.section("Head-to-head: real cut in failures",
           "and a direction; the change is fixed at 10% and applied in the simulator, which measures the real "
           "cut in failure probability. SHAP = TreeSHAP on an XGBoost failure classifier. Higher is better.")
 H2 = D.load_h2h()
-meth = [("causaltwin", "CausalTwin", theme.ACCENT), ("granger", "Granger", "#64748B"),
-        ("shap", "SHAP (XGBoost)", "#94A3B8"), ("correlation", "Correlation", "#475569"),
-        ("random", "Random", "#334155")]
+meth = [("causaltwin", "CausalTwin", theme.ACCENT), ("granger", "Granger", "#7A8396"),
+        ("shap", "SHAP (XGBoost)", "#5B6475"), ("correlation", "Correlation", "#454C5A"),
+        ("random", "Random", "#323845")]
 conds = list(H2)
 fig = go.Figure()
 for k, lab, col in meth:

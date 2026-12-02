@@ -101,10 +101,12 @@ def test_theme_is_dark_with_brief_colours():
     cfg = tomllib.loads((ROOT / ".streamlit" / "config.toml").read_text())
     t = cfg["theme"]
     assert t["base"] == "dark"
-    assert t["backgroundColor"].upper() == "#0B0F19"
-    assert t["secondaryBackgroundColor"].upper() == "#161E2D"
-    assert cfg["theme"]["sidebar"]["backgroundColor"].upper() == "#111827"
-    assert "Inter" in t["font"]
+    from ctui import theme
+    # the Streamlit theme and the design tokens must agree, so native widgets match custom components
+    assert t["backgroundColor"].upper() == theme.BG.upper()
+    assert t["primaryColor"].upper() == theme.ACCENT.upper()
+    assert cfg["theme"]["sidebar"]["backgroundColor"].upper() == theme.SIDEBAR.upper()
+    assert "Geist" in t["font"] and "Geist Mono" in t["codeFont"]
 
 
 def test_components_escape_html():

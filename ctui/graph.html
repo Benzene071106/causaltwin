@@ -1,0 +1,235 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body {margin: 0; padding: 0; background: transparent; overflow: hidden;}
+  body {font-family: Geist, Inter, system-ui, sans-serif; color: #ECEEF3;}
+  #wrap {position: relative; width: 100%; height: __H__px; overflow-x: auto; overflow-y: hidden;
+    border: 1px solid #232835; border-radius: 12px; box-sizing: border-box;
+    background: radial-gradient(800px 300px at 85% 50%, rgba(242,85,90,0.06), transparent 60%),
+                radial-gradient(#1A1E28 1px, transparent 1px) 0 0 / 22px 22px, #0C0E13;}
+  #stage {position: absolute; left: 0; top: 0; transform-origin: 0 0;}
+  svg {position: absolute; left: 0; top: 0; overflow: visible;}
+  .edge {fill: none; transition: opacity 160ms ease, stroke-width 160ms ease;}
+  .flow {fill: none; stroke-dasharray: 2 10; animation: flow 1.6s linear infinite; pointer-events: none;
+    transition: opacity 160ms ease;}
+  .hit {fill: none; stroke: transparent; stroke-width: 14; cursor: help;}
+  @keyframes flow {to {stroke-dashoffset: -24;}}
+  @media (prefers-reduced-motion: reduce) {.flow {animation: none;} }
+  .lag {font: 500 10px 'Geist Mono', monospace; fill: #9BA3B4; paint-order: stroke; stroke: #0C0E13;
+    stroke-width: 4px; pointer-events: none; transition: opacity 160ms ease;}
+  .node {position: absolute; width: 160px; box-sizing: border-box; padding: 9px 11px 7px;
+    border-radius: 11px; border: 1px solid #232835; background: linear-gradient(180deg, #161A23, #11141B);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 10px 24px -14px rgba(0,0,0,0.9);
+    transition: opacity 160ms ease, border-color 160ms ease, transform 160ms ease; cursor: default;}
+  .node:hover {border-color: #3A4256; transform: translateY(-1px);}
+  .node .top {display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600;}
+  .node .dot {width: 7px; height: 7px; border-radius: 50%; flex: none;}
+  .node .role {font: 500 9.5px 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase;
+    color: #646C7D; margin-top: 2px;}
+  .node .val {font: 500 15px 'Geist Mono', monospace; margin-top: 4px; letter-spacing: -0.02em;}
+  .node .val small {font: 500 10.5px Geist, sans-serif; color: #646C7D; margin-left: 4px; letter-spacing: 0;}
+  .node .tag {margin-left: auto; font: 600 9px 'Geist Mono', monospace; letter-spacing: .08em; padding: 2px 5px;
+    border-radius: 4px; text-transform: uppercase;}
+  .node.kpi {border-color: rgba(242,85,90,0.55); box-shadow: 0 0 0 4px rgba(242,85,90,0.07), 0 10px 24px -14px rgba(0,0,0,0.9);}
+  .node.fail {border-color: rgba(242,85,90,0.75); background: linear-gradient(180deg, #24161A, #17111A);}
+  .node.dim, .edge.dim, .flow.dim, .lag.dim {opacity: 0.12;}
+  #tip {position: absolute; pointer-events: none; background: #1C212C; border: 1px solid #2E3546;
+    border-radius: 8px; padding: 7px 9px; font-size: 12px; color: #ECEEF3; line-height: 1.45; opacity: 0;
+    transition: opacity 100ms ease; z-index: 5; max-width: 260px; box-shadow: 0 10px 24px -10px rgba(0,0,0,.8);}
+  #tip b {font-family: 'Geist Mono', monospace; font-weight: 500;}
+  #hint {position: absolute; right: 12px; bottom: 9px; font: 500 10.5px 'Geist Mono', monospace; color: #646C7D;
+    letter-spacing: .04em; pointer-events: none;}
+  #legend {position: absolute; left: 12px; bottom: 8px; display: flex; gap: 14px; font-size: 11px; color: #9BA3B4;
+    pointer-events: none; flex-wrap: wrap;}
+  #legend i {display: inline-block; width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px;}
+</style></head>
+<body>
+<div id="wrap"><div id="stage"><svg id="edges"></svg></div><div id="tip"></div>
+  <div id="legend"></div><div id="hint">HOVER A NODE TO TRACE ITS CAUSES</div></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const C = D.colors, H = __H__;
+  const NW = 160, NH = 92, PADX = 22, PADY = 22;
+  const nCols = Math.max(...D.nodes.map(n => n.col)) + 1;
+  const W = Math.max(2 * PADX + (nCols - 1) * (NW + 84) + NW, document.getElementById('wrap').clientWidth - 2);
+  const stage = document.getElementById('stage'), svg = document.getElementById('edges');
+  const wrap = document.getElementById('wrap'), tip = document.getElementById('tip');
+  const NS = 'http://www.w3.org/2000/svg';
+  const usableH = H - 40;
+
+  // ---- layout: columns left to right, rows spread evenly within each column
+  const byCol = {};
+  D.nodes.forEach(n => (byCol[n.col] = byCol[n.col] || []).push(n));
+  Object.values(byCol).forEach(list => {
+    list.sort((a, b) => a.row - b.row);
+    const gap = (usableH - list.length * NH) / (list.length + 1);
+    list.forEach((n, i) => {
+      n.x = PADX + n.col * (W - 2 * PADX - NW) / Math.max(1, nCols - 1);
+      n.y = PADY / 2 + gap * (i + 1) + NH * i;
+    });
+  });
+  const pos = Object.fromEntries(D.nodes.map(n => [n.id, n]));
+  stage.style.width = W + 'px'; stage.style.height = usableH + 'px';
+  svg.setAttribute('width', W); svg.setAttribute('height', usableH);
+
+  const fmt = v => (Math.abs(v) >= 1000 ? v.toLocaleString(undefined, {maximumFractionDigits: 0})
+                     : v.toLocaleString(undefined, {maximumFractionDigits: Math.abs(v) < 10 ? 2 : 1}));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+
+  // ---- arrow markers
+  const defs = document.createElementNS(NS, 'defs');
+  [['pos', C.pos], ['neg', C.neg], ['kpi', C.bad]].forEach(([k, col]) => {
+    const m = document.createElementNS(NS, 'marker');
+    m.setAttribute('id', 'a-' + k); m.setAttribute('viewBox', '0 0 10 10'); m.setAttribute('refX', '9');
+    m.setAttribute('refY', '5'); m.setAttribute('markerWidth', '5.5'); m.setAttribute('markerHeight', '5.5');
+    m.setAttribute('orient', 'auto-start-reverse');
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M0,0 L10,5 L0,10 z'); p.setAttribute('fill', col);
+    m.appendChild(p); defs.appendChild(m);
+  });
+  svg.appendChild(defs);
+
+  // ---- edges
+  const edgeEls = [];
+  const maxW = Math.max(1e-9, ...D.edges.map(e => Math.abs(e.weight || 0)));
+  const inCount = {}, outCount = {}, inIdx = {}, outIdx = {};
+  D.edges.forEach(e => { inCount[e.target] = (inCount[e.target] || 0) + 1; outCount[e.source] = (outCount[e.source] || 0) + 1; });
+  D.edges.forEach(e => {
+    const s = pos[e.source], t = pos[e.target];
+    if (!s || !t) return;
+    outIdx[e.source] = (outIdx[e.source] || 0) + 1; inIdx[e.target] = (inIdx[e.target] || 0) + 1;
+    const so = (outIdx[e.source] - (outCount[e.source] + 1) / 2) * 9;
+    const ti = (inIdx[e.target] - (inCount[e.target] + 1) / 2) * 9;
+    const x1 = s.x + NW, y1 = s.y + NH / 2 + so, x2 = t.x - 3, y2 = t.y + NH / 2 + ti;
+    let d;
+    if (t.col > s.col) {
+      const dx = Math.max(40, (x2 - x1) * 0.45);
+      d = `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`;
+    } else { // same or earlier column: loop around underneath
+      const yb = Math.max(s.y, t.y) + NH + 30;
+      d = `M${x1},${y1} C${x1 + 80},${yb} ${x2 - 80},${yb} ${x2},${y2}`;
+    }
+    const isKpi = e.kind === 'outcome';
+    const col = isKpi ? C.bad : ((e.weight || 0) >= 0 ? C.pos : C.neg);
+    const conf = e.confidence == null ? 1 : e.confidence;
+    const w = isKpi ? 2.6 : 1 + 2.6 * Math.abs(e.weight || 0) / maxW;
+    const g = document.createElementNS(NS, 'g');
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', d); p.setAttribute('class', 'edge'); p.setAttribute('stroke', col);
+    p.setAttribute('stroke-width', w.toFixed(2)); p.setAttribute('stroke-opacity', (0.35 + 0.6 * conf).toFixed(2));
+    p.setAttribute('marker-end', `url(#a-${isKpi ? 'kpi' : ((e.weight || 0) >= 0 ? 'pos' : 'neg')})`);
+    const f = document.createElementNS(NS, 'path');
+    f.setAttribute('d', d); f.setAttribute('class', 'flow'); f.setAttribute('stroke', '#ffffff');
+    f.setAttribute('stroke-opacity', '0.55'); f.setAttribute('stroke-width', '1.2');
+    const hit = document.createElementNS(NS, 'path'); hit.setAttribute('d', d); hit.setAttribute('class', 'hit');
+    g.appendChild(p); g.appendChild(f); g.appendChild(hit);
+    let lab = null;
+    if (e.lag != null && !isKpi) {
+      lab = document.createElementNS(NS, 'text'); lab.setAttribute('class', 'lag');
+      g.appendChild(lab);
+      requestAnimationFrame(() => {
+        const L = p.getTotalLength(), pt = p.getPointAtLength(L * 0.5);
+        lab.setAttribute('x', pt.x); lab.setAttribute('y', pt.y - 5); lab.setAttribute('text-anchor', 'middle');
+        lab.textContent = 't−' + e.lag;
+      });
+    }
+    svg.appendChild(g);
+    hit.addEventListener('mousemove', ev => {
+      const s1 = pos[e.source].label, t1 = pos[e.target].label;
+      tip.innerHTML = isKpi ? `<b>${esc(s1)}</b> → failure<br>logistic failure model on ${esc(s1)}`
+        : `<b>${esc(s1)} → ${esc(t1)}</b><br>lag ${e.lag} step${e.lag === 1 ? '' : 's'} · strength <b>${(e.weight >= 0 ? '+' : '') + (e.weight || 0).toFixed(2)}</b>` +
+          (e.confidence != null ? `<br>found in <b>${Math.round(100 * e.confidence)}%</b> of bootstrap runs` : '');
+      showTip(ev);
+    });
+    hit.addEventListener('mouseleave', hideTip);
+    edgeEls.push({e, els: [p, f, lab].filter(Boolean)});
+  });
+
+  // ---- nodes
+  const nodeEls = {};
+  D.nodes.forEach(n => {
+    const el = document.createElement('div');
+    el.className = 'node' + (n.role === 'kpi' ? ' kpi' : '') + (n.role === 'failure' ? ' fail' : '');
+    el.style.left = n.x + 'px'; el.style.top = n.y + 'px'; el.style.height = NH + 'px';
+    const rc = n.role === 'failure' ? C.bad : (C.roles[n.role] || C.muted);
+    const tag = n.tag ? `<span class="tag" style="background:${n.tagBg};color:${n.tagFg}">${esc(n.tag)}</span>` : '';
+    let spark = '';
+    if (n.spark && n.spark.length > 1) {
+      const lo = Math.min(...n.spark), hi = Math.max(...n.spark), r = (hi - lo) || 1, w = NW - 22, h = 18;
+      const pts = n.spark.map((v, i) => `${(i * w / (n.spark.length - 1)).toFixed(1)},${(h - 1 - (v - lo) / r * (h - 2)).toFixed(1)}`).join(' ');
+      spark = `<svg width="${w}" height="${h}" style="position:static;display:block;margin-top:3px"><polyline points="${pts}" fill="none" stroke="${rc}" stroke-opacity="0.85" stroke-width="1.2"/></svg>`;
+    }
+    const val = n.role === 'failure'
+      ? `<div class="val" style="color:${C.bad}">${esc(n.value)}<small>${esc(n.unit || '')}</small></div>`
+      : `<div class="val">${n.value == null ? '—' : fmt(n.value)}<small>${esc(n.unit || '')}</small></div>`;
+    el.innerHTML = `<div class="top"><span class="dot" style="background:${rc}"></span>${esc(n.label)}${tag}</div>` +
+      `<div class="role">${esc(n.role_label || n.role)}</div>${val}${spark}`;
+    el.addEventListener('mouseenter', () => focus(n.id));
+    el.addEventListener('mouseleave', () => focus(null));
+    if (n.note) {
+      el.addEventListener('mousemove', ev => { tip.innerHTML = esc(n.note); showTip(ev); });
+      el.addEventListener('mouseleave', hideTip);
+    }
+    stage.appendChild(el); nodeEls[n.id] = el;
+  });
+
+  // ---- trace ancestors and descendants of the hovered node
+  function reach(start, fwd) {
+    const seen = new Set([start]), stack = [start];
+    while (stack.length) {
+      const v = stack.pop();
+      D.edges.forEach(e => {
+        const a = fwd ? e.source : e.target, b = fwd ? e.target : e.source;
+        if (a === v && !seen.has(b)) { seen.add(b); stack.push(b); }
+      });
+    }
+    return seen;
+  }
+  function focus(id) {
+    if (!id) {
+      Object.values(nodeEls).forEach(el => el.classList.remove('dim'));
+      edgeEls.forEach(x => x.els.forEach(el => el.classList.remove('dim')));
+      return;
+    }
+    const up = reach(id, false), down = reach(id, true);
+    const keep = new Set([...up, ...down]);
+    Object.entries(nodeEls).forEach(([k, el]) => el.classList.toggle('dim', !keep.has(k)));
+    edgeEls.forEach(x => {
+      const on = (up.has(x.e.source) && up.has(x.e.target)) || (down.has(x.e.source) && down.has(x.e.target));
+      x.els.forEach(el => el.classList.toggle('dim', !on));
+    });
+  }
+  function showTip(ev) {
+    const r = wrap.getBoundingClientRect();
+    let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
+    tip.style.opacity = 1;
+    if (x + 270 > r.width) x = ev.clientX - r.left - 270;
+    if (y + 80 > r.height) y = ev.clientY - r.top - 80;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function hideTip() { tip.style.opacity = 0; }
+
+  document.getElementById('legend').innerHTML =
+    `<span><i style="background:${C.pos}"></i>raises the next variable</span>` +
+    `<span><i style="background:${C.neg}"></i>lowers it</span><span>thicker = stronger</span>`;
+
+  // ---- fit to width; on narrow screens keep a readable minimum scale and scroll sideways
+  function fit() {
+    const s = Math.max(0.6, Math.min(1, (wrap.clientWidth - 2) / W));
+    stage.style.transform = `scale(${s})`;
+    stage.style.width = W + 'px';
+    wrap.scrollLeft = 0;
+    const inner = document.createElement('div');
+    stage.parentElement.style.setProperty('--s', s);
+    stage.style.marginTop = Math.max(0, (H - 30 - usableH * s) / 2) + 'px';
+    document.getElementById('hint').style.display = s < 0.8 ? 'none' : '';
+    // a spacer so the scaled stage is scrollable
+    let sp = document.getElementById('sp');
+    if (!sp) { sp = document.createElement('div'); sp.id = 'sp'; sp.style.height = '1px'; wrap.appendChild(sp); }
+    sp.style.width = (W * s) + 'px';
+  }
+  fit(); window.addEventListener('resize', fit);
+})();
+</script></body></html>

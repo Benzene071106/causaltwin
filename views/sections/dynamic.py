@@ -60,7 +60,7 @@ for w2 in wins:
                      "link": f"{D.pretty(k[0])} → {D.pretty(k[1])}", "strength": m.get(k, 0.0)})
 fig = px.line(pd.DataFrame(rows), x="t (window centre)", y="strength", color="link", markers=True,
               title="Link strength over time (partial correlation, 0 = absent)",
-              color_discrete_sequence=["#FB923C", "#FBBF24", "#64748B", "#60A5FA", "#34D399"])
+              color_discrete_sequence=["#E8702F", "#F5B54A", "#5B6475", "#3F95EE", "#34D399"])
 fig.add_vline(x=dyn["regime_change_t"], line_dash="dash", annotation_text="regime change")
 fig.add_vrect(x0=wins[i]["t_start"], x1=wins[i]["t_end"], fillcolor="rgba(99,102,241,0.08)", line_width=0)
 C.chart(fig, height=360, legend_bottom=True)

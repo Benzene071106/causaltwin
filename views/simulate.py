@@ -8,7 +8,7 @@ C.page_header("Simulate & fix", "Simulate & fix",
               "Test a change on the causal twin before touching the machine, or set a target and let the "
               "engine find the smallest change that reaches it.",
               badges=[(D.REGIME_SHORT[D.regime()], "accent")])
-t1, t2 = st.tabs([":material/tune: What-if", ":material/recommend: Smallest fix for a target"])
+t2, t1 = st.tabs([":material/recommend: Intervention advisor", ":material/tune: What-if lab"])
 with t1:
     C.run_section("what_if")
 with t2:

@@ -81,8 +81,8 @@ long = pd.DataFrame([{"plant steps spent on tests": r * XC["steps_per_round"], "
                       "gap to 50% target (pts)": g}
                      for p, gs in gaps.items() for r, g in enumerate(gs)])
 fg = px.line(long, x="plant steps spent on tests", y="gap to 50% target (pts)", color="policy", markers=True,
-             color_discrete_map={"decision-focused": POS_COLOR, "round-robin": "#94A3B8",
-                                 "random": "#475569", "no experiments": NEG_COLOR})
+             color_discrete_map={"decision-focused": POS_COLOR, "round-robin": "#7A8396",
+                                 "random": "#454C5A", "no experiments": NEG_COLOR})
 C.chart(fg, height=380, legend_bottom=True)
 rr = XC["decision_focused_vs_round-robin"]
 st.caption(

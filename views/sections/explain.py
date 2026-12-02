@@ -68,7 +68,7 @@ conf["in ground truth"] = [("yes" if (a, b_, c) in tset else "no")
                            for a, b_, c in zip(conf.source, conf.target, conf.lag)]
 top = conf.sort_values("confidence", ascending=False).head(18)
 fig = px.bar(top[::-1], x="confidence", y="link", orientation="h", color="in ground truth",
-             color_discrete_map={"yes": POS_COLOR, "no": "#475569"})
+             color_discrete_map={"yes": POS_COLOR, "no": "#454C5A"})
 fig.add_vline(x=0.9, line_dash="dash", annotation_text="trusted ≥ 90%", annotation_position="bottom left")
 fig.update_layout(yaxis_title=None, bargap=0.3)
 C.chart(fig, height=540, legend_bottom=True)

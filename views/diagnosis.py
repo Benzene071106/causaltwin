@@ -1,13 +1,15 @@
-"""Diagnosis: the main page. What is going wrong, why, and the smallest change that fixes it.
-Everything is computed live by the fitted causal twin or read from results/."""
+"""Diagnosis: the main page and the twin's command view. What is going wrong, why, and the
+smallest change that fixes it. Everything is computed live by the fitted causal twin or
+read from results/; nothing on this page is a placeholder."""
+import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
 from causaltwin import twin
-from causaltwin.viz import NEG_COLOR, POS_COLOR
 from ctui import components as C
 from ctui import data as D
+from ctui import insight as I
 from ctui import theme
 
 df, truth, disc, dyn, recj = D.load()
@@ -17,84 +19,138 @@ R = D.regime()
 scm, fm, seg = D.fitted_twin(R)
 rreg = recj["regimes"][R]
 reg = truth["regimes"][R]
+DECOY = truth["decoy"]
 
 C.page_header(
-    "Diagnosis", "Machine diagnosis",
-    f"What is going wrong, **why** it is happening, and the **smallest change that fixes it**. "
-    f"Computed live by the causal twin from the machine's sensor data.",
+    "Diagnosis · live twin", "Machine diagnosis",
+    "What is going wrong, **why** it is happening, and the **smallest change that fixes it**. "
+    "Computed live by the causal twin from the machine's sensor data.",
     badges=[(D.REGIME_SHORT[R], "accent"), ("Simulated machine", "")])
 
-# ================================================================ 1 problem
+# ================================================================ shared numbers
 p_base = D.baseline_risk(R)
 fails = seg["failure"].to_numpy()
 fail_pos = [i for i, f in enumerate(fails) if f == 1]
+rate = len(fail_pos) / len(seg)
+fp = seg["fail_prob"].to_numpy()
+recent, earlier = float(fp[-200:].mean()), float(fp[:-200].mean())
+trend = (recent - earlier) / earlier if earlier else 0.0
+rec0 = D.cached_fix(R, 50)
+best0 = next((r for r in rec0 if r["fix"]), None)
+chk0 = next((c for c in rreg["simulator_check"] if best0 and c["variable"] == best0["variable"]), None)
+
+# ================================================================ 1 problem
 C.section("The problem", f"Failures are {D.pretty(KPI)} events: the bearing is overloaded and the "
           "machine has to stop.", step=1)
-s1, s2, s3 = st.columns(3)
-with s1:
-    C.stat("Failure risk per step", f"{100 * p_base:.0f}%", tone="bad" if p_base >= 0.1 else "warn",
-           foot="Average chance of a failure at any step in this period, from the twin's failure model.")
-with s2:
-    C.stat("Failures in this period", f"{len(fail_pos)}", unit=f"of {len(seg):,} steps",
-           foot=f"t = {reg['t_start']}–{reg['t_end']}.")
-with s3:
-    if fail_pos:
-        C.stat("Most recent failure", f"t = {reg['t_start'] + fail_pos[-1]}",
-               foot=f"{100 * len(fail_pos) / len(seg):.1f}% of steps in this period end in a failure.")
-    else:
-        C.stat("Most recent failure", "none")
+a1, a2 = st.columns([1.1, 2], gap="medium")
+with a1:
+    C.health(1 - rate, f"{100 * (1 - rate):.0f}%", "steps without failure",
+             theme.GOOD if rate < 0.05 else (theme.WARN if rate < 0.15 else theme.BAD),
+             [("Failure risk per step", f"{100 * p_base:.1f}%"),
+              ("Failures in this period", f"{len(fail_pos):,} of {len(seg):,}"),
+              ("Most recent failure", f"t = {reg['t_start'] + fail_pos[-1]}" if fail_pos else "none"),
+              ("Last 200 steps vs before", f"{100 * trend:+.0f}%")],
+             "Machine health", C.badge("rising" if trend > 0.1 else ("falling" if trend < -0.1 else "steady"),
+                                       "bad" if trend > 0.1 else ("good" if trend < -0.1 else "")))
+with a2:
+    roll = df["fail_prob"].rolling(200, min_periods=1).mean()
+    xs = roll.index[::4]
+    fig = go.Figure()
+    fig.add_vrect(x0=reg["t_start"], x1=reg["t_end"], fillcolor=theme.rgba(theme.ACCENT, 0.06), line_width=0,
+                  layer="below")
+    fig.add_trace(go.Scatter(x=xs, y=100 * roll.values[::4], mode="lines", name="failure risk (200-step avg)",
+                             line=dict(color=theme.ACCENT, width=2, shape="spline", smoothing=0.6),
+                             fill="tozeroy", fillcolor=theme.rgba(theme.ACCENT, 0.10),
+                             hovertemplate="t = %{x}<br>risk %{y:.1f}%<extra></extra>"))
+    ft = df.index[df["failure"] == 1]
+    fig.add_trace(go.Scatter(x=ft, y=np.full(len(ft), -1.6), mode="markers", name="failure event",
+                             marker=dict(symbol="line-ns-open", size=6, color=theme.rgba(theme.BAD, 0.4),
+                                         line=dict(width=1)),
+                             hovertemplate="failure at t = %{x}<extra></extra>"))
+    fig.add_vline(x=truth["regime_change_t"], line_dash="dot", line_color=theme.WARN,
+                  annotation_text="coolant degrades", annotation_position="top right",
+                  annotation_font_color=theme.WARN)
+    fig.add_annotation(x=(reg["t_start"] + reg["t_end"]) / 2, y=1.0, yref="paper", text="PERIOD DIAGNOSED",
+                       showarrow=False, font=dict(family=theme.MONO, size=10, color=theme.ACCENT_SOFT),
+                       yanchor="bottom")
+    fig.update_layout(title="Failure risk over time", hovermode="x unified", showlegend=True,
+                      legend=dict(orientation="h", x=1, xanchor="right", y=1.02, yanchor="bottom",
+                                  yref="paper", font=dict(size=11)),
+                      yaxis=dict(title="risk per step (%)", rangemode="tozero", ticksuffix="%"),
+                      xaxis=dict(title="time step", showspikes=True, spikecolor=theme.TEXT_FAINT,
+                                 spikethickness=1, spikedash="dot"),
+                      margin=dict(t=58))
+    C.chart(fig, height=300)
+
+# alerts and recent events, from the twin's own monitors and the data
+alerts = []
 if R == 1:
     SF = D.load_json("stale_fix.json")["summary"]
-    C.callout("Something changed at t ≈ 2000", "The coolant lost half its effect",
-              "Spindle speed now also heats the motor. The twin's change alarm flags this by watching which "
-              f"equation stops fitting: it is the motor-temperature equation (named correctly on "
-              f"{SF['equation_blamed'].get('motor_temp', 0)} of {SF['changing_machines']} test machines). "
-              "The fix below is re-planned for the new behaviour.", tone="warn")
-
-roll = df["fail_prob"].rolling(200, min_periods=1).mean().iloc[::5]
-fig = go.Figure(go.Scatter(x=roll.index, y=100 * roll.values, mode="lines", name="failure probability",
-                           line=dict(color=theme.ACCENT_SOFT, width=2), fill="tozeroy",
-                           fillcolor="rgba(99,102,241,0.10)",
-                           hovertemplate="t = %{x}<br>%{y:.1f}%<extra></extra>"))
-fig.add_vrect(x0=reg["t_start"], x1=reg["t_end"], fillcolor="rgba(129,140,248,0.07)", line_width=0,
-              annotation_text="period diagnosed", annotation_position="top left")
-fig.add_vline(x=truth["regime_change_t"], line_dash="dash")
-fig.update_layout(title="Failure probability over time (200-step average)", showlegend=False,
-                  yaxis_title="%", xaxis_title="time step")
-C.chart(fig, height=260)
+    alerts.append(("warn", "Plant change detected near t = 2000",
+                   f"The motor-temperature equation stopped fitting: the coolant lost half its effect. "
+                   f"Named correctly on {SF['equation_blamed'].get('motor_temp', 0)} of "
+                   f"{SF['changing_machines']} test machines. The fix below is re-planned.", "alarm"))
+alerts.append(("bad" if rate >= 0.05 else "warn", f"{100 * rate:.1f}% of steps end in a failure",
+               f"Average failure risk {100 * p_base:.1f}% per step in t = {reg['t_start']}–{reg['t_end']}.",
+               "risk"))
+alerts.append(("warn", f"{D.pretty(DECOY)} looks guilty but is not",
+               "It rises with failures, yet the causal engine finds no path from it to the failure. "
+               "Acting on it would change nothing.", "symptom"))
+if best0 and chk0:
+    alerts.append(("good", "Recommended fix verified on the plant",
+                   f"Twin predicted a {100 * chk0['predicted_rel_reduction']:.0f}% cut; the simulated plant "
+                   f"gave {100 * chk0['simulated_rel_reduction']:.0f}%.", "check"))
+events = []
+for i in fail_pos[::-1][:5]:
+    t_abs = reg["t_start"] + i
+    events.append(("bad", f"Failure at t = {t_abs}",
+                   f"{D.pretty(KPI)} {float(I.physical(KPI, seg[KPI].iloc[i])):.1f} · "
+                   f"risk before it {100 * float(fp[max(0, i - 1)]):.0f}%", f"−{len(seg) - 1 - i} steps"))
+b1, b2 = st.columns(2, gap="medium")
+with b1:
+    C.card("Alerts", C.feed(alerts), C.badge(f"{len(alerts)} active", "warn"))
+with b2:
+    C.card("Recent failure events", C.feed(events) if events else "<div class='ct-empty'>No failures</div>",
+           C.badge("latest first"))
 
 # ================================================================ 2 why
 C.section("Why it is happening", "The causes the engine found in the data, and how strongly each setpoint "
           "pushes the failure risk. A setpoint can only matter if a causal path runs from it to "
           f"{D.pretty(KPI)}.", step=2)
-w1, w2 = st.columns([1, 1], gap="large")
+w1, w2 = st.columns([1.15, 1], gap="medium")
 with w1:
     rows = []
     for v in CANDIDATES:
         wi = twin.what_if(scm, fm, seg[KPI], KPI, {v: twin.to_model_delta(v, 10.0, UNITS)})
-        rows.append((D.pretty(v) + (" (decoy)" if v == truth["decoy"] else ""), -100 * wi["abs_reduction"]))
+        rows.append((D.pretty(v) + (" · not a cause" if v == DECOY else ""), -100 * wi["abs_reduction"]))
     rows.sort(key=lambda x: abs(x[1]))
-    fig = go.Figure(go.Bar(x=[r[1] for r in rows], y=[r[0] for r in rows], orientation="h",
-                           marker_color=[NEG_COLOR if r[1] > 0 else POS_COLOR for r in rows],
-                           hovertemplate="%{y}: %{x:+.1f} pts<extra></extra>"))
-    fig.add_vline(x=0, line_color=theme.BORDER)
-    fig.update_layout(title="Change in failure risk if a setpoint is raised 10%",
-                      xaxis_title="percentage points (orange = more failures, blue = fewer)", bargap=0.45)
-    C.chart(fig, height=290)
+    vals = [r[1] for r in rows]
+    fig = go.Figure(go.Bar(
+        x=vals, y=[r[0] for r in rows], orientation="h",
+        marker_color=[theme.UP if v > 0.05 else (theme.DOWN if v < -0.05 else theme.BASELINE) for v in vals],
+        text=[f"{v:+.1f} pts" for v in vals], textposition="outside", cliponaxis=False,
+        textfont=dict(family=theme.MONO, size=11, color=theme.TEXT_MUTED),
+        hovertemplate="%{y}<br>raise 10% → risk %{x:+.2f} pts<extra></extra>"))
+    fig.add_vline(x=0, line_color=theme.BORDER, line_width=1)
+    lim = max(abs(v) for v in vals) * 1.35 or 1
+    fig.update_layout(title="If each setpoint were raised 10%: change in failure risk",
+                      xaxis=dict(title="percentage points  ·  orange raises risk, blue lowers it",
+                                 range=[-lim, lim], zeroline=False),
+                      yaxis=dict(title=None), bargap=0.5)
+    C.chart(fig, height=300)
 with w2:
-    with st.container(border=True):
-        st.markdown("**Causal paths to the failure**")
-        for v in CANDIDATES:
-            badge = (":green[:material/check_circle:]" if abs(twin.total_effect(scm, v, KPI)) > 0.05
-                     else ":gray[:material/block:]")
-            st.markdown(f"{badge} {twin.explain(scm, v, KPI)}")
+    paths = I.ranked_paths(R)
+    mx = max((abs(p["effect"]) for p in paths), default=1)
+    body = "".join(C.path_row(p["nodes"], KPI, p["effect"], mx) for p in paths[:5])
+    C.card("Ranked causal paths to the failure", body or "<div class='ct-empty'>No causal path found</div>",
+           C.badge("strength = effect along the path"))
 if fail_pos:
     last = [i for i in fail_pos if i >= 40]
     if last:
         with st.spinner("Explaining the most recent failure…"):
             ex = D.explain_one(R, last[-1])
         C.callout(f"Most recent failure, t = {ex['t_abs']}", "What caused it", ex["sentence"])
-C.callout("Not a cause", f"{D.pretty(truth['decoy'])} rises with failures but does not cause them",
+C.callout("Not a cause", f"{D.pretty(DECOY)} rises with failures but does not cause them",
           f"It only spins up when the shop floor is hot, and heat also drives the failures. Tools that look "
           f"at correlation flag it; the causal engine conditions on {D.pretty(truth['confounder'])} and finds "
           f"no path to {D.pretty(KPI)}.", tone="bad")
@@ -102,36 +158,71 @@ C.callout("Not a cause", f"{D.pretty(truth['decoy'])} rises with failures but do
 # ================================================================ 3 fix
 C.section("How to fix it", "The smallest single setpoint change that halves the failure risk, with its "
           "uncertainty, checked on the plant.", step=3)
-rec0 = D.cached_fix(R, 50)
-best0 = next((r for r in rec0 if r["fix"]), None)
-if best0:
-    f0 = best0["fix"]
-    with st.spinner("Computing the 90% range from 100 refits…"):
-        iv0 = D.cached_interval(R, best0["variable"], f0["pct"])
-    verb0 = "Reduce" if f0["pct"] < 0 else "Increase"
-    chk0 = next((c for c in rreg["simulator_check"] if c["variable"] == best0["variable"]), None)
-    verified = (f" Applied to the simulated plant, it gave a **{100 * chk0['simulated_rel_reduction']:.0f}%** cut."
-                if chk0 else "")
-    C.callout("Do this", f"{verb0} {D.pretty(best0['variable'])} by {abs(f0['pct']):.1f}%",
-              f"{D.pct_label(best0['variable'], f0['pct'])}. Failure risk **{100 * f0['p_fail_before']:.1f}% → "
-              f"{100 * f0['p_fail_after']:.1f}%**, a {100 * f0['rel_reduction']:.0f}% cut (90% range "
-              f"{100 * iv0['low']:.0f}–{100 * iv0['high']:.0f}%).{verified}", tone="good")
-else:
-    C.empty("No single setpoint reaches a 50% cut within ±30% in this period.")
+f1, f2 = st.columns([1.25, 1], gap="medium")
+with f1:
+    if best0:
+        f0 = best0["fix"]
+        with st.spinner("Computing the 90% range from 100 refits…"):
+            iv0 = D.cached_interval(R, best0["variable"], f0["pct"])
+        verb0 = "Reduce" if f0["pct"] < 0 else "Increase"
+        verified = (f" Applied to the simulated plant, it gave a **{100 * chk0['simulated_rel_reduction']:.0f}%** cut."
+                    if chk0 else "")
+        rel = 100 * f0["rel_reduction"]
+        C.fix_card("Do this", f"{verb0} {D.pretty(best0['variable'])} by {abs(f0['pct']):.1f}%",
+                   f"{D.pct_label(best0['variable'], f0['pct'])}. Failure risk **{100 * f0['p_fail_before']:.1f}% → "
+                   f"{100 * f0['p_fail_after']:.1f}%**, a {rel:.0f}% cut (90% range "
+                   f"{100 * iv0['low']:.0f}–{100 * iv0['high']:.0f}%).{verified}",
+                   f"{100 * f0['p_fail_before']:.1f}%", f"{100 * f0['p_fail_after']:.1f}%", f"−{rel:.0f}%",
+                   "<div style='font-size:0.75rem;color:#9BA3B4;margin-bottom:0.1rem'>Cut in failure risk: "
+                   "estimate, 90% range from 100 refits, and the 50% target (dashed)</div>"
+                   + C.range_bar(100 * iv0["low"], rel, 100 * iv0["high"], 100, target=50))
+    else:
+        C.empty("No single setpoint reaches a 50% cut within ±30% in this period.")
+with f2:
+    opts = [r for r in rec0]
+    names = [D.pretty(r["variable"]) for r in opts]
+    before = [100 * (r["fix"]["p_fail_before"] if r["fix"] else p_base) for r in opts]
+    after = [100 * r["fix"]["p_fail_after"] if r["fix"] else None for r in opts]
+    fig = go.Figure()
+    for n, b, a, r in zip(names, before, after, opts):
+        if a is not None:
+            fig.add_trace(go.Scatter(x=[b, a], y=[n, n], mode="lines", line=dict(color=theme.BORDER, width=6),
+                                     showlegend=False, hoverinfo="skip"))
+    fig.add_trace(go.Scatter(x=before, y=names, mode="markers", name="risk now",
+                             marker=dict(color=theme.BAD, size=11, line=dict(color=theme.CARD, width=2)),
+                             hovertemplate="%{y}: now %{x:.1f}%<extra></extra>"))
+    ok = [(n, a, r) for n, a, r in zip(names, after, opts) if a is not None]
+    fig.add_trace(go.Scatter(x=[a for _, a, _ in ok], y=[n for n, _, _ in ok], mode="markers+text",
+                             name="after the smallest fix", text=[D.pct_label(r["variable"], r["fix"]["pct"]).split(" (")[0]
+                                                                   for _, _, r in ok],
+                             textposition="middle left", textfont=dict(family=theme.MONO, size=10.5,
+                                                                       color=theme.TEXT_MUTED),
+                             marker=dict(color=theme.GOOD, size=11, line=dict(color=theme.CARD, width=2)),
+                             hovertemplate="%{y}: after %{x:.1f}%<extra></extra>"))
+    nok = [n for n, a in zip(names, after) if a is None]
+    if nok:
+        fig.add_trace(go.Scatter(x=[p_base * 100] * len(nok), y=nok, mode="markers", name="cannot reach 50%",
+                                 marker=dict(color=theme.BASELINE, size=11, symbol="x-thin-open", line=dict(width=2)),
+                                 hovertemplate="%{y}: no change within ±30% halves the risk<extra></extra>"))
+    fig.update_layout(title="Every lever: risk now → after its smallest 50% fix",
+                      xaxis=dict(title="failure risk per step (%)", rangemode="tozero", ticksuffix="%"),
+                      yaxis=dict(title=None, autorange="reversed"))
+    C.chart(fig, height=290, legend_bottom=True)
 
 alt = [{"option": D.pretty(r["variable"]),
         "smallest change for a 50% cut": D.pct_label(r["variable"], r["fix"]["pct"]) if r["fix"] else "not reachable within ±30%",
         "failure risk after": f"{100 * r['fix']['p_fail_after']:.1f}%" if r["fix"] else "—"}
        for r in rec0]
-f1, f2 = st.columns([3, 2], gap="large")
-with f1:
-    st.markdown("**Other ways to get the same cut**")
-    st.dataframe(pd.DataFrame(alt), hide_index=True, width="stretch")
-with f2:
-    C.callout("Don't do this", f"Don't touch {D.pretty(truth['decoy'])}",
-              f"Changing it by 30% changes failure risk by 0%. You would pay for the change and avoid nothing.",
+g1, g2 = st.columns([1.25, 1], gap="medium")
+with g1:
+    with st.expander("Other ways to get the same cut", icon=":material/table_rows:", expanded=False):
+        st.dataframe(pd.DataFrame(alt), hide_index=True, width="stretch")
+with g2:
+    C.callout("Don't do this", f"Don't touch {D.pretty(DECOY)}",
+              "Changing it by 30% changes failure risk by 0%. You would pay for the change and avoid nothing.",
               tone="bad")
-    st.page_link("views/simulate.py", label="Try your own change", icon=":material/tune:", width="stretch")
+    st.page_link("views/simulate.py", label="Open the intervention advisor", icon=":material/tune:",
+                 width="stretch")
 
 with st.expander("Is it worth it? Enter your costs", icon=":material/payments:"):
     st.caption("The defaults are placeholders to show the calculation, not real figures.")

@@ -3,15 +3,15 @@ from __future__ import annotations
 
 import plotly.graph_objects as go
 
-POS_COLOR = "#60A5FA"   # blue: increases
-NEG_COLOR = "#FB923C"   # orange: decreases
+POS_COLOR = "#3F95EE"   # blue: increases
+NEG_COLOR = "#E8702F"   # orange: decreases
 MUTED = "#64748B"
-KPI_COLOR = "#F472B6"
-ROLE_COLOR = {"actionable": "#34D399", "decoy": "#FBBF24", "confounder": "#A78BFA",
-              "kpi": KPI_COLOR, "state": "#94A3B8", "distractor": "#475569"}
-NODE_EDGE = "#0B0F19"
+KPI_COLOR = "#F2555A"
+ROLE_COLOR = {"actionable": "#34D399", "decoy": "#F5B54A", "confounder": "#B3A8FF",
+              "kpi": KPI_COLOR, "state": "#9BA3B4", "distractor": "#4A5263"}
+NODE_EDGE = "#08090C"
 LABEL_COLOR = "#E5E7EB"
-LABEL_BG = "rgba(11,15,25,0.82)"
+LABEL_BG = "rgba(8,9,12,0.85)"
 
 LAYOUT = {
     "ambient_temp": (0.0, 2.2), "load": (0.0, 1.0), "coolant_flow": (0.0, 0.0),
