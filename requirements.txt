@@ -9,3 +9,5 @@ plotly==7.2.0
 tigramite==5.2.10.1
 joblib==1.6.0
 six==1.17.0
+# Ask the Twin assistant (only used when ANTHROPIC_API_KEY is set on the server)
+anthropic==2.16.0
