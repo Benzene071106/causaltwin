@@ -25,7 +25,7 @@ BAD = "#EF4444"
 WARN = "#F59E0B"
 
 # Chart series: indigo is "ours", slate is a baseline, status colours keep their meaning.
-SERIES = ["#818CF8", "#38BDF8", "#F472B6", "#A78BFA", "#2DD4BF", "#94A3B8"]
+SERIES = ["#818CF8", "#38BDF8", "#F472B6", "#2DD4BF", "#A78BFA", "#94A3B8"]
 GRID = "#1F2937"
 
 TEMPLATE_NAME = "causaltwin_dark"
@@ -65,7 +65,11 @@ def style_fig(fig: go.Figure, height: int | None = None, legend_bottom: bool = F
     if height:
         fig.update_layout(height=height)
     if legend_bottom:
-        fig.update_layout(legend=dict(orientation="h", yanchor="top", y=-0.18, x=0, title=None))
+        n_items = sum(1 for t in fig.data if t.showlegend is not False)
+        rows = 1 + n_items // 4
+        fig.update_layout(legend=dict(orientation="h", yref="container", yanchor="bottom", y=0.01, x=0,
+                                      title=None),
+                          margin=dict(b=56 + 20 * rows))
     # dashed reference lines and their labels in a muted tone
     fig.for_each_shape(lambda sh: sh.update(line_color=TEXT_FAINT) if sh.line.color is None else None)
     fig.for_each_annotation(lambda a: a.update(font_color=TEXT_MUTED) if a.font.color is None else None)
@@ -188,7 +192,7 @@ div[data-testid="stPageLink"] a span {{color: {TEXT}; font-weight: 500;}}
 
 /* ---------- responsive */
 @media (max-width: 900px) {{
-  .block-container {{padding-left: 1rem; padding-right: 1rem; padding-top: 1.4rem;}}
+  .block-container {{padding-left: 1rem; padding-right: 1rem; padding-top: 3.2rem;}}
   .ct-title {{font-size: 1.4rem;}}
   .ct-stat .val {{font-size: 1.35rem;}}
 }}
@@ -201,10 +205,14 @@ COMPACT_CSS = f"""
 section[data-testid="stSidebar"] {{width: 76px !important; min-width: 76px !important;}}
 section[data-testid="stSidebar"] > div {{width: 76px !important;}}
 [data-testid="stSidebarNavLink"] {{justify-content: center; padding: 0.5rem 0;}}
-[data-testid="stSidebarNavLink"] span:not([data-testid="stIconMaterial"]) {{display: none;}}
+[data-testid="stSidebarNavLink"] > span[label] {{display: none;}}
 [data-testid="stNavSectionHeader"] {{visibility: hidden; height: 0.6rem; margin-top: 0.5rem;}}
 [data-testid="stSidebarNavViewButton"] {{display: none;}}
-[data-testid="stLogo"] {{max-width: 36px;}}
+[data-testid="stSidebarHeader"] {{padding-left: 0; padding-right: 0; justify-content: center;}}
+[data-testid="stSidebarHeader"] img {{width: 32px !important; height: 32px !important; max-width: 32px;
+  object-fit: cover; object-position: left center;}}
+[data-testid="stSidebarCollapseButton"] {{display: none;}}
+[data-testid="stSidebarUserContent"] {{padding-left: 0.5rem; padding-right: 0.5rem;}}
 </style>
 """
 

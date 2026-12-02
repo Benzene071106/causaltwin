@@ -12,7 +12,7 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="CausalTwin · causal digital twin", page_icon=str(ROOT / "assets" / "mark.svg"),
-                   layout="wide", initial_sidebar_state="expanded",
+                   layout="wide", initial_sidebar_state="auto",
                    menu_items={"About": "CausalTwin: SNH'26 AI track, problem SNH-AI-01."})
 
 from ctui import components as C  # noqa: E402

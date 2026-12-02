@@ -45,7 +45,7 @@ for r in rec:
         "failure prob after": f"{100 * f['p_fail_after']:.1f}%" if f else "—",
         "best possible at ±30%": f"{100 * r['rel_reduction_at_max_change']:.0f}% lower",
     })
-o1, o2 = st.columns([3, 2], gap="large")
+o1, o2 = st.container(), st.container()
 with o1:
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 with o2:
