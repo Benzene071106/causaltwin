@@ -116,8 +116,54 @@ if best0:
               f"{D.pct_label(best0['variable'], f0['pct'])}. Failure risk **{100 * f0['p_fail_before']:.1f}% → "
               f"{100 * f0['p_fail_after']:.1f}%**, a {100 * f0['rel_reduction']:.0f}% cut (90% range "
               f"{100 * iv0['low']:.0f}–{100 * iv0['high']:.0f}%).{verified}", tone="good")
-else:
-    C.empty("No single setpoint reaches a 50% cut within ±30% in this period.")
+plan0 = D.cached_plan(R, 50)
+if not best0:
+    C.callout("Verdict", "No single setpoint change is enough", plan0["sentence"],
+              tone="warn" if plan0["plan"]["kind"] == "combined" else "bad")
+elif plan0["plan"]["gentler"]:
+    st.caption(f":material/call_split: {plan0['sentence']}")
+
+ref0 = D.cached_refute(R, best0["variable"]) if best0 else None
+if ref0:
+    from causaltwin.refute import LABELS
+    with st.expander(f"Can we break this recommendation? {ref0['passed']} of {ref0['total']} refutation "
+                     f"checks passed", icon=":material/gavel:"):
+        st.caption("Each check refits the twin after a deliberate change that would destroy a fake effect. "
+                   "A real cause survives all three.")
+        C.ledger([("good" if c["passed"] else "bad", LABELS[c["check"]][0], LABELS[c["check"]][1](c),
+                   "passed" if c["passed"] else "failed") for c in ref0["checks"]])
+        st.caption("These checks catch links that come from trends or chance. They cannot rule out a hidden "
+                   "common cause: for that, CausalTwin proposes a switchback experiment (Evidence → Next "
+                   "experiment).")
+
+if best0:
+    from causaltwin import report
+    from causaltwin.refute import LABELS as _RL
+    decoy_row = next((r for r in rec0 if r["variable"] == truth["decoy"]), None)
+    ctx = {
+        "title": f"Simulated machine, {D.REGIME_SHORT[R]}", "data_label": truth["data_label"],
+        "period": f"t = {reg['t_start']}–{reg['t_end']}", "risk_pct": 100 * p_base,
+        "failures": len(fail_pos), "steps": len(seg), "kpi": KPI,
+        "fix": {"variable": best0["variable"], "pct": f0["pct"],
+                "label": f"{verb0} {D.pretty(best0['variable'])} by {abs(f0['pct']):.1f}% "
+                         f"({D.pct_label(best0['variable'], f0['pct'])})",
+                "p_before": f0["p_fail_before"], "p_after": f0["p_fail_after"], "rel": f0["rel_reduction"],
+                "interval": (iv0["low"], iv0["high"]),
+                "simulated_rel": chk0["simulated_rel_reduction"] if chk0 else None},
+        "plan_sentence": plan0["sentence"] if plan0["plan"]["gentler"] else None,
+        "causal_paths": [twin.explain(scm, v, KPI) for v in truth["actionable"]],
+        "decoy": ({"variable": truth["decoy"], "at_max_pct": decoy_row["max_pct"],
+                   "rel_at_max": decoy_row["rel_reduction_at_max_change"]} if decoy_row else None),
+        "refutation": {"verdict": ref0["verdict"], "passed": ref0["passed"], "total": ref0["total"],
+                       "rows": [(_RL[c["check"]][0], _RL[c["check"]][1](c), c["passed"])
+                                for c in ref0["checks"]]},
+        "plant_change": ("at t ≈ 2000 the motor-temperature equation stopped fitting (coolant lost half "
+                         "its effect); the fix above is re-planned for the new behaviour") if R == 1 else None,
+        "last_failure": ex["sentence"] if fail_pos and [i for i in fail_pos if i >= 40] else None,
+    }
+    st.download_button("Download incident report (.md)", report.incident_markdown(ctx),
+                       file_name=f"causaltwin_incident_regime{R + 1}.md", mime="text/markdown",
+                       icon=":material/description:", key="incident_report")
 
 alt = [{"option": D.pretty(r["variable"]),
         "smallest change for a 50% cut": D.pct_label(r["variable"], r["fix"]["pct"]) if r["fix"] else "not reachable within ±30%",

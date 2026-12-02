@@ -15,7 +15,8 @@ rreg = recj["regimes"][R]
 
 C.page_header("Decide", "Smallest fix",
               "Set a target cut in failure probability. The engine searches every actionable setpoint "
-              "within ±30% and returns the smallest change that reaches it, with a 90% range.",
+              "within ±30% and returns the smallest change that reaches it, with a 90% range, then tries "
+              "several setpoints together. If nothing reaches the target, it says so: call maintenance.",
               badges=[(D.REGIME_SHORT[R], "accent")])
 
 with st.container(border=True):
@@ -31,9 +32,33 @@ if best:
               f"Uncertainty: the cut in failure probability is **{100 * iv['low']:.0f}–"
               f"{100 * iv['high']:.0f}%** in 90% of {iv['B']} refits of the twin on resampled data "
               f"(block bootstrap).", tone="good")
+plan = D.cached_plan(R, target)
+if not best:
+    kind = plan["plan"]["kind"]
+    C.callout(f"Target: {target}% cut",
+              "Change several setpoints together" if kind == "combined" else "Call maintenance",
+              plan["sentence"], tone="warn" if kind == "combined" else "bad")
+
+C.section("Several setpoints at once",
+          "Every setpoint moves by the same smallest %, each in the direction that lowers the risk. Use it "
+          "when one setpoint cannot reach the target, or when several small moves are easier than one big one.")
+crows = []
+for c in plan["combos"]:
+    f = c["fix"]
+    crows.append({
+        "setpoints": " + ".join(D.pretty(v) for v in c["levers"]),
+        "change each": (", ".join(f"{D.pretty(v)} {p:+.1f}%" for v, p in f["moves"].items())
+                        if f else "not reachable within ±30%"),
+        "largest single move": f"{f['pct_each']:.1f}%" if f else "—",
+        "failure prob after": f"{100 * f['p_fail_after']:.1f}%" if f else "—",
+        "best possible at ±30% each": f"{100 * c['rel_reduction_at_max_change']:.0f}% lower",
+    })
+if crows:
+    st.dataframe(pd.DataFrame(crows), hide_index=True, width="stretch")
+    if best and plan["plan"]["gentler"]:
+        st.caption(f":material/call_split: {plan['sentence']}")
 else:
-    C.callout(f"Target: {target}% cut", twin.sentence(rec, UNITS),
-              "No single setpoint reaches this target within ±30%. Lower the target.", tone="warn")
+    C.empty("Only one setpoint moves the failure risk here, so there is nothing to combine.")
 
 C.section("Every option", "Smallest change per setpoint, and the most each can do at ±30%.")
 rows = []

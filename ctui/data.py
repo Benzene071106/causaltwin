@@ -99,6 +99,36 @@ def cached_fix(regime_idx: int, target_pct: int):
                              truth_["units"], target_rel_reduction=target_pct / 100)
 
 
+def _stable_edges(regime_idx: int):
+    disc_ = load()[2]
+    return [(e["source"], e["target"], e["lag"]) for e in disc_["regimes"][regime_idx]["bootstrap_confidence"]
+            if e["confidence"] >= 0.9]
+
+
+@st.cache_data
+def cached_plan(regime_idx: int, target_pct: int):
+    """Single fix, combined fixes (2-3 setpoints) and the operator verdict for a target."""
+    scm_, fm_, seg_ = fitted_twin(regime_idx)
+    truth_ = load()[1]
+    kpi, units, act = truth_["kpi"], truth_["units"], truth_["actionable"]
+    rec = cached_fix(regime_idx, target_pct)
+    combos = twin.combined_fix(scm_, fm_, seg_[kpi], kpi, act, units, target_pct / 100,
+                               max_size=len(act))
+    not_act = [v for v in truth_["variables"] if v not in act]
+    plan = twin.fix_plan(rec, combos, scm_, kpi, not_act)
+    return {"combos": combos, "plan": plan,
+            "sentence": twin.plan_sentence(plan, units, target_pct / 100)}
+
+
+@st.cache_data
+def cached_refute(regime_idx: int, lever: str):
+    """Refutation checks on one lever, on the exact twin the page shows."""
+    from causaltwin import refute
+    _, _, seg_ = fitted_twin(regime_idx)
+    truth_ = load()[1]
+    return refute.refute(seg_[truth_["variables"]], _stable_edges(regime_idx), lever, truth_["kpi"])
+
+
 @st.cache_data(max_entries=64)
 def cached_graph(edges, title, highlight=None):
     """Building the arrow annotations is the slowest part of a rerun, so cache per input."""

@@ -140,3 +140,22 @@ def test_live_monitor_alarms_and_replans_through_the_ui():
     assert m.status() == "re-planned" and "spindle speed" in m.plan.sentence
     at.button(key="lv_reset").click().run()
     assert at.session_state.lv_mon.t == 1500 and at.session_state.lv_mon.alarm is None
+
+
+def test_diagnosis_offers_refutation_and_incident_report():
+    at = AppTest.from_file(APP, default_timeout=180).run()
+    assert not at.exception
+    assert any("refutation checks passed" in e.label for e in at.expander)
+    assert [b.key for b in at.get("download_button")] == ["incident_report"]
+
+
+def test_recommendation_shows_combined_fixes_for_every_target():
+    at = AppTest.from_file(APP, default_timeout=180).run()
+    at.switch_page("views/simulate.py").run()
+    sl = next(s for s in at.slider if "Target" in s.label)
+    for v in (10, 50, 80):
+        sl.set_value(v).run()
+        assert not at.exception, v
+        tables = [d.value for d in at.dataframe]
+        combo = next(t for t in tables if "largest single move" in t.columns)
+        assert len(combo) == 4  # 3 pairs + all three setpoints

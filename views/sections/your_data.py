@@ -155,6 +155,12 @@ if r["look_alikes"]:
               "connects them to it. Changing them should do nothing.", tone="warn")
 
 C.section("4 · Smallest fix")
+_kind = r["plan"]["kind"]
+if _kind != "single":
+    C.callout("Verdict", "Change several levers together" if _kind == "combined" else "Call maintenance",
+              r["plan_sentence"], tone="warn" if _kind == "combined" else "bad")
+elif r["plan"]["gentler"]:
+    st.caption(f":material/call_split: {r['plan_sentence']}")
 C.callout("Recommendation", r["sentence"],
           ("Failure label derived from the KPI's top 10%, because no failure events were given. "
            if r["failure_derived"] else "") + "A change of an event lever means doing that event more or less "
