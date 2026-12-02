@@ -18,6 +18,7 @@ st.set_page_config(page_title="CausalTwin · causal digital twin", page_icon=str
 from ctui import components as C  # noqa: E402
 from ctui import data as D  # noqa: E402
 from ctui import theme  # noqa: E402
+from ctui import assistant_ui  # noqa: E402
 
 st.markdown(theme.CSS, unsafe_allow_html=True)
 
@@ -64,7 +65,10 @@ with st.sidebar:
                 st.markdown("**Method**")
                 st.caption("PCMCI with partial-correlation tests (tigramite), max lag 3, α = 0.01; 100 "
                            "block-bootstrap resamples; linear structural causal model; smallest-fix "
-                           "search over ±30%. Everything runs on a CPU, no LLM.")
+                           "search over ±30%. The causal engine runs on a CPU with no LLM. "
+                           "The optional Ask the Twin assistant uses Claude only to choose which twin "
+                           "computations to run and to word the answer; every number it gives is checked "
+                           "against those results.")
                 st.markdown("**Data**")
                 st.caption("Simulated machine (ground truth known), AI4I 2020 (UCI, CC BY 4.0), "
                            "Tennessee Eastman Process benchmark (Braatz group data).")
@@ -101,4 +105,5 @@ def _status():
 
 _status()
 nav.run()
+assistant_ui.floating_button()
 C.footer()

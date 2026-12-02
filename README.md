@@ -409,6 +409,19 @@ The alarm is reliable for a change of the size in the demo and weak for one half
 
 **Everything else re-run on the merged code:** `stress_method.py`, `stress_experiment.py` and `counterfactual_eval.py` reproduce their earlier results exactly. `python scripts/drive_app.py` drives every control in both regimes, all 282 AI4I machines and the cost panel: 337 interactions, 0 errors. A load test with 30 browser sessions opening the app at once on a 4-core machine: 30 / 30 loaded with no exception, median 13 s, slowest 18 s.
 
+## Ask the Twin: plain-English questions, answered from the twin
+
+A floating **Ask the Twin** button on every page opens a chat panel. It answers questions such as "What is the smallest fix?", "What if I cut load by 10%?" or "Does fan current matter?".
+
+- **Grounded in seven read-only tools** that call the twin's own code (`ctui/assistant.py`): current risk, ranked causes, what-if (with a 90% range for one setpoint), smallest fix, change alarm, next experiment, and the last failure's counterfactual explanation.
+- **Every number is checked.** After each answer, every number in the text is matched against the numbers in the tool results (allowing rounding and fraction → percent). The panel shows "All N numbers checked against the twin", or flags the ones it could not find.
+- **"How I got this"** under each answer lists every tool call with its input and raw JSON output.
+- **Two modes.** With `ANTHROPIC_API_KEY` set on the server, Claude (`claude-opus-5-5`, low effort) chooses the tools and words the answer. Without a key, a keyword router picks the tool and fills a fixed sentence, so the panel still works offline and nothing leaves the server. API errors and limits fall back to the template answer.
+- **Caps so a public demo can't drain the key:** 15 AI answers per browser session, 3 s between questions, 60 per hour and 300 per day for the whole server (env vars `CT_ASSISTANT_SESSION_LIMIT`, `CT_ASSISTANT_HOURLY_LIMIT`, `CT_ASSISTANT_DAILY_LIMIT`), questions cut at 400 characters, at most 5 tool rounds, and repeated first questions served from a cache.
+- **Setting the key on Render:** Dashboard → the `causaltwin` service → Environment → Add environment variable `ANTHROPIC_API_KEY`. Never put it in the repository; `.env` and `.streamlit/secrets.toml` are git-ignored.
+
+The causal engine itself does not use a language model. Claude only picks which twin computation to run and phrases the result.
+
 ## Limits (read before judging)
 
 - **Linear and lagged only.** ParCorr assumes linear dependence. On a plant with saturating causes the twin still picked the best lever 89 / 100 times, but its size prediction error rose from 1 to 6 points (stress round 3). Strongly non-linear effects would need a different test (for example CMIknn), which is much slower.
