@@ -11,11 +11,16 @@ Predictive-maintenance models say *"this machine will fail, 82%"*. Operators the
 
 ## What CausalTwin does that a failure predictor cannot
 
-1. **It picks the lever that actually works, and we measured it.** On 200 fresh simulated machines, each method picked one change of 10% and the simulator judged it. CausalTwin picked the best possible change on 200 / 200 machines (average real cut in failure probability **46%**). A SHAP explanation of an XGBoost failure model picked it on 60 / 200 (**21%**), and made failures *worse* on 24. Correlation picked the look-alike sensor every time (**0%**). [Details and the cases where a baseline ties us.](#head-to-head-200-machines-per-condition)
-2. **It says how sure it is.** Every prediction has a 90% range; the simulator outcome fell inside it on 47 of 49 stress-test machines.
-3. **When the data cannot decide, it chooses the next experiment.** With a hidden confounder, a short switchback test refuted the look-alike sensor on 8 of 10 machines and never confirmed it. For sizing the fix, CausalTwin spends plant time on the lever the decision depends on: after 6,000 test steps its fix is 4.9 points from target, against 7.1 for testing every lever in turn and 8.8 for random tests (50 machines; the advantage held on 50 new machines and with other prior settings). [Details.](#which-test-next-decision-focused-experiments)
-4. **It notices when the plant changes, and says where.** Each twin equation checks its own one-step predictions. On 100 machines whose plant changes, the alarm caught 99 (median 149 steps later) and named the changed mechanism in 98; a monitor on the KPI alone caught 2. After re-learning, the twin knows which old fixes went stale: a coolant fix that promised 51% now delivers 27%, and the re-learned twin says 28%. [Details.](#plant-change-alarm-is-yesterdays-fix-still-good)
-5. **It is checked beyond our own simulator.** AI4I 2020 (real, 10,000 machines) and the Tennessee Eastman process benchmark (52 variables, 12 faults).
+Most causal-twin demos stop at "we found the cause and the fix". CausalTwin's focus is what happens **after** the fix: the plant changes, the fix goes stale, and the data alone cannot settle every doubt.
+
+1. **It notices when the plant changes, and says where.** Each twin equation checks its own one-step predictions. On 100 machines whose plant changes, the alarm caught 99 (median 149 steps later) and named the changed mechanism in 98; a monitor on the KPI alone caught 2. After re-learning, the twin knows which old fixes went stale: a coolant fix that promised 51% now delivers 27%, and the re-learned twin says 28%. [Details.](#plant-change-alarm-is-yesterdays-fix-still-good)
+2. **When the data cannot decide, it chooses the next experiment.** With a hidden confounder, a short switchback test refuted the look-alike sensor on 8 of 10 machines and never confirmed it. For sizing the fix, CausalTwin spends plant time on the lever the decision depends on: after 6,000 test steps its fix is 4.9 points from target, against 7.1 for testing every lever in turn and 8.8 for random tests (50 machines; the advantage held on 50 new machines and with other prior settings). [Details.](#which-test-next-decision-focused-experiments)
+3. **It picks the lever that actually works, and we measured it.** On 200 fresh simulated machines, each method picked one change of 10% and the simulator judged it. CausalTwin picked the best possible change on 200 / 200 machines (average real cut in failure probability **46%**). A SHAP explanation of an XGBoost failure model picked it on 60 / 200 (**21%**), and made failures *worse* on 24. Correlation picked the look-alike sensor every time (**0%**). [Details and the cases where a baseline ties us.](#head-to-head-200-machines-per-condition)
+4. **It tries to break its own recommendation before you trust it.** Three refutation checks run live on every recommended lever: a placebo (the lever's history shifted in time must lose its effect), a random common cause (pure noise added as a parent of everything must not move the effect) and a split-half refit. Real causes pass all three; a fluke link fitted on a short window fails the placebo. The checks cannot catch a hidden confounder, so the app says so and points to item 2.
+5. **It knows when no setpoint will do.** If one setpoint cannot reach the target, it tries two or three together (each moving the same smallest %). If nothing allowed reaches the target, it says **call maintenance** and names the causes the operator cannot set. When a combination needs smaller moves than the single fix (for example 3.9% on each of three setpoints instead of 10% on one), it shows that as a gentler alternative.
+6. **It says how sure it is.** Every prediction has a 90% range; the simulator outcome fell inside it on 47 of 49 stress-test machines.
+7. **It is checked beyond our own simulator.** AI4I 2020 (real, 10,000 machines) and the Tennessee Eastman process benchmark (52 variables, 12 faults). Tennessee Eastman is a widely used industrial process benchmark with known fault causes.
+8. **It hands the engineer a report.** One click on the Diagnosis page downloads an incident report (Markdown): risk, causal paths, the fix with its 90% range and simulator check, the refutation results, the look-alike warning and a sign-off block.
 
 The foundation under all of this (PCMCI discovery, a decoy sensor in the simulator, what-if and smallest fix) is described in [How it works](#how-it-works).
 
@@ -35,6 +40,9 @@ The foundation under all of this (PCMCI discovery, a decoy sensor in the simulat
 | Scaling, 100 sensors: live what-if / smallest fix / discovery (one core) | n/a | n/a | n/a | 0.5 ms / 65 ms / 19 min; precision 0.97 with FDR control |
 | Plant change caught / mechanism named (100 machines; KPI monitor catches 2) | n/a | n/a | n/a | **99 / 98**, median 149 steps |
 | Confounder hidden: gap to target after 6,000 test steps, decision-focused vs. round-robin vs. random tests (50 machines) | n/a | n/a | n/a | **4.9** vs. 7.1 vs. 8.8 pts (from 12.8) |
+| **Sealed re-run**: method frozen (commit `421f126`), run once on 200 unseen seeds; best lever picked (regime 1 / regime 2) | 0 / 12 | 8 / 200 | 50 / 79 | **200 / 200** |
+| Refutation checks on the recommended lever: real setpoints that pass all 3 / fluke links caught (50 fresh machines) | n/a | n/a | n/a | **150 / 150**, **49 / 50** |
+| Combined fix, 3 setpoints together (50 fresh machines): largest single move vs. single-lever fix; predicted vs. simulated cut | n/a | n/a | n/a | **4.6%** vs. 11.7%; 50% vs. 51% |
 | Single-failure explanation: "would load −10% have avoided it?" vs. the simulator (334 failures) | n/a | n/a | n/a | **predicted 48%, actual 49%** |
 | Same, on regime 2 (not used to build the method): "spindle speed −10%" (188 failures) | n/a | n/a | n/a | **predicted 52%, actual 54%** |
 
@@ -42,20 +50,20 @@ Every number in this README comes from `results/*.json`, which the scripts below
 
 ## Start here: the operator view
 
-The app opens on one screen for the person running the machine: the failure risk, **one action** ("Reduce load by 10.0%", with its 90% range and the simulator check), the causal path that explains why, a warning **not** to touch the look-alike sensor, and a cost panel where you enter your own cost per failure and cost per % of setpoint change (the defaults are labelled placeholders). The six tabs behind it are the six expected outputs.
+The app opens on one screen for the person running the machine: the failure risk, **one action** ("Reduce load by 10.0%", with its 90% range and the simulator check), the causal path that explains why, a warning **not** to touch the look-alike sensor, and a cost panel where you enter your own cost per failure and cost per % of setpoint change (the defaults are labelled placeholders). The four pages behind it (Causes, Simulate & fix, Evidence, Data) cover the six expected outputs below.
 
 ## The six expected outputs
 
-Each output in the problem statement has its own tab in the app and its own module.
+Each output in the problem statement maps to a page and tab of the app and to its module.
 
-| # | Output (problem statement) | App tab | Code |
+| # | Output (problem statement) | Where in the app | Code |
 |---|---|---|---|
-| 1 | Causal AI engine | 1 · Causal AI engine | `causaltwin/discovery.py`, `causaltwin/baselines.py` |
-| 2 | Dynamic causal graph | 2 · Dynamic causal graph | `causaltwin/dynamic.py` |
-| 3 | What-if simulator | 3 · What-if simulator | `causaltwin/twin.py` (`what_if`) |
-| 4 | Intervention recommendation engine | 4 · Intervention recommendation engine | `causaltwin/twin.py` (`smallest_fix`) |
-| 5 | Confidence / explanation layer | 5 · Confidence & explanation | `discovery.bootstrap_confidence`, `twin.explain` |
-| 6 | Demo data | 6 · Demo data | `causaltwin/simulator.py`, `causaltwin/ai4i.py` |
+| 1 | Causal AI engine | Causes → Causal graph; Evidence → Benchmark | `causaltwin/discovery.py`, `causaltwin/baselines.py` |
+| 2 | Dynamic causal graph | Causes → Changes over time; Data → Live monitor | `causaltwin/dynamic.py`, `causaltwin/drift.py`, `causaltwin/live.py` |
+| 3 | What-if simulator | Simulate & fix → What-if | `causaltwin/twin.py` (`what_if`) |
+| 4 | Intervention recommendation engine | Diagnosis; Simulate & fix → Smallest fix for a target | `causaltwin/twin.py` (`smallest_fix`, `combined_fix`, `fix_plan`) |
+| 5 | Confidence / explanation layer | Diagnosis (90% range, refutation checks, incident report); Causes → Explain a failure; Evidence → Next experiment | `discovery.bootstrap_confidence`, `twin.effect_interval`, `causaltwin/refute.py`, `causaltwin/counterfactual.py`, `causaltwin/experiment.py`, `causaltwin/report.py` |
+| 6 | Demo data | Data (simulated machine, AI4I 2020, your own CSV and event log); Evidence → Tennessee Eastman | `causaltwin/simulator.py`, `causaltwin/ai4i.py`, `causaltwin/events.py`, `causaltwin/tep.py` |
 
 ## Architecture
 
@@ -156,6 +164,26 @@ CausalTwin never made failures worse in any of the 600 episodes. Its predicted c
 - **Hiding the confounder hurts the size, not the choice.** CausalTwin still chose a lever that helped on 200 / 200 machines (best one on 165), but its predicted cut was off by **17 points** on average, against 1 point when the confounder is measured. That is why the next-best experiment below exists.
 - **SHAP is one reasonable configuration** (200 trees, depth 3, direction from summed SHAP over a lever's lags), not a tuned one. Its failures come from two places: the look-alike sensor predicts failure well (45 / 200 picks in regime 1), and in 24 / 200 machines the SHAP direction pointed the wrong way, so following it raised the failure risk.
 - **Fixed change size.** Every method moves its lever by 10%. The smallest-fix search, which sizes the change, is checked separately in the stress tests below.
+
+### Sealed re-run: was the method tuned until it won?
+
+Every number above was produced while the method was being built, on seeds 1000–1199. To answer the obvious question, the method was frozen first (the run used `causaltwin/` exactly as at commit `421f126`, committed 2026-12-03 03:08 IST), the script `scripts/head_to_head_sealed.py` was committed next, and only then was the unchanged protocol run **once** on 200 seeds no script had used (20000–20199). Results are in `results/head_to_head_sealed.json` and were not re-run.
+
+| Condition (sealed seeds) | Correlation | Granger | SHAP | **CausalTwin** | Oracle |
+|---|---|---|---|---|---|
+| Regime 1 | 0% · best 0/200 | 31% · 8/200 | 20% · 50/200, worse than nothing on 20 | **45% · 200/200** | 45% |
+| Regime 2 (held out) | 4% · 12/200 | 59% · 200/200 | 25% · 79/200, worse on 34 | **59% · 200/200** | 59% |
+| Regime 1, confounder hidden | 0% · 0/200 | 31% · 8/200 | 14% · 41/200, worse on 24 | **44% · 168/200** | 45% |
+
+The original claims hold on unseen machines. The weak spots also repeat: Granger still ties CausalTwin in the held-out regime, and with the confounder hidden the predicted size is still off by 17 points on average.
+
+## Trying to break the recommendation
+
+A recommendation an operator acts on should survive attempts to break it. Three safeguards run live in the app, checked on 50 fresh machines with a discovered graph (`scripts/fix_checks.py`, `results/fix_checks.json`):
+
+- **Refutation checks** (`causaltwin/refute.py`). For the recommended lever: a *placebo* (its history shifted far in time; a real effect must collapse, here to about 5% of its size), a *random common cause* (pure noise added as a parent of every variable; a real effect must not move) and a *split-half* refit (both halves must agree). All 150 real setpoint tests passed. Negative control: the distractor sensor, which has no effect, was forced into the KPI equation on a 300-step window. The placebo flagged it on 49 of 50 machines. **What these checks cannot do:** catch a hidden common cause. A confounded link survives them, which is why the switchback experiment exists.
+- **Combined fix and "call maintenance"** (`twin.combined_fix`, `twin.fix_plan`). Two or three setpoints move together by the same smallest %, each in its helpful direction. For a 50% cut, the largest single move fell from 11.7% (one setpoint) to 4.6% (three together), and the simulator gave 51% against a predicted 50% (mean error 0.8 pts, worst 3.5). When no allowed change reaches the target (95% cut with moves capped at 3%), the twin said "call maintenance" on 50 of 50 machines and named ambient temperature, which the operator cannot set. In a linear twin one setpoint is always cheapest in *total* % moved, so the combination is offered as a gentler alternative, not as the default.
+- **Incident report** (`causaltwin/report.py`). One click on the Diagnosis page downloads the diagnosis as Markdown, with a sign-off block, built from the same numbers the screen shows.
 
 ## Plant-change alarm: is yesterday's fix still good?
 
@@ -474,7 +502,7 @@ No GPU, no LLM, no external API. Everything runs on a CPU.
 ## Repository layout
 
 ```
-app.py                     Streamlit app, one tab per expected output
+app.py                     Streamlit app: 5 pages (Diagnosis, Causes, Simulate & fix, Evidence, Data)
 causaltwin/simulator.py    simulated machine + ground truth
 causaltwin/baselines.py    lagged correlation, pairwise Granger, XGBoost + SHAP
 causaltwin/discovery.py    PCMCI, bootstrap confidence, scoring vs truth
@@ -483,7 +511,9 @@ causaltwin/drift.py        plant-change alarm (equation monitor)
 causaltwin/events.py       event log -> event intensities, demo machine with events
 causaltwin/pipeline.py     one call: any frame -> graph, look-alikes, smallest fix
 causaltwin/live.py         live monitor: follow, alarm, re-learn, re-plan
-causaltwin/twin.py         SCM fit, what-if, smallest fix, explanations
+causaltwin/twin.py         SCM fit, what-if, smallest fix, combined fix, call-maintenance verdict
+causaltwin/refute.py       refutation checks: placebo, random common cause, split halves
+causaltwin/report.py       one-click incident report (Markdown)
 causaltwin/ai4i.py         AI4I rule twin
 causaltwin/tep.py          Tennessee Eastman root-cause diagnosis
 causaltwin/experiment.py   next-best experiment: switchback design, sizing, analysis

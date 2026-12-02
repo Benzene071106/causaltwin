@@ -79,11 +79,24 @@ st.caption(f"Average real cut · machines where the best possible lever was pick
            f"{r_hid['causaltwin_prediction_abs_error_pts_mean']:.0f} points on average "
            f"(1 point when it is measured), which is why the next-best experiment exists.")
 
+HS = D.load_json("head_to_head_sealed.json")
+HS1 = HS["summary"]["regime 1 (method built here)"]
+HS2 = HS["summary"]["regime 2 (held out)"]
+C.callout("Sealed re-run", f"Same result on {HS1['episodes']} machines nobody had looked at",
+          f"After the method was frozen (commit {HS['method_commit'][:7]}), the same protocol ran **once** on new "
+          f"seeds {HS['seeds'][0]}–{HS['seeds'][1]}. CausalTwin: best lever "
+          f"**{HS1['causaltwin']['matched_oracle']}/{HS1['episodes']}**, real cut "
+          f"**{HS1['causaltwin']['mean_real_cut_pct']:.0f}%** (SHAP {HS1['shap']['mean_real_cut_pct']:.0f}%, worse "
+          f"than doing nothing on {HS1['shap']['worse_than_doing_nothing']}). Held-out regime: "
+          f"{HS2['causaltwin']['mean_real_cut_pct']:.0f}% (Granger ties again). Nothing was re-tuned.",
+          tone="good")
+
 l1, l2 = st.columns([2, 1], gap="large")
 with l1:
     C.section("Evidence ledger", "Every evaluation behind the claims in this app. Weak spots are listed next "
               "to the wins.")
     CF = D.load_json("counterfactual.json")["summary"]["load"]
+    FX = D.load_json("fix_checks.json")["summary"]
     SX = D.load_json("stress_experiment.json")["summary"]
     XC = D.load_json("experiment_curve.json")["summary"]
     tt = D.load_json("tep.json")["splits"]["test"]
@@ -92,6 +105,17 @@ with l1:
         ("good", "Head-to-head vs. correlation, Granger, SHAP",
          f"{3 * hh['episodes']} fresh simulated machines, three conditions",
          f"{hh['causaltwin']['matched_oracle']}/{hh['episodes']} best lever"),
+        ("good", "Sealed re-run on unseen seeds",
+         f"Method frozen, then run once: seeds {HS['seeds'][0]}–{HS['seeds'][1]}",
+         f"{HS1['causaltwin']['matched_oracle']}/{HS1['episodes']} best lever"),
+        ("good", "Refutation checks on the recommended lever",
+         f"{FX['machines']} fresh machines; a fluke link on 300 steps is the negative control",
+         f"{FX['real_levers_survived'][0]}/{FX['real_levers_survived'][1]} real pass · "
+         f"{FX['fluke_link_flagged']}/{FX['machines']} flukes caught"),
+        ("good", "Combined fix (three setpoints together)",
+         f"{FX['machines']} fresh machines, 50% target: largest move {FX['combined_largest_move_pct_mean']:.1f}% "
+         f"vs {FX['single_fix_pct_mean']:.1f}% on one setpoint",
+         f"pred {FX['combined_predicted_cut_pct_mean']:.0f}% vs real {FX['combined_real_cut_pct_mean']:.0f}%"),
         ("good", "Plant-change alarm",
          f"{SF['changing_machines']} changing + {SF['unchanged_machines']} unchanged machines",
          f"{SF['twin_alarm']['detected_after_change']} caught · {SF['twin_alarm']['false_alarm_unchanged_machines']} false"),

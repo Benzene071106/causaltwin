@@ -30,6 +30,9 @@ def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[st
     units = physical_units(X)
     rec = twin.smallest_fix(scm, fm, frame[kpi], kpi, levers, units,
                             target_rel_reduction=target_rel_reduction)
+    combos = twin.combined_fix(scm, fm, frame[kpi], kpi, levers, units,
+                               target_rel_reduction=target_rel_reduction, max_size=min(3, len(levers)))
+    plan = twin.fix_plan(rec, combos, scm, kpi, [c for c in cols if c not in levers])
     corr = lagged_correlation_parents(X, kpi, max_lag=tau_max)
     causes = parents_of(res["edges"], kpi)
     corr_flag = corr.loc[corr.flagged, "source"].tolist()
@@ -40,6 +43,7 @@ def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[st
             "correlation_flags": corr_flag,
             "look_alikes": [c for c in corr_flag if abs(reach[c]) < 1e-6],
             "correlation_table": corr, "recommendation": rec,
-            "sentence": twin.sentence(rec, units), "units": units, "scm": scm, "fm": fm,
+            "sentence": twin.sentence(rec, units), "units": units, "combos": combos, "plan": plan,
+            "plan_sentence": twin.plan_sentence(plan, units, target_rel_reduction), "scm": scm, "fm": fm,
             "failure_derived": bool(derived), "failure_rate": float(failure.mean()),
             "total_effects": {v: twin.total_effect(scm, v, kpi) for v in levers}}

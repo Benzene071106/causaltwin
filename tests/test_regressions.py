@@ -122,3 +122,19 @@ def test_counterfactual_replay_reproduces_history_and_decoy_does_nothing():
     ex = cf.explain_failure(rp, fm, KPI, t_star, [TRUTH["decoy"]], TRUTH["units"], 20, 10.0,
                             t_offset=2000)
     assert ex["t"] == t_star + 2000 and f"t = {t_star + 2000}" in cf.sentence(ex, KPI)
+
+
+def test_sealed_rerun_matches_original_claims():
+    """The sealed run on unseen seeds must keep the headline claims."""
+    import json
+    root = Path(__file__).resolve().parents[1]
+    hs = json.loads((root / "results" / "head_to_head_sealed.json").read_text())
+    assert hs["seeds"] == [20000, 20199] and len(hs["method_commit"]) > 7
+    r1 = hs["summary"]["regime 1 (method built here)"]
+    assert r1["causaltwin"]["matched_oracle"] == r1["episodes"] == 200
+    assert r1["causaltwin"]["worse_than_doing_nothing"] == 0
+    assert r1["causaltwin"]["mean_real_cut_pct"] > r1["shap"]["mean_real_cut_pct"] + 15
+    fx = json.loads((root / "results" / "fix_checks.json").read_text())["summary"]
+    assert fx["real_levers_survived"][0] == fx["real_levers_survived"][1]
+    assert fx["fluke_link_flagged"] >= 0.9 * fx["machines"]
+    assert fx["combined_abs_error_pts_max"] < 5
