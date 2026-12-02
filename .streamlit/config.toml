@@ -3,25 +3,38 @@ gatherUsageStats = false
 
 [client]
 toolbarMode = "minimal"
+showSidebarNavigation = true
 
 [theme]
-base = "light"
-primaryColor = "#0B63A8"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F4F5F7"
-textColor = "#14213D"
-linkColor = "#0B63A8"
-borderColor = "#E3E6EB"
-dataframeBorderColor = "#E3E6EB"
-dataframeHeaderBackgroundColor = "#F4F5F7"
+base = "dark"
+primaryColor = "#6366F1"
+backgroundColor = "#0B0F19"
+secondaryBackgroundColor = "#161E2D"
+textColor = "#E5E7EB"
+linkColor = "#818CF8"
+borderColor = "#232D3F"
+dataframeBorderColor = "#232D3F"
+dataframeHeaderBackgroundColor = "#111827"
 showWidgetBorder = true
-font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap, sans-serif"
-headingFont = "Space Grotesk:https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap, sans-serif"
-headingFontWeights = [700, 600, 600, 600, 600, 600]
-baseRadius = "0.5rem"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap, monospace"
+headingFontWeights = [650, 600, 600, 600, 600, 600]
+headingFontSizes = ["1.75rem", "1.3rem", "1.1rem", "1rem", "0.95rem", "0.9rem"]
+baseFontSize = 15
+baseRadius = "0.6rem"
+buttonRadius = "0.5rem"
 metricValueFontWeight = 600
-metricValueFontSize = "2rem"
-chartCategoricalColors = ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#56B4E9", "#CC79A7", "#999999"]
+metricValueFontSize = "1.75rem"
+greenColor = "#22C55E"
+redColor = "#EF4444"
+orangeColor = "#F59E0B"
+blueColor = "#6366F1"
+violetColor = "#A78BFA"
+grayColor = "#94A3B8"
+chartCategoricalColors = ["#818CF8", "#F59E0B", "#34D399", "#F472B6", "#38BDF8", "#A78BFA", "#94A3B8"]
 
 [theme.sidebar]
-backgroundColor = "#F4F5F7"
+backgroundColor = "#111827"
+secondaryBackgroundColor = "#161E2D"
+borderColor = "#1F2937"
