@@ -145,8 +145,7 @@ if best0:
         "period": f"t = {reg['t_start']}–{reg['t_end']}", "risk_pct": 100 * p_base,
         "failures": len(fail_pos), "steps": len(seg), "kpi": KPI,
         "fix": {"variable": best0["variable"], "pct": f0["pct"],
-                "label": f"{verb0} {D.pretty(best0['variable'])} by {abs(f0['pct']):.1f}% "
-                         f"({D.pct_label(best0['variable'], f0['pct'])})",
+                "label": f"{verb0} {D.pretty(best0['variable'])}: {D.pct_label(best0['variable'], f0['pct'])}",
                 "p_before": f0["p_fail_before"], "p_after": f0["p_fail_after"], "rel": f0["rel_reduction"],
                 "interval": (iv0["low"], iv0["high"]),
                 "simulated_rel": chk0["simulated_rel_reduction"] if chk0 else None},

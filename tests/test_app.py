@@ -159,3 +159,16 @@ def test_recommendation_shows_combined_fixes_for_every_target():
         tables = [d.value for d in at.dataframe]
         combo = next(t for t in tables if "largest single move" in t.columns)
         assert len(combo) == 4  # 3 pairs + all three setpoints
+
+
+def test_evidence_shows_sealed_rerun_and_fix_checks_from_results():
+    hs = json.loads((ROOT / "results" / "head_to_head_sealed.json").read_text())
+    fx = json.loads((ROOT / "results" / "fix_checks.json").read_text())["summary"]
+    r1 = hs["summary"]["regime 1 (method built here)"]
+    at = AppTest.from_file(APP, default_timeout=180).run()
+    at.switch_page("views/evidence.py").run()
+    assert not at.exception
+    html = " ".join(m.value for m in at.markdown)
+    assert hs["method_commit"][:7] in html
+    assert f"{r1['causaltwin']['matched_oracle']}/{r1['episodes']}" in html
+    assert f"{fx['fluke_link_flagged']}/{fx['machines']} flukes caught" in html

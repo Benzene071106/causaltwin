@@ -40,6 +40,9 @@ The foundation under all of this (PCMCI discovery, a decoy sensor in the simulat
 | Scaling, 100 sensors: live what-if / smallest fix / discovery (one core) | n/a | n/a | n/a | 0.5 ms / 65 ms / 19 min; precision 0.97 with FDR control |
 | Plant change caught / mechanism named (100 machines; KPI monitor catches 2) | n/a | n/a | n/a | **99 / 98**, median 149 steps |
 | Confounder hidden: gap to target after 6,000 test steps, decision-focused vs. round-robin vs. random tests (50 machines) | n/a | n/a | n/a | **4.9** vs. 7.1 vs. 8.8 pts (from 12.8) |
+| **Sealed re-run**: method frozen (commit `421f126`), run once on 200 unseen seeds; best lever picked (regime 1 / regime 2) | 0 / 12 | 8 / 200 | 50 / 79 | **200 / 200** |
+| Refutation checks on the recommended lever: real setpoints that pass all 3 / fluke links caught (50 fresh machines) | n/a | n/a | n/a | **150 / 150**, **49 / 50** |
+| Combined fix, 3 setpoints together (50 fresh machines): largest single move vs. single-lever fix; predicted vs. simulated cut | n/a | n/a | n/a | **4.6%** vs. 11.7%; 50% vs. 51% |
 | Single-failure explanation: "would load −10% have avoided it?" vs. the simulator (334 failures) | n/a | n/a | n/a | **predicted 48%, actual 49%** |
 | Same, on regime 2 (not used to build the method): "spindle speed −10%" (188 failures) | n/a | n/a | n/a | **predicted 52%, actual 54%** |
 
@@ -161,6 +164,26 @@ CausalTwin never made failures worse in any of the 600 episodes. Its predicted c
 - **Hiding the confounder hurts the size, not the choice.** CausalTwin still chose a lever that helped on 200 / 200 machines (best one on 165), but its predicted cut was off by **17 points** on average, against 1 point when the confounder is measured. That is why the next-best experiment below exists.
 - **SHAP is one reasonable configuration** (200 trees, depth 3, direction from summed SHAP over a lever's lags), not a tuned one. Its failures come from two places: the look-alike sensor predicts failure well (45 / 200 picks in regime 1), and in 24 / 200 machines the SHAP direction pointed the wrong way, so following it raised the failure risk.
 - **Fixed change size.** Every method moves its lever by 10%. The smallest-fix search, which sizes the change, is checked separately in the stress tests below.
+
+### Sealed re-run: was the method tuned until it won?
+
+Every number above was produced while the method was being built, on seeds 1000–1199. To answer the obvious question, the method was frozen first (the last commit touching `causaltwin/` is `421f126`, committed 2026-12-03 03:08 IST), the script `scripts/head_to_head_sealed.py` was committed next, and only then was the unchanged protocol run **once** on 200 seeds no script had used (20000–20199). Results are in `results/head_to_head_sealed.json` and were not re-run.
+
+| Condition (sealed seeds) | Correlation | Granger | SHAP | **CausalTwin** | Oracle |
+|---|---|---|---|---|---|
+| Regime 1 | 0% · best 0/200 | 31% · 8/200 | 20% · 50/200, worse than nothing on 20 | **45% · 200/200** | 45% |
+| Regime 2 (held out) | 4% · 12/200 | 59% · 200/200 | 25% · 79/200, worse on 34 | **59% · 200/200** | 59% |
+| Regime 1, confounder hidden | 0% · 0/200 | 31% · 8/200 | 14% · 41/200, worse on 24 | **44% · 168/200** | 45% |
+
+The original claims hold on unseen machines. The weak spots also repeat: Granger still ties CausalTwin in the held-out regime, and with the confounder hidden the predicted size is still off by 17 points on average.
+
+## Trying to break the recommendation
+
+A recommendation an operator acts on should survive attempts to break it. Three safeguards run live in the app, checked on 50 fresh machines with a discovered graph (`scripts/fix_checks.py`, `results/fix_checks.json`):
+
+- **Refutation checks** (`causaltwin/refute.py`). For the recommended lever: a *placebo* (its history shifted far in time; a real effect must collapse, here to about 5% of its size), a *random common cause* (pure noise added as a parent of every variable; a real effect must not move) and a *split-half* refit (both halves must agree). All 150 real setpoint tests passed. Negative control: the distractor sensor, which has no effect, was forced into the KPI equation on a 300-step window. The placebo flagged it on 49 of 50 machines. **What these checks cannot do:** catch a hidden common cause. A confounded link survives them, which is why the switchback experiment exists.
+- **Combined fix and "call maintenance"** (`twin.combined_fix`, `twin.fix_plan`). Two or three setpoints move together by the same smallest %, each in its helpful direction. For a 50% cut, the largest single move fell from 11.7% (one setpoint) to 4.6% (three together), and the simulator gave 51% against a predicted 50% (mean error 0.8 pts, worst 3.5). When no allowed change reaches the target (95% cut with moves capped at 3%), the twin said "call maintenance" on 50 of 50 machines and named ambient temperature, which the operator cannot set. In a linear twin one setpoint is always cheapest in *total* % moved, so the combination is offered as a gentler alternative, not as the default.
+- **Incident report** (`causaltwin/report.py`). One click on the Diagnosis page downloads the diagnosis as Markdown, with a sign-off block, built from the same numbers the screen shows.
 
 ## Plant-change alarm: is yesterday's fix still good?
 
