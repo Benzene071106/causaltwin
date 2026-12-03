@@ -1,0 +1,51 @@
+{
+  "note": "PCMCI+ (ParCorr, tau_max 1, alpha 0.01) on the healthy cycles of engines 1-50, each engine re-centred on its own first 30 cycles, so only cycle-to-cycle variation inside an engine is left",
+  "links_stacked_engines": 71,
+  "links_stacked_engines_directed": 47,
+  "links_within_engine": 7,
+  "links_within_engine_directed": 3,
+  "links": [
+    {
+      "source": "s2",
+      "target": "s8",
+      "lag": 1,
+      "type": "-->"
+    },
+    {
+      "source": "s3",
+      "target": "s11",
+      "lag": 1,
+      "type": "-->"
+    },
+    {
+      "source": "s7",
+      "target": "s15",
+      "lag": 1,
+      "type": "-->"
+    },
+    {
+      "source": "s9",
+      "target": "s14",
+      "lag": 0,
+      "type": "o-o"
+    },
+    {
+      "source": "s11",
+      "target": "s12",
+      "lag": 0,
+      "type": "o-o"
+    },
+    {
+      "source": "s12",
+      "target": "s11",
+      "lag": 0,
+      "type": "o-o"
+    },
+    {
+      "source": "s14",
+      "target": "s9",
+      "lag": 0,
+      "type": "o-o"
+    }
+  ]
+}

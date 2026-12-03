@@ -176,3 +176,8 @@ def load_truncated(path: str | Path, rul_path: str | Path) -> pd.DataFrame:
     df["life"] = last + df["unit"].map(lambda u: rul[u - 1])
     df["to_failure"] = df["life"] - df["cycle"]
     return df
+
+
+def commissioned(zz: pd.DataFrame, c: int = 30) -> pd.DataFrame:
+    """Remove one engine's own offset: re-centre on the mean of its first c cycles."""
+    return zz - zz.iloc[:c].mean()

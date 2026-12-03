@@ -10,6 +10,8 @@ by the same rule.
 
   python scripts/cmapss_alarm_v2.py select   -> results/cmapss_v2_selection.json
   python scripts/cmapss_alarm_v2.py sealed   -> results/cmapss_v2.json  (run once)
+  python scripts/cmapss_alarm_v2.py links    -> results/cmapss_v2_links.json (learning engines only:
+      re-learn the graph from each engine's own healthy variation, offsets removed)
 """
 import json
 import sys
@@ -162,8 +164,25 @@ def main(phase: str):
         OUT.write_text(json.dumps(out, indent=2, default=float))
         for s, r in out["sealed"].items():
             print(s, json.dumps(r["summary"], indent=1), r["paired_ours_vs_baseline"])
+    elif phase == "links":
+        from causaltwin.tep import discover
+        h = cmapss.healthy(lab.learn)
+        within = pd.concat([cmapss.commissioned(lab.z(g), C) for _, g in h.groupby("unit")],
+                           ignore_index=True)
+        lk = discover(within, tau_max=1, alpha=0.01)
+        orig = json.loads((ROOT / "results" / "cmapss_links.json").read_text())
+        out = {"note": "PCMCI+ (ParCorr, tau_max 1, alpha 0.01) on the healthy cycles of engines 1-50, "
+                       "each engine re-centred on its own first 30 cycles, so only cycle-to-cycle variation "
+                       "inside an engine is left",
+               "links_stacked_engines": len(orig),
+               "links_stacked_engines_directed": sum(e["type"] == "-->" for e in orig if e["source"] != e["target"]),
+               "links_within_engine": len(lk),
+               "links_within_engine_directed": sum(e["type"] == "-->" for e in lk if e["source"] != e["target"]),
+               "links": lk}
+        (ROOT / "results" / "cmapss_v2_links.json").write_text(json.dumps(out, indent=2, default=str))
+        print({k: v for k, v in out.items() if k != "links"})
     else:
-        raise SystemExit("usage: cmapss_alarm_v2.py select|sealed")
+        raise SystemExit("usage: cmapss_alarm_v2.py select|sealed|links")
 
 
 if __name__ == "__main__":

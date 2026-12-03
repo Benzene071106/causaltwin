@@ -41,6 +41,12 @@ NASA set; our existing train_FD001.txt is byte-identical to that mirror's copy):
   level alarm (CausalTwin watching both), calibrated jointly to the same budget.
 - Exact ties after the selection rule: first in menu order (simpler first).
 - Finding during exploration, reported regardless: re-learning the graph from each
-  engine's own healthy variation (offsets removed) leaves only 7 links, so most of the
+  engine's own healthy variation (offsets removed) leaves only 7 links (3 directed,
+  vs 47 directed before; `results/cmapss_v2_links.json`), so most of the
   47 links describe how engines differ from each other (build and initial wear), not
   cycle-to-cycle physics. That is why wear looks "normal" to the equations.
+
+## Sealed run (once, 3 Dec, after the selection was committed)
+Chosen on validation: ours = same-cycle equations, drift_maha, OR'ed with the level
+monitor (drift_sum); baseline = level monitor, drift_sum. Result in results/cmapss_v2.json.
+We still lose narrowly (A: 75 vs 83 caught, B: 76 vs 77). Reported as is; no re-runs.
