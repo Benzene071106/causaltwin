@@ -9,3 +9,6 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
+      # Twin Analyst: set the value in the Render dashboard (Environment); never commit it.
+      - key: GEMINI_API_KEY
+        sync: false

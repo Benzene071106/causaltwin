@@ -9,5 +9,6 @@ plotly==7.2.0
 tigramite==5.2.10.1
 joblib==1.6.0
 six==1.17.0
-# Ask the Twin assistant (only used when ANTHROPIC_API_KEY is set on the server)
+# Twin Analyst assistant (only used when GEMINI_API_KEY or ANTHROPIC_API_KEY is set on the server)
+google-genai==3.7.0
 anthropic==2.16.0

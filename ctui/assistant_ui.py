@@ -61,7 +61,7 @@ def _user(text: str):
 
 def _render_answer(m: dict):
     st.markdown(m["text"])
-    meta = [_badge("AI answer · Claude" if m["mode"] == "ai" else "Template answer",
+    meta = [_badge(f"AI answer · {_model_label(m.get('model', ''))}" if m["mode"] == "ai" else "Template answer",
                    "accent" if m["mode"] == "ai" else "")]
     n = len(m["trace"])
     if m["checked"]:
@@ -90,12 +90,21 @@ def _render_answer(m: dict):
                        "Nothing in the answer comes from anywhere else.")
 
 
+def _model_label(model: str) -> str:
+    if model.startswith("gemini"):
+        return f"Gemini ({model})"
+    return "Claude" if model.startswith("claude") or not model else model
+
+
 @st.dialog("Twin Analyst", width="large")
 def ask_dialog():
     st.markdown(CSS, unsafe_allow_html=True)
     ai = A.api_key() is not None
-    mode = (_badge("Claude + 7 twin tools", "accent") if ai else _badge("Template mode", "warn"))
-    expl = ("Claude chooses which twin computations to run and writes the answer from their results."
+    who = A.provider_label()
+    mode = (_badge(f"{who} + 7 twin tools", "accent") if ai else _badge("Template mode", "warn"))
+    privacy = (" Free-tier Gemini: Google may use questions to improve its products, so don't type anything "
+               "private." if A.provider() == "gemini" else "")
+    expl = (f"{who} chooses which twin computations to run and writes the answer from their results.{privacy}"
             if ai else "No language model is configured on this server, so answers use fixed templates. "
                        "The numbers still come from the twin.")
     st.markdown(f"<div class='ct-ask-mode'>{mode}<span>{html.escape(expl)} Every number is checked against "

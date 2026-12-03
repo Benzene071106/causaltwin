@@ -8,6 +8,13 @@ from ctui import assistant as A
 from ctui import data as D
 
 
+@pytest.fixture(autouse=True)
+def _no_keys(monkeypatch):
+    """These tests drive the Claude path with fake clients; a key in the shell must not reroute them."""
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+
+
 # ------------------------------------------------------------------ tools
 @pytest.mark.parametrize("regime", [0, 1])
 def test_every_tool_runs_and_returns_json(regime):
