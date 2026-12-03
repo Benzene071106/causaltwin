@@ -171,6 +171,110 @@ def test_cmapss_first_alarm_needs_k_in_a_row():
     assert np.isinf(cmapss.first_alarm(stat, thr, 4)[0])
 
 
+def test_cmapss_drift_and_pooled_stats():
+    s = pd.DataFrame({"a": [1.0] * 4, "b": [-1.0] * 4})
+    d = cmapss.drift_stat(s, 2)
+    assert np.isnan(d.iloc[0, 0]) and d.iloc[1:].eq(2.0).all().all()      # w * mean^2 = 2 * 1
+    ps = cmapss.pooled_stat(s, 2)
+    assert ps.columns.tolist() == ["pooled"] and ps["pooled"].iloc[1:].eq(4.0).all()
+    pm = cmapss.pooled_stat(s, 2, np.eye(2))
+    assert np.allclose(pm["pooled"].iloc[1:], 4.0)                         # identity corr == plain sum
+    # strongly correlated columns moving in OPPOSITE directions are surprising -> larger
+    corr = np.array([[1.0, 0.9], [0.9, 1.0]])
+    assert cmapss.pooled_stat(s, 2, corr)["pooled"].iloc[-1] > 4.0
+    with pytest.raises(ValueError):
+        cmapss.make_stat(s, "nope", 2)
+    for how in cmapss.STATS:
+        assert len(cmapss.make_stat(s, how, 2, np.eye(2))) == 4
+
+
+def test_cmapss_union_takes_earliest_monitor():
+    a = pd.DataFrame({"x": [0, 0, 0, 0, 2, 2, 2, 2]})
+    b = pd.DataFrame({"y": [0, 2, 2, 2, 0, 0, 0, 0]})
+    t = pd.Series({"x": 1.0}), pd.Series({"y": 1.0})
+    assert cmapss.first_alarm_union([(a, t[0]), (b, t[1])], 3) == (3.0, "y")
+    assert cmapss.first_alarm_union([(a, t[0])], 3) == (6.0, "x")
+    assert np.isinf(cmapss.first_alarm_union([(a, t[0] * 5), (b, t[1] * 5)], 3)[0])
+
+
+def test_cmapss_calibrate_factor_meets_budget():
+    quiet = [(pd.DataFrame({"x": [0.5] * 10}), pd.Series({"x": 1.0}))]
+    noisy = [(pd.DataFrame({"x": [1.5] * 10}), pd.Series({"x": 1.0}))]
+    assert cmapss.calibrate_factor([quiet] * 5, 3, 0) == 1.0
+    f = cmapss.calibrate_factor([quiet] * 3 + [noisy] * 3, 3, 1)
+    assert 1.5 <= f <= 1.55                                                # just above 1.5
+    assert cmapss.calibrate_factor([quiet] * 3 + [noisy] * 3, 3, 3) == 1.0
+
+
+def test_cmapss_outcome_and_summary():
+    assert cmapss.outcome(np.inf, 200) == {"status": "missed", "alarm_cycle": None, "lead": None}
+    assert cmapss.outcome(59, 200)["status"] == "false"                    # cycle 60 = 30% of 200
+    o = cmapss.outcome(60, 200)
+    assert o == {"status": "caught", "alarm_cycle": 61, "lead": 139}
+    s = cmapss.summarise([o, cmapss.outcome(np.inf, 200), cmapss.outcome(10, 200), cmapss.outcome(99, 200)])
+    assert (s["engines"], s["caught"], s["false"], s["missed"]) == (4, 2, 1, 1)
+    assert s["lead_median"] == (139 + 100) / 2
+
+
+def test_cmapss_selection_rule_order():
+    k = cmapss.select_key
+    base = {"caught": 40, "false": 5, "lead_median": 100.0}
+    assert k({**base, "caught": 41}) > k(base)                             # caught first
+    assert k({**base, "false": 4}) > k(base)                               # then fewer false
+    assert k({**base, "lead_median": 101.0}) > k(base)                     # then lead
+    menu = [("first", base), ("second", dict(base))]
+    assert max(menu, key=lambda m: k(m[1]))[0] == "first"                  # exact tie: menu order
+
+
+def test_cmapss_sealed_files_match_preregistration():
+    import hashlib
+    reg = (ROOT / "docs" / "cmapss-alarm-preregistration.md").read_text()
+    for f in ("train_FD003.txt", "test_FD001.txt", "RUL_FD001.txt"):
+        h = hashlib.sha256((ROOT / "data" / "cmapss" / f).read_bytes()).hexdigest()
+        assert h in reg, f
+    a = cmapss.load(ROOT / "data" / "cmapss" / "train_FD003.txt")
+    assert len(a) == 24720 and a.unit.nunique() == 100
+
+
+def test_cmapss_truncated_life_uses_rul():
+    df = cmapss.load_truncated(ROOT / "data" / "cmapss" / "test_FD001.txt", ROOT / "data" / "cmapss" / "RUL_FD001.txt")
+    rul = np.loadtxt(ROOT / "data" / "cmapss" / "RUL_FD001.txt")
+    assert len(df) == 13096 and df.unit.nunique() == 100
+    last = df.groupby("unit").cycle.max()
+    assert (df.groupby("unit").life.first() == last + rul).all()
+    assert (df.groupby("unit").to_failure.min() == rul).all()
+
+
+def test_cmapss_commissioned_removes_own_offset():
+    zz = pd.DataFrame({"a": np.r_[np.full(30, 5.0), np.full(10, 6.0)]})
+    c = cmapss.commissioned(zz, 30)
+    assert c["a"].iloc[:30].eq(0).all() and c["a"].iloc[30:].eq(1).all()
+
+
+def test_cmapss_v2_results_are_reported_honestly():
+    v2 = json.loads((ROOT / "results" / "cmapss_v2.json").read_text())
+    sel = json.loads((ROOT / "results" / "cmapss_v2_selection.json").read_text())
+    tab = sel["table"]
+    name = lambda parts: " + ".join(f"{a}:{b}" for a, b in parts)  # noqa: E731
+    # the baseline is the best level monitor on validation by the same rule as ours
+    raw = [n for n in tab if n.startswith("raw:")]
+    assert name(sel["baseline"]) == max(raw, key=lambda n: cmapss.select_key(tab[n]))
+    assert v2["selection"]["ours"] == sel["ours"] and v2["selection"]["baseline"] == sel["baseline"]
+    # v1 reproduces exactly from the new code (same 41 vs 46 on the old test engines)
+    assert (tab["learned:msq"]["caught"], tab["raw:msq"]["caught"]) == (41, 46)
+    for r in v2["sealed"].values():
+        for sm in r["summary"].values():
+            assert sm["caught"] + sm["false"] + sm["missed"] == sm["engines"] == 100
+    # the page and README must say we are behind while the numbers say so
+    behind = any(r["summary"]["ours"]["caught"] < r["summary"]["baseline"]["caught"] for r in v2["sealed"].values())
+    page = (ROOT / "views" / "sections" / "beyond.py").read_text()
+    readme = (ROOT / "README.md").read_text()
+    if behind:
+        assert "still narrowly behind" in page and "still narrowly behind" in readme
+    lk = json.loads((ROOT / "results" / "cmapss_v2_links.json").read_text())
+    assert lk["links_within_engine_directed"] < lk["links_stacked_engines_directed"]
+
+
 # ------------------------------------------------------------------ results files
 def test_results_back_the_claims_on_the_beyond_tab():
     rb = json.loads((ROOT / "results" / "robust_eval.json").read_text())["summary"]

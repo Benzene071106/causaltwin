@@ -212,6 +212,15 @@ The log estimate is unbiased (median ratio to the true effect 1.01, 1.02, 1.01).
 
 **Honest result: on engine wear the simple level monitor is earlier.** FD001 has one slow fault that moves all sensors together along their normal relationships, so the equations keep fitting for longer. The equation alarm is built for a mechanism that changes (the degraded coolant: 99/100 caught vs 2/100 for a KPI monitor). Use both. The first equation to break was a compressor-outlet sensor on only 10 of 41 engines, so we do not claim it localises the HPC fault.
 
+**Round 2 (3 Dec): honest attempt to close the gap (`scripts/cmapss_alarm_v2.py`, protocol committed before the run in `docs/cmapss-alarm-preregistration.md`).** v1 judged each equation on its own, so many small breaks never added up. v2 offers a menu of window statistics (per-sensor mean of squares, per-sensor drift, pooled drift, pooled Mahalanobis drift) to **both** monitors, picks each one's best on engines 51–100 only (the v1 test set, now only a validation set), keeps both at ≤ 2/50 healthy false alarms on the learning engines, then runs **once** on two sealed sets never touched before: FD003 train (100 engines, compressor + fan wear) and FD001 test + RUL (100 engines, records stop before failure).
+
+| Sealed set | CausalTwin v2 (equations + levels) | Level monitor, same upgrade | CausalTwin v1 | Level monitor v1 |
+|---|---|---|---|---|
+| A: FD003, caught / false / median lead | 75 / 25 / 121 | **83** / 17 / 126 | 58 / 42 / 73 | 58 / 42 / 114 |
+| B: FD001 test, caught / false / median lead | 76 / 2 / 121 | **77** / 1 / 120 | 35 / 22 / 105 | 65 / 18 / 114 |
+
+**Honest result: gap mostly closed, still narrowly behind.** Our alarm improved a lot (35 → 76 and 58 → 75 caught) and beats the *old* level monitor, but the level monitor given the same upgrade still catches more, because our extra sensitivity also fires more often in the healthy part. It never alarmed later than the level monitor on an engine both caught (by construction, since it contains it). The reason is structural: re-learning the graph from each engine's own healthy cycles, offsets removed, leaves 3 directed links instead of 47 (`results/cmapss_v2_links.json`), so most of the 47 describe how engines differ from each other, which is largely wear. Wear therefore looks normal to the equations. For slow wear, watch levels; the equations earn their keep when a mechanism changes.
+
 ## Plant-change alarm: is yesterday's fix still good?
 
 `python scripts/stale_fix.py` → `results/stale_fix.json` (simulated, about 2 minutes). Code: `causaltwin/drift.py`.
@@ -559,7 +568,7 @@ CHECKPOINTS.md             known-good states and how to roll back
 ## Disclosure
 
 - **Libraries:** numpy, pandas, scipy, tigramite, statsmodels, streamlit, plotly, matplotlib, joblib, numba, pytest; xgboost and shap for the SHAP baseline only (offline).
-- **Datasets:** our own simulator (simulated data, labelled as such everywhere); AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, CC BY 4.0; Tennessee Eastman Process data of Russell, Chiang & Braatz (University of Illinois), via github.com/camaramm/tennessee-eastman-profBraatz; NASA C-MAPSS turbofan degradation data (Saxena, Goebel, Simon & Eklund 2008, NASA Prognostics Data Repository, US Government work), FD001 training file via github.com/hankroark/Turbofan-Engine-Degradation.
+- **Datasets:** our own simulator (simulated data, labelled as such everywhere); AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, CC BY 4.0; Tennessee Eastman Process data of Russell, Chiang & Braatz (University of Illinois), via github.com/camaramm/tennessee-eastman-profBraatz; NASA C-MAPSS turbofan degradation data (Saxena, Goebel, Simon & Eklund 2008, NASA Prognostics Data Repository, US Government work), FD001 train/test/RUL and FD003 train files via github.com/hankroark/Turbofan-Engine-Degradation.
 - **AI assistance:** Claude (Anthropic) was used as a coding assistant to help write code and documentation.
 
 ## License

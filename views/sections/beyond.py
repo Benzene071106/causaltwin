@@ -11,6 +11,8 @@ LC = D.load_json("logcheck_eval.json")["summary"]
 NL = D.load_json("nonlinear_eval.json")["summary"]
 CM = D.load_json("cmapss.json")
 CS = CM["summary"]
+CM2 = D.load_json("cmapss_v2.json")
+CL2 = D.load_json("cmapss_v2_links.json")
 P = D.pretty
 
 C.page_header("Evidence", "Beyond the simulator",
@@ -107,9 +109,31 @@ with x2:
     C.stat("Raw sensor-level monitor", f"{raw['caught_before_failure']}/{CS['engines']}",
            foot=f"caught before failure; median {raw['lead_cycles_median']:.0f} cycles ahead; "
                 f"{raw['false_alarm_in_healthy_30pct']} early alarms, {raw['missed']} missed")
-C.callout("Honest result", "On engine wear, the simple level monitor is earlier",
-          "FD001 has one slow fault (compressor wear) that moves all sensors together along their normal "
-          "relationships, so the equations keep fitting for longer and a level monitor sees the drift first. "
-          "The plant-change alarm is built for the other case: a mechanism that changes, such as the degraded "
-          "coolant on the simulated machine, where a KPI monitor caught 2 of 100 changes and the equation alarm 99. "
-          "Use both: levels for wear, equations for broken mechanisms.", tone="warn")
+st.markdown("**Round 2 (3 Dec): fixed our alarm, gave the level monitor the same upgrade, tested on 200 engines "
+            "never used before.** The v1 alarm judged each equation on its own, so many small breaks never added "
+            "up. v2 adds them into one statistic over the trailing 15-cycle mean. Both monitors chose their "
+            "statistic from the same menu on engines 51-100 only, then ran once on two sealed sets "
+            "(protocol committed before the run: `docs/cmapss-alarm-preregistration.md`).")
+LBL = {"ours": "CausalTwin v2 (equations + levels)", "baseline": "Level monitor, same upgrade",
+       "v1_ours": "CausalTwin v1 (equations)", "v1_baseline": "Level monitor v1"}
+crow = []
+for sname, r in CM2["sealed"].items():
+    for k in ("ours", "baseline", "v1_ours", "v1_baseline"):
+        sm = r["summary"][k]
+        crow.append({"Sealed set": sname.split(" (")[0], "Monitor": LBL[k],
+                     "Caught before failure": f"{sm['caught']}/{sm['engines']}",
+                     "Early (false) alarms": sm["false"], "Missed": sm["missed"],
+                     "Median cycles ahead": f"{sm['lead_median']:.0f}"})
+st.dataframe(pd.DataFrame(crow), hide_index=True, width="stretch")
+SA, SB = (CM2["sealed"][k]["summary"] for k in CM2["sealed"])
+C.callout("Honest result", "Gap mostly closed, still narrowly behind the level monitor on wear",
+          f"Our alarm went from {SB['v1_ours']['caught']} to {SB['ours']['caught']} engines caught on FD001 test "
+          f"and from {SA['v1_ours']['caught']} to {SA['ours']['caught']} on FD003. But the level monitor given the "
+          f"same upgrade still catches {SB['baseline']['caught']} and {SA['baseline']['caught']}: our extra "
+          f"sensitivity also fires more often in the healthy part. The reason is structural: most of the "
+          f"{CL2['links_stacked_engines_directed']} links describe how engines differ from each other (re-learning "
+          f"from each engine's own healthy cycles leaves {CL2['links_within_engine_directed']} directed links), and "
+          "that difference is largely wear, so wear looks normal to the equations. "
+          "The equation alarm is built for a mechanism that changes, such as the degraded coolant on the "
+          "simulated machine (99 of 100 caught, a KPI monitor 2). Use both: levels for wear, equations for "
+          "broken mechanisms.", tone="warn")

@@ -1,0 +1,7489 @@
+{
+  "protocol": "C-MAPSS plant-change alarm, v2: can an honest fix close the 41 vs 46 gap?\n\nProtocol: docs/cmapss-alarm-preregistration.md (committed before any run).\n  * Learning = FD001 engines 1-50 (graph, equations, thresholds, false-alarm budget).\n  * Validation = FD001 engines 51-100 (the v1 test set, now only for picking variants).\n  * Sealed A = FD003 train (100 engines), Sealed B = FD001 test + RUL (100 engines).\nEvery statistic on the menu is offered to both monitors; both are calibrated to at most\n2 of 50 learning engines alarming in their healthy part; both are picked on validation\nby the same rule.\n\n  python scripts/cmapss_alarm_v2.py select   -> results/cmapss_v2_selection.json\n  python scripts/cmapss_alarm_v2.py sealed   -> results/cmapss_v2.json  (run once)",
+  "selection": {
+    "ours": [
+      [
+        "same_cycle",
+        "drift_maha"
+      ],
+      [
+        "raw",
+        "drift_sum"
+      ]
+    ],
+    "baseline": [
+      [
+        "raw",
+        "drift_sum"
+      ]
+    ]
+  },
+  "validation_table": {
+    "learned:msq": {
+      "engines": 50,
+      "caught": 41,
+      "false": 7,
+      "missed": 2,
+      "lead_median": 76.0,
+      "lead_p10": 22.0,
+      "factor": 1.15
+    },
+    "learned:drift": {
+      "engines": 50,
+      "caught": 45,
+      "false": 5,
+      "missed": 0,
+      "lead_median": 93.0,
+      "lead_p10": 51.0,
+      "factor": 1.15
+    },
+    "learned:drift_sum": {
+      "engines": 50,
+      "caught": 50,
+      "false": 0,
+      "missed": 0,
+      "lead_median": 64.0,
+      "lead_p10": 31.9,
+      "factor": 1.0
+    },
+    "learned:drift_maha": {
+      "engines": 50,
+      "caught": 50,
+      "false": 0,
+      "missed": 0,
+      "lead_median": 66.0,
+      "lead_p10": 38.9,
+      "factor": 1.0
+    },
+    "same_cycle:msq": {
+      "engines": 50,
+      "caught": 47,
+      "false": 3,
+      "missed": 0,
+      "lead_median": 82.0,
+      "lead_p10": 38.0,
+      "factor": 1.1
+    },
+    "same_cycle:drift": {
+      "engines": 50,
+      "caught": 46,
+      "false": 4,
+      "missed": 0,
+      "lead_median": 85.0,
+      "lead_p10": 55.5,
+      "factor": 1.2
+    },
+    "same_cycle:drift_sum": {
+      "engines": 50,
+      "caught": 50,
+      "false": 0,
+      "missed": 0,
+      "lead_median": 73.0,
+      "lead_p10": 42.0,
+      "factor": 1.0
+    },
+    "same_cycle:drift_maha": {
+      "engines": 50,
+      "caught": 50,
+      "false": 0,
+      "missed": 0,
+      "lead_median": 111.5,
+      "lead_p10": 70.0,
+      "factor": 1.0
+    },
+    "raw:msq": {
+      "engines": 50,
+      "caught": 46,
+      "false": 4,
+      "missed": 0,
+      "lead_median": 117.0,
+      "lead_p10": 73.0,
+      "factor": 1.1
+    },
+    "raw:drift": {
+      "engines": 50,
+      "caught": 42,
+      "false": 8,
+      "missed": 0,
+      "lead_median": 113.5,
+      "lead_p10": 79.1,
+      "factor": 1.15
+    },
+    "raw:drift_sum": {
+      "engines": 50,
+      "caught": 50,
+      "false": 0,
+      "missed": 0,
+      "lead_median": 116.0,
+      "lead_p10": 80.9,
+      "factor": 1.0
+    },
+    "raw:drift_maha": {
+      "engines": 50,
+      "caught": 50,
+      "false": 0,
+      "missed": 0,
+      "lead_median": 116.0,
+      "lead_p10": 80.0,
+      "factor": 1.0
+    },
+    "same_cycle:drift_maha + raw:drift_sum": {
+      "engines": 50,
+      "caught": 50,
+      "false": 0,
+      "missed": 0,
+      "lead_median": 116.5,
+      "lead_p10": 80.9,
+      "factor": 1.0
+    }
+  },
+  "monitors": {
+    "ours": {
+      "parts": [
+        [
+          "same_cycle",
+          "drift_maha"
+        ],
+        [
+          "raw",
+          "drift_sum"
+        ]
+      ],
+      "factor": 1.0
+    },
+    "baseline": {
+      "parts": [
+        [
+          "raw",
+          "drift_sum"
+        ]
+      ],
+      "factor": 1.0
+    },
+    "v1_ours": {
+      "parts": [
+        [
+          "learned",
+          "msq"
+        ]
+      ],
+      "factor": 1.15
+    },
+    "v1_baseline": {
+      "parts": [
+        [
+          "raw",
+          "msq"
+        ]
+      ],
+      "factor": 1.1
+    }
+  },
+  "sealed": {
+    "A: FD003 train (100 engines, HPC + fan wear)": {
+      "summary": {
+        "ours": {
+          "engines": 100,
+          "caught": 75,
+          "false": 25,
+          "missed": 0,
+          "lead_median": 121.0,
+          "lead_p10": 93.4
+        },
+        "baseline": {
+          "engines": 100,
+          "caught": 83,
+          "false": 17,
+          "missed": 0,
+          "lead_median": 126.0,
+          "lead_p10": 91.2
+        },
+        "v1_ours": {
+          "engines": 100,
+          "caught": 58,
+          "false": 42,
+          "missed": 0,
+          "lead_median": 72.5,
+          "lead_p10": 34.7
+        },
+        "v1_baseline": {
+          "engines": 100,
+          "caught": 58,
+          "false": 42,
+          "missed": 0,
+          "lead_median": 114.0,
+          "lead_p10": 83.4
+        }
+      },
+      "paired_ours_vs_baseline": {
+        "both_caught": 75,
+        "ours_earlier": 36,
+        "same_cycle": 39,
+        "baseline_earlier": 0
+      },
+      "engines": {
+        "ours": [
+          {
+            "unit": 1,
+            "life": 259,
+            "cycles_seen": 259,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 99,
+            "lead": 160
+          },
+          {
+            "unit": 2,
+            "life": 253,
+            "cycles_seen": 253,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 94,
+            "lead": 159
+          },
+          {
+            "unit": 3,
+            "life": 222,
+            "cycles_seen": 222,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 151
+          },
+          {
+            "unit": 4,
+            "life": 272,
+            "cycles_seen": 272,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 128,
+            "lead": 144
+          },
+          {
+            "unit": 5,
+            "life": 213,
+            "cycles_seen": 213,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 96,
+            "lead": 117
+          },
+          {
+            "unit": 6,
+            "life": 278,
+            "cycles_seen": 278,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 124,
+            "lead": 154
+          },
+          {
+            "unit": 7,
+            "life": 424,
+            "cycles_seen": 424,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 146,
+            "lead": 278
+          },
+          {
+            "unit": 8,
+            "life": 267,
+            "cycles_seen": 267,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 122,
+            "lead": 145
+          },
+          {
+            "unit": 9,
+            "life": 406,
+            "cycles_seen": 406,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 127,
+            "lead": 279
+          },
+          {
+            "unit": 10,
+            "life": 481,
+            "cycles_seen": 481,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 45,
+            "lead": null
+          },
+          {
+            "unit": 11,
+            "life": 197,
+            "cycles_seen": 197,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 94,
+            "lead": 103
+          },
+          {
+            "unit": 12,
+            "life": 170,
+            "cycles_seen": 170,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 99
+          },
+          {
+            "unit": 13,
+            "life": 185,
+            "cycles_seen": 185,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 103
+          },
+          {
+            "unit": 14,
+            "life": 207,
+            "cycles_seen": 207,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 69,
+            "lead": 138
+          },
+          {
+            "unit": 15,
+            "life": 202,
+            "cycles_seen": 202,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 91,
+            "lead": 111
+          },
+          {
+            "unit": 16,
+            "life": 344,
+            "cycles_seen": 344,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 102,
+            "lead": null
+          },
+          {
+            "unit": 17,
+            "life": 312,
+            "cycles_seen": 312,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 42,
+            "lead": null
+          },
+          {
+            "unit": 18,
+            "life": 447,
+            "cycles_seen": 447,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 37,
+            "lead": null
+          },
+          {
+            "unit": 19,
+            "life": 229,
+            "cycles_seen": 229,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 89,
+            "lead": 140
+          },
+          {
+            "unit": 20,
+            "life": 338,
+            "cycles_seen": 338,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 124,
+            "lead": 214
+          },
+          {
+            "unit": 21,
+            "life": 220,
+            "cycles_seen": 220,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 79,
+            "lead": 141
+          },
+          {
+            "unit": 22,
+            "life": 192,
+            "cycles_seen": 192,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 121
+          },
+          {
+            "unit": 23,
+            "life": 196,
+            "cycles_seen": 196,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 84,
+            "lead": 112
+          },
+          {
+            "unit": 24,
+            "life": 494,
+            "cycles_seen": 494,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 36,
+            "lead": null
+          },
+          {
+            "unit": 25,
+            "life": 193,
+            "cycles_seen": 193,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 74,
+            "lead": 119
+          },
+          {
+            "unit": 26,
+            "life": 243,
+            "cycles_seen": 243,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 160
+          },
+          {
+            "unit": 27,
+            "life": 320,
+            "cycles_seen": 320,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 44,
+            "lead": null
+          },
+          {
+            "unit": 28,
+            "life": 200,
+            "cycles_seen": 200,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 94,
+            "lead": 106
+          },
+          {
+            "unit": 29,
+            "life": 223,
+            "cycles_seen": 223,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 88,
+            "lead": 135
+          },
+          {
+            "unit": 30,
+            "life": 218,
+            "cycles_seen": 218,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 86,
+            "lead": 132
+          },
+          {
+            "unit": 31,
+            "life": 183,
+            "cycles_seen": 183,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 68,
+            "lead": 115
+          },
+          {
+            "unit": 32,
+            "life": 189,
+            "cycles_seen": 189,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 70,
+            "lead": 119
+          },
+          {
+            "unit": 33,
+            "life": 231,
+            "cycles_seen": 231,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 66,
+            "lead": null
+          },
+          {
+            "unit": 34,
+            "life": 459,
+            "cycles_seen": 459,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 109,
+            "lead": null
+          },
+          {
+            "unit": 35,
+            "life": 231,
+            "cycles_seen": 231,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 99,
+            "lead": 132
+          },
+          {
+            "unit": 36,
+            "life": 324,
+            "cycles_seen": 324,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 120,
+            "lead": 204
+          },
+          {
+            "unit": 37,
+            "life": 324,
+            "cycles_seen": 324,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 43,
+            "lead": null
+          },
+          {
+            "unit": 38,
+            "life": 201,
+            "cycles_seen": 201,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 55,
+            "lead": null
+          },
+          {
+            "unit": 39,
+            "life": 288,
+            "cycles_seen": 288,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 74,
+            "lead": null
+          },
+          {
+            "unit": 40,
+            "life": 188,
+            "cycles_seen": 188,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 96,
+            "lead": 92
+          },
+          {
+            "unit": 41,
+            "life": 295,
+            "cycles_seen": 295,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 95,
+            "lead": 200
+          },
+          {
+            "unit": 42,
+            "life": 193,
+            "cycles_seen": 193,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 43,
+            "life": 321,
+            "cycles_seen": 321,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 111,
+            "lead": 210
+          },
+          {
+            "unit": 44,
+            "life": 180,
+            "cycles_seen": 180,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 78,
+            "lead": 102
+          },
+          {
+            "unit": 45,
+            "life": 205,
+            "cycles_seen": 205,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 72,
+            "lead": 133
+          },
+          {
+            "unit": 46,
+            "life": 204,
+            "cycles_seen": 204,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 122
+          },
+          {
+            "unit": 47,
+            "life": 269,
+            "cycles_seen": 269,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 101,
+            "lead": 168
+          },
+          {
+            "unit": 48,
+            "life": 174,
+            "cycles_seen": 174,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 66,
+            "lead": 108
+          },
+          {
+            "unit": 49,
+            "life": 256,
+            "cycles_seen": 256,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 79,
+            "lead": 177
+          },
+          {
+            "unit": 50,
+            "life": 161,
+            "cycles_seen": 161,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 90
+          },
+          {
+            "unit": 51,
+            "life": 190,
+            "cycles_seen": 190,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 85,
+            "lead": 105
+          },
+          {
+            "unit": 52,
+            "life": 222,
+            "cycles_seen": 222,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 86,
+            "lead": 136
+          },
+          {
+            "unit": 53,
+            "life": 164,
+            "cycles_seen": 164,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 65,
+            "lead": 99
+          },
+          {
+            "unit": 54,
+            "life": 194,
+            "cycles_seen": 194,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 85,
+            "lead": 109
+          },
+          {
+            "unit": 55,
+            "life": 525,
+            "cycles_seen": 525,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 56,
+            "life": 195,
+            "cycles_seen": 195,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 85,
+            "lead": 110
+          },
+          {
+            "unit": 57,
+            "life": 215,
+            "cycles_seen": 215,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 46,
+            "lead": null
+          },
+          {
+            "unit": 58,
+            "life": 178,
+            "cycles_seen": 178,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 81,
+            "lead": 97
+          },
+          {
+            "unit": 59,
+            "life": 299,
+            "cycles_seen": 299,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 94,
+            "lead": 205
+          },
+          {
+            "unit": 60,
+            "life": 190,
+            "cycles_seen": 190,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 75,
+            "lead": 115
+          },
+          {
+            "unit": 61,
+            "life": 199,
+            "cycles_seen": 199,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 73,
+            "lead": 126
+          },
+          {
+            "unit": 62,
+            "life": 246,
+            "cycles_seen": 246,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 37,
+            "lead": null
+          },
+          {
+            "unit": 63,
+            "life": 231,
+            "cycles_seen": 231,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 77,
+            "lead": 154
+          },
+          {
+            "unit": 64,
+            "life": 195,
+            "cycles_seen": 195,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 85,
+            "lead": 110
+          },
+          {
+            "unit": 65,
+            "life": 234,
+            "cycles_seen": 234,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 91,
+            "lead": 143
+          },
+          {
+            "unit": 66,
+            "life": 165,
+            "cycles_seen": 165,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 75,
+            "lead": 90
+          },
+          {
+            "unit": 67,
+            "life": 263,
+            "cycles_seen": 263,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 93,
+            "lead": 170
+          },
+          {
+            "unit": 68,
+            "life": 201,
+            "cycles_seen": 201,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 87,
+            "lead": 114
+          },
+          {
+            "unit": 69,
+            "life": 170,
+            "cycles_seen": 170,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 76,
+            "lead": 94
+          },
+          {
+            "unit": 70,
+            "life": 172,
+            "cycles_seen": 172,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 72,
+            "lead": 100
+          },
+          {
+            "unit": 71,
+            "life": 409,
+            "cycles_seen": 409,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 55,
+            "lead": null
+          },
+          {
+            "unit": 72,
+            "life": 232,
+            "cycles_seen": 232,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 91,
+            "lead": 141
+          },
+          {
+            "unit": 73,
+            "life": 215,
+            "cycles_seen": 215,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 74,
+            "life": 193,
+            "cycles_seen": 193,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 67,
+            "lead": 126
+          },
+          {
+            "unit": 75,
+            "life": 259,
+            "cycles_seen": 259,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 51,
+            "lead": null
+          },
+          {
+            "unit": 76,
+            "life": 153,
+            "cycles_seen": 153,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 71
+          },
+          {
+            "unit": 77,
+            "life": 255,
+            "cycles_seen": 255,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 93,
+            "lead": 162
+          },
+          {
+            "unit": 78,
+            "life": 221,
+            "cycles_seen": 221,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 94,
+            "lead": 127
+          },
+          {
+            "unit": 79,
+            "life": 166,
+            "cycles_seen": 166,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 72,
+            "lead": 94
+          },
+          {
+            "unit": 80,
+            "life": 147,
+            "cycles_seen": 147,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 76,
+            "lead": 71
+          },
+          {
+            "unit": 81,
+            "life": 347,
+            "cycles_seen": 347,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 94,
+            "lead": null
+          },
+          {
+            "unit": 82,
+            "life": 285,
+            "cycles_seen": 285,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 86,
+            "lead": null
+          },
+          {
+            "unit": 83,
+            "life": 181,
+            "cycles_seen": 181,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 84,
+            "lead": 97
+          },
+          {
+            "unit": 84,
+            "life": 226,
+            "cycles_seen": 226,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 80,
+            "lead": 146
+          },
+          {
+            "unit": 85,
+            "life": 266,
+            "cycles_seen": 266,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 84,
+            "lead": 182
+          },
+          {
+            "unit": 86,
+            "life": 341,
+            "cycles_seen": 341,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 94,
+            "lead": null
+          },
+          {
+            "unit": 87,
+            "life": 172,
+            "cycles_seen": 172,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 72,
+            "lead": 100
+          },
+          {
+            "unit": 88,
+            "life": 322,
+            "cycles_seen": 322,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 107,
+            "lead": 215
+          },
+          {
+            "unit": 89,
+            "life": 207,
+            "cycles_seen": 207,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 90,
+            "life": 181,
+            "cycles_seen": 181,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 75,
+            "lead": 106
+          },
+          {
+            "unit": 91,
+            "life": 156,
+            "cycles_seen": 156,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 63,
+            "lead": 93
+          },
+          {
+            "unit": 92,
+            "life": 158,
+            "cycles_seen": 158,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 61,
+            "lead": 97
+          },
+          {
+            "unit": 93,
+            "life": 171,
+            "cycles_seen": 171,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 65,
+            "lead": 106
+          },
+          {
+            "unit": 94,
+            "life": 392,
+            "cycles_seen": 392,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 105,
+            "lead": null
+          },
+          {
+            "unit": 95,
+            "life": 166,
+            "cycles_seen": 166,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 72,
+            "lead": 94
+          },
+          {
+            "unit": 96,
+            "life": 491,
+            "cycles_seen": 491,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 185,
+            "lead": 306
+          },
+          {
+            "unit": 97,
+            "life": 275,
+            "cycles_seen": 275,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 76,
+            "lead": null
+          },
+          {
+            "unit": 98,
+            "life": 307,
+            "cycles_seen": 307,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 54,
+            "lead": null
+          },
+          {
+            "unit": 99,
+            "life": 145,
+            "cycles_seen": 145,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 78,
+            "lead": 67
+          },
+          {
+            "unit": 100,
+            "life": 152,
+            "cycles_seen": 152,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 79,
+            "lead": 73
+          }
+        ],
+        "baseline": [
+          {
+            "unit": 1,
+            "life": 259,
+            "cycles_seen": 259,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 99,
+            "lead": 160
+          },
+          {
+            "unit": 2,
+            "life": 253,
+            "cycles_seen": 253,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 101,
+            "lead": 152
+          },
+          {
+            "unit": 3,
+            "life": 222,
+            "cycles_seen": 222,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 151
+          },
+          {
+            "unit": 4,
+            "life": 272,
+            "cycles_seen": 272,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 128,
+            "lead": 144
+          },
+          {
+            "unit": 5,
+            "life": 213,
+            "cycles_seen": 213,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 96,
+            "lead": 117
+          },
+          {
+            "unit": 6,
+            "life": 278,
+            "cycles_seen": 278,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 125,
+            "lead": 153
+          },
+          {
+            "unit": 7,
+            "life": 424,
+            "cycles_seen": 424,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 152,
+            "lead": 272
+          },
+          {
+            "unit": 8,
+            "life": 267,
+            "cycles_seen": 267,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 122,
+            "lead": 145
+          },
+          {
+            "unit": 9,
+            "life": 406,
+            "cycles_seen": 406,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 135,
+            "lead": 271
+          },
+          {
+            "unit": 10,
+            "life": 481,
+            "cycles_seen": 481,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 51,
+            "lead": null
+          },
+          {
+            "unit": 11,
+            "life": 197,
+            "cycles_seen": 197,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 96,
+            "lead": 101
+          },
+          {
+            "unit": 12,
+            "life": 170,
+            "cycles_seen": 170,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 99
+          },
+          {
+            "unit": 13,
+            "life": 185,
+            "cycles_seen": 185,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 103
+          },
+          {
+            "unit": 14,
+            "life": 207,
+            "cycles_seen": 207,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 69,
+            "lead": 138
+          },
+          {
+            "unit": 15,
+            "life": 202,
+            "cycles_seen": 202,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 99,
+            "lead": 103
+          },
+          {
+            "unit": 16,
+            "life": 344,
+            "cycles_seen": 344,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 124,
+            "lead": 220
+          },
+          {
+            "unit": 17,
+            "life": 312,
+            "cycles_seen": 312,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 42,
+            "lead": null
+          },
+          {
+            "unit": 18,
+            "life": 447,
+            "cycles_seen": 447,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 37,
+            "lead": null
+          },
+          {
+            "unit": 19,
+            "life": 229,
+            "cycles_seen": 229,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 94,
+            "lead": 135
+          },
+          {
+            "unit": 20,
+            "life": 338,
+            "cycles_seen": 338,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 132,
+            "lead": 206
+          },
+          {
+            "unit": 21,
+            "life": 220,
+            "cycles_seen": 220,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 90,
+            "lead": 130
+          },
+          {
+            "unit": 22,
+            "life": 192,
+            "cycles_seen": 192,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 121
+          },
+          {
+            "unit": 23,
+            "life": 196,
+            "cycles_seen": 196,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 85,
+            "lead": 111
+          },
+          {
+            "unit": 24,
+            "life": 494,
+            "cycles_seen": 494,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 39,
+            "lead": null
+          },
+          {
+            "unit": 25,
+            "life": 193,
+            "cycles_seen": 193,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 74,
+            "lead": 119
+          },
+          {
+            "unit": 26,
+            "life": 243,
+            "cycles_seen": 243,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 84,
+            "lead": 159
+          },
+          {
+            "unit": 27,
+            "life": 320,
+            "cycles_seen": 320,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 44,
+            "lead": null
+          },
+          {
+            "unit": 28,
+            "life": 200,
+            "cycles_seen": 200,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 94,
+            "lead": 106
+          },
+          {
+            "unit": 29,
+            "life": 223,
+            "cycles_seen": 223,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 112,
+            "lead": 111
+          },
+          {
+            "unit": 30,
+            "life": 218,
+            "cycles_seen": 218,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 86,
+            "lead": 132
+          },
+          {
+            "unit": 31,
+            "life": 183,
+            "cycles_seen": 183,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 69,
+            "lead": 114
+          },
+          {
+            "unit": 32,
+            "life": 189,
+            "cycles_seen": 189,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 70,
+            "lead": 119
+          },
+          {
+            "unit": 33,
+            "life": 231,
+            "cycles_seen": 231,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 74,
+            "lead": 157
+          },
+          {
+            "unit": 34,
+            "life": 459,
+            "cycles_seen": 459,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 112,
+            "lead": null
+          },
+          {
+            "unit": 35,
+            "life": 231,
+            "cycles_seen": 231,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 103,
+            "lead": 128
+          },
+          {
+            "unit": 36,
+            "life": 324,
+            "cycles_seen": 324,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 120,
+            "lead": 204
+          },
+          {
+            "unit": 37,
+            "life": 324,
+            "cycles_seen": 324,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 43,
+            "lead": null
+          },
+          {
+            "unit": 38,
+            "life": 201,
+            "cycles_seen": 201,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 65,
+            "lead": 136
+          },
+          {
+            "unit": 39,
+            "life": 288,
+            "cycles_seen": 288,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 74,
+            "lead": null
+          },
+          {
+            "unit": 40,
+            "life": 188,
+            "cycles_seen": 188,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 96,
+            "lead": 92
+          },
+          {
+            "unit": 41,
+            "life": 295,
+            "cycles_seen": 295,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 100,
+            "lead": 195
+          },
+          {
+            "unit": 42,
+            "life": 193,
+            "cycles_seen": 193,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 43,
+            "life": 321,
+            "cycles_seen": 321,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 118,
+            "lead": 203
+          },
+          {
+            "unit": 44,
+            "life": 180,
+            "cycles_seen": 180,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 95,
+            "lead": 85
+          },
+          {
+            "unit": 45,
+            "life": 205,
+            "cycles_seen": 205,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 73,
+            "lead": 132
+          },
+          {
+            "unit": 46,
+            "life": 204,
+            "cycles_seen": 204,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 121
+          },
+          {
+            "unit": 47,
+            "life": 269,
+            "cycles_seen": 269,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 101,
+            "lead": 168
+          },
+          {
+            "unit": 48,
+            "life": 174,
+            "cycles_seen": 174,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 66,
+            "lead": 108
+          },
+          {
+            "unit": 49,
+            "life": 256,
+            "cycles_seen": 256,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 81,
+            "lead": 175
+          },
+          {
+            "unit": 50,
+            "life": 161,
+            "cycles_seen": 161,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 90
+          },
+          {
+            "unit": 51,
+            "life": 190,
+            "cycles_seen": 190,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 85,
+            "lead": 105
+          },
+          {
+            "unit": 52,
+            "life": 222,
+            "cycles_seen": 222,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 86,
+            "lead": 136
+          },
+          {
+            "unit": 53,
+            "life": 164,
+            "cycles_seen": 164,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 66,
+            "lead": 98
+          },
+          {
+            "unit": 54,
+            "life": 194,
+            "cycles_seen": 194,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 85,
+            "lead": 109
+          },
+          {
+            "unit": 55,
+            "life": 525,
+            "cycles_seen": 525,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 36,
+            "lead": null
+          },
+          {
+            "unit": 56,
+            "life": 195,
+            "cycles_seen": 195,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 88,
+            "lead": 107
+          },
+          {
+            "unit": 57,
+            "life": 215,
+            "cycles_seen": 215,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 68,
+            "lead": 147
+          },
+          {
+            "unit": 58,
+            "life": 178,
+            "cycles_seen": 178,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 81,
+            "lead": 97
+          },
+          {
+            "unit": 59,
+            "life": 299,
+            "cycles_seen": 299,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 96,
+            "lead": 203
+          },
+          {
+            "unit": 60,
+            "life": 190,
+            "cycles_seen": 190,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 77,
+            "lead": 113
+          },
+          {
+            "unit": 61,
+            "life": 199,
+            "cycles_seen": 199,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 73,
+            "lead": 126
+          },
+          {
+            "unit": 62,
+            "life": 246,
+            "cycles_seen": 246,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 37,
+            "lead": null
+          },
+          {
+            "unit": 63,
+            "life": 231,
+            "cycles_seen": 231,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 77,
+            "lead": 154
+          },
+          {
+            "unit": 64,
+            "life": 195,
+            "cycles_seen": 195,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 85,
+            "lead": 110
+          },
+          {
+            "unit": 65,
+            "life": 234,
+            "cycles_seen": 234,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 94,
+            "lead": 140
+          },
+          {
+            "unit": 66,
+            "life": 165,
+            "cycles_seen": 165,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 76,
+            "lead": 89
+          },
+          {
+            "unit": 67,
+            "life": 263,
+            "cycles_seen": 263,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 93,
+            "lead": 170
+          },
+          {
+            "unit": 68,
+            "life": 201,
+            "cycles_seen": 201,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 87,
+            "lead": 114
+          },
+          {
+            "unit": 69,
+            "life": 170,
+            "cycles_seen": 170,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 76,
+            "lead": 94
+          },
+          {
+            "unit": 70,
+            "life": 172,
+            "cycles_seen": 172,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 72,
+            "lead": 100
+          },
+          {
+            "unit": 71,
+            "life": 409,
+            "cycles_seen": 409,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 56,
+            "lead": null
+          },
+          {
+            "unit": 72,
+            "life": 232,
+            "cycles_seen": 232,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 101,
+            "lead": 131
+          },
+          {
+            "unit": 73,
+            "life": 215,
+            "cycles_seen": 215,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 74,
+            "life": 193,
+            "cycles_seen": 193,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 67,
+            "lead": 126
+          },
+          {
+            "unit": 75,
+            "life": 259,
+            "cycles_seen": 259,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 51,
+            "lead": null
+          },
+          {
+            "unit": 76,
+            "life": 153,
+            "cycles_seen": 153,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 71
+          },
+          {
+            "unit": 77,
+            "life": 255,
+            "cycles_seen": 255,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 100,
+            "lead": 155
+          },
+          {
+            "unit": 78,
+            "life": 221,
+            "cycles_seen": 221,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 94,
+            "lead": 127
+          },
+          {
+            "unit": 79,
+            "life": 166,
+            "cycles_seen": 166,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 73,
+            "lead": 93
+          },
+          {
+            "unit": 80,
+            "life": 147,
+            "cycles_seen": 147,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 76,
+            "lead": 71
+          },
+          {
+            "unit": 81,
+            "life": 347,
+            "cycles_seen": 347,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 95,
+            "lead": null
+          },
+          {
+            "unit": 82,
+            "life": 285,
+            "cycles_seen": 285,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 87,
+            "lead": 198
+          },
+          {
+            "unit": 83,
+            "life": 181,
+            "cycles_seen": 181,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 84,
+            "lead": 97
+          },
+          {
+            "unit": 84,
+            "life": 226,
+            "cycles_seen": 226,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 81,
+            "lead": 145
+          },
+          {
+            "unit": 85,
+            "life": 266,
+            "cycles_seen": 266,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 86,
+            "lead": 180
+          },
+          {
+            "unit": 86,
+            "life": 341,
+            "cycles_seen": 341,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 118,
+            "lead": 223
+          },
+          {
+            "unit": 87,
+            "life": 172,
+            "cycles_seen": 172,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 72,
+            "lead": 100
+          },
+          {
+            "unit": 88,
+            "life": 322,
+            "cycles_seen": 322,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 109,
+            "lead": 213
+          },
+          {
+            "unit": 89,
+            "life": 207,
+            "cycles_seen": 207,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 90,
+            "life": 181,
+            "cycles_seen": 181,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 75,
+            "lead": 106
+          },
+          {
+            "unit": 91,
+            "life": 156,
+            "cycles_seen": 156,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 65,
+            "lead": 91
+          },
+          {
+            "unit": 92,
+            "life": 158,
+            "cycles_seen": 158,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 61,
+            "lead": 97
+          },
+          {
+            "unit": 93,
+            "life": 171,
+            "cycles_seen": 171,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 84,
+            "lead": 87
+          },
+          {
+            "unit": 94,
+            "life": 392,
+            "cycles_seen": 392,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 107,
+            "lead": null
+          },
+          {
+            "unit": 95,
+            "life": 166,
+            "cycles_seen": 166,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 72,
+            "lead": 94
+          },
+          {
+            "unit": 96,
+            "life": 491,
+            "cycles_seen": 491,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 191,
+            "lead": 300
+          },
+          {
+            "unit": 97,
+            "life": 275,
+            "cycles_seen": 275,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 92,
+            "lead": 183
+          },
+          {
+            "unit": 98,
+            "life": 307,
+            "cycles_seen": 307,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 111,
+            "lead": 196
+          },
+          {
+            "unit": 99,
+            "life": 145,
+            "cycles_seen": 145,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 80,
+            "lead": 65
+          },
+          {
+            "unit": 100,
+            "life": 152,
+            "cycles_seen": 152,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 79,
+            "lead": 73
+          }
+        ],
+        "v1_ours": [
+          {
+            "unit": 1,
+            "life": 259,
+            "cycles_seen": 259,
+            "first_named": "s7",
+            "status": "false",
+            "alarm_cycle": 46,
+            "lead": null
+          },
+          {
+            "unit": 2,
+            "life": 253,
+            "cycles_seen": 253,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 63,
+            "lead": null
+          },
+          {
+            "unit": 3,
+            "life": 222,
+            "cycles_seen": 222,
+            "first_named": "s3",
+            "status": "caught",
+            "alarm_cycle": 116,
+            "lead": 106
+          },
+          {
+            "unit": 4,
+            "life": 272,
+            "cycles_seen": 272,
+            "first_named": "s20",
+            "status": "caught",
+            "alarm_cycle": 172,
+            "lead": 100
+          },
+          {
+            "unit": 5,
+            "life": 213,
+            "cycles_seen": 213,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 157,
+            "lead": 56
+          },
+          {
+            "unit": 6,
+            "life": 278,
+            "cycles_seen": 278,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 216,
+            "lead": 62
+          },
+          {
+            "unit": 7,
+            "life": 424,
+            "cycles_seen": 424,
+            "first_named": "s7",
+            "status": "false",
+            "alarm_cycle": 48,
+            "lead": null
+          },
+          {
+            "unit": 8,
+            "life": 267,
+            "cycles_seen": 267,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 227,
+            "lead": 40
+          },
+          {
+            "unit": 9,
+            "life": 406,
+            "cycles_seen": 406,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 96,
+            "lead": null
+          },
+          {
+            "unit": 10,
+            "life": 481,
+            "cycles_seen": 481,
+            "first_named": "s13",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 11,
+            "life": 197,
+            "cycles_seen": 197,
+            "first_named": "s13",
+            "status": "false",
+            "alarm_cycle": 38,
+            "lead": null
+          },
+          {
+            "unit": 12,
+            "life": 170,
+            "cycles_seen": 170,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 162,
+            "lead": 8
+          },
+          {
+            "unit": 13,
+            "life": 185,
+            "cycles_seen": 185,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 142,
+            "lead": 43
+          },
+          {
+            "unit": 14,
+            "life": 207,
+            "cycles_seen": 207,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 108,
+            "lead": 99
+          },
+          {
+            "unit": 15,
+            "life": 202,
+            "cycles_seen": 202,
+            "first_named": "s17",
+            "status": "caught",
+            "alarm_cycle": 101,
+            "lead": 101
+          },
+          {
+            "unit": 16,
+            "life": 344,
+            "cycles_seen": 344,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 78,
+            "lead": null
+          },
+          {
+            "unit": 17,
+            "life": 312,
+            "cycles_seen": 312,
+            "first_named": "s13",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 18,
+            "life": 447,
+            "cycles_seen": 447,
+            "first_named": "s13",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 19,
+            "life": 229,
+            "cycles_seen": 229,
+            "first_named": "s7",
+            "status": "caught",
+            "alarm_cycle": 97,
+            "lead": 132
+          },
+          {
+            "unit": 20,
+            "life": 338,
+            "cycles_seen": 338,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 134,
+            "lead": 204
+          },
+          {
+            "unit": 21,
+            "life": 220,
+            "cycles_seen": 220,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 89,
+            "lead": 131
+          },
+          {
+            "unit": 22,
+            "life": 192,
+            "cycles_seen": 192,
+            "first_named": "s20",
+            "status": "caught",
+            "alarm_cycle": 157,
+            "lead": 35
+          },
+          {
+            "unit": 23,
+            "life": 196,
+            "cycles_seen": 196,
+            "first_named": "s17",
+            "status": "caught",
+            "alarm_cycle": 104,
+            "lead": 92
+          },
+          {
+            "unit": 24,
+            "life": 494,
+            "cycles_seen": 494,
+            "first_named": "s13",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 25,
+            "life": 193,
+            "cycles_seen": 193,
+            "first_named": "s13",
+            "status": "false",
+            "alarm_cycle": 42,
+            "lead": null
+          },
+          {
+            "unit": 26,
+            "life": 243,
+            "cycles_seen": 243,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 155,
+            "lead": 88
+          },
+          {
+            "unit": 27,
+            "life": 320,
+            "cycles_seen": 320,
+            "first_named": "s13",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 28,
+            "life": 200,
+            "cycles_seen": 200,
+            "first_named": "s2",
+            "status": "caught",
+            "alarm_cycle": 63,
+            "lead": 137
+          },
+          {
+            "unit": 29,
+            "life": 223,
+            "cycles_seen": 223,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 69,
+            "lead": 154
+          },
+          {
+            "unit": 30,
+            "life": 218,
+            "cycles_seen": 218,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 135,
+            "lead": 83
+          },
+          {
+            "unit": 31,
+            "life": 183,
+            "cycles_seen": 183,
+            "first_named": "s2",
+            "status": "false",
+            "alarm_cycle": 37,
+            "lead": null
+          },
+          {
+            "unit": 32,
+            "life": 189,
+            "cycles_seen": 189,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 119,
+            "lead": 70
+          },
+          {
+            "unit": 33,
+            "life": 231,
+            "cycles_seen": 231,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 35,
+            "lead": null
+          },
+          {
+            "unit": 34,
+            "life": 459,
+            "cycles_seen": 459,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 114,
+            "lead": null
+          },
+          {
+            "unit": 35,
+            "life": 231,
+            "cycles_seen": 231,
+            "first_named": "s20",
+            "status": "caught",
+            "alarm_cycle": 156,
+            "lead": 75
+          },
+          {
+            "unit": 36,
+            "life": 324,
+            "cycles_seen": 324,
+            "first_named": "s4",
+            "status": "caught",
+            "alarm_cycle": 102,
+            "lead": 222
+          },
+          {
+            "unit": 37,
+            "life": 324,
+            "cycles_seen": 324,
+            "first_named": "s13",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 38,
+            "life": 201,
+            "cycles_seen": 201,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 63,
+            "lead": 138
+          },
+          {
+            "unit": 39,
+            "life": 288,
+            "cycles_seen": 288,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 93,
+            "lead": 195
+          },
+          {
+            "unit": 40,
+            "life": 188,
+            "cycles_seen": 188,
+            "first_named": "s3",
+            "status": "caught",
+            "alarm_cycle": 130,
+            "lead": 58
+          },
+          {
+            "unit": 41,
+            "life": 295,
+            "cycles_seen": 295,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 42,
+            "life": 193,
+            "cycles_seen": 193,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 43,
+            "life": 321,
+            "cycles_seen": 321,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 102,
+            "lead": 219
+          },
+          {
+            "unit": 44,
+            "life": 180,
+            "cycles_seen": 180,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 122,
+            "lead": 58
+          },
+          {
+            "unit": 45,
+            "life": 205,
+            "cycles_seen": 205,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 89,
+            "lead": 116
+          },
+          {
+            "unit": 46,
+            "life": 204,
+            "cycles_seen": 204,
+            "first_named": "s7",
+            "status": "caught",
+            "alarm_cycle": 86,
+            "lead": 118
+          },
+          {
+            "unit": 47,
+            "life": 269,
+            "cycles_seen": 269,
+            "first_named": "s4",
+            "status": "caught",
+            "alarm_cycle": 146,
+            "lead": 123
+          },
+          {
+            "unit": 48,
+            "life": 174,
+            "cycles_seen": 174,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 125,
+            "lead": 49
+          },
+          {
+            "unit": 49,
+            "life": 256,
+            "cycles_seen": 256,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 56,
+            "lead": null
+          },
+          {
+            "unit": 50,
+            "life": 161,
+            "cycles_seen": 161,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 92,
+            "lead": 69
+          },
+          {
+            "unit": 51,
+            "life": 190,
+            "cycles_seen": 190,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 133,
+            "lead": 57
+          },
+          {
+            "unit": 52,
+            "life": 222,
+            "cycles_seen": 222,
+            "first_named": "s20",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 53,
+            "life": 164,
+            "cycles_seen": 164,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 64,
+            "lead": 100
+          },
+          {
+            "unit": 54,
+            "life": 194,
+            "cycles_seen": 194,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 95,
+            "lead": 99
+          },
+          {
+            "unit": 55,
+            "life": 525,
+            "cycles_seen": 525,
+            "first_named": "s13",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 56,
+            "life": 195,
+            "cycles_seen": 195,
+            "first_named": "s2",
+            "status": "caught",
+            "alarm_cycle": 180,
+            "lead": 15
+          },
+          {
+            "unit": 57,
+            "life": 215,
+            "cycles_seen": 215,
+            "first_named": "s7",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 144
+          },
+          {
+            "unit": 58,
+            "life": 178,
+            "cycles_seen": 178,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 77,
+            "lead": 101
+          },
+          {
+            "unit": 59,
+            "life": 299,
+            "cycles_seen": 299,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 82,
+            "lead": null
+          },
+          {
+            "unit": 60,
+            "life": 190,
+            "cycles_seen": 190,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 61,
+            "life": 199,
+            "cycles_seen": 199,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 119,
+            "lead": 80
+          },
+          {
+            "unit": 62,
+            "life": 246,
+            "cycles_seen": 246,
+            "first_named": "s13",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 63,
+            "life": 231,
+            "cycles_seen": 231,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 101,
+            "lead": 130
+          },
+          {
+            "unit": 64,
+            "life": 195,
+            "cycles_seen": 195,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 136,
+            "lead": 59
+          },
+          {
+            "unit": 65,
+            "life": 234,
+            "cycles_seen": 234,
+            "first_named": "s3",
+            "status": "false",
+            "alarm_cycle": 50,
+            "lead": null
+          },
+          {
+            "unit": 66,
+            "life": 165,
+            "cycles_seen": 165,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 133,
+            "lead": 32
+          },
+          {
+            "unit": 67,
+            "life": 263,
+            "cycles_seen": 263,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 198,
+            "lead": 65
+          },
+          {
+            "unit": 68,
+            "life": 201,
+            "cycles_seen": 201,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 147,
+            "lead": 54
+          },
+          {
+            "unit": 69,
+            "life": 170,
+            "cycles_seen": 170,
+            "first_named": "s21",
+            "status": "caught",
+            "alarm_cycle": 92,
+            "lead": 78
+          },
+          {
+            "unit": 70,
+            "life": 172,
+            "cycles_seen": 172,
+            "first_named": "s13",
+            "status": "caught",
+            "alarm_cycle": 117,
+            "lead": 55
+          },
+          {
+            "unit": 71,
+            "life": 409,
+            "cycles_seen": 409,
+            "first_named": "s13",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 72,
+            "life": 232,
+            "cycles_seen": 232,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 78,
+            "lead": 154
+          },
+          {
+            "unit": 73,
+            "life": 215,
+            "cycles_seen": 215,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 74,
+            "life": 193,
+            "cycles_seen": 193,
+            "first_named": "s17",
+            "status": "caught",
+            "alarm_cycle": 131,
+            "lead": 62
+          },
+          {
+            "unit": 75,
+            "life": 259,
+            "cycles_seen": 259,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 76,
+            "life": 153,
+            "cycles_seen": 153,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 110,
+            "lead": 43
+          },
+          {
+            "unit": 77,
+            "life": 255,
+            "cycles_seen": 255,
+            "first_named": "s11",
+            "status": "false",
+            "alarm_cycle": 70,
+            "lead": null
+          },
+          {
+            "unit": 78,
+            "life": 221,
+            "cycles_seen": 221,
+            "first_named": "s20",
+            "status": "caught",
+            "alarm_cycle": 187,
+            "lead": 34
+          },
+          {
+            "unit": 79,
+            "life": 166,
+            "cycles_seen": 166,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 40,
+            "lead": null
+          },
+          {
+            "unit": 80,
+            "life": 147,
+            "cycles_seen": 147,
+            "first_named": "s2",
+            "status": "caught",
+            "alarm_cycle": 99,
+            "lead": 48
+          },
+          {
+            "unit": 81,
+            "life": 347,
+            "cycles_seen": 347,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 96,
+            "lead": null
+          },
+          {
+            "unit": 82,
+            "life": 285,
+            "cycles_seen": 285,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 35,
+            "lead": null
+          },
+          {
+            "unit": 83,
+            "life": 181,
+            "cycles_seen": 181,
+            "first_named": "s7",
+            "status": "caught",
+            "alarm_cycle": 140,
+            "lead": 41
+          },
+          {
+            "unit": 84,
+            "life": 226,
+            "cycles_seen": 226,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 66,
+            "lead": null
+          },
+          {
+            "unit": 85,
+            "life": 266,
+            "cycles_seen": 266,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 79,
+            "lead": null
+          },
+          {
+            "unit": 86,
+            "life": 341,
+            "cycles_seen": 341,
+            "first_named": "s21",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 87,
+            "life": 172,
+            "cycles_seen": 172,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 132,
+            "lead": 40
+          },
+          {
+            "unit": 88,
+            "life": 322,
+            "cycles_seen": 322,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 72,
+            "lead": null
+          },
+          {
+            "unit": 89,
+            "life": 207,
+            "cycles_seen": 207,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 90,
+            "life": 181,
+            "cycles_seen": 181,
+            "first_named": "s7",
+            "status": "caught",
+            "alarm_cycle": 133,
+            "lead": 48
+          },
+          {
+            "unit": 91,
+            "life": 156,
+            "cycles_seen": 156,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 103,
+            "lead": 53
+          },
+          {
+            "unit": 92,
+            "life": 158,
+            "cycles_seen": 158,
+            "first_named": "s3",
+            "status": "caught",
+            "alarm_cycle": 134,
+            "lead": 24
+          },
+          {
+            "unit": 93,
+            "life": 171,
+            "cycles_seen": 171,
+            "first_named": "s20",
+            "status": "caught",
+            "alarm_cycle": 67,
+            "lead": 104
+          },
+          {
+            "unit": 94,
+            "life": 392,
+            "cycles_seen": 392,
+            "first_named": "s7",
+            "status": "false",
+            "alarm_cycle": 40,
+            "lead": null
+          },
+          {
+            "unit": 95,
+            "life": 166,
+            "cycles_seen": 166,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 130,
+            "lead": 36
+          },
+          {
+            "unit": 96,
+            "life": 491,
+            "cycles_seen": 491,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 76,
+            "lead": null
+          },
+          {
+            "unit": 97,
+            "life": 275,
+            "cycles_seen": 275,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 73,
+            "lead": null
+          },
+          {
+            "unit": 98,
+            "life": 307,
+            "cycles_seen": 307,
+            "first_named": "s7",
+            "status": "false",
+            "alarm_cycle": 46,
+            "lead": null
+          },
+          {
+            "unit": 99,
+            "life": 145,
+            "cycles_seen": 145,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 138,
+            "lead": 7
+          },
+          {
+            "unit": 100,
+            "life": 152,
+            "cycles_seen": 152,
+            "first_named": "s14",
+            "status": "false",
+            "alarm_cycle": 35,
+            "lead": null
+          }
+        ],
+        "v1_baseline": [
+          {
+            "unit": 1,
+            "life": 259,
+            "cycles_seen": 259,
+            "first_named": "s15",
+            "status": "false",
+            "alarm_cycle": 43,
+            "lead": null
+          },
+          {
+            "unit": 2,
+            "life": 253,
+            "cycles_seen": 253,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 63,
+            "lead": null
+          },
+          {
+            "unit": 3,
+            "life": 222,
+            "cycles_seen": 222,
+            "first_named": "s3",
+            "status": "caught",
+            "alarm_cycle": 76,
+            "lead": 146
+          },
+          {
+            "unit": 4,
+            "life": 272,
+            "cycles_seen": 272,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 151,
+            "lead": 121
+          },
+          {
+            "unit": 5,
+            "life": 213,
+            "cycles_seen": 213,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 94,
+            "lead": 119
+          },
+          {
+            "unit": 6,
+            "life": 278,
+            "cycles_seen": 278,
+            "first_named": "s4",
+            "status": "false",
+            "alarm_cycle": 60,
+            "lead": null
+          },
+          {
+            "unit": 7,
+            "life": 424,
+            "cycles_seen": 424,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 37,
+            "lead": null
+          },
+          {
+            "unit": 8,
+            "life": 267,
+            "cycles_seen": 267,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 117,
+            "lead": 150
+          },
+          {
+            "unit": 9,
+            "life": 406,
+            "cycles_seen": 406,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 99,
+            "lead": null
+          },
+          {
+            "unit": 10,
+            "life": 481,
+            "cycles_seen": 481,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 11,
+            "life": 197,
+            "cycles_seen": 197,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 96,
+            "lead": 101
+          },
+          {
+            "unit": 12,
+            "life": 170,
+            "cycles_seen": 170,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 72,
+            "lead": 98
+          },
+          {
+            "unit": 13,
+            "life": 185,
+            "cycles_seen": 185,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 103
+          },
+          {
+            "unit": 14,
+            "life": 207,
+            "cycles_seen": 207,
+            "first_named": "s7",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 136
+          },
+          {
+            "unit": 15,
+            "life": 202,
+            "cycles_seen": 202,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 75,
+            "lead": 127
+          },
+          {
+            "unit": 16,
+            "life": 344,
+            "cycles_seen": 344,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 17,
+            "life": 312,
+            "cycles_seen": 312,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 18,
+            "life": 447,
+            "cycles_seen": 447,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 19,
+            "life": 229,
+            "cycles_seen": 229,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 92,
+            "lead": 137
+          },
+          {
+            "unit": 20,
+            "life": 338,
+            "cycles_seen": 338,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 80,
+            "lead": null
+          },
+          {
+            "unit": 21,
+            "life": 220,
+            "cycles_seen": 220,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 89,
+            "lead": 131
+          },
+          {
+            "unit": 22,
+            "life": 192,
+            "cycles_seen": 192,
+            "first_named": "s13",
+            "status": "caught",
+            "alarm_cycle": 98,
+            "lead": 94
+          },
+          {
+            "unit": 23,
+            "life": 196,
+            "cycles_seen": 196,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 114
+          },
+          {
+            "unit": 24,
+            "life": 494,
+            "cycles_seen": 494,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 25,
+            "life": 193,
+            "cycles_seen": 193,
+            "first_named": "s21",
+            "status": "false",
+            "alarm_cycle": 55,
+            "lead": null
+          },
+          {
+            "unit": 26,
+            "life": 243,
+            "cycles_seen": 243,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 94,
+            "lead": 149
+          },
+          {
+            "unit": 27,
+            "life": 320,
+            "cycles_seen": 320,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 28,
+            "life": 200,
+            "cycles_seen": 200,
+            "first_named": "s4",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 117
+          },
+          {
+            "unit": 29,
+            "life": 223,
+            "cycles_seen": 223,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 36,
+            "lead": null
+          },
+          {
+            "unit": 30,
+            "life": 218,
+            "cycles_seen": 218,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 93,
+            "lead": 125
+          },
+          {
+            "unit": 31,
+            "life": 183,
+            "cycles_seen": 183,
+            "first_named": "s4",
+            "status": "caught",
+            "alarm_cycle": 69,
+            "lead": 114
+          },
+          {
+            "unit": 32,
+            "life": 189,
+            "cycles_seen": 189,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 74,
+            "lead": 115
+          },
+          {
+            "unit": 33,
+            "life": 231,
+            "cycles_seen": 231,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 35,
+            "lead": null
+          },
+          {
+            "unit": 34,
+            "life": 459,
+            "cycles_seen": 459,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 111,
+            "lead": null
+          },
+          {
+            "unit": 35,
+            "life": 231,
+            "cycles_seen": 231,
+            "first_named": "s20",
+            "status": "caught",
+            "alarm_cycle": 91,
+            "lead": 140
+          },
+          {
+            "unit": 36,
+            "life": 324,
+            "cycles_seen": 324,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 38,
+            "lead": null
+          },
+          {
+            "unit": 37,
+            "life": 324,
+            "cycles_seen": 324,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 38,
+            "life": 201,
+            "cycles_seen": 201,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 67,
+            "lead": 134
+          },
+          {
+            "unit": 39,
+            "life": 288,
+            "cycles_seen": 288,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 91,
+            "lead": 197
+          },
+          {
+            "unit": 40,
+            "life": 188,
+            "cycles_seen": 188,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 103,
+            "lead": 85
+          },
+          {
+            "unit": 41,
+            "life": 295,
+            "cycles_seen": 295,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 97,
+            "lead": 198
+          },
+          {
+            "unit": 42,
+            "life": 193,
+            "cycles_seen": 193,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 43,
+            "life": 321,
+            "cycles_seen": 321,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 106,
+            "lead": 215
+          },
+          {
+            "unit": 44,
+            "life": 180,
+            "cycles_seen": 180,
+            "first_named": "s4",
+            "status": "caught",
+            "alarm_cycle": 99,
+            "lead": 81
+          },
+          {
+            "unit": 45,
+            "life": 205,
+            "cycles_seen": 205,
+            "first_named": "s7",
+            "status": "caught",
+            "alarm_cycle": 73,
+            "lead": 132
+          },
+          {
+            "unit": 46,
+            "life": 204,
+            "cycles_seen": 204,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 121
+          },
+          {
+            "unit": 47,
+            "life": 269,
+            "cycles_seen": 269,
+            "first_named": "s9",
+            "status": "false",
+            "alarm_cycle": 49,
+            "lead": null
+          },
+          {
+            "unit": 48,
+            "life": 174,
+            "cycles_seen": 174,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 77,
+            "lead": 97
+          },
+          {
+            "unit": 49,
+            "life": 256,
+            "cycles_seen": 256,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 72,
+            "lead": null
+          },
+          {
+            "unit": 50,
+            "life": 161,
+            "cycles_seen": 161,
+            "first_named": "s13",
+            "status": "caught",
+            "alarm_cycle": 75,
+            "lead": 86
+          },
+          {
+            "unit": 51,
+            "life": 190,
+            "cycles_seen": 190,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 107
+          },
+          {
+            "unit": 52,
+            "life": 222,
+            "cycles_seen": 222,
+            "first_named": "s20",
+            "status": "false",
+            "alarm_cycle": 34,
+            "lead": null
+          },
+          {
+            "unit": 53,
+            "life": 164,
+            "cycles_seen": 164,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 89,
+            "lead": 75
+          },
+          {
+            "unit": 54,
+            "life": 194,
+            "cycles_seen": 194,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 86,
+            "lead": 108
+          },
+          {
+            "unit": 55,
+            "life": 525,
+            "cycles_seen": 525,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 56,
+            "life": 195,
+            "cycles_seen": 195,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 95,
+            "lead": 100
+          },
+          {
+            "unit": 57,
+            "life": 215,
+            "cycles_seen": 215,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 68,
+            "lead": 147
+          },
+          {
+            "unit": 58,
+            "life": 178,
+            "cycles_seen": 178,
+            "first_named": "s13",
+            "status": "caught",
+            "alarm_cycle": 94,
+            "lead": 84
+          },
+          {
+            "unit": 59,
+            "life": 299,
+            "cycles_seen": 299,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 82,
+            "lead": null
+          },
+          {
+            "unit": 60,
+            "life": 190,
+            "cycles_seen": 190,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 61,
+            "life": 199,
+            "cycles_seen": 199,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 91,
+            "lead": 108
+          },
+          {
+            "unit": 62,
+            "life": 246,
+            "cycles_seen": 246,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 63,
+            "life": 231,
+            "cycles_seen": 231,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 75,
+            "lead": 156
+          },
+          {
+            "unit": 64,
+            "life": 195,
+            "cycles_seen": 195,
+            "first_named": "s4",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 124
+          },
+          {
+            "unit": 65,
+            "life": 234,
+            "cycles_seen": 234,
+            "first_named": "s3",
+            "status": "false",
+            "alarm_cycle": 46,
+            "lead": null
+          },
+          {
+            "unit": 66,
+            "life": 165,
+            "cycles_seen": 165,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 64,
+            "lead": 101
+          },
+          {
+            "unit": 67,
+            "life": 263,
+            "cycles_seen": 263,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 180
+          },
+          {
+            "unit": 68,
+            "life": 201,
+            "cycles_seen": 201,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 88,
+            "lead": 113
+          },
+          {
+            "unit": 69,
+            "life": 170,
+            "cycles_seen": 170,
+            "first_named": "s4",
+            "status": "caught",
+            "alarm_cycle": 81,
+            "lead": 89
+          },
+          {
+            "unit": 70,
+            "life": 172,
+            "cycles_seen": 172,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 78,
+            "lead": 94
+          },
+          {
+            "unit": 71,
+            "life": 409,
+            "cycles_seen": 409,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 72,
+            "life": 232,
+            "cycles_seen": 232,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 150
+          },
+          {
+            "unit": 73,
+            "life": 215,
+            "cycles_seen": 215,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 74,
+            "life": 193,
+            "cycles_seen": 193,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 69,
+            "lead": 124
+          },
+          {
+            "unit": 75,
+            "life": 259,
+            "cycles_seen": 259,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 76,
+            "life": 153,
+            "cycles_seen": 153,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 88,
+            "lead": 65
+          },
+          {
+            "unit": 77,
+            "life": 255,
+            "cycles_seen": 255,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 70,
+            "lead": null
+          },
+          {
+            "unit": 78,
+            "life": 221,
+            "cycles_seen": 221,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 99,
+            "lead": 122
+          },
+          {
+            "unit": 79,
+            "life": 166,
+            "cycles_seen": 166,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 40,
+            "lead": null
+          },
+          {
+            "unit": 80,
+            "life": 147,
+            "cycles_seen": 147,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 65
+          },
+          {
+            "unit": 81,
+            "life": 347,
+            "cycles_seen": 347,
+            "first_named": "s13",
+            "status": "false",
+            "alarm_cycle": 103,
+            "lead": null
+          },
+          {
+            "unit": 82,
+            "life": 285,
+            "cycles_seen": 285,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 36,
+            "lead": null
+          },
+          {
+            "unit": 83,
+            "life": 181,
+            "cycles_seen": 181,
+            "first_named": "s4",
+            "status": "caught",
+            "alarm_cycle": 84,
+            "lead": 97
+          },
+          {
+            "unit": 84,
+            "life": 226,
+            "cycles_seen": 226,
+            "first_named": "s21",
+            "status": "false",
+            "alarm_cycle": 49,
+            "lead": null
+          },
+          {
+            "unit": 85,
+            "life": 266,
+            "cycles_seen": 266,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 79,
+            "lead": null
+          },
+          {
+            "unit": 86,
+            "life": 341,
+            "cycles_seen": 341,
+            "first_named": "s21",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 87,
+            "life": 172,
+            "cycles_seen": 172,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 58,
+            "lead": 114
+          },
+          {
+            "unit": 88,
+            "life": 322,
+            "cycles_seen": 322,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 106,
+            "lead": 216
+          },
+          {
+            "unit": 89,
+            "life": 207,
+            "cycles_seen": 207,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 90,
+            "life": 181,
+            "cycles_seen": 181,
+            "first_named": "s20",
+            "status": "caught",
+            "alarm_cycle": 77,
+            "lead": 104
+          },
+          {
+            "unit": 91,
+            "life": 156,
+            "cycles_seen": 156,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 74,
+            "lead": 82
+          },
+          {
+            "unit": 92,
+            "life": 158,
+            "cycles_seen": 158,
+            "first_named": "s13",
+            "status": "caught",
+            "alarm_cycle": 68,
+            "lead": 90
+          },
+          {
+            "unit": 93,
+            "life": 171,
+            "cycles_seen": 171,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 85,
+            "lead": 86
+          },
+          {
+            "unit": 94,
+            "life": 392,
+            "cycles_seen": 392,
+            "first_named": "s7",
+            "status": "false",
+            "alarm_cycle": 105,
+            "lead": null
+          },
+          {
+            "unit": 95,
+            "life": 166,
+            "cycles_seen": 166,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 95
+          },
+          {
+            "unit": 96,
+            "life": 491,
+            "cycles_seen": 491,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 76,
+            "lead": null
+          },
+          {
+            "unit": 97,
+            "life": 275,
+            "cycles_seen": 275,
+            "first_named": "s7",
+            "status": "caught",
+            "alarm_cycle": 90,
+            "lead": 185
+          },
+          {
+            "unit": 98,
+            "life": 307,
+            "cycles_seen": 307,
+            "first_named": "s7",
+            "status": "false",
+            "alarm_cycle": 54,
+            "lead": null
+          },
+          {
+            "unit": 99,
+            "life": 145,
+            "cycles_seen": 145,
+            "first_named": "s7",
+            "status": "caught",
+            "alarm_cycle": 80,
+            "lead": 65
+          },
+          {
+            "unit": 100,
+            "life": 152,
+            "cycles_seen": 152,
+            "first_named": "s14",
+            "status": "false",
+            "alarm_cycle": 34,
+            "lead": null
+          }
+        ]
+      }
+    },
+    "B: FD001 test + RUL (100 engines, records stop before failure)": {
+      "summary": {
+        "ours": {
+          "engines": 100,
+          "caught": 76,
+          "false": 2,
+          "missed": 22,
+          "lead_median": 121.0,
+          "lead_p10": 88.0
+        },
+        "baseline": {
+          "engines": 100,
+          "caught": 77,
+          "false": 1,
+          "missed": 22,
+          "lead_median": 120.0,
+          "lead_p10": 88.0
+        },
+        "v1_ours": {
+          "engines": 100,
+          "caught": 35,
+          "false": 22,
+          "missed": 43,
+          "lead_median": 105.0,
+          "lead_p10": 43.400000000000006
+        },
+        "v1_baseline": {
+          "engines": 100,
+          "caught": 65,
+          "false": 18,
+          "missed": 17,
+          "lead_median": 114.0,
+          "lead_p10": 87.4
+        }
+      },
+      "paired_ours_vs_baseline": {
+        "both_caught": 76,
+        "ours_earlier": 19,
+        "same_cycle": 57,
+        "baseline_earlier": 0
+      },
+      "engines": {
+        "ours": [
+          {
+            "unit": 1,
+            "life": 143,
+            "cycles_seen": 31,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 2,
+            "life": 147,
+            "cycles_seen": 49,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 3,
+            "life": 195,
+            "cycles_seen": 126,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 89,
+            "lead": 106
+          },
+          {
+            "unit": 4,
+            "life": 188,
+            "cycles_seen": 106,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 78,
+            "lead": 110
+          },
+          {
+            "unit": 5,
+            "life": 189,
+            "cycles_seen": 98,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 77,
+            "lead": 112
+          },
+          {
+            "unit": 6,
+            "life": 198,
+            "cycles_seen": 105,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 103,
+            "lead": 95
+          },
+          {
+            "unit": 7,
+            "life": 251,
+            "cycles_seen": 160,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 87,
+            "lead": 164
+          },
+          {
+            "unit": 8,
+            "life": 261,
+            "cycles_seen": 166,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 104,
+            "lead": 157
+          },
+          {
+            "unit": 9,
+            "life": 166,
+            "cycles_seen": 55,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 10,
+            "life": 288,
+            "cycles_seen": 192,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 118,
+            "lead": 170
+          },
+          {
+            "unit": 11,
+            "life": 180,
+            "cycles_seen": 83,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 12,
+            "life": 341,
+            "cycles_seen": 217,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 104,
+            "lead": 237
+          },
+          {
+            "unit": 13,
+            "life": 290,
+            "cycles_seen": 195,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 123,
+            "lead": 167
+          },
+          {
+            "unit": 14,
+            "life": 153,
+            "cycles_seen": 46,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 15,
+            "life": 159,
+            "cycles_seen": 76,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 74,
+            "lead": 85
+          },
+          {
+            "unit": 16,
+            "life": 197,
+            "cycles_seen": 113,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 115
+          },
+          {
+            "unit": 17,
+            "life": 215,
+            "cycles_seen": 165,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 86,
+            "lead": 129
+          },
+          {
+            "unit": 18,
+            "life": 161,
+            "cycles_seen": 133,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 90
+          },
+          {
+            "unit": 19,
+            "life": 222,
+            "cycles_seen": 135,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 94,
+            "lead": 128
+          },
+          {
+            "unit": 20,
+            "life": 200,
+            "cycles_seen": 184,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 100,
+            "lead": 100
+          },
+          {
+            "unit": 21,
+            "life": 205,
+            "cycles_seen": 148,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 84,
+            "lead": 121
+          },
+          {
+            "unit": 22,
+            "life": 150,
+            "cycles_seen": 39,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 23,
+            "life": 243,
+            "cycles_seen": 130,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 161
+          },
+          {
+            "unit": 24,
+            "life": 206,
+            "cycles_seen": 186,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 85,
+            "lead": 121
+          },
+          {
+            "unit": 25,
+            "life": 193,
+            "cycles_seen": 48,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 26,
+            "life": 195,
+            "cycles_seen": 76,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 27,
+            "life": 206,
+            "cycles_seen": 140,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 84,
+            "lead": 122
+          },
+          {
+            "unit": 28,
+            "life": 255,
+            "cycles_seen": 158,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 110,
+            "lead": 145
+          },
+          {
+            "unit": 29,
+            "life": 261,
+            "cycles_seen": 171,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 112,
+            "lead": 149
+          },
+          {
+            "unit": 30,
+            "life": 258,
+            "cycles_seen": 143,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 105,
+            "lead": 153
+          },
+          {
+            "unit": 31,
+            "life": 204,
+            "cycles_seen": 196,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 73,
+            "lead": 131
+          },
+          {
+            "unit": 32,
+            "life": 193,
+            "cycles_seen": 145,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 74,
+            "lead": 119
+          },
+          {
+            "unit": 33,
+            "life": 156,
+            "cycles_seen": 50,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 34,
+            "life": 210,
+            "cycles_seen": 203,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 96,
+            "lead": 114
+          },
+          {
+            "unit": 35,
+            "life": 209,
+            "cycles_seen": 198,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 102,
+            "lead": 107
+          },
+          {
+            "unit": 36,
+            "life": 145,
+            "cycles_seen": 126,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 68,
+            "lead": 77
+          },
+          {
+            "unit": 37,
+            "life": 142,
+            "cycles_seen": 121,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 71
+          },
+          {
+            "unit": 38,
+            "life": 175,
+            "cycles_seen": 125,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 75,
+            "lead": 100
+          },
+          {
+            "unit": 39,
+            "life": 179,
+            "cycles_seen": 37,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 40,
+            "life": 161,
+            "cycles_seen": 133,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 68,
+            "lead": 93
+          },
+          {
+            "unit": 41,
+            "life": 141,
+            "cycles_seen": 123,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 58,
+            "lead": 83
+          },
+          {
+            "unit": 42,
+            "life": 166,
+            "cycles_seen": 156,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 78,
+            "lead": 88
+          },
+          {
+            "unit": 43,
+            "life": 231,
+            "cycles_seen": 172,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 102,
+            "lead": 129
+          },
+          {
+            "unit": 44,
+            "life": 163,
+            "cycles_seen": 54,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 45,
+            "life": 266,
+            "cycles_seen": 152,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 112,
+            "lead": 154
+          },
+          {
+            "unit": 46,
+            "life": 193,
+            "cycles_seen": 146,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 111
+          },
+          {
+            "unit": 47,
+            "life": 208,
+            "cycles_seen": 73,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 48,
+            "life": 170,
+            "cycles_seen": 78,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 49,
+            "life": 324,
+            "cycles_seen": 303,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 123,
+            "lead": 201
+          },
+          {
+            "unit": 50,
+            "life": 153,
+            "cycles_seen": 74,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 73,
+            "lead": 80
+          },
+          {
+            "unit": 51,
+            "life": 258,
+            "cycles_seen": 144,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 107,
+            "lead": 151
+          },
+          {
+            "unit": 52,
+            "life": 218,
+            "cycles_seen": 189,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 135
+          },
+          {
+            "unit": 53,
+            "life": 190,
+            "cycles_seen": 164,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 79,
+            "lead": 111
+          },
+          {
+            "unit": 54,
+            "life": 218,
+            "cycles_seen": 121,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 98,
+            "lead": 120
+          },
+          {
+            "unit": 55,
+            "life": 250,
+            "cycles_seen": 113,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 167
+          },
+          {
+            "unit": 56,
+            "life": 151,
+            "cycles_seen": 136,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 66,
+            "lead": 85
+          },
+          {
+            "unit": 57,
+            "life": 263,
+            "cycles_seen": 160,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 102,
+            "lead": 161
+          },
+          {
+            "unit": 58,
+            "life": 213,
+            "cycles_seen": 176,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 98,
+            "lead": 115
+          },
+          {
+            "unit": 59,
+            "life": 208,
+            "cycles_seen": 94,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 91,
+            "lead": 117
+          },
+          {
+            "unit": 60,
+            "life": 247,
+            "cycles_seen": 147,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 106,
+            "lead": 141
+          },
+          {
+            "unit": 61,
+            "life": 180,
+            "cycles_seen": 159,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 63,
+            "lead": 117
+          },
+          {
+            "unit": 62,
+            "life": 286,
+            "cycles_seen": 232,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 113,
+            "lead": 173
+          },
+          {
+            "unit": 63,
+            "life": 227,
+            "cycles_seen": 155,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 145
+          },
+          {
+            "unit": 64,
+            "life": 196,
+            "cycles_seen": 168,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 90,
+            "lead": 106
+          },
+          {
+            "unit": 65,
+            "life": 199,
+            "cycles_seen": 71,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 66,
+            "life": 161,
+            "cycles_seen": 147,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 68,
+            "lead": 93
+          },
+          {
+            "unit": 67,
+            "life": 148,
+            "cycles_seen": 71,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 68,
+            "life": 195,
+            "cycles_seen": 187,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 74,
+            "lead": 121
+          },
+          {
+            "unit": 69,
+            "life": 175,
+            "cycles_seen": 54,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 70,
+            "life": 246,
+            "cycles_seen": 152,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 120,
+            "lead": 126
+          },
+          {
+            "unit": 71,
+            "life": 186,
+            "cycles_seen": 68,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 72,
+            "life": 181,
+            "cycles_seen": 131,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 56,
+            "lead": 125
+          },
+          {
+            "unit": 73,
+            "life": 243,
+            "cycles_seen": 112,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 90,
+            "lead": 153
+          },
+          {
+            "unit": 74,
+            "life": 263,
+            "cycles_seen": 137,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 116,
+            "lead": 147
+          },
+          {
+            "unit": 75,
+            "life": 201,
+            "cycles_seen": 88,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 76,
+            "lead": 125
+          },
+          {
+            "unit": 76,
+            "life": 215,
+            "cycles_seen": 205,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 80,
+            "lead": 135
+          },
+          {
+            "unit": 77,
+            "life": 196,
+            "cycles_seen": 162,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 73,
+            "lead": 123
+          },
+          {
+            "unit": 78,
+            "life": 179,
+            "cycles_seen": 72,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 79,
+            "life": 164,
+            "cycles_seen": 101,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 74,
+            "lead": 90
+          },
+          {
+            "unit": 80,
+            "life": 223,
+            "cycles_seen": 133,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 104,
+            "lead": 119
+          },
+          {
+            "unit": 81,
+            "life": 221,
+            "cycles_seen": 213,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 100,
+            "lead": 121
+          },
+          {
+            "unit": 82,
+            "life": 171,
+            "cycles_seen": 162,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 88
+          },
+          {
+            "unit": 83,
+            "life": 210,
+            "cycles_seen": 73,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 84,
+            "life": 230,
+            "cycles_seen": 172,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 100,
+            "lead": 130
+          },
+          {
+            "unit": 85,
+            "life": 152,
+            "cycles_seen": 34,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 86,
+            "life": 199,
+            "cycles_seen": 110,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 117
+          },
+          {
+            "unit": 87,
+            "life": 172,
+            "cycles_seen": 56,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 88,
+            "life": 183,
+            "cycles_seen": 68,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 89,
+            "life": 313,
+            "cycles_seen": 177,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 118,
+            "lead": 195
+          },
+          {
+            "unit": 90,
+            "life": 174,
+            "cycles_seen": 146,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 70,
+            "lead": 104
+          },
+          {
+            "unit": 91,
+            "life": 272,
+            "cycles_seen": 234,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 82,
+            "lead": null
+          },
+          {
+            "unit": 92,
+            "life": 170,
+            "cycles_seen": 150,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 87
+          },
+          {
+            "unit": 93,
+            "life": 329,
+            "cycles_seen": 244,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 98,
+            "lead": null
+          },
+          {
+            "unit": 94,
+            "life": 188,
+            "cycles_seen": 133,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 86,
+            "lead": 102
+          },
+          {
+            "unit": 95,
+            "life": 217,
+            "cycles_seen": 89,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 86,
+            "lead": 131
+          },
+          {
+            "unit": 96,
+            "life": 234,
+            "cycles_seen": 97,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 96,
+            "lead": 138
+          },
+          {
+            "unit": 97,
+            "life": 216,
+            "cycles_seen": 134,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 99,
+            "lead": 117
+          },
+          {
+            "unit": 98,
+            "life": 180,
+            "cycles_seen": 121,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 62,
+            "lead": 118
+          },
+          {
+            "unit": 99,
+            "life": 214,
+            "cycles_seen": 97,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 92,
+            "lead": 122
+          },
+          {
+            "unit": 100,
+            "life": 218,
+            "cycles_seen": 198,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 89,
+            "lead": 129
+          }
+        ],
+        "baseline": [
+          {
+            "unit": 1,
+            "life": 143,
+            "cycles_seen": 31,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 2,
+            "life": 147,
+            "cycles_seen": 49,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 3,
+            "life": 195,
+            "cycles_seen": 126,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 89,
+            "lead": 106
+          },
+          {
+            "unit": 4,
+            "life": 188,
+            "cycles_seen": 106,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 78,
+            "lead": 110
+          },
+          {
+            "unit": 5,
+            "life": 189,
+            "cycles_seen": 98,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 77,
+            "lead": 112
+          },
+          {
+            "unit": 6,
+            "life": 198,
+            "cycles_seen": 105,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 103,
+            "lead": 95
+          },
+          {
+            "unit": 7,
+            "life": 251,
+            "cycles_seen": 160,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 102,
+            "lead": 149
+          },
+          {
+            "unit": 8,
+            "life": 261,
+            "cycles_seen": 166,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 106,
+            "lead": 155
+          },
+          {
+            "unit": 9,
+            "life": 166,
+            "cycles_seen": 55,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 10,
+            "life": 288,
+            "cycles_seen": 192,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 118,
+            "lead": 170
+          },
+          {
+            "unit": 11,
+            "life": 180,
+            "cycles_seen": 83,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 12,
+            "life": 341,
+            "cycles_seen": 217,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 104,
+            "lead": 237
+          },
+          {
+            "unit": 13,
+            "life": 290,
+            "cycles_seen": 195,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 124,
+            "lead": 166
+          },
+          {
+            "unit": 14,
+            "life": 153,
+            "cycles_seen": 46,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 15,
+            "life": 159,
+            "cycles_seen": 76,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 74,
+            "lead": 85
+          },
+          {
+            "unit": 16,
+            "life": 197,
+            "cycles_seen": 113,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 115
+          },
+          {
+            "unit": 17,
+            "life": 215,
+            "cycles_seen": 165,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 98,
+            "lead": 117
+          },
+          {
+            "unit": 18,
+            "life": 161,
+            "cycles_seen": 133,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 90
+          },
+          {
+            "unit": 19,
+            "life": 222,
+            "cycles_seen": 135,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 94,
+            "lead": 128
+          },
+          {
+            "unit": 20,
+            "life": 200,
+            "cycles_seen": 184,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 100,
+            "lead": 100
+          },
+          {
+            "unit": 21,
+            "life": 205,
+            "cycles_seen": 148,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 84,
+            "lead": 121
+          },
+          {
+            "unit": 22,
+            "life": 150,
+            "cycles_seen": 39,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 23,
+            "life": 243,
+            "cycles_seen": 130,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 107,
+            "lead": 136
+          },
+          {
+            "unit": 24,
+            "life": 206,
+            "cycles_seen": 186,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 85,
+            "lead": 121
+          },
+          {
+            "unit": 25,
+            "life": 193,
+            "cycles_seen": 48,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 26,
+            "life": 195,
+            "cycles_seen": 76,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 27,
+            "life": 206,
+            "cycles_seen": 140,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 84,
+            "lead": 122
+          },
+          {
+            "unit": 28,
+            "life": 255,
+            "cycles_seen": 158,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 110,
+            "lead": 145
+          },
+          {
+            "unit": 29,
+            "life": 261,
+            "cycles_seen": 171,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 112,
+            "lead": 149
+          },
+          {
+            "unit": 30,
+            "life": 258,
+            "cycles_seen": 143,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 105,
+            "lead": 153
+          },
+          {
+            "unit": 31,
+            "life": 204,
+            "cycles_seen": 196,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 74,
+            "lead": 130
+          },
+          {
+            "unit": 32,
+            "life": 193,
+            "cycles_seen": 145,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 111
+          },
+          {
+            "unit": 33,
+            "life": 156,
+            "cycles_seen": 50,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 34,
+            "life": 210,
+            "cycles_seen": 203,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 96,
+            "lead": 114
+          },
+          {
+            "unit": 35,
+            "life": 209,
+            "cycles_seen": 198,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 102,
+            "lead": 107
+          },
+          {
+            "unit": 36,
+            "life": 145,
+            "cycles_seen": 126,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 79,
+            "lead": 66
+          },
+          {
+            "unit": 37,
+            "life": 142,
+            "cycles_seen": 121,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 71
+          },
+          {
+            "unit": 38,
+            "life": 175,
+            "cycles_seen": 125,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 75,
+            "lead": 100
+          },
+          {
+            "unit": 39,
+            "life": 179,
+            "cycles_seen": 37,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 40,
+            "life": 161,
+            "cycles_seen": 133,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 68,
+            "lead": 93
+          },
+          {
+            "unit": 41,
+            "life": 141,
+            "cycles_seen": 123,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 58,
+            "lead": 83
+          },
+          {
+            "unit": 42,
+            "life": 166,
+            "cycles_seen": 156,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 78,
+            "lead": 88
+          },
+          {
+            "unit": 43,
+            "life": 231,
+            "cycles_seen": 172,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 102,
+            "lead": 129
+          },
+          {
+            "unit": 44,
+            "life": 163,
+            "cycles_seen": 54,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 45,
+            "life": 266,
+            "cycles_seen": 152,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 112,
+            "lead": 154
+          },
+          {
+            "unit": 46,
+            "life": 193,
+            "cycles_seen": 146,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 111
+          },
+          {
+            "unit": 47,
+            "life": 208,
+            "cycles_seen": 73,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 48,
+            "life": 170,
+            "cycles_seen": 78,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 49,
+            "life": 324,
+            "cycles_seen": 303,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 124,
+            "lead": 200
+          },
+          {
+            "unit": 50,
+            "life": 153,
+            "cycles_seen": 74,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 73,
+            "lead": 80
+          },
+          {
+            "unit": 51,
+            "life": 258,
+            "cycles_seen": 144,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 107,
+            "lead": 151
+          },
+          {
+            "unit": 52,
+            "life": 218,
+            "cycles_seen": 189,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 135
+          },
+          {
+            "unit": 53,
+            "life": 190,
+            "cycles_seen": 164,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 79,
+            "lead": 111
+          },
+          {
+            "unit": 54,
+            "life": 218,
+            "cycles_seen": 121,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 98,
+            "lead": 120
+          },
+          {
+            "unit": 55,
+            "life": 250,
+            "cycles_seen": 113,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 167
+          },
+          {
+            "unit": 56,
+            "life": 151,
+            "cycles_seen": 136,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 69,
+            "lead": 82
+          },
+          {
+            "unit": 57,
+            "life": 263,
+            "cycles_seen": 160,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 102,
+            "lead": 161
+          },
+          {
+            "unit": 58,
+            "life": 213,
+            "cycles_seen": 176,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 98,
+            "lead": 115
+          },
+          {
+            "unit": 59,
+            "life": 208,
+            "cycles_seen": 94,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 91,
+            "lead": 117
+          },
+          {
+            "unit": 60,
+            "life": 247,
+            "cycles_seen": 147,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 106,
+            "lead": 141
+          },
+          {
+            "unit": 61,
+            "life": 180,
+            "cycles_seen": 159,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 84,
+            "lead": 96
+          },
+          {
+            "unit": 62,
+            "life": 286,
+            "cycles_seen": 232,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 113,
+            "lead": 173
+          },
+          {
+            "unit": 63,
+            "life": 227,
+            "cycles_seen": 155,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 90,
+            "lead": 137
+          },
+          {
+            "unit": 64,
+            "life": 196,
+            "cycles_seen": 168,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 90,
+            "lead": 106
+          },
+          {
+            "unit": 65,
+            "life": 199,
+            "cycles_seen": 71,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 66,
+            "life": 161,
+            "cycles_seen": 147,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 68,
+            "lead": 93
+          },
+          {
+            "unit": 67,
+            "life": 148,
+            "cycles_seen": 71,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 68,
+            "life": 195,
+            "cycles_seen": 187,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 112
+          },
+          {
+            "unit": 69,
+            "life": 175,
+            "cycles_seen": 54,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 70,
+            "life": 246,
+            "cycles_seen": 152,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 120,
+            "lead": 126
+          },
+          {
+            "unit": 71,
+            "life": 186,
+            "cycles_seen": 68,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 72,
+            "life": 181,
+            "cycles_seen": 131,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 84,
+            "lead": 97
+          },
+          {
+            "unit": 73,
+            "life": 243,
+            "cycles_seen": 112,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 98,
+            "lead": 145
+          },
+          {
+            "unit": 74,
+            "life": 263,
+            "cycles_seen": 137,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 116,
+            "lead": 147
+          },
+          {
+            "unit": 75,
+            "life": 201,
+            "cycles_seen": 88,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 77,
+            "lead": 124
+          },
+          {
+            "unit": 76,
+            "life": 215,
+            "cycles_seen": 205,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 80,
+            "lead": 135
+          },
+          {
+            "unit": 77,
+            "life": 196,
+            "cycles_seen": 162,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 76,
+            "lead": 120
+          },
+          {
+            "unit": 78,
+            "life": 179,
+            "cycles_seen": 72,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 79,
+            "life": 164,
+            "cycles_seen": 101,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 74,
+            "lead": 90
+          },
+          {
+            "unit": 80,
+            "life": 223,
+            "cycles_seen": 133,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 104,
+            "lead": 119
+          },
+          {
+            "unit": 81,
+            "life": 221,
+            "cycles_seen": 213,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 100,
+            "lead": 121
+          },
+          {
+            "unit": 82,
+            "life": 171,
+            "cycles_seen": 162,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 88
+          },
+          {
+            "unit": 83,
+            "life": 210,
+            "cycles_seen": 73,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 84,
+            "life": 230,
+            "cycles_seen": 172,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 100,
+            "lead": 130
+          },
+          {
+            "unit": 85,
+            "life": 152,
+            "cycles_seen": 34,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 86,
+            "life": 199,
+            "cycles_seen": 110,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 117
+          },
+          {
+            "unit": 87,
+            "life": 172,
+            "cycles_seen": 56,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 88,
+            "life": 183,
+            "cycles_seen": 68,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 89,
+            "life": 313,
+            "cycles_seen": 177,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 118,
+            "lead": 195
+          },
+          {
+            "unit": 90,
+            "life": 174,
+            "cycles_seen": 146,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 70,
+            "lead": 104
+          },
+          {
+            "unit": 91,
+            "life": 272,
+            "cycles_seen": 234,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 127,
+            "lead": 145
+          },
+          {
+            "unit": 92,
+            "life": 170,
+            "cycles_seen": 150,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 87
+          },
+          {
+            "unit": 93,
+            "life": 329,
+            "cycles_seen": 244,
+            "first_named": "pooled",
+            "status": "false",
+            "alarm_cycle": 98,
+            "lead": null
+          },
+          {
+            "unit": 94,
+            "life": 188,
+            "cycles_seen": 133,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 86,
+            "lead": 102
+          },
+          {
+            "unit": 95,
+            "life": 217,
+            "cycles_seen": 89,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 88,
+            "lead": 129
+          },
+          {
+            "unit": 96,
+            "life": 234,
+            "cycles_seen": 97,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 96,
+            "lead": 138
+          },
+          {
+            "unit": 97,
+            "life": 216,
+            "cycles_seen": 134,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 99,
+            "lead": 117
+          },
+          {
+            "unit": 98,
+            "life": 180,
+            "cycles_seen": 121,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 63,
+            "lead": 117
+          },
+          {
+            "unit": 99,
+            "life": 214,
+            "cycles_seen": 97,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 92,
+            "lead": 122
+          },
+          {
+            "unit": 100,
+            "life": 218,
+            "cycles_seen": 198,
+            "first_named": "pooled",
+            "status": "caught",
+            "alarm_cycle": 89,
+            "lead": 129
+          }
+        ],
+        "v1_ours": [
+          {
+            "unit": 1,
+            "life": 143,
+            "cycles_seen": 31,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 2,
+            "life": 147,
+            "cycles_seen": 49,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 3,
+            "life": 195,
+            "cycles_seen": 126,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 4,
+            "life": 188,
+            "cycles_seen": 106,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 5,
+            "life": 189,
+            "cycles_seen": 98,
+            "first_named": "s2",
+            "status": "false",
+            "alarm_cycle": 38,
+            "lead": null
+          },
+          {
+            "unit": 6,
+            "life": 198,
+            "cycles_seen": 105,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 7,
+            "life": 251,
+            "cycles_seen": 160,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 8,
+            "life": 261,
+            "cycles_seen": 166,
+            "first_named": "s9",
+            "status": "false",
+            "alarm_cycle": 69,
+            "lead": null
+          },
+          {
+            "unit": 9,
+            "life": 166,
+            "cycles_seen": 55,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 10,
+            "life": 288,
+            "cycles_seen": 192,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 11,
+            "life": 180,
+            "cycles_seen": 83,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 12,
+            "life": 341,
+            "cycles_seen": 217,
+            "first_named": "s7",
+            "status": "false",
+            "alarm_cycle": 60,
+            "lead": null
+          },
+          {
+            "unit": 13,
+            "life": 290,
+            "cycles_seen": 195,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 14,
+            "life": 153,
+            "cycles_seen": 46,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 15,
+            "life": 159,
+            "cycles_seen": 76,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 16,
+            "life": 197,
+            "cycles_seen": 113,
+            "first_named": "s7",
+            "status": "false",
+            "alarm_cycle": 50,
+            "lead": null
+          },
+          {
+            "unit": 17,
+            "life": 215,
+            "cycles_seen": 165,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 113,
+            "lead": 102
+          },
+          {
+            "unit": 18,
+            "life": 161,
+            "cycles_seen": 133,
+            "first_named": "s20",
+            "status": "caught",
+            "alarm_cycle": 132,
+            "lead": 29
+          },
+          {
+            "unit": 19,
+            "life": 222,
+            "cycles_seen": 135,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 72,
+            "lead": 150
+          },
+          {
+            "unit": 20,
+            "life": 200,
+            "cycles_seen": 184,
+            "first_named": "s4",
+            "status": "caught",
+            "alarm_cycle": 174,
+            "lead": 26
+          },
+          {
+            "unit": 21,
+            "life": 205,
+            "cycles_seen": 148,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 85,
+            "lead": 120
+          },
+          {
+            "unit": 22,
+            "life": 150,
+            "cycles_seen": 39,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 23,
+            "life": 243,
+            "cycles_seen": 130,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 24,
+            "life": 206,
+            "cycles_seen": 186,
+            "first_named": "s13",
+            "status": "false",
+            "alarm_cycle": 61,
+            "lead": null
+          },
+          {
+            "unit": 25,
+            "life": 193,
+            "cycles_seen": 48,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 26,
+            "life": 195,
+            "cycles_seen": 76,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 27,
+            "life": 206,
+            "cycles_seen": 140,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 28,
+            "life": 255,
+            "cycles_seen": 158,
+            "first_named": "s17",
+            "status": "caught",
+            "alarm_cycle": 110,
+            "lead": 145
+          },
+          {
+            "unit": 29,
+            "life": 261,
+            "cycles_seen": 171,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 136,
+            "lead": 125
+          },
+          {
+            "unit": 30,
+            "life": 258,
+            "cycles_seen": 143,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 129,
+            "lead": 129
+          },
+          {
+            "unit": 31,
+            "life": 204,
+            "cycles_seen": 196,
+            "first_named": "s2",
+            "status": "caught",
+            "alarm_cycle": 99,
+            "lead": 105
+          },
+          {
+            "unit": 32,
+            "life": 193,
+            "cycles_seen": 145,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 142,
+            "lead": 51
+          },
+          {
+            "unit": 33,
+            "life": 156,
+            "cycles_seen": 50,
+            "first_named": "s21",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 34,
+            "life": 210,
+            "cycles_seen": 203,
+            "first_named": "s17",
+            "status": "caught",
+            "alarm_cycle": 171,
+            "lead": 39
+          },
+          {
+            "unit": 35,
+            "life": 209,
+            "cycles_seen": 198,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 85,
+            "lead": 124
+          },
+          {
+            "unit": 36,
+            "life": 145,
+            "cycles_seen": 126,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 37,
+            "life": 142,
+            "cycles_seen": 121,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 38,
+            "life": 175,
+            "cycles_seen": 125,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 39,
+            "life": 179,
+            "cycles_seen": 37,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 40,
+            "life": 161,
+            "cycles_seen": 133,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 67,
+            "lead": 94
+          },
+          {
+            "unit": 41,
+            "life": 141,
+            "cycles_seen": 123,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 42,
+            "life": 166,
+            "cycles_seen": 156,
+            "first_named": "s7",
+            "status": "caught",
+            "alarm_cycle": 133,
+            "lead": 33
+          },
+          {
+            "unit": 43,
+            "life": 231,
+            "cycles_seen": 172,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 44,
+            "life": 163,
+            "cycles_seen": 54,
+            "first_named": "s15",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 45,
+            "life": 266,
+            "cycles_seen": 152,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 46,
+            "life": 193,
+            "cycles_seen": 146,
+            "first_named": "s13",
+            "status": "false",
+            "alarm_cycle": 57,
+            "lead": null
+          },
+          {
+            "unit": 47,
+            "life": 208,
+            "cycles_seen": 73,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 48,
+            "life": 170,
+            "cycles_seen": 78,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 49,
+            "life": 324,
+            "cycles_seen": 303,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 124,
+            "lead": 200
+          },
+          {
+            "unit": 50,
+            "life": 153,
+            "cycles_seen": 74,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 51,
+            "life": 258,
+            "cycles_seen": 144,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 52,
+            "life": 218,
+            "cycles_seen": 189,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 149,
+            "lead": 69
+          },
+          {
+            "unit": 53,
+            "life": 190,
+            "cycles_seen": 164,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 81,
+            "lead": 109
+          },
+          {
+            "unit": 54,
+            "life": 218,
+            "cycles_seen": 121,
+            "first_named": "s4",
+            "status": "caught",
+            "alarm_cycle": 113,
+            "lead": 105
+          },
+          {
+            "unit": 55,
+            "life": 250,
+            "cycles_seen": 113,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 56,
+            "life": 151,
+            "cycles_seen": 136,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 57,
+            "life": 263,
+            "cycles_seen": 160,
+            "first_named": "s4",
+            "status": "false",
+            "alarm_cycle": 56,
+            "lead": null
+          },
+          {
+            "unit": 58,
+            "life": 213,
+            "cycles_seen": 176,
+            "first_named": "s20",
+            "status": "caught",
+            "alarm_cycle": 153,
+            "lead": 60
+          },
+          {
+            "unit": 59,
+            "life": 208,
+            "cycles_seen": 94,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 60,
+            "life": 247,
+            "cycles_seen": 147,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 71,
+            "lead": null
+          },
+          {
+            "unit": 61,
+            "life": 180,
+            "cycles_seen": 159,
+            "first_named": "s9",
+            "status": "false",
+            "alarm_cycle": 53,
+            "lead": null
+          },
+          {
+            "unit": 62,
+            "life": 286,
+            "cycles_seen": 232,
+            "first_named": "s4",
+            "status": "caught",
+            "alarm_cycle": 134,
+            "lead": 152
+          },
+          {
+            "unit": 63,
+            "life": 227,
+            "cycles_seen": 155,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 42,
+            "lead": null
+          },
+          {
+            "unit": 64,
+            "life": 196,
+            "cycles_seen": 168,
+            "first_named": "s3",
+            "status": "caught",
+            "alarm_cycle": 129,
+            "lead": 67
+          },
+          {
+            "unit": 65,
+            "life": 199,
+            "cycles_seen": 71,
+            "first_named": "s14",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 66,
+            "life": 161,
+            "cycles_seen": 147,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 55,
+            "lead": 106
+          },
+          {
+            "unit": 67,
+            "life": 148,
+            "cycles_seen": 71,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 68,
+            "life": 195,
+            "cycles_seen": 187,
+            "first_named": "s20",
+            "status": "caught",
+            "alarm_cycle": 122,
+            "lead": 73
+          },
+          {
+            "unit": 69,
+            "life": 175,
+            "cycles_seen": 54,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 70,
+            "life": 246,
+            "cycles_seen": 152,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 71,
+            "life": 186,
+            "cycles_seen": 68,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 66,
+            "lead": 120
+          },
+          {
+            "unit": 72,
+            "life": 181,
+            "cycles_seen": 131,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 131,
+            "lead": 50
+          },
+          {
+            "unit": 73,
+            "life": 243,
+            "cycles_seen": 112,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 59,
+            "lead": null
+          },
+          {
+            "unit": 74,
+            "life": 263,
+            "cycles_seen": 137,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 75,
+            "life": 201,
+            "cycles_seen": 88,
+            "first_named": "s7",
+            "status": "caught",
+            "alarm_cycle": 65,
+            "lead": 136
+          },
+          {
+            "unit": 76,
+            "life": 215,
+            "cycles_seen": 205,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 96,
+            "lead": 119
+          },
+          {
+            "unit": 77,
+            "life": 196,
+            "cycles_seen": 162,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 129,
+            "lead": 67
+          },
+          {
+            "unit": 78,
+            "life": 179,
+            "cycles_seen": 72,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 79,
+            "life": 164,
+            "cycles_seen": 101,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 80,
+            "life": 223,
+            "cycles_seen": 133,
+            "first_named": "s13",
+            "status": "caught",
+            "alarm_cycle": 69,
+            "lead": 154
+          },
+          {
+            "unit": 81,
+            "life": 221,
+            "cycles_seen": 213,
+            "first_named": "s13",
+            "status": "caught",
+            "alarm_cycle": 124,
+            "lead": 97
+          },
+          {
+            "unit": 82,
+            "life": 171,
+            "cycles_seen": 162,
+            "first_named": "s17",
+            "status": "caught",
+            "alarm_cycle": 89,
+            "lead": 82
+          },
+          {
+            "unit": 83,
+            "life": 210,
+            "cycles_seen": 73,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 84,
+            "life": 230,
+            "cycles_seen": 172,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 40,
+            "lead": null
+          },
+          {
+            "unit": 85,
+            "life": 152,
+            "cycles_seen": 34,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 86,
+            "life": 199,
+            "cycles_seen": 110,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 87,
+            "life": 172,
+            "cycles_seen": 56,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 88,
+            "life": 183,
+            "cycles_seen": 68,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 89,
+            "life": 313,
+            "cycles_seen": 177,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 75,
+            "lead": null
+          },
+          {
+            "unit": 90,
+            "life": 174,
+            "cycles_seen": 146,
+            "first_named": "s7",
+            "status": "caught",
+            "alarm_cycle": 97,
+            "lead": 77
+          },
+          {
+            "unit": 91,
+            "life": 272,
+            "cycles_seen": 234,
+            "first_named": "s15",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 92,
+            "life": 170,
+            "cycles_seen": 150,
+            "first_named": "s21",
+            "status": "caught",
+            "alarm_cycle": 56,
+            "lead": 114
+          },
+          {
+            "unit": 93,
+            "life": 329,
+            "cycles_seen": 244,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 47,
+            "lead": null
+          },
+          {
+            "unit": 94,
+            "life": 188,
+            "cycles_seen": 133,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 95,
+            "life": 217,
+            "cycles_seen": 89,
+            "first_named": "s2",
+            "status": "caught",
+            "alarm_cycle": 80,
+            "lead": 137
+          },
+          {
+            "unit": 96,
+            "life": 234,
+            "cycles_seen": 97,
+            "first_named": "s4",
+            "status": "false",
+            "alarm_cycle": 45,
+            "lead": null
+          },
+          {
+            "unit": 97,
+            "life": 216,
+            "cycles_seen": 134,
+            "first_named": "s7",
+            "status": "false",
+            "alarm_cycle": 49,
+            "lead": null
+          },
+          {
+            "unit": 98,
+            "life": 180,
+            "cycles_seen": 121,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 99,
+            "life": 214,
+            "cycles_seen": 97,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 100,
+            "life": 218,
+            "cycles_seen": 198,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 96,
+            "lead": 122
+          }
+        ],
+        "v1_baseline": [
+          {
+            "unit": 1,
+            "life": 143,
+            "cycles_seen": 31,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 2,
+            "life": 147,
+            "cycles_seen": 49,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 3,
+            "life": 195,
+            "cycles_seen": 126,
+            "first_named": "s13",
+            "status": "caught",
+            "alarm_cycle": 107,
+            "lead": 88
+          },
+          {
+            "unit": 4,
+            "life": 188,
+            "cycles_seen": 106,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 78,
+            "lead": 110
+          },
+          {
+            "unit": 5,
+            "life": 189,
+            "cycles_seen": 98,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 81,
+            "lead": 108
+          },
+          {
+            "unit": 6,
+            "life": 198,
+            "cycles_seen": 105,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 7,
+            "life": 251,
+            "cycles_seen": 160,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 122,
+            "lead": 129
+          },
+          {
+            "unit": 8,
+            "life": 261,
+            "cycles_seen": 166,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 97,
+            "lead": 164
+          },
+          {
+            "unit": 9,
+            "life": 166,
+            "cycles_seen": 55,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 10,
+            "life": 288,
+            "cycles_seen": 192,
+            "first_named": "s17",
+            "status": "caught",
+            "alarm_cycle": 136,
+            "lead": 152
+          },
+          {
+            "unit": 11,
+            "life": 180,
+            "cycles_seen": 83,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 35,
+            "lead": null
+          },
+          {
+            "unit": 12,
+            "life": 341,
+            "cycles_seen": 217,
+            "first_named": "s21",
+            "status": "false",
+            "alarm_cycle": 46,
+            "lead": null
+          },
+          {
+            "unit": 13,
+            "life": 290,
+            "cycles_seen": 195,
+            "first_named": "s14",
+            "status": "false",
+            "alarm_cycle": 38,
+            "lead": null
+          },
+          {
+            "unit": 14,
+            "life": 153,
+            "cycles_seen": 46,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 15,
+            "life": 159,
+            "cycles_seen": 76,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 16,
+            "life": 197,
+            "cycles_seen": 113,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 115
+          },
+          {
+            "unit": 17,
+            "life": 215,
+            "cycles_seen": 165,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 103,
+            "lead": 112
+          },
+          {
+            "unit": 18,
+            "life": 161,
+            "cycles_seen": 133,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 75,
+            "lead": 86
+          },
+          {
+            "unit": 19,
+            "life": 222,
+            "cycles_seen": 135,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 73,
+            "lead": 149
+          },
+          {
+            "unit": 20,
+            "life": 200,
+            "cycles_seen": 184,
+            "first_named": "s21",
+            "status": "caught",
+            "alarm_cycle": 113,
+            "lead": 87
+          },
+          {
+            "unit": 21,
+            "life": 205,
+            "cycles_seen": 148,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 80,
+            "lead": 125
+          },
+          {
+            "unit": 22,
+            "life": 150,
+            "cycles_seen": 39,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 23,
+            "life": 243,
+            "cycles_seen": 130,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 101,
+            "lead": 142
+          },
+          {
+            "unit": 24,
+            "life": 206,
+            "cycles_seen": 186,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 92,
+            "lead": 114
+          },
+          {
+            "unit": 25,
+            "life": 193,
+            "cycles_seen": 48,
+            "first_named": "s21",
+            "status": "false",
+            "alarm_cycle": 46,
+            "lead": null
+          },
+          {
+            "unit": 26,
+            "life": 195,
+            "cycles_seen": 76,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 27,
+            "life": 206,
+            "cycles_seen": 140,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 102,
+            "lead": 104
+          },
+          {
+            "unit": 28,
+            "life": 255,
+            "cycles_seen": 158,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 104,
+            "lead": 151
+          },
+          {
+            "unit": 29,
+            "life": 261,
+            "cycles_seen": 171,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 115,
+            "lead": 146
+          },
+          {
+            "unit": 30,
+            "life": 258,
+            "cycles_seen": 143,
+            "first_named": "s9",
+            "status": "false",
+            "alarm_cycle": 78,
+            "lead": null
+          },
+          {
+            "unit": 31,
+            "life": 204,
+            "cycles_seen": 196,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 93,
+            "lead": 111
+          },
+          {
+            "unit": 32,
+            "life": 193,
+            "cycles_seen": 145,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 93,
+            "lead": 100
+          },
+          {
+            "unit": 33,
+            "life": 156,
+            "cycles_seen": 50,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 34,
+            "life": 210,
+            "cycles_seen": 203,
+            "first_named": "s20",
+            "status": "caught",
+            "alarm_cycle": 100,
+            "lead": 110
+          },
+          {
+            "unit": 35,
+            "life": 209,
+            "cycles_seen": 198,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 111,
+            "lead": 98
+          },
+          {
+            "unit": 36,
+            "life": 145,
+            "cycles_seen": 126,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 86,
+            "lead": 59
+          },
+          {
+            "unit": 37,
+            "life": 142,
+            "cycles_seen": 121,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 46,
+            "lead": 96
+          },
+          {
+            "unit": 38,
+            "life": 175,
+            "cycles_seen": 125,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 74,
+            "lead": 101
+          },
+          {
+            "unit": 39,
+            "life": 179,
+            "cycles_seen": 37,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 40,
+            "life": 161,
+            "cycles_seen": 133,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 67,
+            "lead": 94
+          },
+          {
+            "unit": 41,
+            "life": 141,
+            "cycles_seen": 123,
+            "first_named": "s13",
+            "status": "caught",
+            "alarm_cycle": 68,
+            "lead": 73
+          },
+          {
+            "unit": 42,
+            "life": 166,
+            "cycles_seen": 156,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 54,
+            "lead": 112
+          },
+          {
+            "unit": 43,
+            "life": 231,
+            "cycles_seen": 172,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 58,
+            "lead": null
+          },
+          {
+            "unit": 44,
+            "life": 163,
+            "cycles_seen": 54,
+            "first_named": "s21",
+            "status": "false",
+            "alarm_cycle": 36,
+            "lead": null
+          },
+          {
+            "unit": 45,
+            "life": 266,
+            "cycles_seen": 152,
+            "first_named": "s13",
+            "status": "caught",
+            "alarm_cycle": 111,
+            "lead": 155
+          },
+          {
+            "unit": 46,
+            "life": 193,
+            "cycles_seen": 146,
+            "first_named": "s17",
+            "status": "false",
+            "alarm_cycle": 45,
+            "lead": null
+          },
+          {
+            "unit": 47,
+            "life": 208,
+            "cycles_seen": 73,
+            "first_named": "s15",
+            "status": "false",
+            "alarm_cycle": 47,
+            "lead": null
+          },
+          {
+            "unit": 48,
+            "life": 170,
+            "cycles_seen": 78,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 49,
+            "life": 324,
+            "cycles_seen": 303,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 121,
+            "lead": 203
+          },
+          {
+            "unit": 50,
+            "life": 153,
+            "cycles_seen": 74,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 74,
+            "lead": 79
+          },
+          {
+            "unit": 51,
+            "life": 258,
+            "cycles_seen": 144,
+            "first_named": "s12",
+            "status": "caught",
+            "alarm_cycle": 98,
+            "lead": 160
+          },
+          {
+            "unit": 52,
+            "life": 218,
+            "cycles_seen": 189,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 82,
+            "lead": 136
+          },
+          {
+            "unit": 53,
+            "life": 190,
+            "cycles_seen": 164,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 75,
+            "lead": 115
+          },
+          {
+            "unit": 54,
+            "life": 218,
+            "cycles_seen": 121,
+            "first_named": "s4",
+            "status": "caught",
+            "alarm_cycle": 104,
+            "lead": 114
+          },
+          {
+            "unit": 55,
+            "life": 250,
+            "cycles_seen": 113,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 73,
+            "lead": null
+          },
+          {
+            "unit": 56,
+            "life": 151,
+            "cycles_seen": 136,
+            "first_named": "s4",
+            "status": "caught",
+            "alarm_cycle": 71,
+            "lead": 80
+          },
+          {
+            "unit": 57,
+            "life": 263,
+            "cycles_seen": 160,
+            "first_named": "s15",
+            "status": "caught",
+            "alarm_cycle": 112,
+            "lead": 151
+          },
+          {
+            "unit": 58,
+            "life": 213,
+            "cycles_seen": 176,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 75,
+            "lead": 138
+          },
+          {
+            "unit": 59,
+            "life": 208,
+            "cycles_seen": 94,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 60,
+            "life": 247,
+            "cycles_seen": 147,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 70,
+            "lead": null
+          },
+          {
+            "unit": 61,
+            "life": 180,
+            "cycles_seen": 159,
+            "first_named": "s21",
+            "status": "caught",
+            "alarm_cycle": 65,
+            "lead": 115
+          },
+          {
+            "unit": 62,
+            "life": 286,
+            "cycles_seen": 232,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 117,
+            "lead": 169
+          },
+          {
+            "unit": 63,
+            "life": 227,
+            "cycles_seen": 155,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 88,
+            "lead": 139
+          },
+          {
+            "unit": 64,
+            "life": 196,
+            "cycles_seen": 168,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 105,
+            "lead": 91
+          },
+          {
+            "unit": 65,
+            "life": 199,
+            "cycles_seen": 71,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 65,
+            "lead": 134
+          },
+          {
+            "unit": 66,
+            "life": 161,
+            "cycles_seen": 147,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 70,
+            "lead": 91
+          },
+          {
+            "unit": 67,
+            "life": 148,
+            "cycles_seen": 71,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 68,
+            "life": 195,
+            "cycles_seen": 187,
+            "first_named": "s20",
+            "status": "caught",
+            "alarm_cycle": 92,
+            "lead": 103
+          },
+          {
+            "unit": 69,
+            "life": 175,
+            "cycles_seen": 54,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 33,
+            "lead": null
+          },
+          {
+            "unit": 70,
+            "life": 246,
+            "cycles_seen": 152,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 132,
+            "lead": 114
+          },
+          {
+            "unit": 71,
+            "life": 186,
+            "cycles_seen": 68,
+            "first_named": "s21",
+            "status": "caught",
+            "alarm_cycle": 62,
+            "lead": 124
+          },
+          {
+            "unit": 72,
+            "life": 181,
+            "cycles_seen": 131,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 67,
+            "lead": 114
+          },
+          {
+            "unit": 73,
+            "life": 243,
+            "cycles_seen": 112,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 60,
+            "lead": null
+          },
+          {
+            "unit": 74,
+            "life": 263,
+            "cycles_seen": 137,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 133,
+            "lead": 130
+          },
+          {
+            "unit": 75,
+            "life": 201,
+            "cycles_seen": 88,
+            "first_named": "s4",
+            "status": "caught",
+            "alarm_cycle": 80,
+            "lead": 121
+          },
+          {
+            "unit": 76,
+            "life": 215,
+            "cycles_seen": 205,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 83,
+            "lead": 132
+          },
+          {
+            "unit": 77,
+            "life": 196,
+            "cycles_seen": 162,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 78,
+            "lead": 118
+          },
+          {
+            "unit": 78,
+            "life": 179,
+            "cycles_seen": 72,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 69,
+            "lead": 110
+          },
+          {
+            "unit": 79,
+            "life": 164,
+            "cycles_seen": 101,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 87,
+            "lead": 77
+          },
+          {
+            "unit": 80,
+            "life": 223,
+            "cycles_seen": 133,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 108,
+            "lead": 115
+          },
+          {
+            "unit": 81,
+            "life": 221,
+            "cycles_seen": 213,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 97,
+            "lead": 124
+          },
+          {
+            "unit": 82,
+            "life": 171,
+            "cycles_seen": 162,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 63,
+            "lead": 108
+          },
+          {
+            "unit": 83,
+            "life": 210,
+            "cycles_seen": 73,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 84,
+            "life": 230,
+            "cycles_seen": 172,
+            "first_named": "s12",
+            "status": "false",
+            "alarm_cycle": 40,
+            "lead": null
+          },
+          {
+            "unit": 85,
+            "life": 152,
+            "cycles_seen": 34,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 86,
+            "life": 199,
+            "cycles_seen": 110,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 87,
+            "lead": 112
+          },
+          {
+            "unit": 87,
+            "life": 172,
+            "cycles_seen": 56,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 88,
+            "life": 183,
+            "cycles_seen": 68,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 42,
+            "lead": null
+          },
+          {
+            "unit": 89,
+            "life": 313,
+            "cycles_seen": 177,
+            "first_named": "s8",
+            "status": "false",
+            "alarm_cycle": 75,
+            "lead": null
+          },
+          {
+            "unit": 90,
+            "life": 174,
+            "cycles_seen": 146,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 85,
+            "lead": 89
+          },
+          {
+            "unit": 91,
+            "life": 272,
+            "cycles_seen": 234,
+            "first_named": "s3",
+            "status": "false",
+            "alarm_cycle": 61,
+            "lead": null
+          },
+          {
+            "unit": 92,
+            "life": 170,
+            "cycles_seen": 150,
+            "first_named": "s21",
+            "status": "caught",
+            "alarm_cycle": 56,
+            "lead": 114
+          },
+          {
+            "unit": 93,
+            "life": 329,
+            "cycles_seen": 244,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 105,
+            "lead": 224
+          },
+          {
+            "unit": 94,
+            "life": 188,
+            "cycles_seen": 133,
+            "first_named": "s8",
+            "status": "caught",
+            "alarm_cycle": 96,
+            "lead": 92
+          },
+          {
+            "unit": 95,
+            "life": 217,
+            "cycles_seen": 89,
+            "first_named": null,
+            "status": "missed",
+            "alarm_cycle": null,
+            "lead": null
+          },
+          {
+            "unit": 96,
+            "life": 234,
+            "cycles_seen": 97,
+            "first_named": "s4",
+            "status": "false",
+            "alarm_cycle": 45,
+            "lead": null
+          },
+          {
+            "unit": 97,
+            "life": 216,
+            "cycles_seen": 134,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 105,
+            "lead": 111
+          },
+          {
+            "unit": 98,
+            "life": 180,
+            "cycles_seen": 121,
+            "first_named": "s11",
+            "status": "caught",
+            "alarm_cycle": 61,
+            "lead": 119
+          },
+          {
+            "unit": 99,
+            "life": 214,
+            "cycles_seen": 97,
+            "first_named": "s9",
+            "status": "caught",
+            "alarm_cycle": 89,
+            "lead": 125
+          },
+          {
+            "unit": 100,
+            "life": 218,
+            "cycles_seen": 198,
+            "first_named": "s14",
+            "status": "caught",
+            "alarm_cycle": 90,
+            "lead": 128
+          }
+        ]
+      }
+    }
+  },
+  "runtime_s": 9.1
+}
