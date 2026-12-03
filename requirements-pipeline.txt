@@ -4,3 +4,4 @@ numba==0.68.1
 matplotlib==3.11.2
 xgboost==3.4.1
 shap==0.54.1
+pyulog==1.4.0   # drone extension: PX4 ULog reader
