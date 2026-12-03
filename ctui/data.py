@@ -64,6 +64,19 @@ def headline():
     }
 
 
+def sim_check(regime_idx: int) -> dict:
+    """The simulator check of the recommended fixes for one regime, as every page shows it.
+    Levers the twin says do nothing (the decoy: predicted cut 0, range 0-0) are kept apart, so
+    they don't pad the "inside the 90% range" count. `err_pts` is the largest |predicted - observed|
+    in percentage points of relative cut, the same number in the status bar and on Simulate."""
+    chk = load()[4]["regimes"][regime_idx]["simulator_check"]
+    real = [c for c in chk if abs(c["predicted_rel_reduction"]) > 1e-9]
+    null = [c for c in chk if abs(c["predicted_rel_reduction"]) <= 1e-9]
+    return {"all": chk, "real": real, "null": null,
+            "inside": sum(1 for c in real if c["simulated_inside_interval"]), "n": len(real),
+            "err_pts": 100 * max(abs(c["predicted_rel_reduction"] - c["simulated_rel_reduction"]) for c in chk)}
+
+
 @st.cache_data
 def load_ai4i():
     from causaltwin import ai4i
@@ -190,6 +203,13 @@ def baseline_risk(regime_idx: int) -> float:
     """Average P(failure) from the twin's failure model over the regime."""
     _, fm_, seg_ = fitted_twin(regime_idx)
     return float(fm_.prob(seg_[load()[1]["kpi"]].to_numpy()).mean())
+
+
+def n_failures(regime_idx: int) -> int:
+    """Failure events recorded in a regime (the count in the status bar)."""
+    df_, truth_ = load()[:2]
+    reg = truth_["regimes"][regime_idx]
+    return int(df_["failure"].iloc[reg["t_start"]:reg["t_end"]].sum())
 
 
 def regime() -> int:

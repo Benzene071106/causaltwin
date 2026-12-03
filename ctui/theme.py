@@ -387,9 +387,31 @@ div[data-testid="stTooltipContent"] {{background: #1C212C; border: 1px solid {BO
 .ct-bar i {{display: block; height: 100%; border-radius: 6px;}}
 
 /* ---------- responsive */
+/* metric values and deltas wrap at word boundaries instead of ending in "…" */
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] *, [data-testid="stMetricDelta"],
+[data-testid="stMetricDelta"] * {{white-space: normal !important; overflow: visible !important;
+  text-overflow: clip !important; word-break: normal !important; overflow-wrap: normal !important;}}
 @media (max-width: 1200px) {{
   .ct-health {{grid-template-columns: 1fr; justify-items: center;}}
   .ct-health .lines {{width: 100%;}}
+  /* about 1024 px with the sidebar open: the main column is ~600 px wide */
+  .ct-status {{flex-wrap: wrap; overflow-x: visible;}}
+  .ct-status .cell {{min-width: 0; flex: 1 1 8.5rem; border-bottom: 1px solid {BORDER_SOFT};}}
+  .ct-kv b {{white-space: normal;}}
+  [data-testid="stMetricValue"] {{font-size: 1.2rem;}}
+  [data-testid="stMetricValue"], [data-testid="stMetricValue"] *, [data-testid="stMetricLabel"] p {{
+    white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
+    word-break: normal !important; overflow-wrap: normal !important;}}
+  [data-testid="stWidgetLabel"] p, [data-testid="stCheckbox"] label p, .stCheckbox label p,
+  .stButton button p {{white-space: normal; overflow: visible; text-overflow: clip;}}
+  [data-testid="stMetric"] {{padding-left: 0.6rem; padding-right: 0.6rem;}}
+  [data-testid="stMetricLabel"] p {{font-size: 0.74rem; overflow-wrap: normal; word-break: normal; hyphens: auto;}}
+  [data-testid="stMetricDelta"], [data-testid="stMetricDelta"] * {{white-space: normal !important;
+    overflow: visible !important; text-overflow: clip !important; max-width: 100%;
+    word-break: normal !important; overflow-wrap: normal !important; height: auto !important;}}
+}}
+@media (min-width: 701px) and (max-width: 1400px) {{
+  .ct-plant svg {{min-width: 0;}}  /* scale the schematic to the column instead of clipping it */
 }}
 @media (max-width: 900px) {{
   .block-container {{padding-left: 1rem; padding-right: 1rem; padding-top: 3.4rem;}}

@@ -204,7 +204,7 @@ def test_plant_schematic_is_safe_html():
                       fix_state=state, fix_risk=0.03, fix_path=[V[0], truth["kpi"]], stale="a <b> & c")
     assert all(line.strip() for line in svg.splitlines())       # no blank line ends the HTML block
     assert "a &lt;b&gt; &amp; c" in svg and "<b>" not in svg     # free text is escaped
-    assert "12.0%" in svg and "3.0%" in svg and "BEARING FAILED" in svg
+    assert "12.0%" in svg and "3.0%" in svg and "OVERLOAD EVENT" in svg
     assert svg.count("no causal path to failure") == len(V) - 1
     assert "class='pulse'" in svg
     # every tag's range marker sits inside its own tag
@@ -213,7 +213,7 @@ def test_plant_schematic_is_safe_html():
         m = re.search(rf"data-v='{v}'.*?<circle cx='([\d.]+)' cy='{y + 52.5}'", svg)
         assert m and x + 12 <= float(m.group(1)) <= x + 148
     quiet = P.schematic(state, roles, 0.01, 1, False)
-    assert "class='pulse'" not in quiet and "WITH THE FIX" not in quiet and "BEARING FAILED" not in quiet
+    assert "class='pulse'" not in quiet and "WITH THE FIX" not in quiet and "OVERLOAD EVENT" not in quiet
 
 
 def test_plant_view_numbers_come_from_the_twin():

@@ -12,7 +12,8 @@ R = D.regime()
 
 C.page_header("Data", "Simulated machine",
               "Simulated from a known linear lagged causal model, so every claim can be checked against "
-              "the truth. Traps are built in on purpose.",
+              "the truth. Traps are built in on purpose. A 'failure' is an overload event drawn "
+              "independently at each step with a probability set by bearing stress; the machine keeps running.",
               badges=[("Simulated · ground truth known", "accent"), (D.REGIME_SHORT[R], "")])
 
 s1, s2, s3, s4 = st.columns(4)

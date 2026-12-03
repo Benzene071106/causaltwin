@@ -30,8 +30,9 @@ def status_of(z: float) -> str:
     return "ok" if a < 1 else ("warn" if a < 2 else "bad")
 
 
-def state_at(seg, units: dict, variables: list[str], pos: int, window: int = 10, X=None) -> dict:
-    """State at row `pos` of the period: a `window`-step mean in physical units, and its deviation
+def state_at(seg, units: dict, variables: list[str], pos: int, window: int = 1, X=None) -> dict:
+    """State at row `pos` of the period: the reading at that step (or a `window`-step mean, if
+    asked) in physical units, and its deviation
     from the period's recorded mean in standard deviations. `X` (rows x variables, model units)
     replaces the recorded values, e.g. a counterfactual replay; the reference spread stays recorded."""
     lo = max(0, pos - window + 1)
@@ -129,7 +130,7 @@ def schematic(state: dict, roles: dict, risk: float, t_abs: int, failed: bool, o
                      f"fill='{theme.rgba(theme.WARN, 0.10)}' stroke='{theme.WARN}'/><text x='14' y='22' class='st'>"
                      f"⚠ {html.escape(stale)}</text></g>")
     fail_badge = (f"<g><rect x='540' y='240' width='120' height='22' rx='11' fill='{theme.rgba(theme.BAD, 0.18)}' "
-                  f"stroke='{theme.BAD}'/><text x='600' y='255' text-anchor='middle' class='fb'>BEARING FAILED</text></g>"
+                  f"stroke='{theme.BAD}'/><text x='600' y='255' text-anchor='middle' class='fb'>OVERLOAD EVENT</text></g>"
                   if failed else "<text x='600' y='262' class='lb' text-anchor='middle'>BEARING</text>")
     svg = f"""
 <div class='ct-plant'><svg viewBox='0 0 1000 {470 if stale else 425}' width='100%' role='img'

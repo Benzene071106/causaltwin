@@ -30,7 +30,10 @@ MODEL = os.environ.get("CT_ASSISTANT_MODEL", "claude-opus-5-5")
 # overloaded or times out; free-tier quotas are per model, so the fallback has its own quota.
 GEMINI_MODEL = os.environ.get("CT_GEMINI_MODEL", "gemini-3.8-flash")
 GEMINI_FALLBACK_MODEL = os.environ.get("CT_GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
-API_TIMEOUT_S = float(os.environ.get("CT_ASSISTANT_TIMEOUT_S", "30"))
+# Total time budget for one AI answer (all tool rounds and the fallback model together). After it
+# the panel answers from the template instead of keeping a visitor waiting.
+API_TIMEOUT_S = float(os.environ.get("CT_ASSISTANT_TIMEOUT_S", "15"))
+MIN_CALL_S = 2.0             # don't start a model call with less time than this left
 MAX_QUESTION_CHARS = 400
 MAX_TOOL_ROUNDS = 5
 HISTORY_TURNS = 3            # earlier question/answer pairs sent with a new question
@@ -89,7 +92,9 @@ TOOLS = [
 TOOL_NAMES = [t["name"] for t in TOOLS]
 
 SYSTEM = """You are "Twin Analyst", the assistant inside CausalTwin, a causal digital twin of a SIMULATED \
-milling machine (ground truth known). The failure is bearing stress crossing a threshold. Operators ask why the \
+milling machine (ground truth known). A "failure" is a simulated overload event: at each step it happens with a \
+probability set by bearing stress, independently of other steps, and the machine keeps running (it does not \
+stop). Operators ask why the \
 risk is what it is and what to change.
 
 Rules:
@@ -297,10 +302,12 @@ class Answer:
     unverified: list = field(default_factory=list)
     checked: int = 0                           # numbers in the answer that were checked
     model: str = ""                            # which model wrote it (AI mode only)
+    on_topic: bool = True                      # False: the template could not match the question
 
     def to_dict(self) -> dict:
         return dict(text=self.text, mode=self.mode, trace=self.trace, note=self.note,
-                    unverified=self.unverified, checked=self.checked, model=self.model)
+                    unverified=self.unverified, checked=self.checked, model=self.model,
+                    on_topic=self.on_topic)
 
 
 _NUM = re.compile(r"(?<![A-Za-z_])[-−+]?\d[\d,]*(?:\.\d+)?")
@@ -406,6 +413,15 @@ def route(q: str) -> list[tuple[str, dict]]:
     return [("get_risk_overview", {})]
 
 
+_OVERVIEW_WORDS = re.compile(r"risk|status|overview|health|how (bad|is|are)|failure rate|how many|summary")
+
+
+def understood(q: str) -> bool:
+    """True when the template router matched the question, False when it only fell through to
+    the default risk overview (then the answer must say it may not answer the question)."""
+    return route(q) != [("get_risk_overview", {})] or bool(_OVERVIEW_WORDS.search(q.lower()))
+
+
 def _p(v: str) -> str:
     return D.pretty(v)
 
@@ -492,9 +508,14 @@ def template_answer(question: str, regime: int, note: str = "") -> Answer:
         o = trace[0]["output"]
         parts[0] = (f"Failure risk is **{o['failure_risk_per_step_pct']:.1f}% per step** in {o['regime']} "
                     f"({o['failures_in_period']} failures in {o['steps_in_period']:,} steps).")
+    on_topic = understood(question)
+    if not on_topic:
+        parts.insert(0, "I could not match that question to one of my fixed answers, so here is the current "
+                        "risk overview instead.")
     text = " ".join(parts)
     n, bad = check_numbers(text, trace, question)
-    return Answer(text=text, mode="template", trace=trace, note=note, unverified=bad, checked=n)
+    return Answer(text=text, mode="template", trace=trace, note=note, unverified=bad, checked=n,
+                  on_topic=on_topic)
 
 
 # ---- AI mode
@@ -562,7 +583,15 @@ def session_gate(state: dict, now: float | None = None) -> str | None:
 
 def _client(key: str):
     import anthropic  # imported lazily: the app runs without it when no key is set
-    return anthropic.Anthropic(api_key=key, timeout=45.0, max_retries=1)
+    return anthropic.Anthropic(api_key=key, timeout=API_TIMEOUT_S, max_retries=0)
+
+
+def _remaining(deadline: float) -> float:
+    """Seconds left before `deadline`; raises TimeoutError when too little is left for a call."""
+    left = deadline - time.monotonic()
+    if left < MIN_CALL_S:
+        raise TimeoutError(f"answer budget of {API_TIMEOUT_S:g} s used up")
+    return left
 
 
 def ai_answer(question: str, regime: int, history: list[dict] | None = None, client=None,
@@ -584,9 +613,10 @@ def claude_answer(question: str, regime: int, history: list[dict] | None = None,
         msgs += [{"role": "user", "content": h["q"]}, {"role": "assistant", "content": h["a"]}]
     msgs.append({"role": "user", "content": f"[Selected regime: {D.REGIME_SHORT[regime]}]\n{question}"})
     trace = []
+    deadline = time.monotonic() + API_TIMEOUT_S
     for _ in range(MAX_TOOL_ROUNDS + 1):
         resp = client.beta.messages.create(
-            model=MODEL, max_tokens=4000, system=SYSTEM, tools=TOOLS, messages=msgs,
+            timeout=_remaining(deadline), model=MODEL, max_tokens=4000, system=SYSTEM, tools=TOOLS, messages=msgs,
             output_config={"effort": "low"}, cache_control={"type": "ephemeral"},
             betas=["server-side-fallback-2026-07-01"], fallbacks="default")
         if resp.stop_reason == "refusal":
@@ -662,16 +692,18 @@ def gemini_answer(question: str, regime: int, history: list[dict] | None = None,
     """Try the main Gemini model, then the fallback model on a rate limit / overload / timeout."""
     client = client or _gemini_client(_env("GEMINI_API_KEY"))
     models = models or [m for m in dict.fromkeys([GEMINI_MODEL, GEMINI_FALLBACK_MODEL]) if m]
+    deadline = time.monotonic() + API_TIMEOUT_S  # one budget for both models
     for i, m in enumerate(models):
         try:
-            return _gemini_loop(client, m, question, regime, history, on_tool)
+            return _gemini_loop(client, m, question, regime, history, on_tool, deadline)
         except Exception as e:  # noqa: BLE001
-            if i == len(models) - 1 or not _is_transient(e):
+            if i == len(models) - 1 or not _is_transient(e) or deadline - time.monotonic() < MIN_CALL_S:
                 raise
     raise RuntimeError("no Gemini model configured")
 
 
-def _gemini_loop(client, model: str, question: str, regime: int, history, on_tool) -> Answer:
+def _gemini_loop(client, model: str, question: str, regime: int, history, on_tool,
+                 deadline: float | None = None) -> Answer:
     from google.genai import types
     contents = []
     for h in (history or [])[-HISTORY_TURNS:]:
@@ -680,8 +712,11 @@ def _gemini_loop(client, model: str, question: str, regime: int, history, on_too
     contents.append(types.Content(role="user", parts=[types.Part(
         text=f"[Selected regime: {D.REGIME_SHORT[regime]}]\n{question}")]))
     cfg = _gemini_config(model)
+    deadline = deadline if deadline is not None else time.monotonic() + API_TIMEOUT_S
     trace = []
     for _ in range(MAX_TOOL_ROUNDS + 1):
+        cfg.http_options = types.HttpOptions(timeout=int(1000 * _remaining(deadline)),
+                                             retry_options=types.HttpRetryOptions(attempts=1))
         resp = client.models.generate_content(model=model, contents=contents, config=cfg)
         calls = list(resp.function_calls or [])
         if not calls:
@@ -753,3 +788,6 @@ SUGGESTIONS = [
     "Has the machine's behaviour changed?",
     "Why did the last failure happen?",
 ]
+
+PRESET_NOTE = ("Suggested question: answered instantly from a fixed template with the twin's own numbers "
+               "(no language model). Type a question to ask the model.")

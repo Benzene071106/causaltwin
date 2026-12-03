@@ -196,3 +196,26 @@ def fix_checks(regime_idx: int, target: float = 0.5) -> dict:
     return {"robust": ({"variable": rb["variable"], "pct": rb["fix"]["pct"], "cvar10": rb["fix"]["cvar10"],
                         "mean": rb["fix"]["mean"], "n": rb["fix"]["n"]} if rb else None),
             "log": log}
+
+
+def risk_change_label(p0: float, p1: float) -> str:
+    """'+405% risk' / '−50% risk': the relative change in failure risk, signed so up means worse."""
+    if p0 <= 0:
+        return "no baseline risk"
+    return f"{100 * (p1 - p0) / p0:+.0f}% risk"  # ASCII sign: st.metric colours the delta from it
+
+
+def what_if_verdict(sim_p0: float, sim_p1: float, twin_p0: float, twin_p1: float,
+                    flat_pct: float = 2.0) -> tuple[str, str]:
+    """Message and tone ('good' | 'bad' | 'flat') for the simulator check of a what-if.
+    The tone follows the OUTCOME on the plant: a change that raises the risk is shown as bad,
+    whether or not the twin predicted it correctly."""
+    rel = 100 * (sim_p1 - sim_p0) / sim_p0 if sim_p0 > 0 else 0.0
+    tone = "flat" if abs(rel) < flat_pct else ("bad" if rel > 0 else "good")
+    head = {"good": "Risk falls", "bad": "Risk rises: this change makes the machine worse",
+            "flat": "No real change in risk"}[tone]
+    tw = 100 * (twin_p1 - twin_p0) / twin_p0 if twin_p0 > 0 else 0.0
+    msg = (f"**{head}.** Simulator, same random noise, change applied: failure probability "
+           f"{100 * sim_p0:.1f}% → {100 * sim_p1:.1f}% ({rel:+.0f}% risk). "
+           f"The twin predicted {tw:+.0f}% risk.")
+    return msg, tone

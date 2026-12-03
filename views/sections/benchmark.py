@@ -140,7 +140,7 @@ with l1:
          f"{AB['levels_window']['caught']}, KPI monitor {SF['kpi_alarm']['detected_after_change']}",
          f"{SF['twin_alarm']['detected_after_change']} caught · {SF['twin_alarm']['false_alarm_unchanged_machines']} false"),
         ("good", "Counterfactual explanation of single failures",
-         f"All {CF['failures']} failures of regime 1, 'load −10%'",
+         f"{CF['failures']} of regime 1's {D.n_failures(0)} failures (all after the first 100 steps), 'load −10%'",
          f"pred {100 * CF['mean_predicted_p_avoided']:.0f}% vs real {100 * CF['actually_avoided_rate']:.0f}%"),
         ("good", "Decision-focused next experiment",
          f"{XC['machines']} machines, confounder hidden; better than round-robin on {rr['better_worse_tied'][0]}",
