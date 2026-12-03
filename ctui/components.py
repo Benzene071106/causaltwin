@@ -33,8 +33,8 @@ def run_section(name: str):
     header shrinks to an intro line, because the page already has a title.
 
     Runs the file with exec in a fresh namespace, not runpy.run_path: runpy registers the code
-    as sys.modules['__section__'] and deletes that entry afterwards, so two visitors rendering
-    a section at the same moment crashed each other with KeyError: '__section__'."""
+    as sys.modules['__section__'] and deletes that entry afterwards, a shared global that
+    concurrent visitors (one thread each) should not touch."""
     path = SECTIONS / f"{name}.py"
     code = compile(path.read_text(encoding="utf-8"), str(path), "exec")
     prev = _is_embedded()

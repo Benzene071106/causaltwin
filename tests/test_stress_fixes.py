@@ -7,6 +7,7 @@ Each test failed on main before the fix:
   3. a failure column holding counts (0..3) gave a generic "analysis failed" message;
   4. one or two failures gave a confident fix learned from nothing;
   5. data where no link between two variables survives crashed the page ("All discovered links").
+Test 6 guards section rendering under concurrent visitors (defensive; see the PR notes).
 """
 import numpy as np
 import pandas as pd
@@ -124,8 +125,8 @@ def test_your_data_page_survives_data_without_links(monkeypatch):
 
 # ---------------------------------------------------------------- 6 concurrent visitors
 def test_sections_render_concurrently_without_clobbering_each_other(tmp_path, monkeypatch):
-    """Before: runpy.run_path registered sys.modules['__section__'] and deleted it on exit, so
-    10 concurrent visitors produced KeyError: '__section__' (3 of 50 page loads failed)."""
+    """runpy.run_path registers sys.modules['__section__'] and deletes it on exit, and the
+    "embedded" flag was one global for all visitors. Sections must run side by side safely."""
     import sys
     import threading
     import time
