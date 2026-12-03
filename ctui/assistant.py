@@ -3,8 +3,9 @@
 Seven read-only tools call the twin's real functions (risk, causes, what-if, smallest fix,
 drift alarm, next experiment, last-failure explanation). Two answer modes:
 
-* AI mode: Claude picks the tools, reads their JSON results and writes the answer. Used only
-  when ANTHROPIC_API_KEY is set on the server (a Render env var, never in the repo).
+* AI mode: a language model picks the tools, reads their JSON results and writes the answer.
+  Provider order: Google Gemini when GEMINI_API_KEY is set (free AI Studio key), else Claude when
+  ANTHROPIC_API_KEY is set. Keys are server env vars (Render > Environment), never in the repo.
 * Template mode: a keyword router picks the tool and fills a fixed sentence. Used when no key
   is set, when a rate limit is hit, or when the API call fails.
 
@@ -25,6 +26,11 @@ from causaltwin import twin
 from ctui import data as D
 
 MODEL = os.environ.get("CT_ASSISTANT_MODEL", "claude-opus-5-5")
+# Gemini (free tier on an AI Studio key). The second model is tried when the first is rate-limited,
+# overloaded or times out; free-tier quotas are per model, so the fallback has its own quota.
+GEMINI_MODEL = os.environ.get("CT_GEMINI_MODEL", "gemini-3.8-flash")
+GEMINI_FALLBACK_MODEL = os.environ.get("CT_GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
+API_TIMEOUT_S = float(os.environ.get("CT_ASSISTANT_TIMEOUT_S", "30"))
 MAX_QUESTION_CHARS = 400
 MAX_TOOL_ROUNDS = 5
 HISTORY_TURNS = 3            # earlier question/answer pairs sent with a new question
@@ -290,10 +296,11 @@ class Answer:
     note: str = ""                             # why template mode was used, etc.
     unverified: list = field(default_factory=list)
     checked: int = 0                           # numbers in the answer that were checked
+    model: str = ""                            # which model wrote it (AI mode only)
 
     def to_dict(self) -> dict:
         return dict(text=self.text, mode=self.mode, trace=self.trace, note=self.note,
-                    unverified=self.unverified, checked=self.checked)
+                    unverified=self.unverified, checked=self.checked, model=self.model)
 
 
 _NUM = re.compile(r"(?<![A-Za-z_])[-−+]?\d[\d,]*(?:\.\d+)?")
@@ -491,9 +498,34 @@ def template_answer(question: str, regime: int, note: str = "") -> Answer:
 
 
 # ---- AI mode
-def api_key() -> str | None:
-    k = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+def _env(name: str) -> str | None:
+    k = os.environ.get(name, "").strip()
     return k or None
+
+
+def provider() -> str | None:
+    """'gemini' if GEMINI_API_KEY is set, else 'anthropic' if ANTHROPIC_API_KEY is set, else None."""
+    if _env("GEMINI_API_KEY"):
+        return "gemini"
+    if _env("ANTHROPIC_API_KEY"):
+        return "anthropic"
+    return None
+
+
+def api_key() -> str | None:
+    """The key of the active provider (None means template mode)."""
+    p = provider()
+    return _env("GEMINI_API_KEY") if p == "gemini" else _env("ANTHROPIC_API_KEY") if p == "anthropic" else None
+
+
+def provider_label(p: str | None = None) -> str:
+    p = p or provider()
+    return {"gemini": "Gemini", "anthropic": "Claude"}.get(p, "Template")
+
+
+def active_model(p: str | None = None) -> str:
+    p = p or provider()
+    return GEMINI_MODEL if p == "gemini" else MODEL if p == "anthropic" else ""
 
 
 class RateLimiter:
@@ -534,10 +566,19 @@ def _client(key: str):
 
 
 def ai_answer(question: str, regime: int, history: list[dict] | None = None, client=None,
-              on_tool=None) -> Answer:
-    """Claude answers with the twin's tools (manual tool-use loop). `history` is a list of
-    {'q', 'a'} text pairs from earlier in the chat. Raises on API errors (caller falls back)."""
-    client = client or _client(api_key())
+              on_tool=None, provider_name: str | None = None) -> Answer:
+    """The model answers with the twin's tools. `history` is a list of {'q', 'a'} text pairs from
+    earlier in the chat. Raises on API errors (the caller falls back to the template)."""
+    p = provider_name or provider() or "anthropic"
+    if p == "gemini":
+        return gemini_answer(question, regime, history, client=client, on_tool=on_tool)
+    return claude_answer(question, regime, history, client=client, on_tool=on_tool)
+
+
+def claude_answer(question: str, regime: int, history: list[dict] | None = None, client=None,
+                  on_tool=None) -> Answer:
+    """Claude answers with the twin's tools (manual tool-use loop)."""
+    client = client or _client(_env("ANTHROPIC_API_KEY"))
     msgs = []
     for h in (history or [])[-HISTORY_TURNS:]:
         msgs += [{"role": "user", "content": h["q"]}, {"role": "assistant", "content": h["a"]}]
@@ -556,7 +597,7 @@ def ai_answer(question: str, regime: int, history: list[dict] | None = None, cli
             if not text:
                 raise RuntimeError("empty answer")
             n, bad = check_numbers(text, trace, question)
-            return Answer(text=text, mode="ai", trace=trace, unverified=bad, checked=n)
+            return Answer(text=text, mode="ai", trace=trace, unverified=bad, checked=n, model=MODEL)
         msgs.append({"role": "assistant", "content": resp.content})
         results = []
         for u in uses[:4]:
@@ -573,16 +614,114 @@ def ai_answer(question: str, regime: int, history: list[dict] | None = None, cli
     raise RuntimeError("too many tool rounds")
 
 
+# ---- Gemini (google-genai SDK, manual function-calling loop)
+def _gemini_schema(schema):
+    """The Claude tool schemas, minus 'additionalProperties' (not every Gemini model accepts it;
+    run_tool validates the arguments anyway)."""
+    if isinstance(schema, dict):
+        return {k: _gemini_schema(v) for k, v in schema.items() if k != "additionalProperties"}
+    if isinstance(schema, list):
+        return [_gemini_schema(v) for v in schema]
+    return schema
+
+
+def gemini_tools():
+    from google.genai import types
+    return [types.Tool(function_declarations=[
+        types.FunctionDeclaration(name=t["name"], description=t["description"],
+                                  parameters_json_schema=_gemini_schema(t["input_schema"])) for t in TOOLS])]
+
+
+def _gemini_client(key: str):
+    from google import genai  # imported lazily: the app runs without it when no key is set
+    from google.genai import types
+    return genai.Client(api_key=key, http_options=types.HttpOptions(
+        timeout=int(API_TIMEOUT_S * 1000), retry_options=types.HttpRetryOptions(attempts=1)))
+
+
+def _gemini_config(model: str):
+    from google.genai import types
+    kw = dict(system_instruction=SYSTEM, tools=gemini_tools(), max_output_tokens=2048,
+              automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True))
+    if model.startswith("gemini-3"):
+        kw["thinking_config"] = types.ThinkingConfig(thinking_level="LOW")
+    return types.GenerateContentConfig(**kw)
+
+
+def _is_transient(e: Exception) -> bool:
+    """Rate limit, overload or timeout: worth trying the fallback model."""
+    code = getattr(e, "code", None)
+    if code in (408, 429, 500, 502, 503, 504):
+        return True
+    name = type(e).__name__.lower()
+    return "timeout" in name or isinstance(e, (TimeoutError, ConnectionError))
+
+
+def gemini_answer(question: str, regime: int, history: list[dict] | None = None, client=None,
+                  on_tool=None, models: list[str] | None = None) -> Answer:
+    """Try the main Gemini model, then the fallback model on a rate limit / overload / timeout."""
+    client = client or _gemini_client(_env("GEMINI_API_KEY"))
+    models = models or [m for m in dict.fromkeys([GEMINI_MODEL, GEMINI_FALLBACK_MODEL]) if m]
+    for i, m in enumerate(models):
+        try:
+            return _gemini_loop(client, m, question, regime, history, on_tool)
+        except Exception as e:  # noqa: BLE001
+            if i == len(models) - 1 or not _is_transient(e):
+                raise
+    raise RuntimeError("no Gemini model configured")
+
+
+def _gemini_loop(client, model: str, question: str, regime: int, history, on_tool) -> Answer:
+    from google.genai import types
+    contents = []
+    for h in (history or [])[-HISTORY_TURNS:]:
+        contents += [types.Content(role="user", parts=[types.Part(text=h["q"])]),
+                     types.Content(role="model", parts=[types.Part(text=h["a"])])]
+    contents.append(types.Content(role="user", parts=[types.Part(
+        text=f"[Selected regime: {D.REGIME_SHORT[regime]}]\n{question}")]))
+    cfg = _gemini_config(model)
+    trace = []
+    for _ in range(MAX_TOOL_ROUNDS + 1):
+        resp = client.models.generate_content(model=model, contents=contents, config=cfg)
+        calls = list(resp.function_calls or [])
+        if not calls:
+            cands = resp.candidates or []
+            parts = (cands[0].content.parts or []) if cands and cands[0].content else []
+            text = "".join(p.text for p in parts if getattr(p, "text", None) and not getattr(p, "thought", False))
+            text = text.strip()
+            if not text:
+                reason = getattr(cands[0], "finish_reason", None) if cands else None
+                raise RuntimeError(f"empty answer ({reason})" if reason else "empty answer")
+            n, bad = check_numbers(text, trace, question)
+            return Answer(text=text, mode="ai", trace=trace, unverified=bad, checked=n, model=model)
+        # replay the model turn unchanged (it carries the thought signatures Gemini 3 needs)
+        contents.append(resp.candidates[0].content)
+        parts = []
+        for c in calls[:4]:
+            args = dict(c.args or {})
+            if on_tool:
+                on_tool(c.name, args)
+            out = run_tool(c.name, args, regime)
+            trace.append({"tool": c.name, "input": args, "output": out})
+            parts.append(types.Part.from_function_response(name=c.name, response=out, id=c.id))
+        for c in calls[4:]:
+            parts.append(types.Part.from_function_response(
+                name=c.name, response={"error": "skipped: at most 4 tool calls per turn"}, id=c.id))
+        contents.append(types.Content(role="user", parts=parts))
+    raise RuntimeError("too many tool rounds")
+
+
 def answer(question: str, regime: int, state: dict, limiter: RateLimiter, history: list[dict] | None = None,
-           client=None, on_tool=None, cache: dict | None = None) -> Answer:
+           client=None, on_tool=None, cache: dict | None = None, provider_name: str | None = None) -> Answer:
     """Entry point used by the UI: AI mode when allowed, otherwise template mode."""
     q = " ".join(str(question).split())[:MAX_QUESTION_CHARS]
     if not q:
         return Answer(text="Ask me about the machine's failure risk, its causes, a what-if, or the smallest fix.",
                       mode="template")
-    if client is None and not api_key():
+    p = provider_name or provider() or ("anthropic" if client is not None else None)
+    if client is None and (p is None or not api_key()):
         return template_answer(q, regime)  # the panel header already says no model is configured
-    key = (regime, q.lower(), MODEL)
+    key = (regime, q.lower(), p, active_model(p))
     if cache is not None and not history and key in cache:  # same first question: reuse, costs nothing
         return Answer(**cache[key])
     why = session_gate(state) or limiter.try_acquire()
@@ -591,10 +730,14 @@ def answer(question: str, regime: int, state: dict, limiter: RateLimiter, histor
     state["ask_ai_count"] = state.get("ask_ai_count", 0) + 1
     state["ask_ai_last"] = time.time()
     try:
-        a = ai_answer(q, regime, history, client=client, on_tool=on_tool)
+        a = ai_answer(q, regime, history, client=client, on_tool=on_tool, provider_name=p)
     except Exception as e:  # noqa: BLE001 - any API failure falls back to the template
-        return template_answer(q, regime, note=f"The AI call failed ({type(e).__name__}), so this answer comes "
-                                               "from a fixed template.")
+        why = ("the AI service is busy or its free quota is used up right now" if getattr(e, "code", None) == 429
+               else "the AI service took too long" if _is_transient(e) and "timeout" in type(e).__name__.lower()
+               else f"the AI call failed ({type(e).__name__}"
+                    + (f" {e.code})" if isinstance(getattr(e, "code", None), int) else ")"))
+        return template_answer(q, regime, note=f"{why[0].upper()}{why[1:]}, so this answer comes from a fixed "
+                                               "template.")
     if cache is not None and not history:
         if len(cache) > 200:
             cache.clear()

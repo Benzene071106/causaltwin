@@ -489,11 +489,12 @@ A floating **Twin Analyst** button on every page opens a chat panel. It answers 
 - **Grounded in seven read-only tools** that call the twin's own code (`ctui/assistant.py`): current risk, ranked causes, what-if (with a 90% range for one setpoint), smallest fix, change alarm, next experiment, and the last failure's counterfactual explanation.
 - **Every number is checked.** After each answer, every number in the text is matched against the numbers in the tool results (allowing rounding and fraction → percent). The panel shows "All N numbers checked against the twin", or flags the ones it could not find.
 - **"How I got this"** under each answer lists every tool call with its input and raw JSON output.
-- **Two modes.** With `ANTHROPIC_API_KEY` set on the server, Claude (`claude-opus-5-5`, low effort) chooses the tools and words the answer. Without a key, a keyword router picks the tool and fills a fixed sentence, so the panel still works offline and nothing leaves the server. API errors and limits fall back to the template answer.
+- **Two modes.** With an API key on the server, a language model chooses the tools and words the answer. Provider order: **Google Gemini** if `GEMINI_API_KEY` is set (free AI Studio key; `gemini-3.8-flash`, falling back to `gemini-3.5-flash-lite` on a rate limit, overload or timeout; override with `CT_GEMINI_MODEL` / `CT_GEMINI_FALLBACK_MODEL`), else **Claude** if `ANTHROPIC_API_KEY` is set (`claude-opus-5-5`, low effort). Without a key, a keyword router picks the tool and fills a fixed sentence, so the panel still works offline and nothing leaves the server. API errors, timeouts (30 s) and limits fall back to the template answer.
 - **Caps so a public demo can't drain the key:** 15 AI answers per browser session, 3 s between questions, 60 per hour and 300 per day for the whole server (env vars `CT_ASSISTANT_SESSION_LIMIT`, `CT_ASSISTANT_HOURLY_LIMIT`, `CT_ASSISTANT_DAILY_LIMIT`), questions cut at 400 characters, at most 5 tool rounds, and repeated first questions served from a cache.
-- **Setting the key on Render:** Dashboard → the `causaltwin` service → Environment → Add environment variable `ANTHROPIC_API_KEY`. Never put it in the repository; `.env` and `.streamlit/secrets.toml` are git-ignored.
+- **Free-tier privacy note:** on Gemini's free tier Google may use prompts to improve its products. The prompts hold the visitor's question and the twin's tool results (simulated-machine numbers only); the panel tells visitors not to type anything private.
+- **Setting the key on Render:** get a free key at Google AI Studio (aistudio.google.com → Get API key), then Dashboard → the `causaltwin` service → Environment → Add environment variable `GEMINI_API_KEY` → Save (Render redeploys). Never put it in the repository; `.env` and `.streamlit/secrets.toml` are git-ignored.
 
-The causal engine itself does not use a language model. Claude only picks which twin computation to run and phrases the result.
+The causal engine itself does not use a language model. The model only picks which twin computation to run and phrases the result.
 
 ## Limits (read before judging)
 

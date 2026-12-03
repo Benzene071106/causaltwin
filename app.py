@@ -66,7 +66,7 @@ with st.sidebar:
                 st.caption("PCMCI with partial-correlation tests (tigramite), max lag 3, α = 0.01; 100 "
                            "block-bootstrap resamples; linear structural causal model; smallest-fix "
                            "search over ±30%. The causal engine runs on a CPU with no LLM. "
-                           "The optional Twin Analyst assistant uses Claude only to choose which twin "
+                           "The optional Twin Analyst assistant uses a language model (Gemini or Claude) only to choose which twin "
                            "computations to run and to word the answer; every number it gives is checked "
                            "against those results.")
                 st.markdown("**Data**")
