@@ -173,7 +173,7 @@ st.caption(f"Change from nominal on the horizontal axis (−30% to +30%). Red da
 
 # ================================================================ verification
 C.section("Checked against the simulator",
-          "Recommendation applied to the real simulated machine, same noise. Precomputed for the 50% target.")
+          "Recommendation applied to the simulated machine, same noise. Precomputed for the 50% target.")
 if target == 50:
     chk = rreg["simulator_check"]
     v1, v2 = st.columns([1.35, 1], gap="medium")
@@ -200,7 +200,7 @@ if target == 50:
     with v2:
         inside = sum(1 for c in chk if c["simulated_inside_interval"])
         err = max(abs(c["predicted_rel_reduction"] - c["simulated_rel_reduction"]) for c in chk)
-        C.stat("Verified inside the 90% range", f"{inside} / {len(chk)}", tone="good" if inside == len(chk) else "warn",
+        C.stat("Simulator result inside the 90% range", f"{inside} / {len(chk)}", tone="good" if inside == len(chk) else "warn",
                foot="Each recommended change was applied to the simulated plant with the same random noise.")
         C.stat("Largest prediction error", f"{100 * err:.1f}", unit="pts",
                foot="Twin's predicted cut minus the cut the plant actually showed.")
@@ -220,7 +220,7 @@ else:
 
 # ================================================================ vs predictive baselines
 C.section("Would a predictive model have advised the same?",
-          "200 fresh simulated machines: each method picks one lever and direction, the change is fixed at 10%, and "
+          "One simulated plant, 200 noise draws (and a re-run on 200 different plants on the Evidence page): each method picks one lever and direction, the change is fixed at 10%, and "
           "the simulator measures the real cut. Full results on the Evidence page.")
 H2 = D.load_h2h()
 cond = "regime 1 (method built here)" if R == 0 else "regime 2 (held out)"

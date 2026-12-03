@@ -89,7 +89,7 @@ if R == 1:
     alerts.append(("warn", "Plant change detected near t = 2000",
                    f"The motor-temperature equation stopped fitting: the coolant lost half its effect. "
                    f"Named correctly on {SF['equation_blamed'].get('motor_temp', 0)} of "
-                   f"{SF['changing_machines']} test machines. The fix below is re-planned.", "alarm"))
+                   f"{SF['changing_machines']} simulated test runs. The fix below is re-planned.", "alarm"))
 alerts.append(("bad" if rate >= 0.05 else "warn", f"{100 * rate:.1f}% of steps end in a failure",
                f"Average failure risk {100 * p_base:.1f}% per step in t = {reg['t_start']}–{reg['t_end']}.",
                "risk"))
@@ -97,7 +97,7 @@ alerts.append(("warn", f"{D.pretty(DECOY)} looks guilty but is not",
                "It rises with failures, yet the causal engine finds no path from it to the failure. "
                "Acting on it would change nothing.", "symptom"))
 if best0 and chk0:
-    alerts.append(("good", "Recommended fix verified on the plant",
+    alerts.append(("good", "Recommended fix checked on the simulated plant",
                    f"Twin predicted a {100 * chk0['predicted_rel_reduction']:.0f}% cut; the simulated plant "
                    f"gave {100 * chk0['simulated_rel_reduction']:.0f}%.", "check"))
 events = []

@@ -79,7 +79,7 @@ TOOLS = [
      "input_schema": _NO_ARGS},
     {"name": "get_next_experiment",
      "description": "When the twin could be wrong (a hidden confounder), the on/off test plan for each lever, "
-                    "the verdicts, how the fix changed after the tests, and the stress test on fresh machines.",
+                    "the verdicts, how the fix changed after the tests, and the stress test on other noise draws of the plant.",
      "input_schema": _NO_ARGS},
     {"name": "explain_recent_failure",
      "description": "Counterfactual explanation of the most recent failure in the selected regime: what drove "
@@ -472,7 +472,7 @@ def template_text(tool: str, out: dict, question: str = "") -> str:
         st_ = out["stress_test"]
         return (f"With {out['scenario']}, the twin's first fix only gave a {out['fix_before_tests']['real_cut_pct']:.0f}% "
                 f"real cut. Short on/off tests on each lever fixed that to "
-                f"{out['fix_after_tests']['real_cut_pct']:.0f}%. Honest limit: on {st_['machines']} fresh machines the "
+                f"{out['fix_after_tests']['real_cut_pct']:.0f}%. Honest limit: on {st_['machines']} other noise draws of the plant the "
                 f"average real cut only moved {st_['mean_real_cut_before_pct']:.0f}% → "
                 f"{st_['mean_real_cut_after_pct']:.0f}%; the tests are best at ruling out a false lever.")
     if tool == "explain_recent_failure":

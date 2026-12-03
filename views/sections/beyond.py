@@ -1,5 +1,5 @@
 """Beyond the simulator: risk-aware fixes, checks on logged data, the nonlinear option and
-a second real-data domain (NASA C-MAPSS). Every number is read from results/."""
+a second domain (NASA C-MAPSS, an external engine simulator). Every number is read from results/."""
 import pandas as pd
 import streamlit as st
 
@@ -20,14 +20,14 @@ P = D.pretty
 C.page_header("Evidence", "Beyond the simulator",
               "Four ways to trust a fix without taking the simulator's word for it: plan for the bad case, "
               "check against the plant's own history, let the model bend where the plant bends, and run on "
-              "real benchmark data we did not generate.",
+              "an external benchmark we did not generate (NASA's engine simulator, not real engine data).",
               badges=[("Simulated + NASA C-MAPSS", "accent")])
 
 # ------------------------------------------------------------------ 1 robust fix
 C.section("1 · Plan for the bad case (worst 10%)",
           f"The usual fix aims exactly at the target, so it falls short about half the time. The robust fix "
           f"refits the twin on 100 resamples of the data and picks the smallest change whose **average over the "
-          f"worst 10% of them** still reaches the target. {RB['machines']} fresh machines, {RB['target_cut_pct']:.0f}% "
+          f"worst 10% of them** still reaches the target. {RB['machines']} noise draws of the simulated plant, {RB['target_cut_pct']:.0f}% "
           "target, judged by the simulator.")
 a, b, c = st.columns(3)
 with a:
@@ -53,7 +53,7 @@ C.section("2 · Check the fix on logged data, without the simulator",
           "Every time an operator moved a setpoint in the past is a small natural experiment. CausalTwin compares "
           "the KPI just after each logged move with just before it, adjusts for the other setpoints and the "
           "weather, and compares the effect with the twin's. "
-          f"{LC['machines']} fresh machines, three levers each.")
+          f"{LC['machines']} noise draws of the simulated plant, three levers each.")
 rows = []
 for cond, label in (("logged", "Operators moved setpoints (logged history)"),
                     ("no_moves", "Setpoints never moved on purpose"),
@@ -97,7 +97,7 @@ C.callout("Our twist", "It names the equation that bends",
 
 # ------------------------------------------------------------------ 4 C-MAPSS
 eq, raw = CS["causal_equation_alarm"], CS["raw_sensor_monitor"]
-C.section("4 · A second domain: NASA C-MAPSS turbofan engines (real benchmark)",
+C.section("4 · A second domain: NASA C-MAPSS turbofan engines (external simulated benchmark)",
           f"FD001: 100 engines run from new to failure (Saxena et al. 2008). CausalTwin learned "
           f"{CM['n_links']} links between {len(CM['equations'])} sensors from the healthy first 30% of 50 engines, "
           "then ran its plant-change alarm on the other 50 as they wore out. Both monitors were tuned to the "

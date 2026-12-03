@@ -11,17 +11,22 @@ from ctui import theme
 H = D.headline()
 hh = H["h2h"]
 SF = D.load_json("stale_fix.json")["summary"]
+HP = D.load_json("head_to_head_plants.json")["summary"]
+HP1, HP2, HPH = HP["regime 1"], HP["regime 2"], HP["regime 1, confounder hidden"]
+AB = D.load_json("alarm_baselines.json")["results"]["full-size change (stale_fix seeds)"]
 
 C.page_header("Evidence", "Benchmark",
-              "Does following each method's advice actually reduce failures? Tested on fresh simulated machines "
-              "where the right answer is known, and on real data.")
+              "Does following each method's advice actually reduce failures? Tested on our simulator, where the "
+              "right answer is known, and on the synthetic AI4I dataset. None of it is real plant data.")
 
 k1, k2, k3, k4 = st.columns(4)
-k1.metric("Best lever picked, 200 fresh machines",
-          f"{hh['causaltwin']['matched_oracle']} / {hh['episodes']}", border=True,
-          help=f"Each method picks one 10% change; the simulator judges it. SHAP on an XGBoost "
-               f"failure model: {hh['shap']['matched_oracle']} / {hh['episodes']}, correlation: "
-               f"{hh['correlation']['matched_oracle']} / {hh['episodes']}. Simulated, regime 1.")
+k1.metric("Best lever picked, 200 different plants",
+          f"{HP1['causaltwin']['matched_oracle']} / {HP1['episodes']}", border=True,
+          help=f"200 simulated plants with the same causal structure and different coefficients. Each "
+               f"method picks one 10% change; the simulator judges it. SHAP on an XGBoost failure model: "
+               f"{HP1['shap']['matched_oracle']}, Granger: {HP1['granger']['matched_oracle']}, correlation: "
+               f"{HP1['correlation']['matched_oracle']}. On one plant with 200 noise draws: "
+               f"{hh['causaltwin']['matched_oracle']} / {hh['episodes']}.")
 k2.metric("Real cut in failures: CausalTwin vs. SHAP",
           f"{hh['causaltwin']['mean_real_cut_pct']:.0f}% vs. {hh['shap']['mean_real_cut_pct']:.0f}%",
           border=True,
@@ -31,16 +36,18 @@ k2.metric("Real cut in failures: CausalTwin vs. SHAP",
                f"CausalTwin on {hh['causaltwin']['worse_than_doing_nothing']}.")
 k3.metric("Plant change caught (alarm)",
           f"{SF['twin_alarm']['detected_after_change']} / {SF['changing_machines']}", border=True,
-          help=f"Median {SF['twin_alarm']['delay_steps_median']:.0f} steps after the change. A monitor on "
-               f"the KPI alone caught {SF['kpi_alarm']['detected_after_change']}. False alarms: "
+          help=f"Simulated. Median {SF['twin_alarm']['delay_steps_median']:.0f} steps after the change. A monitor "
+               f"of every sensor's level caught {AB['levels_window']['caught']}, the KPI alone "
+               f"{SF['kpi_alarm']['detected_after_change']}. On simulated engine wear (NASA C-MAPSS) a level "
+               f"monitor does as well or better; see Beyond the simulator. False alarms: "
                f"{SF['twin_alarm']['false_alarm_unchanged_machines']} / {SF['unchanged_machines']}.")
-k4.metric("Real data (AI4I): machines fixed", f"{H['ai4i_fixed']} / {H['ai4i_at_risk']}",
+k4.metric("AI4I (synthetic): at-risk rows fixed", f"{H['ai4i_fixed']} / {H['ai4i_at_risk']}",
           border=True,
-          help=f"AI4I 2020, checked on the published failure rules. The correlation rule "
+          help=f"AI4I 2020 is a synthetic dataset; fixes are checked on its generator's published failure rules. The correlation rule "
                f"'reduce torque 10%' fixes {H['ai4i_naive']}.")
 
 C.section("Head-to-head: real cut in failures",
-          "200 fresh simulated machines per condition (seeds never used before). Each method picks one lever "
+          "One simulated plant, 200 noise draws per condition (seeds never used before). Each method picks one lever "
           "and a direction; the change is fixed at 10% and applied in the simulator, which measures the real "
           "cut in failure probability. SHAP = TreeSHAP on an XGBoost failure classifier. Higher is better.")
 H2 = D.load_h2h()
@@ -82,7 +89,7 @@ st.caption(f"Average real cut · machines where the best possible lever was pick
 HS = D.load_json("head_to_head_sealed.json")
 HS1 = HS["summary"]["regime 1 (method built here)"]
 HS2 = HS["summary"]["regime 2 (held out)"]
-C.callout("Sealed re-run", f"Same result on {HS1['episodes']} machines nobody had looked at",
+C.callout("Sealed re-run", f"Same result on {HS1['episodes']} noise seeds nobody had looked at",
           f"After the method was frozen (commit {HS['method_commit'][:7]}), the same protocol ran **once** on new "
           f"seeds {HS['seeds'][0]}–{HS['seeds'][1]}. CausalTwin: best lever "
           f"**{HS1['causaltwin']['matched_oracle']}/{HS1['episodes']}**, real cut "
@@ -90,6 +97,14 @@ C.callout("Sealed re-run", f"Same result on {HS1['episodes']} machines nobody ha
           f"than doing nothing on {HS1['shap']['worse_than_doing_nothing']}). Held-out regime: "
           f"{HS2['causaltwin']['mean_real_cut_pct']:.0f}% (Granger ties again). Nothing was re-tuned.",
           tone="good")
+C.callout("Different plants", f"{HP1['causaltwin']['matched_oracle']} / {HP1['episodes']} on 200 different plants, not 200 / 200",
+          f"The runs above use one plant with different noise. Re-run once on 200 plants with the same causal "
+          f"structure and coefficients drawn per plant (rules written down first), so the best lever changes "
+          f"from plant to plant. CausalTwin picked it on **{HP1['causaltwin']['matched_oracle']}/{HP1['episodes']}** "
+          f"(regime 2: {HP2['causaltwin']['matched_oracle']}, confounder hidden: {HPH['causaltwin']['matched_oracle']}); "
+          f"SHAP {HP1['shap']['matched_oracle']}, Granger {HP1['granger']['matched_oracle']}, correlation "
+          f"{HP1['correlation']['matched_oracle']}. It never made failures worse. Limit: every plant shares the "
+          "demo plant's structure.", tone="good")
 
 l1, l2 = st.columns([2, 1], gap="large")
 with l1:
@@ -101,23 +116,28 @@ with l1:
     XC = D.load_json("experiment_curve.json")["summary"]
     tt = D.load_json("tep.json")["splits"]["test"]
     rr = XC["decision_focused_vs_round-robin"]
+    CM2A, CM2B = (v["summary"] for v in D.load_json("cmapss_v2.json")["sealed"].values())
     C.ledger([
         ("good", "Head-to-head vs. correlation, Granger, SHAP",
-         f"{3 * hh['episodes']} fresh simulated machines, three conditions",
+         f"One simulated plant, {hh['episodes']} noise draws per condition, three conditions",
          f"{hh['causaltwin']['matched_oracle']}/{hh['episodes']} best lever"),
+        ("good", "Head-to-head on 200 different plants",
+         "Coefficients drawn per plant, same structure; run once",
+         f"{HP1['causaltwin']['matched_oracle']}/{HP1['episodes']} best lever"),
         ("good", "Sealed re-run on unseen seeds",
          f"Method frozen, then run once: seeds {HS['seeds'][0]}–{HS['seeds'][1]}",
          f"{HS1['causaltwin']['matched_oracle']}/{HS1['episodes']} best lever"),
         ("good", "Refutation checks on the recommended lever",
-         f"{FX['machines']} fresh machines; a fluke link on 300 steps is the negative control",
+         f"{FX['machines']} noise draws of the simulated plant; a fluke link on 300 steps is the negative control",
          f"{FX['real_levers_survived'][0]}/{FX['real_levers_survived'][1]} real pass · "
          f"{FX['fluke_link_flagged']}/{FX['machines']} flukes caught"),
         ("good", "Combined fix (three setpoints together)",
-         f"{FX['machines']} fresh machines, 50% target: largest move {FX['combined_largest_move_pct_mean']:.1f}% "
+         f"{FX['machines']} noise draws, 50% target: largest move {FX['combined_largest_move_pct_mean']:.1f}% "
          f"vs {FX['single_fix_pct_mean']:.1f}% on one setpoint",
          f"pred {FX['combined_predicted_cut_pct_mean']:.0f}% vs real {FX['combined_real_cut_pct_mean']:.0f}%"),
         ("good", "Plant-change alarm",
-         f"{SF['changing_machines']} changing + {SF['unchanged_machines']} unchanged machines",
+         f"Simulated: {SF['changing_machines']} changing + {SF['unchanged_machines']} unchanged; level monitor "
+         f"{AB['levels_window']['caught']}, KPI monitor {SF['kpi_alarm']['detected_after_change']}",
          f"{SF['twin_alarm']['detected_after_change']} caught · {SF['twin_alarm']['false_alarm_unchanged_machines']} false"),
         ("good", "Counterfactual explanation of single failures",
          f"All {CF['failures']} failures of regime 1, 'load −10%'",
@@ -126,10 +146,13 @@ with l1:
          f"{XC['machines']} machines, confounder hidden; better than round-robin on {rr['better_worse_tied'][0]}",
          f"p = {rr['wilcoxon_p']:.4f}"),
         ("warn", "Next-best experiment, stress test",
-         f"{SX['machines']} fresh machines: rules out the decoy, but only a small average gain",
+         f"{SX['machines']} noise draws: rules out the decoy, but only a small average gain",
          f"{100 * SX['mean_real_cut_before']:.0f}% → {100 * SX['mean_real_cut_after']:.0f}% real cut"),
-        ("good", "Real data: AI4I 2020", "Checked on the published failure rules",
+        ("good", "AI4I 2020 (synthetic)", "Checked on its generator's published failure rules",
          f"{H['ai4i_fixed']}/{H['ai4i_at_risk']} fixed (corr. {H['ai4i_naive']})"),
+        ("bad", "NASA C-MAPSS engine wear (external simulator)",
+         "Pre-registered, sealed sets run once; a sensor-level monitor is as good or better",
+         f"{CM2A['ours']['caught']} vs {CM2A['baseline']['caught']} · {CM2B['ours']['caught']} vs {CM2B['baseline']['caught']} engines"),
         ("warn", "Tennessee Eastman root cause",
          f"{tt['faults']} faults, 52 variables; ties the first-alarm rule at 3 h, behind at longer windows",
          f"top-3 {tt['summary']['causal']['top3']}/{tt['faults']}"),

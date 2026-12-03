@@ -58,7 +58,7 @@ st.caption(f"Change in {D.pretty(KPI)} (index units). Each test is sized to dete
 SX = D.load_json("stress_experiment.json")["summary"]
 dv, rv = SX["decoy_verdicts"], SX["real_lever_verdicts"]
 st.warning(
-    f"**Stress test on {SX['machines']} fresh machines: this example is a favourable case.** "
+    f"**Stress test on {SX['machines']} noise draws of the plant: this example is a favourable case.** "
     f"The decoy test said *no effect* on {dv['no effect']} machines, *inconclusive* on "
     f"{dv['inconclusive']}, and never confirmed the decoy ({dv['confirmed']} / {SX['machines']}). "
     f"Real-lever tests were right {rv['confirmed']} times and wrong "
@@ -74,7 +74,7 @@ C.section("Which test next? Spend plant time where it changes the decision",
           "Tests cost plant time, so the order matters. CausalTwin tests the lever its current fix is built "
           "on, because that lever's effect size decides whether the fix hits the target, and moves to the "
           f"runner-up once it is precise. After each round of {XC['steps_per_round']} steps it updates its "
-          f"belief and re-plans. Same budget, {XC['machines']} fresh simulated machines with the confounder "
+          f"belief and re-plans. Same budget, {XC['machines']} noise draws of the simulated plant with the confounder "
           "hidden. Lower is better.")
 gaps = XC["mean_gap_to_target_pts_by_round"]
 long = pd.DataFrame([{"plant steps spent on tests": r * XC["steps_per_round"], "policy": p,
