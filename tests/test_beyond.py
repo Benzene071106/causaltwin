@@ -275,6 +275,40 @@ def test_cmapss_v2_results_are_reported_honestly():
     assert lk["links_within_engine_directed"] < lk["links_stacked_engines_directed"]
 
 
+def test_cmapss_condition_ids_and_normaliser():
+    d = pd.DataFrame({"op1": [0.001, 9.998, 42.002, 0.0, 10.0, 42.0],
+                      "a": [1.0, 10.0, 100.0, 3.0, 12.0, 104.0], "b": [5.0] * 6})
+    assert cmapss.condition(d).tolist() == [0, 10, 42, 0, 10, 42]
+    n = cmapss.ConditionNormaliser(d, ["a", "b"])
+    assert n.sensors == ["a"]                                              # constant sensor dropped
+    z = n(d)
+    assert np.allclose(z["a"].groupby(cmapss.condition(d)).mean(), 0)      # each condition centred
+    with pytest.raises(ValueError):
+        n(pd.DataFrame({"op1": [25.0], "a": [1.0], "b": [5.0]}))           # unseen condition
+    g = cmapss.global_normaliser(d, ["a"])(d)
+    assert abs(g["a"].mean()) < 1e-12
+
+
+def test_cmapss_multicondition_results_reported_honestly():
+    import hashlib
+    reg = (ROOT / "docs" / "cmapss-multicondition-preregistration.md").read_text()
+    for f in ("train_FD002.txt", "train_FD004.txt", "test_FD002.txt", "RUL_FD002.txt"):
+        assert hashlib.sha256((ROOT / "data" / "cmapss" / f).read_bytes()).hexdigest() in reg, f
+    m = json.loads((ROOT / "results" / "cmapss_multi.json").read_text())
+    sel = json.loads((ROOT / "results" / "cmapss_multi_selection.json").read_text())
+    tab = sel["table"]
+    strong = [n for n in tab if n.startswith("strong:")]
+    assert " + ".join(f"{a}:{b}" for a, b in sel["strong"]) == max(strong, key=lambda n: cmapss.select_key(tab[n]))
+    win = all(r["summary"]["ours"]["caught"] > r["summary"]["strong"]["caught"] for r in m["sealed"].values())
+    assert m["verdict_vs_strong"] == ("win" if win else "no win")
+    for r in m["sealed"].values():
+        for sm in r["summary"].values():
+            assert sm["caught"] + sm["false"] + sm["missed"] == sm["engines"]
+    if not win:
+        assert "no win" in (ROOT / "views" / "sections" / "beyond.py").read_text()
+        assert "no win by our own rule" in (ROOT / "README.md").read_text()
+
+
 # ------------------------------------------------------------------ results files
 def test_results_back_the_claims_on_the_beyond_tab():
     rb = json.loads((ROOT / "results" / "robust_eval.json").read_text())["summary"]

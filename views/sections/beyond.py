@@ -13,6 +13,8 @@ CM = D.load_json("cmapss.json")
 CS = CM["summary"]
 CM2 = D.load_json("cmapss_v2.json")
 CL2 = D.load_json("cmapss_v2_links.json")
+CM3 = D.load_json("cmapss_multi.json")
+N_EQ3 = len(D.load_json("cmapss_multi_selection.json")["equations"])
 P = D.pretty
 
 C.page_header("Evidence", "Beyond the simulator",
@@ -137,3 +139,29 @@ C.callout("Honest result", "Gap mostly closed, still narrowly behind the level m
           "The equation alarm is built for a mechanism that changes, such as the degraded coolant on the "
           "simulated machine (99 of 100 caught, a KPI monitor 2). Use both: levels for wear, equations for "
           "broken mechanisms.", tone="warn")
+
+st.markdown("**Round 3 (3 Dec): six operating conditions (FD002 / FD004), never used before.** Sensor levels jump "
+            "every time the flight condition changes. The twin treats the condition as a cause of every sensor. "
+            "It is compared with a competent level monitor that normalises each condition separately (the "
+            "headline) and a naive one. Tuned on FD002 engines 131-260 only, then run once on two sealed sets "
+            "(`docs/cmapss-multicondition-preregistration.md`).")
+L3 = {"ours": "CausalTwin (condition-aware equations)", "strong": "Level monitor, per condition",
+      "naive": "Level monitor, one normalisation"}
+r3 = []
+for sname, r in CM3["sealed"].items():
+    for k in ("ours", "strong", "naive"):
+        sm = r["summary"][k]
+        r3.append({"Sealed set": sname.split(" (")[0], "Monitor": L3[k],
+                   "Caught before failure": f"{sm['caught']}/{sm['engines']}",
+                   "Early (false) alarms": sm["false"], "Missed": sm["missed"],
+                   "Median cycles ahead": f"{sm['lead_median']:.0f}"})
+st.dataframe(pd.DataFrame(r3), hide_index=True, width="stretch")
+SC, SD = (CM3["sealed"][k]["summary"] for k in CM3["sealed"])
+C.callout("Honest result", "Split decision: ahead on FD004, behind on FD002 test, so no win",
+          f"On FD004 the twin caught {SC['ours']['caught']} engines against {SC['strong']['caught']} for the "
+          f"per-condition level monitor, which raised {SC['strong']['false']} early alarms to our "
+          f"{SC['ours']['false']}. On the FD002 test records it caught {SD['ours']['caught']} against "
+          f"{SD['strong']['caught']}. Our rule, written before the run, counts a win only if we lead on both, so "
+          "this is not a win. When it does alarm, the level monitor is usually earlier. The twin watches only "
+          f"{N_EQ3} learned equations here, so it is quieter: fewer false alarms, more "
+          "late or missed engines.", tone="warn")

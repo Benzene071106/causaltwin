@@ -46,3 +46,9 @@ Files (github.com/hankroark/Turbofan-Engine-Degradation mirror; shapes match Sax
 - The selection is committed before the sealed run; sealed sets are run once.
 - "Win" means ours catches more engines than the strong baseline on BOTH sealed sets.
   Anything else is reported as a tie or a loss, whatever the naive baseline does.
+
+## Sealed run (once, 3 Dec, after the selection was committed)
+Chosen on validation: ours = per-condition equations, drift_sum (the hybrid scored lower
+on validation); strong = per-condition levels, drift_maha; naive = drift_maha.
+C (FD004): ours 241, strong 208, naive 236 caught of 249. D (FD002 test): ours 152,
+strong 173, naive 162 of 259. Verdict by the rule above: no win. Reported as is.
