@@ -125,3 +125,47 @@ def ranked_paths(regime_idx: int):
             if p["nodes"][0] == v and len(p["nodes"]) > 1 and v in truth["exogenous"]:
                 out.append({"source": v, "nodes": p["nodes"], "effect": p["effect"]})
     return sorted(out, key=lambda r: -abs(r["effect"]))
+
+
+def plant_view(regime_idx: int, pos: int, show_fix: bool) -> dict:
+    """Everything the plant schematic needs at row `pos` of the period, from the twin and the data:
+    recorded state, the twin's risk, which sensors have a causal path to the failure, and (optionally)
+    the same step replayed with the recommended 50% fix applied for the 60 steps before it."""
+    from ctui import plant as P
+    truth = D.load()[1]
+    scm, fm, seg = D.fitted_twin(regime_idx)
+    V, KPI, U = truth["variables"], truth["kpi"], truth["units"]
+    state = P.state_at(seg, U, V, pos)
+    risk = float(fm.prob(np.array([seg[KPI].iloc[pos]]))[0])
+    on_path = {v for v in V if v == KPI or twin.causal_paths(scm, v, KPI)}
+    out = {"state": state, "risk": risk, "on_path": on_path, "roles": {v: role_of(v, truth) for v in V},
+           "failed": bool(seg["failure"].iloc[pos] == 1), "fix": None}
+    if show_fix:
+        best = next((r for r in D.cached_fix(regime_idx, 50) if r["fix"]), None)
+        if best:
+            rp = D.replay(regime_idx)
+            delta = twin.to_model_delta(best["variable"], best["fix"]["pct"], U)
+            t0 = max(rp.L, pos - 60)
+            X = rp.run(t0, pos, shift={best["variable"]: delta})
+            fstate = P.state_at(seg, U, V, pos, X=X[:, [rp.idx[v] for v in V]])
+            paths = twin.causal_paths(scm, best["variable"], KPI)
+            out["fix"] = {"variable": best["variable"], "pct": best["fix"]["pct"], "state": fstate,
+                          "risk": float(fm.prob(np.array([X[pos, rp.idx[KPI]]]))[0]),
+                          "path": paths[0]["nodes"] if paths else []}
+    return out
+
+
+@st.cache_data
+def stale_fix(regime_idx: int) -> dict | None:
+    """After the plant change: what the fix planned on the healthy regime would do on today's twin."""
+    if regime_idx == 0:
+        return None
+    truth = D.load()[1]
+    old = next((r for r in D.cached_fix(0, 50) if r["fix"]), None)
+    if not old:
+        return None
+    scm, fm, seg = D.fitted_twin(regime_idx)
+    now = twin.what_if(scm, fm, seg[truth["kpi"]], truth["kpi"],
+                       {old["variable"]: twin.to_model_delta(old["variable"], old["fix"]["pct"], truth["units"])})
+    return {"variable": old["variable"], "pct": old["fix"]["pct"], "promised": old["fix"]["rel_reduction"],
+            "now": now["rel_reduction"]}

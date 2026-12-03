@@ -173,3 +173,75 @@ def test_advisor_shows_verification_and_baselines():
     for s in ("Recommendation", "Dose-response", "Checked against the simulator",
               "Would a predictive model have advised the same?", "Why it works"):
         assert s in text, s
+
+
+# ------------------------------------------------------------------ machine view (plant schematic)
+def _plant_inputs():
+    from ctui import plant as P
+    truth = D.load()[1]
+    scm, fm, seg = D.fitted_twin(0)
+    return P, truth, scm, fm, seg
+
+
+def test_plant_state_matches_recorded_data():
+    P, truth, scm, fm, seg = _plant_inputs()
+    V, U = truth["variables"], truth["units"]
+    pos = 500
+    st_ = P.state_at(seg, U, V, pos, window=10)
+    for v in V:
+        x = seg[v].to_numpy(dtype=float)[pos - 9:pos + 1].mean()
+        assert st_[v]["value"] == pytest.approx(U[v]["nominal"] + U[v]["scale"] * x)
+        assert st_[v]["z"] == pytest.approx((x - seg[v].mean()) / seg[v].std(ddof=0))
+    assert P.status_of(0.5) == "ok" and P.status_of(-1.5) == "warn" and P.status_of(2.5) == "bad"
+
+
+def test_plant_schematic_is_safe_html():
+    P, truth, scm, fm, seg = _plant_inputs()
+    V, U = truth["variables"], truth["units"]
+    state = P.state_at(seg, U, V, 300)
+    roles = {v: I.role_of(v, truth) for v in V}
+    svg = P.schematic(state, roles, 0.12, 1234, True, on_path={truth["kpi"]},
+                      fix_state=state, fix_risk=0.03, fix_path=[V[0], truth["kpi"]], stale="a <b> & c")
+    assert all(line.strip() for line in svg.splitlines())       # no blank line ends the HTML block
+    assert "a &lt;b&gt; &amp; c" in svg and "<b>" not in svg     # free text is escaped
+    assert "12.0%" in svg and "3.0%" in svg and "BEARING FAILED" in svg
+    assert svg.count("no causal path to failure") == len(V) - 1
+    assert "class='pulse'" in svg
+    # every tag's range marker sits inside its own tag
+    for v in V:
+        x, y = P.TAGS[v]["xy"]
+        m = re.search(rf"data-v='{v}'.*?<circle cx='([\d.]+)' cy='{y + 52.5}'", svg)
+        assert m and x + 12 <= float(m.group(1)) <= x + 148
+    quiet = P.schematic(state, roles, 0.01, 1, False)
+    assert "class='pulse'" not in quiet and "WITH THE FIX" not in quiet and "BEARING FAILED" not in quiet
+
+
+def test_plant_view_numbers_come_from_the_twin():
+    P, truth, scm, fm, seg = _plant_inputs()
+    KPI, U = truth["kpi"], truth["units"]
+    pos = 400
+    pv = I.plant_view(0, pos, True)
+    assert pv["risk"] == pytest.approx(float(fm.prob(np.array([seg[KPI].iloc[pos]]))[0]))
+    assert pv["failed"] == bool(seg["failure"].iloc[pos] == 1)
+    for v in truth["variables"]:
+        assert (v in pv["on_path"]) == (v == KPI or bool(twin.causal_paths(scm, v, KPI)))
+    fx = pv["fix"]
+    assert fx is not None and fx["path"][0] == fx["variable"] and fx["path"][-1] == KPI
+    rp = D.replay(0)
+    X = rp.run(max(rp.L, pos - 60), pos, shift={fx["variable"]: twin.to_model_delta(fx["variable"], fx["pct"], U)})
+    assert fx["risk"] == pytest.approx(float(fm.prob(np.array([X[pos, rp.idx[KPI]]]))[0]))
+    assert I.plant_view(0, pos, False)["fix"] is None
+
+
+def test_stale_fix_flags_only_after_the_plant_change():
+    assert I.stale_fix(0) is None
+    sf = I.stale_fix(1)
+    assert sf is not None
+    old = next(r for r in D.cached_fix(0, 50) if r["fix"])
+    assert sf["variable"] == old["variable"] and sf["promised"] == pytest.approx(old["fix"]["rel_reduction"])
+    assert 0 <= sf["now"] < sf["promised"]
+
+
+def test_assistant_renamed_everywhere():
+    for p in [ROOT / "app.py", ROOT / "README.md", *ROOT.glob("ctui/*.py"), *ROOT.glob("views/**/*.py")]:
+        assert "Ask the Twin" not in p.read_text(encoding="utf-8"), p

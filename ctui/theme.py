@@ -374,6 +374,10 @@ div[data-testid="stTooltipContent"] {{background: #1C212C; border: 1px solid {BO
 .ct-chip .why {{font-size: 0.76rem; color: {TEXT_FAINT}; margin-top: 0.1rem; line-height: 1.4;}}
 .ct-chip .vv {{font-family: var(--ct-mono); font-size: 0.78rem; color: {TEXT_MUTED}; white-space: nowrap; text-align: right;}}
 
+/* ---------- plant schematic */
+.ct-plant {{background: radial-gradient(700px 260px at 60% 45%, rgba(139,123,240,0.06), transparent 70%), {CARD}; border: 1px solid {BORDER};
+  border-radius: var(--ct-r); padding: 0.4rem 0.6rem; box-shadow: var(--ct-shadow); overflow-x: auto; animation: ct-rise 420ms ease both;}}
+.ct-plant svg {{min-width: 680px; display: block;}}
 /* ---------- path list */
 .ct-path {{display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem; font-size: 0.82rem; color: {TEXT};}}
 .ct-path .n {{background: {RAISED}; border: 1px solid {BORDER}; border-radius: 6px; padding: 0.12rem 0.45rem;}}
