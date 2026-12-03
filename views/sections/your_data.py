@@ -164,14 +164,19 @@ elif r["plan"]["gentler"]:
 C.callout("Recommendation", r["sentence"],
           ("Failure label derived from the KPI's top 10%, because no failure events were given. "
            if r["failure_derived"] else "") + "A change of an event lever means doing that event more or less "
-          "often (e.g. +20% maintenance intensity = maintenance about 20% more often).", tone="good")
+          "often (e.g. +20% maintenance intensity = maintenance about 20% more often).",
+          tone="good" if _kind == "single" else "warn")
 rec_rows = [{"lever": P(x["variable"]),
              "smallest change for a 50% cut": f"{x['fix']['pct']:+.1f}%" if x["fix"] else "not reachable within ±30%",
              "cut at ±30%": f"{100 * x['rel_reduction_at_max_change']:.0f}%"} for x in r["recommendation"]]
 st.dataframe(pd.DataFrame(rec_rows), hide_index=True, width="stretch")
 with st.expander("All discovered links"):
-    st.dataframe(pd.DataFrame([e for e in r["edges"] if not e["self_lag"]])[
-        ["source", "target", "lag", "partial_corr", "p_value"]], hide_index=True, width="stretch")
+    links = [e for e in r["edges"] if not e["self_lag"]]
+    if links:
+        st.dataframe(pd.DataFrame(links)[["source", "target", "lag", "partial_corr", "p_value"]],
+                     hide_index=True, width="stretch")
+    else:
+        st.caption("No links between different variables passed the significance test.")
 if is_demo:
     fc = ", ".join(f"{P(k)} {v}×" for k, v in ev_sum["false_cause_counts"].items())
     st.caption("Demo truth (hidden from the engine): maintenance lowers bearing stress; the fan alarm fires "
