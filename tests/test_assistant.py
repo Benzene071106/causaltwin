@@ -1,4 +1,4 @@
-"""Ask the Twin: tools, number checking, template router, rate limits and the AI tool loop
+"""Twin Analyst: tools, number checking, template router, rate limits and the AI tool loop
 (with a fake client, so no API key or network is needed)."""
 from types import SimpleNamespace as NS
 
@@ -275,4 +275,4 @@ def test_ask_button_on_every_page():
     for page in sorted(p.relative_to(root).as_posix() for p in (root / "views").glob("*.py")):
         at.switch_page(page).run()
         assert not at.exception, page
-        assert at.button(key="ask_fab").label == "Ask the Twin", page
+        assert at.button(key="ask_fab").label == "Twin Analyst", page

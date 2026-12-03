@@ -1,4 +1,4 @@
-"""Ask the Twin chat panel: a dialog opened from the sidebar on every page.
+"""Twin Analyst chat panel: a dialog opened from the sidebar on every page.
 
 The engine is ctui/assistant.py. This file only renders the chat, the per-answer trace
 ("How I got this") and the number check, using the existing theme tokens."""
@@ -90,7 +90,7 @@ def _render_answer(m: dict):
                        "Nothing in the answer comes from anywhere else.")
 
 
-@st.dialog("Ask the Twin", width="large")
+@st.dialog("Twin Analyst", width="large")
 def ask_dialog():
     st.markdown(CSS, unsafe_allow_html=True)
     ai = A.api_key() is not None
@@ -158,7 +158,7 @@ FAB_CSS = f"""
 
 
 def floating_button():
-    """A floating 'Ask the Twin' button at the bottom right of every page (desktop and phone)."""
+    """A floating 'Twin Analyst' button at the bottom right of every page (desktop and phone)."""
     st.markdown(FAB_CSS, unsafe_allow_html=True)
-    if st.button("Ask the Twin", icon=":material/forum:", type="primary", key="ask_fab"):
+    if st.button("Twin Analyst", icon=":material/forum:", type="primary", key="ask_fab"):
         ask_dialog()

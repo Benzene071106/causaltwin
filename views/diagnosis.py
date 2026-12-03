@@ -113,6 +113,30 @@ with b2:
     C.card("Recent failure events", C.feed(events) if events else "<div class='ct-empty'>No failures</div>",
            C.badge("latest first"))
 
+# ---- the machine itself: recorded state at any step, the fix replayed on it, and a stale-fix warning
+C.section("Machine view", "The spindle as it was at the chosen step. Tags show recorded readings; sensors with no "
+          "causal path to the failure are dimmed. Switch on the fix to replay the same moment with the recommended "
+          "change applied for the 60 steps before it: the green pulse is the causal path the fix travels.")
+k1, k2 = st.columns([3, 1.2], vertical_alignment="bottom")
+default_pos = fail_pos[-1] if fail_pos else len(seg) - 1
+t_pick = k1.slider("Time step", reg["t_start"] + 60, reg["t_end"] - 1, reg["t_start"] + max(60, default_pos),
+                   key=f"plant_t_{R}", help="Defaults to the most recent failure.")
+show_fix = k2.toggle("Replay with the recommended fix", value=True, key="plant_fix")
+pv = I.plant_view(R, t_pick - reg["t_start"], show_fix)
+sf = I.stale_fix(R)
+stale = (f"Plant changed: the healthy-regime fix ({D.pretty(sf['variable'])} {sf['pct']:+.1f}%) promised a "
+         f"{100 * sf['promised']:.0f}% cut, on today's twin it gives {100 * sf['now']:.0f}%. Re-planned fix shown."
+         if sf else None)
+from ctui import plant as P  # noqa: E402
+fx = pv["fix"]
+C._html(P.schematic(pv["state"], pv["roles"], pv["risk"], t_pick, pv["failed"], on_path=pv["on_path"],
+                    fix_state=fx["state"] if fx else None, fix_risk=fx["risk"] if fx else None,
+                    fix_path=fx["path"] if fx else None, stale=stale))
+if fx:
+    st.caption(f"Fix replayed: {D.pretty(fx['variable'])} {fx['pct']:+.1f}% from t = {max(reg['t_start'], t_pick - 60)}. "
+               f"Same recorded noise, twin's equations (counterfactual replay). Risk at this step "
+               f"{100 * pv['risk']:.1f}% → {100 * fx['risk']:.1f}%.")
+
 # ================================================================ 2 why
 C.section("Why it is happening", "The causes the engine found in the data, and how strongly each setpoint "
           "pushes the failure risk. A setpoint can only matter if a causal path runs from it to "

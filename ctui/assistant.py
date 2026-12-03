@@ -1,4 +1,4 @@
-"""Ask the Twin: a question-answering assistant grounded in the causal twin.
+"""Twin Analyst: a question-answering assistant grounded in the causal twin.
 
 Seven read-only tools call the twin's real functions (risk, causes, what-if, smallest fix,
 drift alarm, next experiment, last-failure explanation). Two answer modes:
@@ -82,7 +82,7 @@ TOOLS = [
 ]
 TOOL_NAMES = [t["name"] for t in TOOLS]
 
-SYSTEM = """You are "Ask the Twin", the assistant inside CausalTwin, a causal digital twin of a SIMULATED \
+SYSTEM = """You are "Twin Analyst", the assistant inside CausalTwin, a causal digital twin of a SIMULATED \
 milling machine (ground truth known). The failure is bearing stress crossing a threshold. Operators ask why the \
 risk is what it is and what to change.
 

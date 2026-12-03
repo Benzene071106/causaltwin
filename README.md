@@ -464,9 +464,9 @@ The alarm is reliable for a change of the size in the demo and weak for one half
 
 **Everything else re-run on the merged code:** `stress_method.py`, `stress_experiment.py` and `counterfactual_eval.py` reproduce their earlier results exactly. `python scripts/drive_app.py` drives every control in both regimes, all 282 AI4I machines and the cost panel: 337 interactions, 0 errors. A load test with 30 browser sessions opening the app at once on a 4-core machine: 30 / 30 loaded with no exception, median 13 s, slowest 18 s.
 
-## Ask the Twin: plain-English questions, answered from the twin
+## Twin Analyst: plain-English questions, answered from the twin
 
-A floating **Ask the Twin** button on every page opens a chat panel. It answers questions such as "What is the smallest fix?", "What if I cut load by 10%?" or "Does fan current matter?".
+A floating **Twin Analyst** button on every page opens a chat panel. It answers questions such as "What is the smallest fix?", "What if I cut load by 10%?" or "Does fan current matter?".
 
 - **Grounded in seven read-only tools** that call the twin's own code (`ctui/assistant.py`): current risk, ranked causes, what-if (with a 90% range for one setpoint), smallest fix, change alarm, next experiment, and the last failure's counterfactual explanation.
 - **Every number is checked.** After each answer, every number in the text is matched against the numbers in the tool results (allowing rounding and fraction → percent). The panel shows "All N numbers checked against the twin", or flags the ones it could not find.
