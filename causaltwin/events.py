@@ -153,6 +153,8 @@ def physical_units(df: pd.DataFrame) -> dict:
     """Units for uploaded data: a % change is relative to the column's mean level."""
     out = {}
     for c in df.columns:
-        m = float(df[c].mean())
-        out[c] = {"nominal": m if abs(m) > 1e-9 else 1.0, "scale": 1.0, "unit": ""}
+        # |mean|: on a column with a negative level (a temperature below zero, a pressure
+        # difference) "+10%" must still mean a higher value, not a lower one.
+        m = abs(float(df[c].mean()))
+        out[c] = {"nominal": m if m > 1e-9 else 1.0, "scale": 1.0, "unit": ""}
     return out

@@ -10,6 +10,8 @@ from .baselines import lagged_correlation_parents
 from .discovery import parents_of, run_pcmci
 from .events import physical_units
 
+MIN_FAILURES = 5   # fewer failures cannot pin down P(failure | KPI)
+
 
 def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[str] | None = None,
             failure_col: str = "failure", tau_max: int = 3, alpha: float = 0.01,
@@ -20,8 +22,16 @@ def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[st
     cols = [c for c in frame.columns if c != failure_col]
     X = frame[cols]
     derived = failure_col not in frame.columns or frame[failure_col].nunique() < 2
+    if not derived:
+        other = sorted({float(v) for v in frame[failure_col].dropna().unique()} - {0.0, 1.0})
+        if other:
+            raise ValueError(f"The '{failure_col}' column must hold 0 (no failure) or 1 (failure) per sample; "
+                             f"it also has {', '.join(f'{v:g}' for v in other[:3])}.")
     failure = ((frame[kpi] > frame[kpi].quantile(0.9)).astype(int) if derived
                else frame[failure_col].astype(int))
+    if int(failure.sum()) < MIN_FAILURES:
+        raise ValueError(f"Only {int(failure.sum())} failure(s) in the data. At least {MIN_FAILURES} are needed "
+                         "to learn how the KPI drives failure risk.")
     res = run_pcmci(X, tau_max=tau_max, alpha=alpha, exogenous=exogenous,
                     fdr_method="fdr_bh" if fdr else "none")
     edges = [(e["source"], e["target"], e["lag"]) for e in res["edges"]]

@@ -9,7 +9,7 @@ import html
 import json
 import math
 import re
-import runpy
+import threading
 from pathlib import Path
 
 import streamlit as st
@@ -19,18 +19,30 @@ from causaltwin.viz import NEG_COLOR, POS_COLOR, ROLE_COLOR
 
 _BOLD = re.compile(r"\*\*(.+?)\*\*")
 SECTIONS = Path(__file__).resolve().parents[1] / "views" / "sections"
-_embedded = False
+# Streamlit runs every browser session in its own thread, so "am I inside a section" must be
+# per thread. (A module global let one visitor's page change another visitor's header.)
+_local = threading.local()
+
+
+def _is_embedded() -> bool:
+    return getattr(_local, "embedded", False)
 
 
 def run_section(name: str):
     """Render views/sections/<name>.py inside the current page (e.g. inside a tab). Its page
-    header shrinks to an intro line, because the page already has a title."""
-    global _embedded
-    _embedded = True
+    header shrinks to an intro line, because the page already has a title.
+
+    Runs the file with exec in a fresh namespace, not runpy.run_path: runpy registers the code
+    as sys.modules['__section__'] and deletes that entry afterwards, so two visitors rendering
+    a section at the same moment crashed each other with KeyError: '__section__'."""
+    path = SECTIONS / f"{name}.py"
+    code = compile(path.read_text(encoding="utf-8"), str(path), "exec")
+    prev = _is_embedded()
+    _local.embedded = True
     try:
-        runpy.run_path(str(SECTIONS / f"{name}.py"), run_name="__section__")
+        exec(code, {"__name__": "__section__", "__file__": str(path)})  # noqa: S102 - our own file
     finally:
-        _embedded = False
+        _local.embedded = prev
 
 
 def _md(text: str) -> str:
@@ -51,7 +63,7 @@ def badge(text: str, tone: str = "", live: bool = False) -> str:
 
 def page_header(eyebrow: str, title: str, subtitle: str, badges: list[tuple[str, str]] | None = None):
     b = "".join(badge(t, tone) for t, tone in (badges or []))
-    if _embedded:
+    if _is_embedded():
         _html(f"<div class='ct-intro'><div class='ct-sub'>{_md(subtitle)}</div>"
               f"<div class='ct-badges'>{b}</div></div>")
         return

@@ -101,7 +101,14 @@ def fit_failure(kpi: pd.Series, failure: pd.Series) -> FailureModel:
     y = failure.to_numpy().astype(int)
     if y.min() == y.max():
         raise ValueError("Failure model needs both failures and non-failures in the data.")
-    X = sm.add_constant(kpi.to_numpy())
+    # Fit on the standardised KPI, then convert back. Maximum likelihood gives the same answer
+    # either way, but the penalised fallback does not: on a raw KPI far from zero (e.g. a
+    # temperature around 50) the penalty flattens the slope to 0 and every what-if answer
+    # collapses to "no change helps".
+    k = kpi.to_numpy(dtype=float)
+    mu, sd = float(k.mean()), float(k.std())
+    sd = sd if sd > 1e-12 else 1.0
+    X = sm.add_constant((k - mu) / sd)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         try:
@@ -111,7 +118,8 @@ def fit_failure(kpi: pd.Series, failure: pd.Series) -> FailureModel:
             ok = False
         if not ok:
             fit = sm.Logit(y, X).fit_regularized(alpha=1.0, disp=0)
-    return FailureModel(float(fit.params[0]), float(fit.params[1]))
+    a, b = float(fit.params[0]), float(fit.params[1])
+    return FailureModel(a - b * mu / sd, b / sd)
 
 
 def what_if(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
