@@ -169,3 +169,30 @@ def stale_fix(regime_idx: int) -> dict | None:
                        {old["variable"]: twin.to_model_delta(old["variable"], old["fix"]["pct"], truth["units"])})
     return {"variable": old["variable"], "pct": old["fix"]["pct"], "promised": old["fix"]["rel_reduction"],
             "now": now["rel_reduction"]}
+
+
+@st.cache_data(show_spinner=False)
+def fix_checks(regime_idx: int, target: float = 0.5) -> dict:
+    """Two checks on the recommended fix, both from the engine (causaltwin.robust, causaltwin.logcheck):
+    the robust fix that still reaches the target on the worst 10% of 100 refitted twins, and what the
+    logged data alone say about the recommended fix."""
+    from causaltwin import logcheck, robust
+    truth, disc = D.load()[1], D.load()[2]
+    V, KPI, U, ACT = truth["variables"], truth["kpi"], truth["units"], truth["actionable"]
+    scm, fm, seg = D.fitted_twin(regime_idx)
+    edges = [(e["source"], e["target"], e["lag"]) for e in disc["regimes"][regime_idx]["bootstrap_confidence"]
+             if e["confidence"] >= 0.9]
+    df = seg.reset_index(drop=True)
+    tw = robust.bootstrap_twins(df[V + ["failure"]], edges, KPI, ACT, B=100)
+    rb = next((r for r in robust.robust_fix(tw, ACT, U, target) if r["fix"]), None)
+    best = next((r for r in D.cached_fix(regime_idx, int(100 * target)) if r["fix"]), None)
+    log = None
+    if best:
+        v = best["variable"]
+        cov = [c for c in truth["exogenous"] if c not in ACT] + [a for a in ACT if a != v]
+        r = logcheck.check_fix(df, scm, fm, KPI, v, best["fix"]["pct"], U, cov,
+                               twin_se=logcheck.twin_effect_se(df[V], edges, v, KPI))
+        log = {"verdict": r["verdict"], "sentence": logcheck.sentence(r, U)}
+    return {"robust": ({"variable": rb["variable"], "pct": rb["fix"]["pct"], "cvar10": rb["fix"]["cvar10"],
+                        "mean": rb["fix"]["mean"], "n": rb["fix"]["n"]} if rb else None),
+            "log": log}
