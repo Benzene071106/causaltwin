@@ -181,3 +181,34 @@ def load_truncated(path: str | Path, rul_path: str | Path) -> pd.DataFrame:
 def commissioned(zz: pd.DataFrame, c: int = 30) -> pd.DataFrame:
     """Remove one engine's own offset: re-centre on the mean of its first c cycles."""
     return zz - zz.iloc[:c].mean()
+
+
+# ---------------------------------------------------------------- six conditions (round 3)
+def condition(df: pd.DataFrame) -> pd.Series:
+    """Operating condition id. FD002/FD004 fly 6 conditions; op1 (altitude, kft) alone
+    separates them once rounded (0, 10, 20, 25, 35, 42)."""
+    return df["op1"].round().astype(int)
+
+
+class ConditionNormaliser:
+    """Per-condition mean and sd of each sensor, fitted on healthy learning cycles.
+    Sensors that are (almost) constant inside any condition are dropped (sd < min_sd)."""
+
+    def __init__(self, ref: pd.DataFrame, sensors: list[str] = SENSORS, min_sd: float = 1e-3):
+        c = condition(ref)
+        self.mu = ref[sensors].groupby(c).mean()
+        self.sd = ref[sensors].groupby(c).std()
+        self.sensors = [s for s in sensors if (self.sd[s] > min_sd).all()]
+
+    def __call__(self, d: pd.DataFrame) -> pd.DataFrame:
+        c = condition(d)
+        if not c.isin(self.mu.index).all():
+            raise ValueError(f"unknown operating condition(s): {sorted(set(c) - set(self.mu.index))}")
+        mu = self.mu.loc[c, self.sensors].to_numpy()
+        sd = self.sd.loc[c, self.sensors].to_numpy()
+        return pd.DataFrame((d[self.sensors].to_numpy() - mu) / sd, columns=self.sensors, index=d.index)
+
+
+def global_normaliser(ref: pd.DataFrame, sensors: list[str]):
+    mu, sd = ref[sensors].mean(), ref[sensors].std()
+    return lambda d: (d[sensors] - mu) / sd
