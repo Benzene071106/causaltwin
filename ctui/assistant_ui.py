@@ -68,6 +68,8 @@ def _render_answer(m: dict):
         if m["unverified"]:
             meta.append(_badge(f"{len(m['unverified'])} of {m['checked']} numbers not found in the twin's results",
                                "warn"))
+        elif not m.get("on_topic", True):
+            meta.append(_badge("Numbers are the twin's, but this may not answer your question", "warn"))
         else:
             meta.append(_badge(f"All {m['checked']} numbers checked against the twin", "good"))
     meta.append(_badge(D.REGIME_SHORT[m["regime"]]))
@@ -121,16 +123,17 @@ def ask_dialog():
                 else:
                     _render_answer(m)
 
-    q = None
+    q, preset = None, False
     if not hist:
-        st.caption("Try one of these, or type your own question below.")
+        st.caption("Try one of these (instant answers from fixed templates), or type your own question below.")
         cols = st.columns(2)
         for i, s in enumerate(A.SUGGESTIONS):
             if cols[i % 2].button(s, key=f"ask_sugg_{i}", width="stretch"):
-                q = s
+                q, preset = s, True
     typed = st.chat_input("Ask about risk, causes, a what-if (e.g. “What if I cut load by 10%?”)",
                           max_chars=A.MAX_QUESTION_CHARS, key="ask_input")
-    q = typed or q
+    if typed:
+        q, preset = typed, False
     if hist and st.button("Clear chat", icon=":material/delete_sweep:", key="ask_clear", type="tertiary"):
         st.session_state["ask_history"] = []
         st.rerun(scope="fragment")
@@ -147,8 +150,10 @@ def ask_dialog():
                     status.update(label=f"{_TOOL_LABEL.get(name, name)}…")
                 past = [{"q": hist[i]["text"], "a": hist[i + 1]["text"]}
                         for i in range(0, len(hist) - 1, 2) if hist[i + 1].get("mode") == "ai"]
-                a = A.answer(q, regime, st.session_state, _limiter(), history=past, on_tool=on_tool,
-                             cache=_shared_cache())
+                # suggested questions answer instantly from the template: no model call, nothing to time out
+                a = (A.template_answer(q, regime, note=A.PRESET_NOTE) if preset else
+                     A.answer(q, regime, st.session_state, _limiter(), history=past, on_tool=on_tool,
+                              cache=_shared_cache()))
                 status.update(label="Done", state="complete")
     hist.append({"role": "user", "text": q})
     hist.append({"role": "assistant", "regime": regime, **a.to_dict()})

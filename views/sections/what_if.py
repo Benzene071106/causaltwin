@@ -55,9 +55,9 @@ r = twin.what_if(scm, fm, seg[KPI], KPI, shifts)
 
 with right:
     m1, m2, m3 = st.columns(3)
-    m1.metric("Failure probability now", f"{100 * r['p_fail_before']:.1f}%", border=True)
+    m1.metric("Failure risk now", f"{100 * r['p_fail_before']:.1f}%", border=True)
     m2.metric("After change", f"{100 * r['p_fail_after']:.1f}%",
-              delta=f"{-100 * r['rel_reduction']:+.0f}% relative" if shifts else None,
+              delta=I.risk_change_label(r["p_fail_before"], r["p_fail_after"]) if shifts else None,
               delta_color="inverse", border=True)
     k = UNITS[KPI]
     m3.metric(f"{D.pretty(KPI)} shift", f"{r['kpi_shift'] * k['scale']:+.2f} {k['unit']}", border=True)
@@ -130,8 +130,13 @@ if st.button("Check this prediction in the simulator", disabled=not shifts, type
         sim = simulator.simulate(simulator.SimConfig(), shift=shifts)
     w = slice(reg["t_start"] + 50, reg["t_end"])
     p0, p1 = df["fail_prob"].iloc[w].mean(), sim["fail_prob"].iloc[w].mean()
-    st.success(f"Simulator, same random noise, intervention applied: failure probability "
-               f"{100 * p0:.1f}% → {100 * p1:.1f}% ({100 * (p0 - p1) / p0:+.0f}% relative). "
-               f"The twin predicted {100 * r['rel_reduction']:+.0f}%.", icon=":material/check_circle:")
+    st.session_state[f"wi_check_{R}"] = (dict(shifts_pct), float(p0), float(p1))
+chk = st.session_state.get(f"wi_check_{R}")
+if chk and chk[0] == shifts_pct:  # only show a check for the sliders as they are now
+    _, p0, p1 = chk
+    msg, tone = I.what_if_verdict(p0, p1, r["p_fail_before"], r["p_fail_after"])
+    {"good": st.success, "bad": st.error, "flat": st.info}[tone](
+        msg, icon={"good": ":material/trending_down:", "bad": ":material/trending_up:",
+                   "flat": ":material/trending_flat:"}[tone])
 st.caption("The twin is a linear structural causal model fitted on the discovered graph. "
            "A setpoint change shifts the setpoint's level and keeps its normal fluctuation.")

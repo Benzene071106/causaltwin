@@ -198,12 +198,15 @@ if target == 50:
                           yaxis=dict(title=None, autorange="reversed"))
         C.chart(fig, height=300, legend_bottom=True)
     with v2:
-        inside = sum(1 for c in chk if c["simulated_inside_interval"])
-        err = max(abs(c["predicted_rel_reduction"] - c["simulated_rel_reduction"]) for c in chk)
-        C.stat("Simulator result inside the 90% range", f"{inside} / {len(chk)}", tone="good" if inside == len(chk) else "warn",
-               foot="Each recommended change was applied to the simulated plant with the same random noise.")
-        C.stat("Largest prediction error", f"{100 * err:.1f}", unit="pts",
-               foot="Twin's predicted cut minus the cut the plant actually showed.")
+        sc = D.sim_check(R)
+        nul = ", ".join(D.pretty(c["variable"]) for c in sc["null"])
+        C.stat("Simulator result inside the 90% range", f"{sc['inside']} / {sc['n']}",
+               tone="good" if sc["inside"] == sc["n"] else "warn",
+               foot="Each recommended change was applied to the simulated plant with the same random noise."
+                    + (f" Not counted: {nul}, which the twin says does nothing (predicted 0%, and the plant "
+                       "agreed)." if nul else ""))
+        C.stat("Largest prediction error", f"{sc['err_pts']:.1f}", unit="pts",
+               foot="Twin's predicted cut minus the cut the plant actually showed (same number as the top bar).")
     chk_df = pd.DataFrame(chk)
     chk_df["predicted"] = [f"{100 * p:.1f}%  ({100 * lo:.0f}–{100 * hi:.0f}%)"
                            for p, (lo, hi) in zip(chk_df["predicted_rel_reduction"], chk_df["interval_90"])]

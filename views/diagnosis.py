@@ -40,8 +40,9 @@ best0 = next((r for r in rec0 if r["fix"]), None)
 chk0 = next((c for c in rreg["simulator_check"] if best0 and c["variable"] == best0["variable"]), None)
 
 # ================================================================ 1 problem
-C.section("The problem", f"Failures are {D.pretty(KPI)} events: the bearing is overloaded and the "
-          "machine has to stop.", step=1)
+C.section("The problem", f"A failure here is a simulated overload event: at every step the bearing overloads "
+          f"with a chance set by {D.pretty(KPI)}, drawn independently each step. The simulated machine does not "
+          "stop, so events can come back to back.", step=1)
 a1, a2 = st.columns([1.1, 2], gap="medium")
 with a1:
     C.health(1 - rate, f"{100 * (1 - rate):.0f}%", "failure-free steps",
@@ -105,7 +106,7 @@ for i in fail_pos[::-1][:5]:
     t_abs = reg["t_start"] + i
     events.append(("bad", f"Failure at t = {t_abs}",
                    f"{D.pretty(KPI)} {float(I.physical(KPI, seg[KPI].iloc[i])):.1f} · "
-                   f"risk before it {100 * float(fp[max(0, i - 1)]):.0f}%", f"−{len(seg) - 1 - i} steps"))
+                   f"overload chance at that step {100 * float(fp[i]):.1f}%", f"−{len(seg) - 1 - i} steps"))
 b1, b2 = st.columns(2, gap="medium")
 with b1:
     C.card("Alerts", C.feed(alerts), C.badge(f"{len(alerts)} active", "warn"))
@@ -114,7 +115,7 @@ with b2:
            C.badge("latest first"))
 
 # ---- the machine itself: recorded state at any step, the fix replayed on it, and a stale-fix warning
-C.section("Machine view", "The spindle as it was at the chosen step. Tags show recorded readings; sensors with no "
+C.section("Machine view", "The spindle as it was at the chosen step. Tags show the readings recorded at that step; sensors with no "
           "causal path to the failure are dimmed. Switch on the fix to replay the same moment with the recommended "
           "change applied for the 60 steps before it: the green pulse is the causal path the fix travels.")
 k1, k2 = st.columns([3, 1.2], vertical_alignment="bottom")
