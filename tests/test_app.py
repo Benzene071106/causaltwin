@@ -186,3 +186,16 @@ def test_beyond_tab_renders_numbers_from_results():
     html = " ".join(m.value for m in at.markdown)
     assert "Plan for the bad case" in html and "C-MAPSS" in html
     assert f"{rb['robust_fix_reached_target']}/{rb['robust_fix_found']}" in html
+
+
+def test_server_config_fits_free_plan():
+    """Render's free plan has 512 MB. Closed tabs must be released quickly, uploads stay small,
+    visitors never see stack traces, and XSRF protection stays on (QA pass 3, 3 Dec)."""
+    cfg = tomllib.loads((ROOT / ".streamlit" / "config.toml").read_text())
+    s = cfg["server"]
+    assert s["disconnectedSessionTTL"] <= 30
+    assert s["maxUploadSize"] <= 10
+    assert s["enableXsrfProtection"] is True
+    assert cfg["client"]["showErrorDetails"] in ("type", "none", False)
+    import streamlit.config as stc  # the option name must exist in the pinned Streamlit
+    assert stc.get_option("server.disconnectedSessionTTL") is not None

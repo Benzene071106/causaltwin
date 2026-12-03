@@ -46,3 +46,7 @@ borderColor = "#1A1E28"
 maxUploadSize = 10
 maxMessageSize = 50
 enableXsrfProtection = true
+# A closed tab's session is kept this long (default 120 s) in case the visitor reconnects.
+# Each kept session holds ~4-5 MB; at 120 s, waves of 25 visitors held ~590 MB, over the
+# free plan's 512 MB. At 30 s the same waves plateau at ~475 MB (local test, 3 Dec).
+disconnectedSessionTTL = 30

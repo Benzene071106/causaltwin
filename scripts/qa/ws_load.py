@@ -27,7 +27,7 @@ async def user(i):
     global timeouts
     await asyncio.sleep(i * 0.05)
     try:
-        async with websockets.connect(URL, subprotocols=["streamlit"], max_size=2**28, open_timeout=60) as ws:
+        async with websockets.connect(URL, subprotocols=["streamlit"], max_size=2**28, open_timeout=60, ping_interval=None) as ws:
             for p in PAGES:
                 try:
                     lat[p].append(await rerun(ws, p))

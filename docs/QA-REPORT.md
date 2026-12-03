@@ -128,3 +128,61 @@ height, leaving some empty space (P3, not fixed). Opening a page by its URL dire
    while it runs.
 4. `clear_cache` is open to any visitor, and security headers are missing (see above).
 5. Firefox and Edge are untested.
+
+---
+
+# Pass 3 (3 Dec 2026, main 4513655)
+
+Same local machine type (4 cores, Streamlit 1.67). Production was checked with **one** browser session only.
+
+## What ran
+
+| Check | Result |
+|---|---|
+| `pytest` | 227 passed, 8 skipped (xgboost/shap not installed) |
+| `scripts/drive_app.py` | 109 interactions, 0 errors |
+| `scripts/qa/e2e_browser.py`, Chromium, 6 viewports | 30 page loads, 0 exceptions, 0 horizontal overflow |
+| `pip-audit -r requirements.txt` | no known vulnerabilities |
+| Secret scan (Gemini/Anthropic/GitHub key patterns) | none in the repository |
+| Production, 1 session (Evidence page) | loads; **runs older code than main** (see below) |
+
+Firefox and Edge were not tested (not installed). The two console 404s on every non-home page are Streamlit
+probing `/<page>/_stcore/health` before the root path; they are the framework's, harmless, and not ours to fix.
+
+## Finding 1 (P0, needs the owner): the live site is behind main
+
+On 3 Dec ~17:40 UTC the Evidence page on causaltwin.onrender.com still showed the wording PR #25 removed:
+"200 fresh simulated machines" (main: one plant, 200 noise draws; 196/200 on different plants) and
+"Real data: AI4I 2020" (main: synthetic dataset). Fix: Render dashboard, Manual Deploy, latest commit.
+
+## Finding 2 (P1, fixed): memory over the free plan's 512 MB
+
+Not a leak. Streamlit keeps a closed tab's session for 120 s (`server.disconnectedSessionTTL`) so it can
+reconnect; each holds ~4-5 MB. Sequential single visits grew RSS 296 to 345 MB, and it fell back to ~320 MB
+once the 120 s passed. Back-to-back waves of 25 visitors plateaued at **591 MB**. With the hold cut to 30 s
+the same waves plateau at **475 MB**. Fix: `disconnectedSessionTTL = 30` in `.streamlit/config.toml`,
+guarded by `tests/test_app.py::test_server_config_fits_free_plan`. Cost: a visitor whose connection drops
+for more than 30 s starts a fresh session.
+
+## Load ramp (local, each user renders all 5 pages, seconds, 120 s hold)
+
+| Users | Avg | p50 | p90 | p95 | p99 | Renders/s | Failed | Peak RSS |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 2.2 | 0.5 | 5.7 | 5.7 | 5.7 | 0.5 | 0 | 297 MB |
+| 5 | 3.9 | 2.4 | 8.0 | 8.0 | 8.1 | 1.3 | 0 | 330 MB |
+| 10 | 6.3 | 5.4 | 9.3 | 9.4 | 12.5 | 1.6 | 0 | 371 MB |
+| 25 | 13.5 | 14.1 | 19.0 | 19.4 | 21.9 | 1.8 | 0 | 483 MB |
+| 50 | 27.2 | 30.0 | 36.6 | 40.4 | 44.1 | 1.8 | 0 | 660 MB |
+| 100 (30 s hold) | 71.9 | 73.5 | 109.6 | 127.6 | 129.5 | 1.4 | 0 | 1065 MB |
+
+The first 100-user run failed all 100 connections: the load script's own websocket keep-alive ping timed
+out while the server was busy. `ws_load.py` now disables client pings (browsers do not send them); the
+rerun above completed with 0 failures. Throughput is flat at ~1.8 renders/s from 25 users up: one CPU
+core is the ceiling. No database, auth or REST API exists, so those phases do not apply.
+
+## Capacity on Render free (estimate, not measured there)
+
+Render free gives 0.1 CPU and 512 MB; this test machine had far more CPU. Memory says ~25 concurrent
+visitors at most; CPU says each visitor waits several times longer than the local numbers. Treat
+**about 5 concurrent visitors** as comfortable and 20-25 as the edge. Above that the instance runs out of
+memory and restarts, dropping everyone. A paid instance is the only real fix; nothing in code changes it.
