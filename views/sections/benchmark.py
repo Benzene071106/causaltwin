@@ -117,6 +117,8 @@ with l1:
     tt = D.load_json("tep.json")["splits"]["test"]
     rr = XC["decision_focused_vs_round-robin"]
     CM2A, CM2B = (v["summary"] for v in D.load_json("cmapss_v2.json")["sealed"].values())
+    CH = D.load_json("chambers.json")
+    CHg, CHe = CH["graph_summary"], CH["effect_summary"]
     C.ledger([
         ("good", "Head-to-head vs. correlation, Granger, SHAP",
          f"One simulated plant, {hh['episodes']} noise draws per condition, three conditions",
@@ -153,6 +155,11 @@ with l1:
         ("bad", "NASA C-MAPSS engine wear (external simulator)",
          "Pre-registered, sealed sets run once; a sensor-level monitor is as good or better",
          f"{CM2A['ours']['caught']} vs {CM2A['baseline']['caught']} · {CM2B['ours']['caught']} vs {CM2B['baseline']['caught']} engines"),
+        ("bad", "Causal Chambers wind tunnel (real lab hardware, not a plant)",
+         f"Pre-registered, run once on 16 real runs; best lever vs real experiments: correlation "
+         f"{100 * CHe['corr_slope']['I3_best_lever']:.0f}%; graph F1 ties Granger, below 'every lever "
+         f"affects every sensor' {CHg['knowledge_only']['f1']:.2f}",
+         f"best lever {100 * CHe['twin_M2']['I3_best_lever']:.0f}% · graph F1 {CHg['twin_M2']['f1']:.2f}"),
         ("warn", "Tennessee Eastman root cause",
          f"{tt['faults']} faults, 52 variables; ties the first-alarm rule at 3 h, behind at longer windows",
          f"top-3 {tt['summary']['causal']['top3']}/{tt['faults']}"),
