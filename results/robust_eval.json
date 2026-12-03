@@ -1,0 +1,1178 @@
+{
+  "data": "SIMULATED",
+  "protocol": "Does the worst-10% (CVaR) rule deliver what it promises, and does it survive a plant change?\n\nOn 50 fresh simulated machines (seeds 22000-22049), graph discovered by PCMCI:\n  1. Point fix (best-estimate twin, aimed at a 50% cut) vs robust fix (smallest change\n     whose mean predicted cut over the worst 10% of 100 bootstrap twins reaches 50%).\n     The simulator, with the same noise, judges how often each really reaches 50%.\n  2. Price of safety: how much larger the robust change is.\n  3. Our twist, stale worst case: the same machine after the regime-2 plant change\n     (degraded coolant). Apply the regime-1 robust fix unchanged and measure how\n     often it still reaches 50%; then re-learn on regime-2 data and re-plan.\nALL DATA SIMULATED. Writes results/robust_eval.json.",
+  "seeds": [
+    22000,
+    22049
+  ],
+  "runtime_s": 96.5,
+  "summary": {
+    "machines": 50,
+    "target_cut_pct": 50.0,
+    "point_fix_reached_target": 36,
+    "point_fix_mean_real_cut_pct": 50.8,
+    "point_fix_mean_abs_pct": 11.5,
+    "robust_fix_found": 50,
+    "robust_fix_reached_target": 50,
+    "robust_fix_mean_real_cut_pct": 60.8,
+    "robust_fix_worst_real_cut_pct": 56.1,
+    "robust_fix_mean_abs_pct": 14.7,
+    "after_plant_change_old_robust_fix_reached_target": 50,
+    "after_plant_change_old_fix_mean_real_cut_pct": 58.5,
+    "after_plant_change_relearned_cvar10_flags_old_fix": 39,
+    "replanned_reached_target": 50,
+    "replanned_found": 50
+  },
+  "machines": [
+    {
+      "seed": 22000,
+      "point": {
+        "lever": "load",
+        "pct": -13.0,
+        "real": 0.5196371939485122
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -16.5,
+        "cvar10": 0.5020879814807809,
+        "real": 0.6233953074072713
+      },
+      "stale": {
+        "real": 0.6047069298553008,
+        "relearned_cvar10_of_old_fix": 0.4925658734632276
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -11.0,
+        "real": 0.6040143882548817
+      }
+    },
+    {
+      "seed": 22001,
+      "point": {
+        "lever": "load",
+        "pct": -10.5,
+        "real": 0.4920941053085816
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -13.5,
+        "cvar10": 0.50399846782755,
+        "real": 0.5939407099934901
+      },
+      "stale": {
+        "real": 0.518086009796747,
+        "relearned_cvar10_of_old_fix": 0.41155416191243577
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -11.5,
+        "real": 0.6246830836974324
+      }
+    },
+    {
+      "seed": 22002,
+      "point": {
+        "lever": "load",
+        "pct": -10.5,
+        "real": 0.5098625659305303
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -13.0,
+        "cvar10": 0.5068798595191497,
+        "real": 0.6018988198043499
+      },
+      "stale": {
+        "real": 0.5424248996904194,
+        "relearned_cvar10_of_old_fix": 0.4383193292343184
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.0,
+        "real": 0.6002989483507306
+      }
+    },
+    {
+      "seed": 22003,
+      "point": {
+        "lever": "load",
+        "pct": -12.5,
+        "real": 0.4924781257791561
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -16.0,
+        "cvar10": 0.5106075758627968,
+        "real": 0.6011597258545263
+      },
+      "stale": {
+        "real": 0.5667625311452461,
+        "relearned_cvar10_of_old_fix": 0.4924036885205011
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.5,
+        "real": 0.5589091320785523
+      }
+    },
+    {
+      "seed": 22004,
+      "point": {
+        "lever": "load",
+        "pct": -9.0,
+        "real": 0.523140888259406
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -11.5,
+        "cvar10": 0.5100098274429142,
+        "real": 0.6206584023219835
+      },
+      "stale": {
+        "real": 0.5833962881357638,
+        "relearned_cvar10_of_old_fix": 0.4628243142399235
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -8.5,
+        "real": 0.6259644900819032
+      }
+    },
+    {
+      "seed": 22005,
+      "point": {
+        "lever": "load",
+        "pct": -14.0,
+        "real": 0.482137694589092
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -17.5,
+        "cvar10": 0.5083586803519176,
+        "real": 0.579482534807018
+      },
+      "stale": {
+        "real": 0.5779905970406382,
+        "relearned_cvar10_of_old_fix": 0.4954818833026473
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -12.5,
+        "real": 0.6076804924034296
+      }
+    },
+    {
+      "seed": 22006,
+      "point": {
+        "lever": "load",
+        "pct": -12.5,
+        "real": 0.5223653831905843
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -17.0,
+        "cvar10": 0.511495364377401,
+        "real": 0.6494101847035696
+      },
+      "stale": {
+        "real": 0.6709545858379002,
+        "relearned_cvar10_of_old_fix": 0.5330249551672595
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.0,
+        "real": 0.6162488607572484
+      }
+    },
+    {
+      "seed": 22007,
+      "point": {
+        "lever": "load",
+        "pct": -12.0,
+        "real": 0.5058577815362382
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -16.5,
+        "cvar10": 0.5079539609232383,
+        "real": 0.6353235421744718
+      },
+      "stale": {
+        "real": 0.6516922720193323,
+        "relearned_cvar10_of_old_fix": 0.5306817570783906
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -9.5,
+        "real": 0.5901387058772551
+      }
+    },
+    {
+      "seed": 22008,
+      "point": {
+        "lever": "load",
+        "pct": -11.0,
+        "real": 0.5253062326724551
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -13.0,
+        "cvar10": 0.5109475313691341,
+        "real": 0.5936696379193998
+      },
+      "stale": {
+        "real": 0.5922890741136172,
+        "relearned_cvar10_of_old_fix": 0.4980195154975289
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -8.5,
+        "real": 0.5841988871939385
+      }
+    },
+    {
+      "seed": 22009,
+      "point": {
+        "lever": "load",
+        "pct": -11.0,
+        "real": 0.5159042170337624
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -14.5,
+        "cvar10": 0.5109965289083709,
+        "real": 0.6264346694835354
+      },
+      "stale": {
+        "real": 0.6291028926129224,
+        "relearned_cvar10_of_old_fix": 0.5163804157460827
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -9.0,
+        "real": 0.6017193102676477
+      }
+    },
+    {
+      "seed": 22010,
+      "point": {
+        "lever": "load",
+        "pct": -14.0,
+        "real": 0.5075052238496564
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -18.0,
+        "cvar10": 0.5029199874543571,
+        "real": 0.6119794640814938
+      },
+      "stale": {
+        "real": 0.5513402581907826,
+        "relearned_cvar10_of_old_fix": 0.45069764841029
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -13.5,
+        "real": 0.6029143273098152
+      }
+    },
+    {
+      "seed": 22011,
+      "point": {
+        "lever": "load",
+        "pct": -9.5,
+        "real": 0.5136056988428717
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -12.0,
+        "cvar10": 0.5076371172436216,
+        "real": 0.610027623573922
+      },
+      "stale": {
+        "real": 0.5689272864470629,
+        "relearned_cvar10_of_old_fix": 0.4659779108060803
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -8.5,
+        "real": 0.593204117127893
+      }
+    },
+    {
+      "seed": 22012,
+      "point": {
+        "lever": "load",
+        "pct": -10.0,
+        "real": 0.5226732627511945
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -12.0,
+        "cvar10": 0.504638230750893,
+        "real": 0.5969566444467156
+      },
+      "stale": {
+        "real": 0.5275483597824582,
+        "relearned_cvar10_of_old_fix": 0.4364477279668268
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -9.5,
+        "real": 0.598577458890136
+      }
+    },
+    {
+      "seed": 22013,
+      "point": {
+        "lever": "load",
+        "pct": -9.5,
+        "real": 0.5105104340889015
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -11.5,
+        "cvar10": 0.5057936955331093,
+        "real": 0.5895973189922025
+      },
+      "stale": {
+        "real": 0.5370823774629042,
+        "relearned_cvar10_of_old_fix": 0.4560570193663116
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -8.5,
+        "real": 0.57839302416776
+      }
+    },
+    {
+      "seed": 22014,
+      "point": {
+        "lever": "load",
+        "pct": -12.5,
+        "real": 0.4969809212364367
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -15.5,
+        "cvar10": 0.5112170713170756,
+        "real": 0.5810945348793551
+      },
+      "stale": {
+        "real": 0.5452800504462738,
+        "relearned_cvar10_of_old_fix": 0.46855632007558656
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -11.5,
+        "real": 0.5877565799333151
+      }
+    },
+    {
+      "seed": 22015,
+      "point": {
+        "lever": "load",
+        "pct": -12.5,
+        "real": 0.49639544119859497
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -16.5,
+        "cvar10": 0.5005821756924351,
+        "real": 0.5988605545223151
+      },
+      "stale": {
+        "real": 0.613188235175667,
+        "relearned_cvar10_of_old_fix": 0.4982597988960581
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -11.0,
+        "real": 0.6125594716765205
+      }
+    },
+    {
+      "seed": 22016,
+      "point": {
+        "lever": "load",
+        "pct": -12.5,
+        "real": 0.524819771612795
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -15.5,
+        "cvar10": 0.5101450500442856,
+        "real": 0.6170677668546439
+      },
+      "stale": {
+        "real": 0.6122697535026725,
+        "relearned_cvar10_of_old_fix": 0.5056119630406815
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.5,
+        "real": 0.6186094629331534
+      }
+    },
+    {
+      "seed": 22017,
+      "point": {
+        "lever": "load",
+        "pct": -10.0,
+        "real": 0.5062830254965834
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -13.0,
+        "cvar10": 0.5136791462527662,
+        "real": 0.6148489169087721
+      },
+      "stale": {
+        "real": 0.6344101939570818,
+        "relearned_cvar10_of_old_fix": 0.5312887923019567
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -8.0,
+        "real": 0.601174995006112
+      }
+    },
+    {
+      "seed": 22018,
+      "point": {
+        "lever": "load",
+        "pct": -12.5,
+        "real": 0.5076500127007613
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -15.5,
+        "cvar10": 0.5048970500004947,
+        "real": 0.5952997459619731
+      },
+      "stale": {
+        "real": 0.5980770530999125,
+        "relearned_cvar10_of_old_fix": 0.4949298945048035
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.0,
+        "real": 0.5824524150723692
+      }
+    },
+    {
+      "seed": 22019,
+      "point": {
+        "lever": "load",
+        "pct": -11.5,
+        "real": 0.5099467485241383
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -14.0,
+        "cvar10": 0.5012407013025226,
+        "real": 0.5922932636666514
+      },
+      "stale": {
+        "real": 0.5740395349613052,
+        "relearned_cvar10_of_old_fix": 0.4901125903736839
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -9.5,
+        "real": 0.5806919472233688
+      }
+    },
+    {
+      "seed": 22020,
+      "point": {
+        "lever": "load",
+        "pct": -11.0,
+        "real": 0.5015195624428823
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -14.0,
+        "cvar10": 0.5041270392484081,
+        "real": 0.5989318080845281
+      },
+      "stale": {
+        "real": 0.5684630588108948,
+        "relearned_cvar10_of_old_fix": 0.46453953155527017
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.5,
+        "real": 0.6176565371375875
+      }
+    },
+    {
+      "seed": 22021,
+      "point": {
+        "lever": "load",
+        "pct": -13.5,
+        "real": 0.4972098446270328
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -17.5,
+        "cvar10": 0.5022719931379747,
+        "real": 0.6065560500035142
+      },
+      "stale": {
+        "real": 0.6209821175399353,
+        "relearned_cvar10_of_old_fix": 0.5106637747339179
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -11.0,
+        "real": 0.5969103876614679
+      }
+    },
+    {
+      "seed": 22022,
+      "point": {
+        "lever": "load",
+        "pct": -11.5,
+        "real": 0.5044128583431267
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -15.0,
+        "cvar10": 0.5063261610803546,
+        "real": 0.6087086953185327
+      },
+      "stale": {
+        "real": 0.5895095916534359,
+        "relearned_cvar10_of_old_fix": 0.4960898766154355
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.5,
+        "real": 0.6083203464169373
+      }
+    },
+    {
+      "seed": 22023,
+      "point": {
+        "lever": "load",
+        "pct": -9.5,
+        "real": 0.4963531352824361
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -12.0,
+        "cvar10": 0.5116642821820124,
+        "real": 0.5895435963016894
+      },
+      "stale": {
+        "real": 0.5395261084428239,
+        "relearned_cvar10_of_old_fix": 0.4660185896801968
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -9.0,
+        "real": 0.5860088901360785
+      }
+    },
+    {
+      "seed": 22024,
+      "point": {
+        "lever": "load",
+        "pct": -11.5,
+        "real": 0.5021737351570221
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -15.0,
+        "cvar10": 0.5057302311481034,
+        "real": 0.6069213358454083
+      },
+      "stale": {
+        "real": 0.5771380203873873,
+        "relearned_cvar10_of_old_fix": 0.46879824770113404
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -11.0,
+        "real": 0.6187857352495542
+      }
+    },
+    {
+      "seed": 22025,
+      "point": {
+        "lever": "load",
+        "pct": -11.0,
+        "real": 0.5071261595750837
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -14.0,
+        "cvar10": 0.5044708993737961,
+        "real": 0.6057204281362236
+      },
+      "stale": {
+        "real": 0.58596433012222,
+        "relearned_cvar10_of_old_fix": 0.4934283170130908
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -9.5,
+        "real": 0.5926265502736366
+      }
+    },
+    {
+      "seed": 22026,
+      "point": {
+        "lever": "load",
+        "pct": -12.5,
+        "real": 0.515307995885829
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -17.0,
+        "cvar10": 0.5059140736627548,
+        "real": 0.63745757113435
+      },
+      "stale": {
+        "real": 0.592549423207068,
+        "relearned_cvar10_of_old_fix": 0.4642955187416806
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -12.0,
+        "real": 0.6168766437305947
+      }
+    },
+    {
+      "seed": 22027,
+      "point": {
+        "lever": "load",
+        "pct": -11.5,
+        "real": 0.49595989367229787
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -14.0,
+        "cvar10": 0.5056746977216608,
+        "real": 0.5758323052718881
+      },
+      "stale": {
+        "real": 0.6032864318275806,
+        "relearned_cvar10_of_old_fix": 0.49217818461221075
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -9.5,
+        "real": 0.6100869366324904
+      }
+    },
+    {
+      "seed": 22028,
+      "point": {
+        "lever": "load",
+        "pct": -11.5,
+        "real": 0.4972025868120671
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -16.5,
+        "cvar10": 0.500587505972775,
+        "real": 0.634635182084855
+      },
+      "stale": {
+        "real": 0.637686621595059,
+        "relearned_cvar10_of_old_fix": 0.5025618883577797
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.5,
+        "real": 0.6189974908100001
+      }
+    },
+    {
+      "seed": 22029,
+      "point": {
+        "lever": "load",
+        "pct": -10.0,
+        "real": 0.49362266171357394
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -13.0,
+        "cvar10": 0.5064167254345865,
+        "real": 0.5965007215716956
+      },
+      "stale": {
+        "real": 0.5457311359758472,
+        "relearned_cvar10_of_old_fix": 0.4501864330122453
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.5,
+        "real": 0.6200712003680372
+      }
+    },
+    {
+      "seed": 22030,
+      "point": {
+        "lever": "load",
+        "pct": -11.5,
+        "real": 0.5121069585099629
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -14.0,
+        "cvar10": 0.5121993338918936,
+        "real": 0.5934836783625005
+      },
+      "stale": {
+        "real": 0.5804775192947104,
+        "relearned_cvar10_of_old_fix": 0.49600369185682175
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -9.0,
+        "real": 0.5651076619455339
+      }
+    },
+    {
+      "seed": 22031,
+      "point": {
+        "lever": "load",
+        "pct": -11.0,
+        "real": 0.49976042273812776
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -14.0,
+        "cvar10": 0.5053386718066887,
+        "real": 0.5917356535204165
+      },
+      "stale": {
+        "real": 0.5695914559975913,
+        "relearned_cvar10_of_old_fix": 0.48985883078917986
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.0,
+        "real": 0.5951389258960533
+      }
+    },
+    {
+      "seed": 22032,
+      "point": {
+        "lever": "load",
+        "pct": -10.0,
+        "real": 0.4991094206975274
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -14.0,
+        "cvar10": 0.5077207108102119,
+        "real": 0.6257765705250488
+      },
+      "stale": {
+        "real": 0.5859346168522739,
+        "relearned_cvar10_of_old_fix": 0.47710626476957374
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.0,
+        "real": 0.6113704519939646
+      }
+    },
+    {
+      "seed": 22033,
+      "point": {
+        "lever": "load",
+        "pct": -15.5,
+        "real": 0.5299476191771628
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -20.5,
+        "cvar10": 0.5013577979972428,
+        "real": 0.6529970871382165
+      },
+      "stale": {
+        "real": 0.6586608467445731,
+        "relearned_cvar10_of_old_fix": 0.5045132571497994
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -13.0,
+        "real": 0.6323995796610707
+      }
+    },
+    {
+      "seed": 22034,
+      "point": {
+        "lever": "load",
+        "pct": -11.5,
+        "real": 0.5048673016183778
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -15.0,
+        "cvar10": 0.5012630328771135,
+        "real": 0.6076858523718259
+      },
+      "stale": {
+        "real": 0.5822142341164893,
+        "relearned_cvar10_of_old_fix": 0.4698573289257677
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.5,
+        "real": 0.602409622007108
+      }
+    },
+    {
+      "seed": 22035,
+      "point": {
+        "lever": "load",
+        "pct": -11.0,
+        "real": 0.5067127656314757
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -13.5,
+        "cvar10": 0.5019134460720892,
+        "real": 0.5985811221922237
+      },
+      "stale": {
+        "real": 0.5381346182810431,
+        "relearned_cvar10_of_old_fix": 0.4471039947343418
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.0,
+        "real": 0.5835349987334492
+      }
+    },
+    {
+      "seed": 22036,
+      "point": {
+        "lever": "load",
+        "pct": -11.0,
+        "real": 0.5088783886303363
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -13.5,
+        "cvar10": 0.5009654111145846,
+        "real": 0.59415910762456
+      },
+      "stale": {
+        "real": 0.5489859140050108,
+        "relearned_cvar10_of_old_fix": 0.4472793302990925
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -9.5,
+        "real": 0.5697728379780655
+      }
+    },
+    {
+      "seed": 22037,
+      "point": {
+        "lever": "load",
+        "pct": -11.0,
+        "real": 0.5015664486830951
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -13.5,
+        "cvar10": 0.5096781543411278,
+        "real": 0.5904443264609298
+      },
+      "stale": {
+        "real": 0.5815276047804535,
+        "relearned_cvar10_of_old_fix": 0.5020945329453046
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -9.0,
+        "real": 0.5808312944934921
+      }
+    },
+    {
+      "seed": 22038,
+      "point": {
+        "lever": "load",
+        "pct": -12.5,
+        "real": 0.47812422867048493
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -16.0,
+        "cvar10": 0.5004373643356195,
+        "real": 0.5740366716110826
+      },
+      "stale": {
+        "real": 0.5909806908920944,
+        "relearned_cvar10_of_old_fix": 0.4977843634606269
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -11.0,
+        "real": 0.6035445865382494
+      }
+    },
+    {
+      "seed": 22039,
+      "point": {
+        "lever": "load",
+        "pct": -10.0,
+        "real": 0.5280331054937903
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -12.5,
+        "cvar10": 0.5112058480337587,
+        "real": 0.6185293906716323
+      },
+      "stale": {
+        "real": 0.5826148775238922,
+        "relearned_cvar10_of_old_fix": 0.468869169718665
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -9.0,
+        "real": 0.6130053447848987
+      }
+    },
+    {
+      "seed": 22040,
+      "point": {
+        "lever": "load",
+        "pct": -12.0,
+        "real": 0.5225690549334026
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -15.0,
+        "cvar10": 0.503292509453402,
+        "real": 0.6131852721584687
+      },
+      "stale": {
+        "real": 0.6387652616595128,
+        "relearned_cvar10_of_old_fix": 0.5296004494856387
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.0,
+        "real": 0.6381007473077245
+      }
+    },
+    {
+      "seed": 22041,
+      "point": {
+        "lever": "load",
+        "pct": -12.5,
+        "real": 0.539762591444504
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -16.0,
+        "cvar10": 0.5121386674078064,
+        "real": 0.6454137890382725
+      },
+      "stale": {
+        "real": 0.5891822995006594,
+        "relearned_cvar10_of_old_fix": 0.46398480732741476
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.5,
+        "real": 0.5822311356521197
+      }
+    },
+    {
+      "seed": 22042,
+      "point": {
+        "lever": "load",
+        "pct": -12.0,
+        "real": 0.5130519731192182
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -16.5,
+        "cvar10": 0.5068579742745671,
+        "real": 0.6408888654982625
+      },
+      "stale": {
+        "real": 0.62210008120123,
+        "relearned_cvar10_of_old_fix": 0.4871604838546175
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -11.0,
+        "real": 0.6214646197740046
+      }
+    },
+    {
+      "seed": 22043,
+      "point": {
+        "lever": "load",
+        "pct": -12.5,
+        "real": 0.5149522364647167
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -16.5,
+        "cvar10": 0.5088661634007019,
+        "real": 0.6233918351055795
+      },
+      "stale": {
+        "real": 0.5815212761726826,
+        "relearned_cvar10_of_old_fix": 0.46317014687723856
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -12.5,
+        "real": 0.6309321377748711
+      }
+    },
+    {
+      "seed": 22044,
+      "point": {
+        "lever": "load",
+        "pct": -10.5,
+        "real": 0.5120966779127759
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -13.0,
+        "cvar10": 0.5075739689322878,
+        "real": 0.5980864274323354
+      },
+      "stale": {
+        "real": 0.5856426921260612,
+        "relearned_cvar10_of_old_fix": 0.4922003025351879
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -9.0,
+        "real": 0.5997050285148952
+      }
+    },
+    {
+      "seed": 22045,
+      "point": {
+        "lever": "load",
+        "pct": -12.5,
+        "real": 0.5000562974621656
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -14.5,
+        "cvar10": 0.5012629161943671,
+        "real": 0.5609544473376461
+      },
+      "stale": {
+        "real": 0.5240392386796348,
+        "relearned_cvar10_of_old_fix": 0.45347299984037887
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -11.0,
+        "real": 0.5794241074750021
+      }
+    },
+    {
+      "seed": 22046,
+      "point": {
+        "lever": "load",
+        "pct": -9.5,
+        "real": 0.5050327922114666
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -12.0,
+        "cvar10": 0.5094317001806031,
+        "real": 0.6000001206164931
+      },
+      "stale": {
+        "real": 0.5665801452874079,
+        "relearned_cvar10_of_old_fix": 0.48433631056998816
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -8.5,
+        "real": 0.5912236380733673
+      }
+    },
+    {
+      "seed": 22047,
+      "point": {
+        "lever": "load",
+        "pct": -14.0,
+        "real": 0.5353723785486819
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -17.0,
+        "cvar10": 0.5034135043398347,
+        "real": 0.6211099899790135
+      },
+      "stale": {
+        "real": 0.5757833718193643,
+        "relearned_cvar10_of_old_fix": 0.46883850822006445
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -12.0,
+        "real": 0.6005992509493523
+      }
+    },
+    {
+      "seed": 22048,
+      "point": {
+        "lever": "load",
+        "pct": -11.0,
+        "real": 0.519798954018741
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -13.5,
+        "cvar10": 0.5005080626383009,
+        "real": 0.6039983302794183
+      },
+      "stale": {
+        "real": 0.5864876418207278,
+        "relearned_cvar10_of_old_fix": 0.4927592069267913
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -9.0,
+        "real": 0.5858416757003518
+      }
+    },
+    {
+      "seed": 22049,
+      "point": {
+        "lever": "load",
+        "pct": -11.5,
+        "real": 0.4969576278204896
+      },
+      "robust": {
+        "lever": "load",
+        "pct": -16.0,
+        "cvar10": 0.511811270900694,
+        "real": 0.6277143068943845
+      },
+      "stale": {
+        "real": 0.619380801413992,
+        "relearned_cvar10_of_old_fix": 0.5089496616225168
+      },
+      "replanned": {
+        "lever": "spindle_speed",
+        "pct": -10.5,
+        "real": 0.6122045424736495
+      }
+    }
+  ]
+}
