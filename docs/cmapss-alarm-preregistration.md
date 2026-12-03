@@ -33,3 +33,14 @@ NASA set; our existing train_FD001.txt is byte-identical to that mirror's copy):
   reported, including a loss. The old 41 vs 46 stays on the page as history.
 - Sealed B: engines whose record is shorter than the 30-cycle commissioning +
   15-cycle window cannot alarm at all; they are counted as missed for both monitors.
+
+## Addendum (written after validation exploration, before the sealed run)
+- Menu: equation models {as learned (47 links), same-cycle links only}; statistics
+  {msq (v1), drift, drift_sum, drift_maha}; for the baseline the same 4 statistics on raw
+  sensors. "Ours" may also be the union of the selected equation alarm and the selected
+  level alarm (CausalTwin watching both), calibrated jointly to the same budget.
+- Exact ties after the selection rule: first in menu order (simpler first).
+- Finding during exploration, reported regardless: re-learning the graph from each
+  engine's own healthy variation (offsets removed) leaves only 7 links, so most of the
+  47 links describe how engines differ from each other (build and initial wear), not
+  cycle-to-cycle physics. That is why wear looks "normal" to the equations.

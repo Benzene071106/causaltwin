@@ -1,0 +1,162 @@
+{
+  "validation": "FD001 engines 51-100 (the v1 test set; used here only to choose)",
+  "table": {
+    "learned:msq": {
+      "engines": 50,
+      "caught": 41,
+      "false": 7,
+      "missed": 2,
+      "lead_median": 76.0,
+      "lead_p10": 22.0,
+      "factor": 1.15
+    },
+    "learned:drift": {
+      "engines": 50,
+      "caught": 45,
+      "false": 5,
+      "missed": 0,
+      "lead_median": 93.0,
+      "lead_p10": 51.0,
+      "factor": 1.15
+    },
+    "learned:drift_sum": {
+      "engines": 50,
+      "caught": 50,
+      "false": 0,
+      "missed": 0,
+      "lead_median": 64.0,
+      "lead_p10": 31.9,
+      "factor": 1.0
+    },
+    "learned:drift_maha": {
+      "engines": 50,
+      "caught": 50,
+      "false": 0,
+      "missed": 0,
+      "lead_median": 66.0,
+      "lead_p10": 38.9,
+      "factor": 1.0
+    },
+    "same_cycle:msq": {
+      "engines": 50,
+      "caught": 47,
+      "false": 3,
+      "missed": 0,
+      "lead_median": 82.0,
+      "lead_p10": 38.0,
+      "factor": 1.1
+    },
+    "same_cycle:drift": {
+      "engines": 50,
+      "caught": 46,
+      "false": 4,
+      "missed": 0,
+      "lead_median": 85.0,
+      "lead_p10": 55.5,
+      "factor": 1.2
+    },
+    "same_cycle:drift_sum": {
+      "engines": 50,
+      "caught": 50,
+      "false": 0,
+      "missed": 0,
+      "lead_median": 73.0,
+      "lead_p10": 42.0,
+      "factor": 1.0
+    },
+    "same_cycle:drift_maha": {
+      "engines": 50,
+      "caught": 50,
+      "false": 0,
+      "missed": 0,
+      "lead_median": 111.5,
+      "lead_p10": 70.0,
+      "factor": 1.0
+    },
+    "raw:msq": {
+      "engines": 50,
+      "caught": 46,
+      "false": 4,
+      "missed": 0,
+      "lead_median": 117.0,
+      "lead_p10": 73.0,
+      "factor": 1.1
+    },
+    "raw:drift": {
+      "engines": 50,
+      "caught": 42,
+      "false": 8,
+      "missed": 0,
+      "lead_median": 113.5,
+      "lead_p10": 79.1,
+      "factor": 1.15
+    },
+    "raw:drift_sum": {
+      "engines": 50,
+      "caught": 50,
+      "false": 0,
+      "missed": 0,
+      "lead_median": 116.0,
+      "lead_p10": 80.9,
+      "factor": 1.0
+    },
+    "raw:drift_maha": {
+      "engines": 50,
+      "caught": 50,
+      "false": 0,
+      "missed": 0,
+      "lead_median": 116.0,
+      "lead_p10": 80.0,
+      "factor": 1.0
+    },
+    "same_cycle:drift_maha + raw:drift_sum": {
+      "engines": 50,
+      "caught": 50,
+      "false": 0,
+      "missed": 0,
+      "lead_median": 116.5,
+      "lead_p10": 80.9,
+      "factor": 1.0
+    }
+  },
+  "best_equation_alarm": [
+    [
+      "same_cycle",
+      "drift_maha"
+    ]
+  ],
+  "best_level_alarm": [
+    [
+      "raw",
+      "drift_sum"
+    ]
+  ],
+  "ours": [
+    [
+      "same_cycle",
+      "drift_maha"
+    ],
+    [
+      "raw",
+      "drift_sum"
+    ]
+  ],
+  "baseline": [
+    [
+      "raw",
+      "drift_sum"
+    ]
+  ],
+  "v1_ours": [
+    [
+      "learned",
+      "msq"
+    ]
+  ],
+  "v1_baseline": [
+    [
+      "raw",
+      "msq"
+    ]
+  ]
+}

@@ -79,3 +79,100 @@ def first_alarm(stat: pd.DataFrame, thr: pd.Series, k: int = 3) -> tuple[float, 
             vals = stat.iloc[i, cols] / thr.iloc[cols]
             return float(i), str(vals.idxmax())
     return np.inf, None
+
+
+# ---------------------------------------------------------------- alarm v2 (3 Dec)
+# Menu of window statistics offered to BOTH monitors (ours and the level baseline).
+# All take signals already scaled to healthy unit variance (z / healthy sd).
+#   msq        per column, trailing mean of squares (the original v1 statistic)
+#   drift      per column, w * (trailing mean)^2: a slow shift adds up instead of being
+#              swamped by the noise variance, chi-square(1) under healthy noise
+#   drift_sum  one column: sum of the per-column drift statistics
+#   drift_maha one column: w * m' S^-1 m, m = trailing mean vector, S = healthy correlation
+#              (Hotelling-style; uses the correlation between columns)
+STATS = ("msq", "drift", "drift_sum", "drift_maha")
+
+
+def drift_stat(s: pd.DataFrame, w: int) -> pd.DataFrame:
+    return s.rolling(w, min_periods=w).mean().pow(2) * w
+
+
+def pooled_stat(s: pd.DataFrame, w: int, corr: np.ndarray | None = None) -> pd.DataFrame:
+    """One combined statistic per row. corr=None: plain sum over columns."""
+    m = s.rolling(w, min_periods=w).mean().to_numpy()
+    if corr is None:
+        v = (m ** 2).sum(axis=1) * w
+    else:
+        v = np.einsum("ij,jk,ik->i", m, np.linalg.pinv(corr), m) * w
+    return pd.DataFrame({"pooled": v}, index=s.index)
+
+
+def make_stat(s: pd.DataFrame, how: str, w: int, corr: np.ndarray | None = None) -> pd.DataFrame:
+    if how == "msq":
+        return window_stat(s, w)
+    if how == "drift":
+        return drift_stat(s, w)
+    if how == "drift_sum":
+        return pooled_stat(s, w, None)
+    if how == "drift_maha":
+        return pooled_stat(s, w, corr)
+    raise ValueError(f"unknown statistic {how!r}")
+
+
+def first_alarm_union(parts: list[tuple[pd.DataFrame, pd.Series]], k: int = 3) -> tuple[float, str | None]:
+    """Earliest alarm over several monitors that run side by side."""
+    best = (np.inf, None)
+    for stat, thr in parts:
+        i, name = first_alarm(stat, thr, k)
+        if i < best[0]:
+            best = (i, name)
+    return best
+
+
+def calibrate_factor(cal: list[list[tuple[pd.DataFrame, pd.Series]]], k: int, fa_max: int,
+                     step: float = 0.05, top: float = 40.0) -> float:
+    """Smallest common factor on all thresholds such that at most fa_max learning engines
+    alarm inside their healthy cycles. cal: one list of (stat, thr) monitors per engine."""
+    for f in np.arange(1.0, top, step):
+        n = sum(np.isfinite(first_alarm_union([(s, t * f) for s, t in eng], k)[0]) for eng in cal)
+        if n <= fa_max:
+            return float(round(f, 4))
+    return float(top)
+
+
+def outcome(alarm_row: float, life: int, healthy_frac: float = 0.3) -> dict:
+    """Classify one engine. alarm_row is the 0-based row of the first alarm (inf = none);
+    cycles are 1-based. Caught = after the healthy part, lead = cycles left to failure."""
+    healthy_end = int(np.ceil(healthy_frac * life))
+    if np.isinf(alarm_row):
+        return {"status": "missed", "alarm_cycle": None, "lead": None}
+    cyc = int(alarm_row) + 1
+    if alarm_row < healthy_end:
+        return {"status": "false", "alarm_cycle": cyc, "lead": None}
+    return {"status": "caught", "alarm_cycle": cyc, "lead": life - cyc}
+
+
+def summarise(outcomes: list[dict]) -> dict:
+    leads = [o["lead"] for o in outcomes if o["status"] == "caught"]
+    return {"engines": len(outcomes), "caught": len(leads),
+            "false": sum(o["status"] == "false" for o in outcomes),
+            "missed": sum(o["status"] == "missed" for o in outcomes),
+            "lead_median": float(np.median(leads)) if leads else None,
+            "lead_p10": float(np.quantile(leads, 0.1)) if leads else None}
+
+
+def select_key(summary: dict) -> tuple:
+    """Pre-registered selection rule: most caught, then fewest false alarms, then longest
+    median lead. Python's max() keeps the first of exact ties (menu order)."""
+    return (summary["caught"], -summary["false"], summary["lead_median"] or -1.0)
+
+
+def load_truncated(path: str | Path, rul_path: str | Path) -> pd.DataFrame:
+    """test_FDxxx: records stop before failure; RUL_FDxxx gives the cycles that were left.
+    life = last recorded cycle + RUL, so outcome() measures lead to the true failure."""
+    df = load(path)
+    rul = np.loadtxt(rul_path).astype(int)
+    last = df.groupby("unit")["cycle"].transform("max")
+    df["life"] = last + df["unit"].map(lambda u: rul[u - 1])
+    df["to_failure"] = df["life"] - df["cycle"]
+    return df
