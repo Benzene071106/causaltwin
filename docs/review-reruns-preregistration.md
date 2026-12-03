@@ -34,3 +34,12 @@ the baseline. A review pointed out that on C-MAPSS a per-sensor level monitor be
   it names the changed mechanism is reported too (the twin names the motor-temperature
   equation; a level monitor can only name a sensor).
 - Run once. Reported whatever it shows.
+
+## C. The cumulative (CUSUM) alarm, re-run and saved
+The README quoted 69 / 100 half-size changes for `drift.cusum` from a run whose output was
+not saved. Re-run in the same script as part B, with: k = 0.1 on every twin equation,
+threshold = largest CUSUM value on the 50 calibration machines (4000-4049), evaluated on
+the full-size seeds of part B and the half-size seeds of stress round 3 (8000-8099
+changing, 8500-8599 unchanged). Whatever it gives replaces the 69 / 100.
+
+(Added before parts B and C were run; part A had already been run.)
