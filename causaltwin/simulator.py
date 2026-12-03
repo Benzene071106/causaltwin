@@ -208,3 +208,44 @@ def write(out_dir: str | Path = "data", cfg: SimConfig | None = None) -> tuple[P
     df.to_csv(csv_path, float_format="%.5f")
     truth_path.write_text(json.dumps(truth_dict(cfg), indent=2))
     return csv_path, truth_path
+
+
+# ---------------------------------------------------------------- different plants (3 Dec)
+def _spectral_radius(edges: EdgeMap) -> float:
+    """Stability of the lag system: spectral radius of its companion matrix."""
+    n, idx = len(VARIABLES), {v: i for i, v in enumerate(VARIABLES)}
+    L = _max_lag(edges)
+    # same-step effects are absent (all lags >= 1), so the system is a plain VAR(L)
+    A = np.zeros((L, n, n))
+    for (s, t, lag), c in edges.items():
+        A[lag - 1, idx[t], idx[s]] += c
+    comp = np.zeros((n * L, n * L))
+    comp[:n, :] = np.hstack(list(A))
+    comp[n:, :-n] = np.eye(n * (L - 1))
+    return float(np.max(np.abs(np.linalg.eigvals(comp))))
+
+
+def random_plant(seed: int, n_calib: int = 2000) -> dict:
+    """A different plant with the demo plant's causal STRUCTURE (decoy, confounder and
+    noise sensor stay) and new coefficients. Protocol: docs/review-reruns-preregistration.md.
+    Returns {"r1": EdgeMap, "r2": EdgeMap, "fail_threshold": float, "fail_scale": float}."""
+    rng = np.random.default_rng([seed, 31337])
+    while True:
+        r1 = {}
+        for (s, t, lag), c in BASE_EDGES.items():
+            if s != t:
+                r1[(s, t, lag)] = c * rng.uniform(0.5, 1.5)
+            elif s == "ambient_temp":
+                r1[(s, t, lag)] = c
+            else:
+                r1[(s, t, lag)] = min(c * rng.uniform(0.8, 1.2), 0.95)
+        r2 = dict(r1)
+        r2[("coolant_flow", "motor_temp", 1)] = 0.5 * r1[("coolant_flow", "motor_temp", 1)]
+        r2[("spindle_speed", "motor_temp", 1)] = rng.uniform(0.2, 0.6)
+        if _spectral_radius(r1) < 0.99 and _spectral_radius(r2) < 0.99:
+            break
+    # failure model from regime 1 (the healthy plant), used in both regimes, as in the demo
+    k = simulate(SimConfig(seed=seed + 1_000_000, T=n_calib, regime_change_t=n_calib,
+                           regimes=[r1, r1]))[KPI]
+    return {"r1": r1, "r2": r2, "fail_threshold": float(k.mean() + 0.86 * k.std()),
+            "fail_scale": float(0.175 * k.std())}

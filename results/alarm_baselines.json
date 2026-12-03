@@ -1,0 +1,111 @@
+{
+  "data": "SIMULATED",
+  "protocol": "Plant-change alarm vs a per-sensor level monitor, plus the cumulative (CUSUM) alarm,\non the simulated plant. Protocol: docs/review-reruns-preregistration.md, parts B and C\n(committed before the run). ALL DATA SIMULATED. Writes results/alarm_baselines.json.\n\nMonitors (all thresholds = largest value seen on 50 never-changing machines, 4000-4049):\n  twin_window   the twin's equation alarm used everywhere else (200-step window mean square)\n  levels_window every sensor's level, standardised on the 1,500 training steps, same\n                window statistic, alarm when ANY sensor crosses\n  kpi_window    the KPI-only monitor used before\n  twin_cusum    drift.cusum (k = 0.1) on every twin equation",
+  "thresholds": {
+    "twin_window": 1.45104635451366,
+    "levels_window": 4.267583445028643,
+    "kpi_window": 3.206425906064161,
+    "twin_cusum": 119.77324358101109
+  },
+  "results": {
+    "full-size change (stale_fix seeds)": {
+      "twin_window": {
+        "caught": 99,
+        "of": 100,
+        "false_alarm_before_change": 1,
+        "false_alarm_unchanged": 5,
+        "unchanged": 100,
+        "delay_median": 149.0,
+        "named_first": {
+          "motor_temp": 98,
+          "lube_pressure": 1
+        }
+      },
+      "levels_window": {
+        "caught": 8,
+        "of": 100,
+        "false_alarm_before_change": 1,
+        "false_alarm_unchanged": 7,
+        "unchanged": 100,
+        "delay_median": 811.5,
+        "named_first": {
+          "ambient_temp": 8
+        }
+      },
+      "kpi_window": {
+        "caught": 2,
+        "of": 100,
+        "false_alarm_before_change": 0,
+        "false_alarm_unchanged": 1,
+        "unchanged": 100,
+        "delay_median": 1199.0,
+        "named_first": {
+          "bearing_stress": 2
+        }
+      },
+      "twin_cusum": {
+        "caught": 100,
+        "of": 100,
+        "false_alarm_before_change": 0,
+        "false_alarm_unchanged": 7,
+        "unchanged": 100,
+        "delay_median": 193.0,
+        "named_first": {
+          "motor_temp": 100
+        }
+      }
+    },
+    "half-size change (stress round 3 seeds)": {
+      "twin_window": {
+        "caught": 37,
+        "of": 100,
+        "false_alarm_before_change": 0,
+        "false_alarm_unchanged": 4,
+        "unchanged": 100,
+        "delay_median": 524.0,
+        "named_first": {
+          "motor_temp": 36,
+          "ambient_temp": 1
+        }
+      },
+      "levels_window": {
+        "caught": 3,
+        "of": 100,
+        "false_alarm_before_change": 2,
+        "false_alarm_unchanged": 7,
+        "unchanged": 100,
+        "delay_median": 1174.0,
+        "named_first": {
+          "ambient_temp": 3
+        }
+      },
+      "kpi_window": {
+        "caught": 4,
+        "of": 100,
+        "false_alarm_before_change": 0,
+        "false_alarm_unchanged": 2,
+        "unchanged": 100,
+        "delay_median": 949.0,
+        "named_first": {
+          "bearing_stress": 4
+        }
+      },
+      "twin_cusum": {
+        "caught": 72,
+        "of": 100,
+        "false_alarm_before_change": 0,
+        "false_alarm_unchanged": 7,
+        "unchanged": 100,
+        "delay_median": 748.5,
+        "named_first": {
+          "motor_temp": 67,
+          "ambient_temp": 2,
+          "spindle_speed": 1,
+          "vibration": 1,
+          "fan_current": 1
+        }
+      }
+    }
+  },
+  "runtime_s": 214.1
+}

@@ -309,6 +309,34 @@ def test_cmapss_multicondition_results_reported_honestly():
         assert "no win by our own rule" in (ROOT / "README.md").read_text()
 
 
+def test_random_plant_keeps_structure_and_is_stable():
+    p1, p2 = simulator.random_plant(1), simulator.random_plant(2)
+    assert set(p1["r1"]) == set(simulator.BASE_EDGES)                     # same structure
+    assert p1["r1"] != p2["r1"] and p1 == simulator.random_plant(1)        # differs per seed, reproducible
+    for (s, t, lag), c in p1["r1"].items():
+        base = simulator.BASE_EDGES[(s, t, lag)]
+        assert np.sign(c) == np.sign(base)
+        if s != t:
+            assert 0.5 * abs(base) <= abs(c) <= 1.5 * abs(base)
+    assert p1["r2"][("coolant_flow", "motor_temp", 1)] == 0.5 * p1["r1"][("coolant_flow", "motor_temp", 1)]
+    assert 0.2 <= p1["r2"][("spindle_speed", "motor_temp", 1)] <= 0.6
+    assert simulator._spectral_radius(p1["r1"]) < 0.99 and simulator._spectral_radius(p1["r2"]) < 0.99
+    assert p1["fail_scale"] > 0
+
+
+def test_review_reruns_reported_honestly():
+    hp = json.loads((ROOT / "results" / "head_to_head_plants.json").read_text())["summary"]
+    r1 = hp["regime 1"]
+    assert len(r1["best_lever_varies_across_plants"]) > 1                  # really different plants
+    readme = (ROOT / "README.md").read_text()
+    assert f"{r1['causaltwin']['matched_oracle']} / 200" in readme
+    ab = json.loads((ROOT / "results" / "alarm_baselines.json").read_text())["results"]
+    full, half = ab["full-size change (stale_fix seeds)"], ab["half-size change (stress round 3 seeds)"]
+    assert f"caught {full['levels_window']['caught']}" in readme
+    assert f"**{half['twin_cusum']['caught']} / 100** half-size" in readme
+    assert "caught **69" not in readme and "in progress" not in readme
+
+
 # ------------------------------------------------------------------ results files
 def test_results_back_the_claims_on_the_beyond_tab():
     rb = json.loads((ROOT / "results" / "robust_eval.json").read_text())["summary"]
