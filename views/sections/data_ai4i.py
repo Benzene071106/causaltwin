@@ -1,4 +1,4 @@
-"""AI4I 2020: real data used as a rule twin with a published mechanism."""
+"""AI4I 2020: a synthetic dataset used as a rule twin with a published mechanism."""
 import pandas as pd
 import streamlit as st
 
@@ -10,11 +10,13 @@ res, fixes, raw = D.load_ai4i()
 v = res["verification_on_published_rules"]["no_tool_change"]
 n = res["naive_correlation_policy"]
 
-C.page_header("Data", "AI4I 2020 · real data",
-              "**AI4I 2020 Predictive Maintenance** (UCI Machine Learning Repository, CC BY 4.0). It has no "
+C.page_header("Data", "AI4I 2020 · synthetic data",
+              "**AI4I 2020 Predictive Maintenance** (UCI Machine Learning Repository, CC BY 4.0), a **synthetic** "
+              "dataset of 10,000 rows (one row is a data point, not a separate machine). It has no "
               "time axis, so it is used as a **rule twin**: its documented generator says exactly which "
-              "physical thresholds cause each failure mode, which gives real data with a known mechanism.",
-              badges=[("Real data", "good"),
+              "physical thresholds cause each failure mode, so the true mechanism is known. Recovering it shows "
+              "the method works on data we did not generate; it is not real plant data.",
+              badges=[("Synthetic data", "accent"),
                       ("Counts match published" if res["counts"]["ok"] else "Count mismatch",
                        "good" if res["counts"]["ok"] else "bad")])
 
@@ -47,7 +49,7 @@ st.caption("Tool-wear failure is random inside 200–240 min in the generator, s
            "threshold exists; the learned 224.5 min falls inside that window. Overstrain for "
            "type H rests on only 2 failures.")
 
-C.section("Smallest fix for one machine", "Pick any at-risk machine; the fix is verified on the published rules.")
+C.section("Smallest fix for one machine", "Pick any at-risk row; the fix is checked on the generator's published rules.")
 ok = fixes.dropna(subset=["fix_cost"])
 modes = dict(zip(ok["UDI"], ok["modes"]))
 with st.container(border=True):

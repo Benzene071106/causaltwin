@@ -73,7 +73,7 @@ C.section("Plant-change alarm: is yesterday's fix still good?",
           "Every equation of the twin predicts its variable one step ahead. When a mechanism changes, only "
           "the equations that changed start to miss, so the alarm also says **where** the plant changed. "
           "After an alarm the twin re-learns from the next 800 steps and re-checks every fix it had offered. "
-          f"{SF['changing_machines']} fresh simulated machines change at t = 2000; the threshold was set on "
+          f"{SF['changing_machines']} noise draws of the simulated plant change at t = 2000; the threshold was set on "
           "50 other machines that never change.")
 a1, a2, a3 = st.columns(3)
 a1.metric("Change caught", f"{ta['detected_after_change']} / {SF['changing_machines']}", border=True,

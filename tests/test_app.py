@@ -52,14 +52,16 @@ def test_main_page_is_problem_why_fix_without_comparisons():
 
 
 def test_evidence_reads_results():
-    """The benchmark KPIs and the head-to-head table come from results/head_to_head.json."""
+    """The headline KPI comes from results/head_to_head_plants.json (200 different plants);
+    the one-plant head-to-head table comes from results/head_to_head.json."""
     s = json.loads((ROOT / "results" / "head_to_head.json").read_text())["summary"]
-    r1 = s["regime 1 (method built here)"]
+    hp = json.loads((ROOT / "results" / "head_to_head_plants.json").read_text())["summary"]["regime 1"]
     at = AppTest.from_file(APP, default_timeout=180).run()
     at.switch_page("views/evidence.py").run()
     assert not at.exception
     vals = [m.value for m in at.metric]
-    assert f"{r1['causaltwin']['matched_oracle']} / {r1['episodes']}" in vals
+    assert f"{hp['causaltwin']['matched_oracle']} / {hp['episodes']}" in vals
+    assert "200 / 200" not in vals  # one-plant noise replicates must not be the headline
     tables = [d.value for d in at.dataframe]
     h2h = next(t for t in tables if "condition" in t.columns)
     assert list(h2h["condition"]) == list(s)

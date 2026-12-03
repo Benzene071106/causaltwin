@@ -66,7 +66,7 @@ One table, so nobody has to dig. "Our simulator" means data we generated with a 
 | Same, regime 2, 200 different plants | Our simulator's structure | 195 / 200 | Granger 171 / 200 | **Win**, narrow |
 | Notice a changed mechanism (coolant degrades) | Our simulator, 100 noise replicates | 99 caught, mechanism named on 98; 5 false alarms in 100 unchanged machines | per-sensor level monitor 8 (post-hoc, own threshold per sensor: 33, with 29 false alarms); KPI-only 2 | **Win** (the change alters a relationship, not the levels) |
 | Notice a change half that size | Our simulator | 37 / 100; cumulative option 72 / 100 | level monitor 3 / 100, KPI monitor 4 / 100 | **Weak** window alarm, even though it beats the baselines |
-| Failure mechanism recovered and fixed | AI4I 2020 (synthetic; its generator's rules are published) | 282 / 287 at-risk machines fixed on the published rules | "reduce torque 10%": 109 / 287 | **Win**, but this recovers a known generator's thresholds from labelled data, not a real plant |
+| Failure mechanism recovered and fixed | AI4I 2020 (synthetic; its generator's rules are published) | 282 / 287 at-risk rows fixed on the published rules | "reduce torque 10%": 109 / 287 | **Win**, but this recovers a known generator's thresholds from labelled data, not a real plant |
 | Root cause of a plant fault, top 3 of 52 variables | Tennessee Eastman (external simulator), 12 faults | 7 / 12 (5 ranked first) | first alarm 7 / 12 (5 first); loudest symptom 4 / 12 | **Tie** with first alarm, behind it at 6–10 h windows; **win** over loudest symptom |
 | Spend test time where the fix depends on it | Our simulator, 50 machines, confounder hidden | 4.9 pts from target after 6,000 steps | round-robin 7.1, random 8.8 | **Win** |
 | Size the fix when a confounder is hidden | Our simulator, 10 machines | real cut 36% → 40% after experiments (target 50%) | | **Weak**: the experiments rule out the decoy (8 / 10, never wrongly confirmed) but barely improve the size |
@@ -625,7 +625,6 @@ causaltwin/viz.py          graph drawing (colour-blind-safe palette)
 scripts/                   reproducible pipeline that writes results/
 data/                      simulated data, truth.json, ai4i2020.csv, tep/ (Braatz TEP files)
 results/                   every number shown in the app and this README
-CHECKPOINTS.md             known-good states and how to roll back
 ```
 
 ## Disclosure
