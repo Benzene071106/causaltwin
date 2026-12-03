@@ -200,6 +200,22 @@ with f1:
                    "<div style='font-size:0.75rem;color:#9BA3B4;margin-bottom:0.1rem'>Cut in failure risk: "
                    "estimate, 90% range from 100 refits, and the 50% target (dashed)</div>"
                    + C.range_bar(100 * iv0["low"], rel, 100 * iv0["high"], 100, target=50))
+        with st.spinner("Checking the fix against 100 refits and the logged data…"):
+            fc = I.fix_checks(R)
+        rows = []
+        rbf = fc["robust"]
+        if rbf:
+            rows.append(("good" if rbf["cvar10"] >= 0.5 else "warn", "Safe version",
+                         f"{'Reduce' if rbf['pct'] < 0 else 'Increase'} {D.pretty(rbf['variable'])} by "
+                         f"{abs(rbf['pct']):.1f}%: even the worst 10% of {rbf['n']} refitted twins get a "
+                         f"{100 * rbf['cvar10']:.0f}% cut (average {100 * rbf['mean']:.0f}%).",
+                         f"{rbf['pct']:+.1f}%"))
+        if fc["log"]:
+            vd = fc["log"]["verdict"]
+            rows.append(({"verified": "good", "logs disagree": "bad"}.get(vd, "warn"), "Checked on logged data",
+                         fc["log"]["sentence"], vd))
+        if rows:
+            C.ledger(rows)
     else:
         C.empty("No single setpoint reaches a 50% cut within ±30% in this period.")
 with f2:

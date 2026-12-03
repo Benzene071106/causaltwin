@@ -245,3 +245,16 @@ def test_stale_fix_flags_only_after_the_plant_change():
 def test_assistant_renamed_everywhere():
     for p in [ROOT / "app.py", ROOT / "README.md", *ROOT.glob("ctui/*.py"), *ROOT.glob("views/**/*.py")]:
         assert "Ask the Twin" not in p.read_text(encoding="utf-8"), p
+
+
+def test_fix_checks_come_from_the_engine():
+    from causaltwin import robust
+    fc = I.fix_checks(0)
+    rb = fc["robust"]
+    assert rb is not None and rb["n"] > 50 and rb["cvar10"] >= 0.5
+    best = next(r for r in D.cached_fix(0, 50) if r["fix"])
+    assert abs(rb["pct"]) >= abs(best["fix"]["pct"])          # the safe fix is never smaller than the point fix
+    assert rb["cvar10"] <= rb["mean"]
+    assert fc["log"]["verdict"] in {"verified", "logs disagree", "logs cannot tell"}
+    assert D.pretty(best["variable"]).lower() in fc["log"]["sentence"].lower()
+    assert set(robust.risk_summary(np.array([0.1, 0.5, 0.9]))) >= {"mean", "q10", "cvar10", "n"}
