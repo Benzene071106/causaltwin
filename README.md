@@ -221,6 +221,15 @@ The log estimate is unbiased (median ratio to the true effect 1.01, 1.02, 1.01).
 
 **Honest result: gap mostly closed, still narrowly behind.** Our alarm improved a lot (35 → 76 and 58 → 75 caught) and beats the *old* level monitor, but the level monitor given the same upgrade still catches more, because our extra sensitivity also fires more often in the healthy part. It never alarmed later than the level monitor on an engine both caught (by construction, since it contains it). The reason is structural: re-learning the graph from each engine's own healthy cycles, offsets removed, leaves 3 directed links instead of 47 (`results/cmapss_v2_links.json`), so most of the 47 describe how engines differ from each other, which is largely wear. Wear therefore looks normal to the equations. For slow wear, watch levels; the equations earn their keep when a mechanism changes.
 
+**Round 3 (3 Dec): six operating conditions, data never used before (`scripts/cmapss_multi.py`, protocol committed first in `docs/cmapss-multicondition-preregistration.md`).** In FD002/FD004 the engines fly 6 conditions and sensor levels jump with each one. The twin treats the condition as a cause of every sensor (per-condition main effect, sensor links learned by PCMCI+ from each engine's own healthy cycles, coefficients per condition). Learning = FD002 engines 1–130, validation = 131–260, false-alarm budget ≤ 5/130 for every monitor; sealed sets run once. A "win" was defined in advance as catching more engines than the per-condition level monitor on **both** sealed sets.
+
+| Sealed set: caught / false / median lead | CausalTwin (condition-aware equations) | Level monitor, per condition (headline) | Level monitor, one normalisation |
+|---|---|---|---|
+| C: FD004 train, 249 engines | **241** / 8 / 113 | 208 / 41 / 123 | 236 / 13 / 103 |
+| D: FD002 test + RUL, 259 engines | 152 / 5 / 105 | **173** / 5 / 119 | 162 / 11 / 110 |
+
+**Honest result: split decision, so no win by our own rule.** Ahead on FD004 (mostly because the per-condition level monitor fires early on 41 healthy engines), behind on the FD002 test records. Where both alarm, the level monitor is usually earlier (165 vs 30 engines on FD004, 113 vs 21 on FD002 test). Only 2 sensors got a learned equation here, so the twin is a quieter monitor rather than a better one.
+
 ## Plant-change alarm: is yesterday's fix still good?
 
 `python scripts/stale_fix.py` → `results/stale_fix.json` (simulated, about 2 minutes). Code: `causaltwin/drift.py`.
@@ -568,7 +577,7 @@ CHECKPOINTS.md             known-good states and how to roll back
 ## Disclosure
 
 - **Libraries:** numpy, pandas, scipy, tigramite, statsmodels, streamlit, plotly, matplotlib, joblib, numba, pytest; xgboost and shap for the SHAP baseline only (offline).
-- **Datasets:** our own simulator (simulated data, labelled as such everywhere); AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, CC BY 4.0; Tennessee Eastman Process data of Russell, Chiang & Braatz (University of Illinois), via github.com/camaramm/tennessee-eastman-profBraatz; NASA C-MAPSS turbofan degradation data (Saxena, Goebel, Simon & Eklund 2008, NASA Prognostics Data Repository, US Government work), FD001 train/test/RUL and FD003 train files via github.com/hankroark/Turbofan-Engine-Degradation.
+- **Datasets:** our own simulator (simulated data, labelled as such everywhere); AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, CC BY 4.0; Tennessee Eastman Process data of Russell, Chiang & Braatz (University of Illinois), via github.com/camaramm/tennessee-eastman-profBraatz; NASA C-MAPSS turbofan degradation data (Saxena, Goebel, Simon & Eklund 2008, NASA Prognostics Data Repository, US Government work), FD001 and FD002 train/test/RUL, FD003 and FD004 train files via github.com/hankroark/Turbofan-Engine-Degradation.
 - **AI assistance:** Claude (Anthropic) was used as a coding assistant to help write code and documentation.
 
 ## License
