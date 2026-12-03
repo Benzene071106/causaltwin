@@ -9,15 +9,15 @@ Predictive-maintenance models say *"this machine will fail, 82%"*. Operators the
 > *"Reducing load by 10.0% is predicted to reduce failure probability by 50% (18.9% → 9.4%), while changing fan current produces negligible improvement."*
 > (actual output on the simulated machine, regime 1)
 
-> **How to read "machines" in this README.** A simulated "machine" is one random seed of **the same simulated plant**: same equations, same coefficients, only the noise differs. So "200 machines" means 200 noise replicates of one plant, not 200 different plants. A re-run with the plant's coefficients randomised per seed is in progress. **AI4I 2020 is a synthetic dataset** (UCI describes it as synthetic data that reflects real predictive maintenance), and its 10,000 entries are rows, not machines. **NASA C-MAPSS and Tennessee Eastman are external simulated benchmarks**: we did not write them, but they are simulators, not plant data.
+> **How to read "machines" in this README.** A simulated "machine" is one random seed of **the same simulated plant**: same equations, same coefficients, only the noise differs. So "200 machines" means 200 noise replicates of one plant, not 200 different plants. The lever-picking test was therefore re-run on **200 different plants** (coefficients drawn per seed, rules written down before the run): CausalTwin picked the best lever on **196 / 200** ([details](#different-plants-not-noise-replicates)). **AI4I 2020 is a synthetic dataset** (UCI describes it as synthetic data that reflects real predictive maintenance), and its 10,000 entries are rows, not machines. **NASA C-MAPSS and Tennessee Eastman are external simulated benchmarks**: we did not write them, but they are simulators, not plant data.
 
 ## What CausalTwin does that a failure predictor cannot
 
 Most causal-twin demos stop at "we found the cause and the fix". CausalTwin's focus is what happens **after** the fix: the plant changes, the fix goes stale, and the data alone cannot settle every doubt.
 
-1. **It notices when the plant changes, and says where.** Each twin equation checks its own one-step predictions. On 100 noise replicates of our simulated plant in which the plant changes, the alarm caught 99 (median 149 steps later) and named the changed mechanism in 98; a monitor on the KPI alone caught 2. That is on our own simulator and against a weak baseline: a monitor of every sensor's level was not run there yet. **On simulated engine wear (NASA C-MAPSS) it does not beat a monitor of raw sensor levels** (75 vs 83 and 76 vs 77 engines on two sealed sets; a split result on six-condition data); see [Where CausalTwin wins, ties and loses](#where-causaltwin-wins-ties-and-loses). After re-learning, the twin knows which old fixes went stale: a coolant fix that promised 51% now delivers 27%, and the re-learned twin says 28%. [Details.](#plant-change-alarm-is-yesterdays-fix-still-good)
+1. **It notices when the plant changes, and says where.** Each twin equation checks its own one-step predictions. On 100 noise replicates of our simulated plant in which the plant changes, the alarm caught 99 (median 149 steps later) and named the changed mechanism in 98. A monitor of every sensor's level, calibrated the same way, caught 8 (33 with its own threshold per sensor, but then with 29 false alarms in 100 unchanged machines against our 5); a KPI-only monitor caught 2. That is on our own simulator, where the change alters a relationship rather than the sensor levels. **On simulated engine wear (NASA C-MAPSS) it does not beat a monitor of raw sensor levels** (75 vs 83 and 76 vs 77 engines on two sealed sets; a split result on six-condition data); see [Where CausalTwin wins, ties and loses](#where-causaltwin-wins-ties-and-loses). After re-learning, the twin knows which old fixes went stale: a coolant fix that promised 51% now delivers 27%, and the re-learned twin says 28%. [Details.](#plant-change-alarm-is-yesterdays-fix-still-good)
 2. **When the data cannot decide, it chooses the next experiment.** With a hidden confounder, a short switchback test refuted the look-alike sensor on 8 of 10 machines and never confirmed it. For sizing the fix, CausalTwin spends plant time on the lever the decision depends on: after 6,000 test steps its fix is 4.9 points from target, against 7.1 for testing every lever in turn and 8.8 for random tests (50 machines; the advantage held on 50 new machines and with other prior settings). [Details.](#which-test-next-decision-focused-experiments)
-3. **It picks the lever that actually works, and we measured it.** On 200 noise replicates of our simulated plant, each method picked one change of 10% and the simulator judged it. CausalTwin picked the best possible change on 200 / 200 machines (average real cut in failure probability **46%**). A SHAP explanation of an XGBoost failure model picked it on 60 / 200 (**21%**), and made failures *worse* on 24. Correlation picked the look-alike sensor every time (**0%**). [Details and the cases where a baseline ties us.](#head-to-head-200-machines-per-condition)
+3. **It picks the lever that actually works, and we measured it.** On 200 noise replicates of our simulated plant, each method picked one change of 10% and the simulator judged it. CausalTwin picked the best possible change on 200 / 200 machines (average real cut in failure probability **46%**). A SHAP explanation of an XGBoost failure model picked it on 60 / 200 (**21%**), and made failures *worse* on 24. Correlation picked the look-alike sensor every time (**0%**). On **200 different plants**, where the best lever itself varies (load on 128, coolant on 40, spindle speed on 32), CausalTwin picked it on **196 / 200** (46% average cut), SHAP on 65 and Granger on 96. [Details and the cases where a baseline ties us.](#head-to-head-200-machines-per-condition)
 4. **It tries to break its own recommendation before you trust it.** Three refutation checks run live on every recommended lever: a placebo (the lever's history shifted in time must lose its effect), a random common cause (pure noise added as a parent of everything must not move the effect) and a split-half refit. Real causes pass all three; a fluke link fitted on a short window fails the placebo. The checks cannot catch a hidden confounder, so the app says so and points to item 2.
 5. **It knows when no setpoint will do.** If one setpoint cannot reach the target, it tries two or three together (each moving the same smallest %). If nothing allowed reaches the target, it says **call maintenance** and names the causes the operator cannot set. When a combination needs smaller moves than the single fix (for example 3.9% on each of three setpoints instead of 10% on one), it shows that as a gentler alternative.
 6. **It says how sure it is.** Every prediction has a 90% range; the simulator outcome fell inside it on 47 of 49 checked stress-test runs.
@@ -40,8 +40,9 @@ The foundation under all of this (PCMCI discovery, a decoy sensor in the simulat
 | Confounder hidden: decoy caught by the twin's own experiment (10 noise replicates) | n/a | n/a | n/a | **8 / 10** refuted, **0 / 10** wrongly confirmed |
 | Confounder hidden: average real cut from the recommendation (target 50%, 10 machines) | n/a | n/a | n/a | 36% → 40% after the experiments (modest, see below) |
 | Scaling, 100 sensors: live what-if / smallest fix / discovery (one core) | n/a | n/a | n/a | 0.5 ms / 65 ms / 19 min; precision 0.97 with FDR control |
-| Plant change caught / mechanism named (100 **simulated** machines; a KPI-only monitor catches 2) | n/a | n/a | n/a | **99 / 98**, median 149 steps |
+| Plant change caught / mechanism named (100 **simulated** machines; a per-sensor level monitor catches 8, a KPI-only monitor 2) | n/a | n/a | n/a | **99 / 98**, median 149 steps |
 | Confounder hidden: gap to target after 6,000 test steps, decision-focused vs. round-robin vs. random tests (50 machines) | n/a | n/a | n/a | **4.9** vs. 7.1 vs. 8.8 pts (from 12.8) |
+| **Different plants**: 200 plants with coefficients drawn per seed (pre-registered, run once); best lever picked (regime 1 / regime 2) | 37 / 81 | 96 / 171 | 65 / 73 | **196 / 195** |
 | **Sealed re-run**: method frozen (commit `421f126`), run once on 200 unseen noise seeds of the same plant; best lever picked (regime 1 / regime 2) | 0 / 12 | 8 / 200 | 50 / 79 | **200 / 200** |
 | Refutation checks on the recommended lever: real setpoints that pass all 3 / fluke links caught (50 noise replicates) | n/a | n/a | n/a | **150 / 150**, **49 / 50** |
 | Combined fix, 3 setpoints together (50 noise replicates): largest single move vs. single-lever fix; predicted vs. simulated cut | n/a | n/a | n/a | **4.6%** vs. 11.7%; 50% vs. 51% |
@@ -51,7 +52,7 @@ The foundation under all of this (PCMCI discovery, a decoy sensor in the simulat
 
 Naive baseline: lagged correlation for the simulator rows, the rule "reduce torque 10%" for AI4I, the loudest symptom for Tennessee Eastman.
 
-Every number in this README comes from `results/*.json`, which the scripts below regenerate. Exceptions, marked where they appear: app and load tests (script output, `docs/QA-REPORT.md`) and the optional cumulative alarm (a one-off run whose output was not saved).
+Every number in this README comes from `results/*.json`, which the scripts below regenerate. Exception, marked where it appears: app and load tests (script output, `docs/QA-REPORT.md`).
 
 ## Where CausalTwin wins, ties and loses
 
@@ -60,9 +61,11 @@ One table, so nobody has to dig. "Our simulator" means data we generated with a 
 | | Data | CausalTwin | Comparison | Verdict |
 |---|---|---|---|---|
 | Pick the setpoint change that actually cuts failures | Our simulator: 200 noise replicates of one plant, plus a sealed re-run on 200 unseen noise seeds | best lever 200 / 200 (sealed: 200 / 200) | SHAP 60, Granger 10, correlation 0 (sealed: 50, 8, 0) | **Win** |
-| Same, held-out regime 2 | Our simulator | 200 / 200 | Granger 200 / 200 | **Tie** |
-| Notice a changed mechanism (coolant degrades) | Our simulator, 100 noise replicates | 99 caught, mechanism named on 98 | KPI-only monitor: 2. A multi-sensor level monitor was not run here | **Win** against the KPI monitor only |
-| Notice a change half that size | Our simulator | 37 / 100 | KPI monitor 4 / 100 | **Weak**, even though it beats the baseline |
+| Same, on 200 different plants (coefficients drawn per seed) | Our simulator's structure, 200 plants, pre-registered, run once | 196 / 200; with the confounder hidden 152 / 200 | SHAP 65, Granger 96, correlation 37 (hidden: 55, 96, 37) | **Win**, not perfect |
+| Same, held-out regime 2, one plant | Our simulator | 200 / 200 | Granger 200 / 200 | **Tie** |
+| Same, regime 2, 200 different plants | Our simulator's structure | 195 / 200 | Granger 171 / 200 | **Win**, narrow |
+| Notice a changed mechanism (coolant degrades) | Our simulator, 100 noise replicates | 99 caught, mechanism named on 98; 5 false alarms in 100 unchanged machines | per-sensor level monitor 8 (post-hoc, own threshold per sensor: 33, with 29 false alarms); KPI-only 2 | **Win** (the change alters a relationship, not the levels) |
+| Notice a change half that size | Our simulator | 37 / 100; cumulative option 72 / 100 | level monitor 3 / 100, KPI monitor 4 / 100 | **Weak** window alarm, even though it beats the baselines |
 | Failure mechanism recovered and fixed | AI4I 2020 (synthetic; its generator's rules are published) | 282 / 287 at-risk machines fixed on the published rules | "reduce torque 10%": 109 / 287 | **Win**, but this recovers a known generator's thresholds from labelled data, not a real plant |
 | Root cause of a plant fault, top 3 of 52 variables | Tennessee Eastman (external simulator), 12 faults | 7 / 12 (5 ranked first) | first alarm 7 / 12 (5 first); loudest symptom 4 / 12 | **Tie** with first alarm, behind it at 6–10 h windows; **win** over loudest symptom |
 | Spend test time where the fix depends on it | Our simulator, 50 machines, confounder hidden | 4.9 pts from target after 6,000 steps | round-robin 7.1, random 8.8 | **Win** |
@@ -201,6 +204,18 @@ Every number above was produced while the method was being built, on seeds 1000�
 | Regime 1, confounder hidden | 0% · 0/200 | 31% · 8/200 | 14% · 41/200, worse on 24 | **44% · 168/200** | 45% |
 
 The original claims hold on unseen noise seeds of the same plant. The weak spots also repeat: Granger still ties CausalTwin in the held-out regime, and with the confounder hidden the predicted size is still off by 17 points on average.
+
+### Different plants, not noise replicates
+
+The runs above use one plant: every seed has the same coefficients and only the noise differs. A review pointed this out, so the test was repeated on **200 different plants** (`python scripts/head_to_head_plants.py` → `results/head_to_head_plants.json`, protocol committed before the run in `docs/review-reruns-preregistration.md`, run once). Each plant keeps the demo plant's causal structure (so the look-alike sensor and the hidden-confounder path stay), but every cross link is scaled by its own random factor between 0.5 and 1.5, the memory terms vary by ±20%, and the failure threshold is set per plant the same way as in the demo. Methods, conditions and scoring are unchanged. Seeds 30000–30199. The best lever now differs between plants: load on 128, coolant flow on 40, spindle speed on 32.
+
+| Condition (200 plants) | Correlation | Granger | SHAP | **CausalTwin** | Oracle |
+|---|---|---|---|---|---|
+| Regime 1 | 15% · 37 | 36% · 96 | 25% · 65, worse than nothing on 17 | **46% · 196** | 46% |
+| Regime 2 | 26% · 81 | 52% · 171 | 24% · 73, worse on 27 | **55% · 195** | 55% |
+| Regime 1, confounder hidden | 15% · 37 | 36% · 96 | 21% · 55, worse on 15 | **43% · 152** | 46% |
+
+Average real cut · plants where the best possible lever was picked. CausalTwin dropped from 200 / 200 to **196 / 200** (195 in regime 2) and never made failures worse; its predicted cut was within 0.9 points of the real one on average (15 points with the confounder hidden). The baselines did better than on the single plant, because on some plants the lever they favour happens to be the best one. Granger no longer ties CausalTwin in regime 2 (171 against 195). **Limit:** every plant has the same causal structure as the demo plant; only the strengths change.
 
 ## Trying to break the recommendation
 
@@ -503,7 +518,7 @@ The advantage held in every variant, but on the new machines it only appears aft
 | Change at t = 3,000 (3,000 monitored steps) | **98** | 124 steps | 98 | 7 / 2 | 5 |
 | **Change half as large** | **37** | 524 steps | 36 | 4 / 0 | 4 |
 
-The alarm is reliable for a change of the size in the demo and weak for one half as large. A cumulative alarm (`drift.cusum`, k = 0.1, threshold set the same way on the same 50 calibration machines) was tried after this result and checked on 200 further new machines. In that run (its output was not saved to `results/`, so treat these numbers as unverified until re-run) it caught **69 / 100** half-size changes and 99 / 100 full-size ones, with 5–6 false alarms per 100 unchanged machines, but it is slower on the full-size change (median 185 against 149 steps). It ships as an option; the headline numbers above still use the window alarm. When the re-learned twin did run after a half-size change, it again predicted the coolant fix's real cut well (41% against a real 39%; the old twin said 51%).
+The alarm is reliable for a change of the size in the demo and weak for one half as large. A cumulative alarm (`drift.cusum`, k = 0.1, threshold set the same way on the same 50 calibration machines) was tried after this result. An earlier run quoted 69 / 100 but its output was not saved, so it was re-run (`python scripts/alarm_baselines.py` → `results/alarm_baselines.json`, protocol in `docs/review-reruns-preregistration.md`): it caught **72 / 100** half-size changes (median delay 749 steps) and 100 / 100 full-size ones, with 7 false alarms per 100 unchanged machines, and it is slower on the full-size change (median 193 against 149 steps). It ships as an option; the headline numbers above still use the window alarm. When the re-learned twin did run after a half-size change, it again predicted the coolant fix's real cut well (41% against a real 39%; the old twin said 51%).
 
 **Everything else re-run on the merged code:** `stress_method.py`, `stress_experiment.py` and `counterfactual_eval.py` reproduce their earlier results exactly. The app checks of that day (337 interactions, 30-session load test, 0 errors) were on the earlier app design; the current numbers are in the App paragraph above.
 
@@ -524,12 +539,12 @@ The causal engine itself does not use a language model. The model only picks whi
 ## Limits (read before judging)
 
 - **Linear and lagged only.** ParCorr assumes linear dependence. On a plant with saturating causes the twin still picked the best lever 89 / 100 times, but its size prediction error rose from 1 to 6 points (stress round 3). Strongly non-linear effects would need a different test (for example CMIknn), which is much slower.
-- **Small plant changes are often missed.** The change alarm caught 37 / 100 changes half the size of the demo's; the optional cumulative alarm caught 69 / 100 in a run whose output was not saved.
+- **Small plant changes are often missed.** The change alarm caught 37 / 100 changes half the size of the demo's; the optional cumulative alarm catches 72 / 100 (`results/alarm_baselines.json`).
 - **Hidden confounders.** PCMCI assumes all common causes are measured. An unmeasured one does create a false link (shown above). The switchback test catches it (8 / 10 machines, never wrongly confirmed), but it takes plant time: 2,000–3,000 steps per lever here, spindle speed sometimes needed more than the 3,000-step budget, and 4 of 30 real-lever tests gave a wrong verdict. It does not size effects precisely: average real cut improved only from 36% to 40%.
 - **Root-cause ranking on TEP depends on the window.** It ties first alarm at 3 h and falls behind it at 6–10 h (table above).
 - **The decoy is not fully dead in regime 2.** With only 1,000 steps, `fan_current → bearing_stress` (lag 2) appears in 57% of bootstrap resamples. That is below the 90% trust threshold, so it is excluded, but it is not zero. In regime 1 its highest frequency is 23%.
-- **The simulator is ours, and it is one plant.** Every simulated "machine" has the same coefficients; only the noise differs. It shows the method recovers a known graph. It does not show the method works on every plant.
-- **On simulated engine wear the alarm does not beat a level monitor.** NASA C-MAPSS (an external simulator): 75 vs 83 and 76 vs 77 engines caught on two sealed sets, and a split (241 vs 208, 152 vs 173) on six-condition data. The 99 / 100 plant-change result is on our simulator, against a KPI-only monitor.
+- **The simulator is ours, and most results use one plant.** Every simulated "machine" has the same coefficients; only the noise differs. Only the lever-picking test was repeated on 200 different plants (196 / 200), and those plants all share the demo plant's causal structure. It shows the method recovers a known graph. It does not show the method works on every plant.
+- **On simulated engine wear the alarm does not beat a level monitor.** NASA C-MAPSS (an external simulator): 75 vs 83 and 76 vs 77 engines caught on two sealed sets, and a split (241 vs 208, 152 vs 173) on six-condition data. The 99 / 100 plant-change result is on our simulator (a per-sensor level monitor caught 8 / 100 there).
 - **No real plant data.** Every result here is on simulated or synthetic data: our simulator (one plant, many noise seeds), AI4I (synthetic), Tennessee Eastman and C-MAPSS (external simulators).
 - **AI4I thresholds are learned with each failure mode's label,** on physically meaningful features (temperature difference, power, wear × torque). This recovers the mechanism from labelled data; it is not unsupervised discovery. Tool-wear failure is random within 200–240 min in the generator, so it has no single threshold. Overstrain for type H rests on only 2 failures.
 - **Short data costs accuracy.** With 300 steps the fix error reaches 8 pts (table above). The trusted bootstrap graph needs more data than a single run.
@@ -567,6 +582,9 @@ python scripts/logcheck_eval.py       # checking a fix on logged data, 50 machin
 python scripts/nonlinear_eval.py      # nonlinear option, 100 machines
 python scripts/fix_checks.py          # refutation checks, combined fix, call maintenance
 python scripts/head_to_head_sealed.py # sealed re-run on 200 unseen seeds (run once; needs xgboost + shap)
+python scripts/head_to_head_plants.py # same test on 200 different plants (run once; needs xgboost + shap, about 7 min)
+python scripts/alarm_baselines.py      # plant-change alarm vs per-sensor level monitor, KPI monitor and CUSUM (about 4 min)
+python scripts/alarm_baselines_posthoc.py  # post-hoc: level monitor with its own threshold per sensor
 python scripts/cmapss_alarm.py        # NASA C-MAPSS FD001, alarm v1
 python scripts/cmapss_alarm_v2.py select && python scripts/cmapss_alarm_v2.py sealed   # round 2 (sealed: run once)
 python scripts/cmapss_multi.py select && python scripts/cmapss_multi.py sealed         # round 3, six conditions (sealed: run once)
