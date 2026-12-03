@@ -55,7 +55,13 @@ METHODS = ["correlation", "granger", "shap", "causaltwin", "random", "oracle"]
 
 
 def make_cfg(seed: int, regime: int, n: int = N, noise: float = 1.0,
-             nonlinear: bool = False) -> simulator.SimConfig:
+             nonlinear: bool = False, random_plant: bool = False) -> simulator.SimConfig:
+    if random_plant:   # a different plant per seed (scripts/head_to_head_plants.py)
+        p = simulator.random_plant(seed)
+        r = p["r1"] if regime == 1 else p["r2"]
+        return simulator.SimConfig(seed=seed, T=n, regime_change_t=n, regimes=[r, r], noise_sd=noise,
+                                   nonlinear=nonlinear, fail_threshold=p["fail_threshold"],
+                                   fail_scale=p["fail_scale"])
     r = simulator.BASE_EDGES if regime == 1 else simulator.regime2_edges()
     return simulator.SimConfig(seed=seed, T=n, regime_change_t=n, regimes=[r, r],
                                noise_sd=noise, nonlinear=nonlinear)
@@ -70,8 +76,9 @@ def real_cut(cfg, base, lever, sign, pct: float = PCT):
 
 
 def episode(seed: int, regime: int, hide: tuple[str, ...] = (), n: int = N,
-            noise: float = 1.0, pct: float = PCT, nonlinear: bool = False) -> dict:
-    cfg = make_cfg(seed, regime, n, noise, nonlinear)
+            noise: float = 1.0, pct: float = PCT, nonlinear: bool = False,
+            random_plant: bool = False) -> dict:
+    cfg = make_cfg(seed, regime, n, noise, nonlinear, random_plant)
     df = simulator.simulate(cfg)
     seen = [v for v in V if v not in hide]
     X = df[seen]
