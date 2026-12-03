@@ -1,0 +1,5090 @@
+{
+  "data": "SIMULATED",
+  "protocol": "Does the nonlinear twin option help where the plant bends, and stay out of the way\nwhere it does not?\n\n50 fresh machines per plant type (seeds 24000-24049), 2,000 steps, graph discovered by\nPCMCI. Plant types: linear (the default simulator) and nonlinear (the two causes of\nbearing stress act through a saturating tanh curve, as in stress round 3).\nFor each machine and each lever, a 10% and a 20% change in the helpful direction is\npredicted by the linear twin and by the nonlinear option, and judged by the simulator\nwith the same noise. Also recorded: which equations the option declares bent.\nALL DATA SIMULATED. Writes results/nonlinear_eval.json.",
+  "seeds": [
+    24000,
+    24049
+  ],
+  "runtime_s": 57.4,
+  "summary": {
+    "linear": {
+      "machines": 50,
+      "declared_bent": {
+        "ambient_temp": 0,
+        "load": 0,
+        "coolant_flow": 0,
+        "spindle_speed": 0,
+        "motor_temp": 0,
+        "vibration": 0,
+        "fan_current": 0,
+        "lube_pressure": 1,
+        "bearing_stress": 0
+      },
+      "kpi_equation_declared_bent": 0,
+      "change_10pct": {
+        "checks": 150,
+        "linear_abs_error_pts_mean": 1.0,
+        "nonlinear_abs_error_pts_mean": 1.02,
+        "linear_abs_error_pts_p90": 2.16,
+        "nonlinear_abs_error_pts_p90": 2.03,
+        "nonlinear_better_worse": [
+          73,
+          77
+        ]
+      },
+      "change_20pct": {
+        "checks": 150,
+        "linear_abs_error_pts_mean": 1.32,
+        "nonlinear_abs_error_pts_mean": 1.35,
+        "linear_abs_error_pts_p90": 2.8,
+        "nonlinear_abs_error_pts_p90": 2.77,
+        "nonlinear_better_worse": [
+          70,
+          80
+        ]
+      }
+    },
+    "nonlinear": {
+      "machines": 50,
+      "declared_bent": {
+        "ambient_temp": 0,
+        "load": 0,
+        "coolant_flow": 0,
+        "spindle_speed": 0,
+        "motor_temp": 0,
+        "vibration": 0,
+        "fan_current": 0,
+        "lube_pressure": 1,
+        "bearing_stress": 50
+      },
+      "kpi_equation_declared_bent": 50,
+      "change_10pct": {
+        "checks": 150,
+        "linear_abs_error_pts_mean": 4.88,
+        "nonlinear_abs_error_pts_mean": 2.24,
+        "linear_abs_error_pts_p90": 9.24,
+        "nonlinear_abs_error_pts_p90": 4.56,
+        "nonlinear_better_worse": [
+          125,
+          25
+        ]
+      },
+      "change_20pct": {
+        "checks": 150,
+        "linear_abs_error_pts_mean": 5.53,
+        "nonlinear_abs_error_pts_mean": 2.69,
+        "linear_abs_error_pts_p90": 11.0,
+        "nonlinear_abs_error_pts_p90": 5.65,
+        "nonlinear_better_worse": [
+          125,
+          25
+        ]
+      }
+    }
+  },
+  "machines": [
+    {
+      "seed": 24000,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.44602933292799907,
+          "linear": 0.4521552221786179,
+          "nonlinear": 0.4439255202467069
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7242503713922728,
+          "linear": 0.73229030514855,
+          "nonlinear": 0.7187056521998261
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.37058003480239804,
+          "linear": 0.3715169148682196,
+          "nonlinear": 0.36491971545589114
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.631816537937076,
+          "linear": 0.6347294113270868,
+          "nonlinear": 0.6221971550657187
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.32938758651543776,
+          "linear": 0.32618986880701556,
+          "nonlinear": 0.32125286834459243
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5752100081480525,
+          "linear": 0.572726371088594,
+          "nonlinear": 0.5629483444790282
+        }
+      ]
+    },
+    {
+      "seed": 24001,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4689530006205415,
+          "linear": 0.47296160240117824,
+          "nonlinear": 0.47270410449910005
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7604774734896136,
+          "linear": 0.7641642527904664,
+          "nonlinear": 0.76394259283679
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3916433054385575,
+          "linear": 0.38966493314530826,
+          "nonlinear": 0.38941259778122883
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6612117812358569,
+          "linear": 0.6577802748792417,
+          "nonlinear": 0.6575398892317342
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3491397778793137,
+          "linear": 0.3387036260785966,
+          "nonlinear": 0.33846032322239594
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6017498673200035,
+          "linear": 0.5861700265980155,
+          "nonlinear": 0.5859206392354018
+        }
+      ]
+    },
+    {
+      "seed": 24002,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4136377018449791,
+          "linear": 0.43436175577245456,
+          "nonlinear": 0.4338349548022645
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7042727269654042,
+          "linear": 0.7302264049905681,
+          "nonlinear": 0.7299339412051701
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.34073183306635113,
+          "linear": 0.3473180672304004,
+          "nonlinear": 0.34687077320397347
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.602576630938456,
+          "linear": 0.6121153403621116,
+          "nonlinear": 0.6116752241864475
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.301400607317103,
+          "linear": 0.31033902511803746,
+          "nonlinear": 0.3100966623569896
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5429994611191795,
+          "linear": 0.5567215935163451,
+          "nonlinear": 0.5564600538918002
+        }
+      ]
+    },
+    {
+      "seed": 24003,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4353653018899698,
+          "linear": 0.4368582392570871,
+          "nonlinear": 0.43377344198430845
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.704371037708428,
+          "linear": 0.7065854038627244,
+          "nonlinear": 0.7032006674618829
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3624185332303049,
+          "linear": 0.36794729918733116,
+          "nonlinear": 0.36544835838364503
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.614454877168216,
+          "linear": 0.622485276661392,
+          "nonlinear": 0.6195861837603053
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3224581179652645,
+          "linear": 0.3344486818074261,
+          "nonlinear": 0.3327743583267144
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5598307281260021,
+          "linear": 0.5775209706383977,
+          "nonlinear": 0.5755980252225746
+        }
+      ]
+    },
+    {
+      "seed": 24004,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4733723329810961,
+          "linear": 0.4605173034811823,
+          "nonlinear": 0.4605090782618523
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7579207995222986,
+          "linear": 0.744800511627276,
+          "nonlinear": 0.744795256749856
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.39267702977506475,
+          "linear": 0.38085431286656707,
+          "nonlinear": 0.3808451108680291
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.666153973073646,
+          "linear": 0.6518966344340312,
+          "nonlinear": 0.6518903828207097
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.34830140384849173,
+          "linear": 0.3410053155848834,
+          "nonlinear": 0.3409976984244441
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6084979519930296,
+          "linear": 0.5990957392019604,
+          "nonlinear": 0.5990897780458936
+        }
+      ]
+    },
+    {
+      "seed": 24005,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.48712096546296607,
+          "linear": 0.4828750877621629,
+          "nonlinear": 0.48282339999151197
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7678128052880007,
+          "linear": 0.7622817273530829,
+          "nonlinear": 0.7622413443579853
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.40615674086293946,
+          "linear": 0.407334936777573,
+          "nonlinear": 0.40728089199457573
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6782061298184133,
+          "linear": 0.6777621890114611,
+          "nonlinear": 0.6777162418703325
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3613553487241913,
+          "linear": 0.3621033256612373,
+          "nonlinear": 0.3620594625687411
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6213764534229771,
+          "linear": 0.6202680011019548,
+          "nonlinear": 0.6202301902417245
+        }
+      ]
+    },
+    {
+      "seed": 24006,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.49262042620828583,
+          "linear": 0.5111125270087927,
+          "nonlinear": 0.509490854938591
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7745003789208516,
+          "linear": 0.7961692607686779,
+          "nonlinear": 0.7947761843130504
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.414398131435777,
+          "linear": 0.40417256042701355,
+          "nonlinear": 0.4021170336431675
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6804653019300311,
+          "linear": 0.6693671175715614,
+          "nonlinear": 0.6668719445833483
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.37075308464384304,
+          "linear": 0.37075541596183625,
+          "nonlinear": 0.3694382689892698
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6233045117985142,
+          "linear": 0.6252368605565786,
+          "nonlinear": 0.6237015412235424
+        }
+      ]
+    },
+    {
+      "seed": 24007,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4655134565233716,
+          "linear": 0.45717738066553804,
+          "nonlinear": 0.457091442386314
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7419240896183181,
+          "linear": 0.7326062243939536,
+          "nonlinear": 0.7325654718424099
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.38891736158443535,
+          "linear": 0.37258906278810516,
+          "nonlinear": 0.3724957729819175
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6495431909097883,
+          "linear": 0.6287851633502844,
+          "nonlinear": 0.6287273113764473
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3464685445791721,
+          "linear": 0.3524147991968104,
+          "nonlinear": 0.3523680744139256
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5936827412285957,
+          "linear": 0.6020396883966405,
+          "nonlinear": 0.6020160933564165
+        }
+      ]
+    },
+    {
+      "seed": 24008,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.47940455872874516,
+          "linear": 0.48420069934038007,
+          "nonlinear": 0.481448746354644
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7589934254954975,
+          "linear": 0.7627541105505438,
+          "nonlinear": 0.7593381356759416
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.401403729667799,
+          "linear": 0.3970587718617371,
+          "nonlinear": 0.3947888242282192
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6671228515066878,
+          "linear": 0.6605066618601015,
+          "nonlinear": 0.6571952636286355
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3582949585870439,
+          "linear": 0.36442637798318545,
+          "nonlinear": 0.3624859151996521
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6104683894821993,
+          "linear": 0.6177968425607407,
+          "nonlinear": 0.6147075527594896
+        }
+      ]
+    },
+    {
+      "seed": 24009,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.40610456919296023,
+          "linear": 0.40672084719827056,
+          "nonlinear": 0.40645648117326644
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6914020067580623,
+          "linear": 0.6921493590198333,
+          "nonlinear": 0.6919899399036297
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.33391239462672406,
+          "linear": 0.3251231946974506,
+          "nonlinear": 0.32483960054712696
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5935433963461297,
+          "linear": 0.5799623782841559,
+          "nonlinear": 0.5797559818515302
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.29523927454928894,
+          "linear": 0.27316648616525246,
+          "nonlinear": 0.2729539479814879
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5348736231834017,
+          "linear": 0.49913024680724166,
+          "nonlinear": 0.4989554925557102
+        }
+      ]
+    },
+    {
+      "seed": 24010,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.41225750298802405,
+          "linear": 0.4247874651875314,
+          "nonlinear": 0.4247856778517399
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7077391109843842,
+          "linear": 0.7240067098748768,
+          "nonlinear": 0.7240048838183415
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.33893054583633575,
+          "linear": 0.34265579774857224,
+          "nonlinear": 0.34265409710707095
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6041692120668127,
+          "linear": 0.6094861143352659,
+          "nonlinear": 0.6094842688153681
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.299711623726589,
+          "linear": 0.31320834802325564,
+          "nonlinear": 0.31320670801041745
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5436378004565864,
+          "linear": 0.5645893363841054,
+          "nonlinear": 0.5645875070272652
+        }
+      ]
+    },
+    {
+      "seed": 24011,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.41232939807081165,
+          "linear": 0.4047800356321109,
+          "nonlinear": 0.4002230762173658
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6937923385925437,
+          "linear": 0.6889340472208336,
+          "nonlinear": 0.6815490415300077
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.34173109390994916,
+          "linear": 0.32525124348655243,
+          "nonlinear": 0.3218508199413601
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5943003357474624,
+          "linear": 0.5745276700273236,
+          "nonlinear": 0.5681703374167364
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.30348926096119083,
+          "linear": 0.2957736395289558,
+          "nonlinear": 0.29327136715508567
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5369691078408177,
+          "linear": 0.5291513712810684,
+          "nonlinear": 0.5244027677424425
+        }
+      ]
+    },
+    {
+      "seed": 24012,
+      "plant": "linear",
+      "bent": [
+        "lube_pressure"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.47117534688635515,
+          "linear": 0.4693751562946176,
+          "nonlinear": 0.4693748361153757
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7552951697353072,
+          "linear": 0.7528227594220427,
+          "nonlinear": 0.7528226018523719
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3934441814419702,
+          "linear": 0.3941560909129166,
+          "nonlinear": 0.3941557397833015
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6602965967718848,
+          "linear": 0.6606895340846184,
+          "nonlinear": 0.6606893330528992
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.35056017404044154,
+          "linear": 0.34504258644281854,
+          "nonlinear": 0.34504237425569384
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6026837958672604,
+          "linear": 0.594459227235597,
+          "nonlinear": 0.5944590964555275
+        }
+      ]
+    },
+    {
+      "seed": 24013,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.43842666393987717,
+          "linear": 0.4545414757159879,
+          "nonlinear": 0.4495705806048692
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7146351500815489,
+          "linear": 0.7309622610873701,
+          "nonlinear": 0.7266115329418587
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.36527934839123816,
+          "linear": 0.3800736131532418,
+          "nonlinear": 0.37525214654997596
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6208344102481531,
+          "linear": 0.6380865039382811,
+          "nonlinear": 0.6330617777892665
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3252543526255805,
+          "linear": 0.34925333659410485,
+          "nonlinear": 0.3454451190591564
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5645238496515508,
+          "linear": 0.5961411826576812,
+          "nonlinear": 0.5921804117233818
+        }
+      ]
+    },
+    {
+      "seed": 24014,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.48378930949915466,
+          "linear": 0.48642804219930486,
+          "nonlinear": 0.48221819010216715
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7526479752441776,
+          "linear": 0.7489293341713061,
+          "nonlinear": 0.7438438805369778
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.4042869758920388,
+          "linear": 0.4034396788520054,
+          "nonlinear": 0.39954420014934267
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6669858376050843,
+          "linear": 0.6613254068908397,
+          "nonlinear": 0.6567373561870435
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.35994092165530317,
+          "linear": 0.352828083757004,
+          "nonlinear": 0.3501936056030867
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6130440130761853,
+          "linear": 0.6013590056531012,
+          "nonlinear": 0.5985640959271723
+        }
+      ]
+    },
+    {
+      "seed": 24015,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.3712427711450005,
+          "linear": 0.39499670638713247,
+          "nonlinear": 0.3936760212433887
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6692872088194395,
+          "linear": 0.7048213111021576,
+          "nonlinear": 0.7032621503718792
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3028000449185494,
+          "linear": 0.32181643647053887,
+          "nonlinear": 0.3206490165155812
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5605793025969817,
+          "linear": 0.5912885859046414,
+          "nonlinear": 0.5896379710567089
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.2668202139790402,
+          "linear": 0.26680473332078264,
+          "nonlinear": 0.2658637033641854
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.4990306132251357,
+          "linear": 0.4972963100161298,
+          "nonlinear": 0.49589883069998303
+        }
+      ]
+    },
+    {
+      "seed": 24016,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.42271569892392,
+          "linear": 0.3984774983253136,
+          "nonlinear": 0.39842190711099085
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6905420915562076,
+          "linear": 0.6587000514960558,
+          "nonlinear": 0.6586457698568886
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.35273342159356946,
+          "linear": 0.36110849652685023,
+          "nonlinear": 0.361052024200302
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5984818722999399,
+          "linear": 0.6089178833504907,
+          "nonlinear": 0.6088622801986479
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.314382462488842,
+          "linear": 0.3229271584429674,
+          "nonlinear": 0.32287605502817956
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5438629740231797,
+          "linear": 0.5551817689453497,
+          "nonlinear": 0.5551277425603984
+        }
+      ]
+    },
+    {
+      "seed": 24017,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4906904669705636,
+          "linear": 0.4706497417502732,
+          "nonlinear": 0.4705640386497116
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.8056208924005764,
+          "linear": 0.7850927543187649,
+          "nonlinear": 0.7850165578324759
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.40562412983231017,
+          "linear": 0.3840855809057703,
+          "nonlinear": 0.3840020149468491
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.7028184472607476,
+          "linear": 0.6742745186042811,
+          "nonlinear": 0.6741943056565938
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.35945494470687345,
+          "linear": 0.3262325442572401,
+          "nonlinear": 0.3261539145396398
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6380178530238709,
+          "linear": 0.5888814547703295,
+          "nonlinear": 0.5888005928419805
+        }
+      ]
+    },
+    {
+      "seed": 24018,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4435480738403885,
+          "linear": 0.4367437365759371,
+          "nonlinear": 0.43065504274461
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7011055083113235,
+          "linear": 0.6966434922912097,
+          "nonlinear": 0.6874736891938562
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.37390091302633155,
+          "linear": 0.38305982792528936,
+          "nonlinear": 0.3773045874315864
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6123021865952524,
+          "linear": 0.6282067232809034,
+          "nonlinear": 0.6191974075710469
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3349676062538039,
+          "linear": 0.32865829449015543,
+          "nonlinear": 0.32426137342485706
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5603634070825024,
+          "linear": 0.5553661596541714,
+          "nonlinear": 0.5481422510245513
+        }
+      ]
+    },
+    {
+      "seed": 24019,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4543476408866913,
+          "linear": 0.4763091953995863,
+          "nonlinear": 0.4721917601913189
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7555482913129659,
+          "linear": 0.7773676524635322,
+          "nonlinear": 0.7701409812832205
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.37546695994994783,
+          "linear": 0.3666518523408205,
+          "nonlinear": 0.3634387009393679
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6543579381769128,
+          "linear": 0.639293541103654,
+          "nonlinear": 0.6336179555728119
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.33273875630963695,
+          "linear": 0.3303095869044297,
+          "nonlinear": 0.3280454341665236
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5923680073283661,
+          "linear": 0.5863775100837341,
+          "nonlinear": 0.5826889077096192
+        }
+      ]
+    },
+    {
+      "seed": 24020,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.40754791467403767,
+          "linear": 0.41785425317670166,
+          "nonlinear": 0.41267192673769165
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6981322898110728,
+          "linear": 0.7155928554768013,
+          "nonlinear": 0.7029326962982423
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3371800162932544,
+          "linear": 0.34001955812691464,
+          "nonlinear": 0.33655497493095327
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5941642144846029,
+          "linear": 0.6018627525417627,
+          "nonlinear": 0.5924756076865242
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.2993616952480597,
+          "linear": 0.29219126308546817,
+          "nonlinear": 0.2896880938379402
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5344402603259162,
+          "linear": 0.5257461221512347,
+          "nonlinear": 0.5186752280954698
+        }
+      ]
+    },
+    {
+      "seed": 24021,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.5113641079886528,
+          "linear": 0.5353025005062086,
+          "nonlinear": 0.5343392562183763
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7830240527562448,
+          "linear": 0.8068291111533912,
+          "nonlinear": 0.806277988753185
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.4319547460632633,
+          "linear": 0.4367551008364245,
+          "nonlinear": 0.4357892987957404
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6959608127212171,
+          "linear": 0.70179107286941,
+          "nonlinear": 0.7010208317497212
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3873283943629546,
+          "linear": 0.39653385401991936,
+          "nonlinear": 0.3956073406544519
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6411665421901513,
+          "linear": 0.6530301475551558,
+          "nonlinear": 0.6521949675514093
+        }
+      ]
+    },
+    {
+      "seed": 24022,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.433110131436055,
+          "linear": 0.4056088642513422,
+          "nonlinear": 0.40606407194633587
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7097658572816166,
+          "linear": 0.6743497936002162,
+          "nonlinear": 0.6724415369491564
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3594123471105312,
+          "linear": 0.33327290652338554,
+          "nonlinear": 0.333853726729508
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6165840888988137,
+          "linear": 0.5790732356335163,
+          "nonlinear": 0.5782345154281721
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.319245866928019,
+          "linear": 0.3009857312236059,
+          "nonlinear": 0.30170051851050433
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5602336253233656,
+          "linear": 0.5323159997050729,
+          "nonlinear": 0.5323952005513971
+        }
+      ]
+    },
+    {
+      "seed": 24023,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.43636502781279657,
+          "linear": 0.4567752519104756,
+          "nonlinear": 0.4566310980825241
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7161685828115308,
+          "linear": 0.7398935769666177,
+          "nonlinear": 0.7398103570384675
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.36187758978985884,
+          "linear": 0.35848070249724856,
+          "nonlinear": 0.35832738782209556
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6224029488207464,
+          "linear": 0.6183383267595979,
+          "nonlinear": 0.618211682703398
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.32136614623153054,
+          "linear": 0.3067886732988362,
+          "nonlinear": 0.30664940228988186
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5652473888485882,
+          "linear": 0.5440249037308041,
+          "nonlinear": 0.5439053983796308
+        }
+      ]
+    },
+    {
+      "seed": 24024,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.44445944798007425,
+          "linear": 0.43798646580081857,
+          "nonlinear": 0.4378430871626807
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7216484031798692,
+          "linear": 0.7131310004087166,
+          "nonlinear": 0.7130369271566335
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3704324105995848,
+          "linear": 0.37668597623251,
+          "nonlinear": 0.37653853075069516
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6276346742464182,
+          "linear": 0.635253436521401,
+          "nonlinear": 0.635140703416891
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3298080460657734,
+          "linear": 0.2997723307365947,
+          "nonlinear": 0.2996323000020364
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5712792496347223,
+          "linear": 0.526777843048689,
+          "nonlinear": 0.5266470160082913
+        }
+      ]
+    },
+    {
+      "seed": 24025,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.5026640916951474,
+          "linear": 0.523697008995966,
+          "nonlinear": 0.5233098168756558
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7738474437576287,
+          "linear": 0.7930043865081193,
+          "nonlinear": 0.7927276553397012
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.42337998094501916,
+          "linear": 0.43579395162242573,
+          "nonlinear": 0.4354356340063863
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6872927047501411,
+          "linear": 0.7007342380886404,
+          "nonlinear": 0.7004489457570502
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3788572441282498,
+          "linear": 0.38714096992253677,
+          "nonlinear": 0.3868411912439495
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6324369340985412,
+          "linear": 0.6420772871002307,
+          "nonlinear": 0.6418302653205258
+        }
+      ]
+    },
+    {
+      "seed": 24026,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.47342079904764545,
+          "linear": 0.47469033536176086,
+          "nonlinear": 0.4734172950556214
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7690617068092874,
+          "linear": 0.7691332078822218,
+          "nonlinear": 0.7655989094080573
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.39287263764683006,
+          "linear": 0.4101431239154239,
+          "nonlinear": 0.40891442992228483
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6713247798789226,
+          "linear": 0.692271666155914,
+          "nonlinear": 0.6892630603026721
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.34870714310160106,
+          "linear": 0.3805420598217535,
+          "nonlinear": 0.37956912176629265
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6108627059051857,
+          "linear": 0.6533140393887568,
+          "nonlinear": 0.6510191402151356
+        }
+      ]
+    },
+    {
+      "seed": 24027,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4377682734699241,
+          "linear": 0.42027596709653714,
+          "nonlinear": 0.41980869024263356
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7212939752520122,
+          "linear": 0.7001217821865047,
+          "nonlinear": 0.6995715770086902
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3630824745647226,
+          "linear": 0.3585874784519326,
+          "nonlinear": 0.35813507042342113
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6247602826784837,
+          "linear": 0.6189164720933064,
+          "nonlinear": 0.6183371999539031
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3223731006680113,
+          "linear": 0.2999960420708247,
+          "nonlinear": 0.29961969784578946
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5669184800757459,
+          "linear": 0.533811744581436,
+          "nonlinear": 0.5333380311763476
+        }
+      ]
+    },
+    {
+      "seed": 24028,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4268123001558744,
+          "linear": 0.42836494664062313,
+          "nonlinear": 0.4281959307729546
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7206782108116243,
+          "linear": 0.7228499408181602,
+          "nonlinear": 0.7226635680441429
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3520532260266432,
+          "linear": 0.34645049812597534,
+          "nonlinear": 0.3462585603689592
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6192050030451083,
+          "linear": 0.6112802212908155,
+          "nonlinear": 0.6110366007317808
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3117141168318294,
+          "linear": 0.30674781370648696,
+          "nonlinear": 0.306647407391075
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5589292389089573,
+          "linear": 0.5515636057355475,
+          "nonlinear": 0.5514519439560194
+        }
+      ]
+    },
+    {
+      "seed": 24029,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4763129761577536,
+          "linear": 0.47389375273821527,
+          "nonlinear": 0.47369474703177705
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7725259214170159,
+          "linear": 0.770398707784905,
+          "nonlinear": 0.770186791022407
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.39712941653166633,
+          "linear": 0.4093367300143864,
+          "nonlinear": 0.4091460445061338
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.672879346032606,
+          "linear": 0.6895564854885411,
+          "nonlinear": 0.6893457810475637
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.35376411698868354,
+          "linear": 0.3519688820028453,
+          "nonlinear": 0.3517894054235041
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6124182677260481,
+          "linear": 0.6099663478416658,
+          "nonlinear": 0.6097593852715416
+        }
+      ]
+    },
+    {
+      "seed": 24030,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4480408642766293,
+          "linear": 0.45868975125233563,
+          "nonlinear": 0.4586682292346352
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7306887726222009,
+          "linear": 0.74231187234386,
+          "nonlinear": 0.7423047515818079
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3717290382226945,
+          "linear": 0.3691322349895249,
+          "nonlinear": 0.36911511835276506
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.635256565661287,
+          "linear": 0.6321762279115266,
+          "nonlinear": 0.6321642674665134
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.32989911368324365,
+          "linear": 0.3298203756489594,
+          "nonlinear": 0.3298174966706122
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5779830235877575,
+          "linear": 0.5786762670994438,
+          "nonlinear": 0.578674477746705
+        }
+      ]
+    },
+    {
+      "seed": 24031,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.44789215986772557,
+          "linear": 0.43999839465168566,
+          "nonlinear": 0.4382270198239902
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7613814157483991,
+          "linear": 0.7513413013551741,
+          "nonlinear": 0.749978250163387
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3681646459132843,
+          "linear": 0.3558668207924512,
+          "nonlinear": 0.3541285911591379
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6545469405945159,
+          "linear": 0.6354473359519289,
+          "nonlinear": 0.6338937550150563
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3254699897001599,
+          "linear": 0.32369082928120757,
+          "nonlinear": 0.32239950107112114
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5899613298545301,
+          "linear": 0.5860579381189456,
+          "nonlinear": 0.5849143000123337
+        }
+      ]
+    },
+    {
+      "seed": 24032,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.47369147330854,
+          "linear": 0.47098387551867893,
+          "nonlinear": 0.4698401686395234
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.757113278343266,
+          "linear": 0.7541361667411193,
+          "nonlinear": 0.753425038448879
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3937229440264083,
+          "linear": 0.3834117104568325,
+          "nonlinear": 0.3822806588104961
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6656051559093059,
+          "linear": 0.6528973370103899,
+          "nonlinear": 0.651988724162324
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3497661012104442,
+          "linear": 0.3644823515048996,
+          "nonlinear": 0.3634550217641021
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6081024403523534,
+          "linear": 0.6282603635881796,
+          "nonlinear": 0.6273647350088184
+        }
+      ]
+    },
+    {
+      "seed": 24033,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.41495341545012154,
+          "linear": 0.4082149807264145,
+          "nonlinear": 0.4076633734390055
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7022679820297086,
+          "linear": 0.6932197380534849,
+          "nonlinear": 0.6927093094148361
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3407724098865455,
+          "linear": 0.3370560254915212,
+          "nonlinear": 0.33650833120054946
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6052181068416782,
+          "linear": 0.5995400264094203,
+          "nonlinear": 0.5990012337134231
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.30102854845086013,
+          "linear": 0.2773698179447166,
+          "nonlinear": 0.2768708347784146
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5462721384602235,
+          "linear": 0.5086150775183355,
+          "nonlinear": 0.508079152469021
+        }
+      ]
+    },
+    {
+      "seed": 24034,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4743147992473579,
+          "linear": 0.47017530187326506,
+          "nonlinear": 0.46547367792772554
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7520822847933065,
+          "linear": 0.7489285486048755,
+          "nonlinear": 0.7405690437523376
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.39658707547176186,
+          "linear": 0.38989791682684477,
+          "nonlinear": 0.3860811185414562
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6598350774108785,
+          "linear": 0.6524656777844635,
+          "nonlinear": 0.6454515370295407
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3533913551203375,
+          "linear": 0.34237140723431553,
+          "nonlinear": 0.33957599174533604
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6037344869896581,
+          "linear": 0.5896233333046662,
+          "nonlinear": 0.5842112582524397
+        }
+      ]
+    },
+    {
+      "seed": 24035,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.39442805770318845,
+          "linear": 0.38879290822799323,
+          "nonlinear": 0.387061495330979
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6720215078207155,
+          "linear": 0.6634112466468665,
+          "nonlinear": 0.6622301572154323
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3253959259701702,
+          "linear": 0.3280833093835566,
+          "nonlinear": 0.3265072122843038
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5741007149330069,
+          "linear": 0.5774072396407787,
+          "nonlinear": 0.5759986794497057
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.2883066522031153,
+          "linear": 0.28452885101852016,
+          "nonlinear": 0.28340834813069443
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5174278640376724,
+          "linear": 0.5110905549630269,
+          "nonlinear": 0.5100032100850987
+        }
+      ]
+    },
+    {
+      "seed": 24036,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.42911947536101347,
+          "linear": 0.43344810706985654,
+          "nonlinear": 0.4327389867998204
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7260177156865397,
+          "linear": 0.7310080478054513,
+          "nonlinear": 0.7305228968137435
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3537243753126989,
+          "linear": 0.3596135241156413,
+          "nonlinear": 0.35890313572851423
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6232649379686115,
+          "linear": 0.6311424866335271,
+          "nonlinear": 0.6305595260912878
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3130273491030873,
+          "linear": 0.3052326186993422,
+          "nonlinear": 0.30454377219052337
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5623691939348505,
+          "linear": 0.5496908043064647,
+          "nonlinear": 0.5490410219338491
+        }
+      ]
+    },
+    {
+      "seed": 24037,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4608818986737287,
+          "linear": 0.45141608471158046,
+          "nonlinear": 0.4514130569318273
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7479662444059298,
+          "linear": 0.7365179132842969,
+          "nonlinear": 0.7365162397012054
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3843397593891763,
+          "linear": 0.3896778435447515,
+          "nonlinear": 0.38967468888082646
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6513181555148531,
+          "linear": 0.6581895703566782,
+          "nonlinear": 0.6581874443099816
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.34241037183888445,
+          "linear": 0.3442395279857184,
+          "nonlinear": 0.34423635396938584
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5926363557232738,
+          "linear": 0.5950241173434959,
+          "nonlinear": 0.5950216627530585
+        }
+      ]
+    },
+    {
+      "seed": 24038,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.39798349971271,
+          "linear": 0.4123641679719674,
+          "nonlinear": 0.41236338200415207
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6860178212266711,
+          "linear": 0.7066155527113287,
+          "nonlinear": 0.7066152372611526
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3285324729496686,
+          "linear": 0.328881269459806,
+          "nonlinear": 0.3288803706266748
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.583134960868334,
+          "linear": 0.5838639162620818,
+          "nonlinear": 0.5838634986648524
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.2912850704516276,
+          "linear": 0.29622279935758844,
+          "nonlinear": 0.2962222970984071
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5238386003114209,
+          "linear": 0.5316365970576328,
+          "nonlinear": 0.5316363622090612
+        }
+      ]
+    },
+    {
+      "seed": 24039,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.47719512753694776,
+          "linear": 0.4691983740578113,
+          "nonlinear": 0.46790394076921105
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7701640914839609,
+          "linear": 0.7627393743442421,
+          "nonlinear": 0.7618793242808384
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3958632316837794,
+          "linear": 0.3787963746684283,
+          "nonlinear": 0.3774986445017461
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6742145308349569,
+          "linear": 0.6531383145101298,
+          "nonlinear": 0.6520266205784193
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3512500533634741,
+          "linear": 0.2960061374683885,
+          "nonlinear": 0.29519819902603134
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6147084775912071,
+          "linear": 0.5348221699411982,
+          "nonlinear": 0.5339904853231552
+        }
+      ]
+    },
+    {
+      "seed": 24040,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.48584770577195285,
+          "linear": 0.48230625116461484,
+          "nonlinear": 0.4821253658620462
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7469162786711725,
+          "linear": 0.7457680279577812,
+          "nonlinear": 0.7456528037756731
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.4081723889584011,
+          "linear": 0.4076777063529515,
+          "nonlinear": 0.40754633332222406
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.66506850920641,
+          "linear": 0.6664087680617341,
+          "nonlinear": 0.6663017268236505
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.36470014068512574,
+          "linear": 0.3759502146742336,
+          "nonlinear": 0.3758176442576482
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6124600781090074,
+          "linear": 0.6282714452819135,
+          "nonlinear": 0.6281598708931819
+        }
+      ]
+    },
+    {
+      "seed": 24041,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.5026416330623604,
+          "linear": 0.49640097644953635,
+          "nonlinear": 0.49275748792494295
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7625969725591463,
+          "linear": 0.7631212929816487,
+          "nonlinear": 0.7589920099494721
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.4238075391044231,
+          "linear": 0.41423408886438584,
+          "nonlinear": 0.410855151452851
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6817269750318508,
+          "linear": 0.6739191707805208,
+          "nonlinear": 0.6689512763654154
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3794456677276994,
+          "linear": 0.3625276717446092,
+          "nonlinear": 0.3600373245794614
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6295822612088143,
+          "linear": 0.609764638840041,
+          "nonlinear": 0.6059448520351575
+        }
+      ]
+    },
+    {
+      "seed": 24042,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.40206803558178195,
+          "linear": 0.40831618578604384,
+          "nonlinear": 0.4070918478241096
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6634460279774316,
+          "linear": 0.6714870510237607,
+          "nonlinear": 0.6709342239470921
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3331955567628538,
+          "linear": 0.32212910719833937,
+          "nonlinear": 0.32106805913775105
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5728435499192175,
+          "linear": 0.5579511425164981,
+          "nonlinear": 0.5572878287658106
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.29553321328959997,
+          "linear": 0.28274046184065255,
+          "nonlinear": 0.28207082798123234
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5200889865380293,
+          "linear": 0.5019446263763954,
+          "nonlinear": 0.501494864512301
+        }
+      ]
+    },
+    {
+      "seed": 24043,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.41006646022101917,
+          "linear": 0.41302316982679443,
+          "nonlinear": 0.41234968615079176
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7119503173635602,
+          "linear": 0.7119943480747875,
+          "nonlinear": 0.7116850797411786
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3343389179383704,
+          "linear": 0.33976677514289144,
+          "nonlinear": 0.33908423741534455
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6091396502490708,
+          "linear": 0.6139808783628835,
+          "nonlinear": 0.6135659502606219
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.29427508030502847,
+          "linear": 0.28622493786331776,
+          "nonlinear": 0.285687073481718
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5468918228517188,
+          "linear": 0.5312326641803011,
+          "nonlinear": 0.5308612675516661
+        }
+      ]
+    },
+    {
+      "seed": 24044,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4072780566567596,
+          "linear": 0.4172480650335377,
+          "nonlinear": 0.41721865544846676
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6731674975493659,
+          "linear": 0.6843647577800608,
+          "nonlinear": 0.6843436756044631
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.33887946518461637,
+          "linear": 0.3517907953031354,
+          "nonlinear": 0.351761805588176
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5808656677246845,
+          "linear": 0.5983303930454217,
+          "nonlinear": 0.5983066901160077
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.301539321628925,
+          "linear": 0.3138592178190024,
+          "nonlinear": 0.3138283293264537
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5265961584014102,
+          "linear": 0.5444903413271204,
+          "nonlinear": 0.544464678378818
+        }
+      ]
+    },
+    {
+      "seed": 24045,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.3823748382342271,
+          "linear": 0.39460409902430515,
+          "nonlinear": 0.39449257206762445
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6659182444811065,
+          "linear": 0.684283492532547,
+          "nonlinear": 0.6842142434565293
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3131508705327583,
+          "linear": 0.3291707495249139,
+          "nonlinear": 0.3290424166327276
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5663576738138854,
+          "linear": 0.5934713602103574,
+          "nonlinear": 0.5933724663400555
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.2763002663724312,
+          "linear": 0.2809753219505371,
+          "nonlinear": 0.2809100564241174
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5079207788493769,
+          "linear": 0.5183682479416128,
+          "nonlinear": 0.5183261335019687
+        }
+      ]
+    },
+    {
+      "seed": 24046,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.5201091949323532,
+          "linear": 0.48401335981285554,
+          "nonlinear": 0.4818912819774459
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7937336642068921,
+          "linear": 0.7616868550136388,
+          "nonlinear": 0.7551799841637848
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.43854825479280896,
+          "linear": 0.448363700502784,
+          "nonlinear": 0.44659915989176546
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.7082619720149336,
+          "linear": 0.7226522243219252,
+          "nonlinear": 0.7168279000874502
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.392809083057829,
+          "linear": 0.394602685849332,
+          "nonlinear": 0.39354374023734096
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6529535324503134,
+          "linear": 0.6574522785386927,
+          "nonlinear": 0.6538056945572732
+        }
+      ]
+    },
+    {
+      "seed": 24047,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4481215351231365,
+          "linear": 0.4539386014055718,
+          "nonlinear": 0.4538471606963821
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7340341622321643,
+          "linear": 0.7389062565776248,
+          "nonlinear": 0.7388858117180503
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.37332877065041364,
+          "linear": 0.3719826633710965,
+          "nonlinear": 0.371878748006386
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6360799885813948,
+          "linear": 0.6320704830997067,
+          "nonlinear": 0.6320302742700059
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3325942589650871,
+          "linear": 0.34466491774284164,
+          "nonlinear": 0.3445916548721691
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5779112417619051,
+          "linear": 0.5934528371535635,
+          "nonlinear": 0.5934198503915569
+        }
+      ]
+    },
+    {
+      "seed": 24048,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.47092733126290626,
+          "linear": 0.47381128434231173,
+          "nonlinear": 0.4690286719749172
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7451165601151638,
+          "linear": 0.7486599846087969,
+          "nonlinear": 0.7449829274575273
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.39217836475116197,
+          "linear": 0.4051531388594705,
+          "nonlinear": 0.40089780229659255
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6580751154700457,
+          "linear": 0.6742921662407836,
+          "nonlinear": 0.6701889514941151
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.34874435614410226,
+          "linear": 0.3629436618840797,
+          "nonlinear": 0.36010806682558555
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6024080731754419,
+          "linear": 0.6217539070619772,
+          "nonlinear": 0.6189166716554069
+        }
+      ]
+    },
+    {
+      "seed": 24049,
+      "plant": "linear",
+      "bent": [],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.45768132221943253,
+          "linear": 0.4489738548767686,
+          "nonlinear": 0.4483710006293064
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7388868680424334,
+          "linear": 0.7286312687836661,
+          "nonlinear": 0.7280917741142332
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.38297328012080817,
+          "linear": 0.3724130326363132,
+          "nonlinear": 0.37183318234553975
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6436515817811211,
+          "linear": 0.6295825382282269,
+          "nonlinear": 0.6290068196294879
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3418091108130986,
+          "linear": 0.33323079637854486,
+          "nonlinear": 0.33274930041425793
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.5861522649092886,
+          "linear": 0.5740288391148632,
+          "nonlinear": 0.5735591038035847
+        }
+      ]
+    },
+    {
+      "seed": 24000,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.41677493944845795,
+          "linear": 0.48548780837606276,
+          "nonlinear": 0.424694866295771
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6926843774647263,
+          "linear": 0.7719268607978251,
+          "nonlinear": 0.7030811953369075
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.34526561104974596,
+          "linear": 0.4017472493828526,
+          "nonlinear": 0.34792996057667575
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5982011225224493,
+          "linear": 0.6731182924255782,
+          "nonlinear": 0.6030940779107892
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3835361163533574,
+          "linear": 0.4194746150434955,
+          "nonlinear": 0.37189852391751393
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6679248444656147,
+          "linear": 0.6954720877640163,
+          "nonlinear": 0.6519574976466124
+        }
+      ]
+    },
+    {
+      "seed": 24001,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4425235950849086,
+          "linear": 0.5099253244471299,
+          "nonlinear": 0.4731228290993098
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7195634016245142,
+          "linear": 0.7854594261698735,
+          "nonlinear": 0.7530460221102763
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.36830684691223975,
+          "linear": 0.4207406507680494,
+          "nonlinear": 0.3867918513101878
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6255153675476114,
+          "linear": 0.6886204582057486,
+          "nonlinear": 0.6540137602801727
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.4178946413533012,
+          "linear": 0.4055885643180843,
+          "nonlinear": 0.38548681487193703
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.7077614335943396,
+          "linear": 0.6702427702019059,
+          "nonlinear": 0.6619369126982737
+        }
+      ]
+    },
+    {
+      "seed": 24002,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.40088914321489094,
+          "linear": 0.4993090147885238,
+          "nonlinear": 0.4538661186182162
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6926622438190597,
+          "linear": 0.7887373704092268,
+          "nonlinear": 0.7428913152950899
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.32796855757085674,
+          "linear": 0.40441652898267616,
+          "nonlinear": 0.3623350781691751
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5915160606692056,
+          "linear": 0.6802464234060733,
+          "nonlinear": 0.6335099342407458
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3928725436320364,
+          "linear": 0.4091516328206329,
+          "nonlinear": 0.38546452583342905
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6786990308984966,
+          "linear": 0.6862073361534933,
+          "nonlinear": 0.6717865027322721
+        }
+      ]
+    },
+    {
+      "seed": 24003,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.39138576356572896,
+          "linear": 0.4822580428778337,
+          "nonlinear": 0.42186805857192206
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6504463490932753,
+          "linear": 0.7607892603915468,
+          "nonlinear": 0.6916848283497876
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3254079441771438,
+          "linear": 0.4088233506306753,
+          "nonlinear": 0.35520555252383157
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5595863193816083,
+          "linear": 0.6757652804004652,
+          "nonlinear": 0.6061300100024068
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.37705719896082,
+          "linear": 0.44984957209797577,
+          "nonlinear": 0.4075938797390183
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.660825156850304,
+          "linear": 0.7248367611738693,
+          "nonlinear": 0.6822751310125512
+        }
+      ]
+    },
+    {
+      "seed": 24004,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4416133640845717,
+          "linear": 0.4708079802235056,
+          "nonlinear": 0.4348104621542443
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.726299503598421,
+          "linear": 0.753711182386726,
+          "nonlinear": 0.7191687181550379
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.36502037954114536,
+          "linear": 0.39224226850674615,
+          "nonlinear": 0.35867121709248406
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6313237702954916,
+          "linear": 0.6603170995212229,
+          "nonlinear": 0.6236905722427611
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.437877735980331,
+          "linear": 0.4233856269979883,
+          "nonlinear": 0.42516072321833787
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.719581103665825,
+          "linear": 0.6991774442553046,
+          "nonlinear": 0.7042285084326577
+        }
+      ]
+    },
+    {
+      "seed": 24005,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.44575190904167594,
+          "linear": 0.5130417975144491,
+          "nonlinear": 0.46080502344402335
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7217160591592442,
+          "linear": 0.7990387839551203,
+          "nonlinear": 0.7413244224242761
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3705265186897696,
+          "linear": 0.43487672060884025,
+          "nonlinear": 0.3876402037842544
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6297990827232318,
+          "linear": 0.7132446273087966,
+          "nonlinear": 0.6546267876626273
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.42262657110493107,
+          "linear": 0.4540206764043887,
+          "nonlinear": 0.4168219615039103
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.7096766052257938,
+          "linear": 0.7356668895454332,
+          "nonlinear": 0.705525162876197
+        }
+      ]
+    },
+    {
+      "seed": 24006,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4727261467076083,
+          "linear": 0.5325685654752654,
+          "nonlinear": 0.49303556078445315
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7474372150861971,
+          "linear": 0.8101243843641035,
+          "nonlinear": 0.778512568112564
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.39509936395640716,
+          "linear": 0.42194758561866724,
+          "nonlinear": 0.38429886421967074
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6577826982719992,
+          "linear": 0.6913330011079787,
+          "nonlinear": 0.6529374420639246
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.44548665184488717,
+          "linear": 0.4553572590918928,
+          "nonlinear": 0.4727572359642823
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.7249222835338309,
+          "linear": 0.7303007846190356,
+          "nonlinear": 0.7530392397856441
+        }
+      ]
+    },
+    {
+      "seed": 24007,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.44371087238342244,
+          "linear": 0.49773498255860193,
+          "nonlinear": 0.46261262332100733
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7130155337523394,
+          "linear": 0.7763837979945954,
+          "nonlinear": 0.7371406597935627
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3700220256118889,
+          "linear": 0.4083896265739278,
+          "nonlinear": 0.3767293941494269
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6226594482231548,
+          "linear": 0.6751956150515289,
+          "nonlinear": 0.6365650531313631
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.4225267517276899,
+          "linear": 0.4598557217167263,
+          "nonlinear": 0.4415319398562174
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.7158579617030456,
+          "linear": 0.735811558131126,
+          "nonlinear": 0.7269583118971731
+        }
+      ]
+    },
+    {
+      "seed": 24008,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4601210367874459,
+          "linear": 0.49623890999890247,
+          "nonlinear": 0.46769822299476993
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7460565631962462,
+          "linear": 0.7835354091583367,
+          "nonlinear": 0.7476284121296077
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.38271973320860625,
+          "linear": 0.4057329418167198,
+          "nonlinear": 0.38085439995854553
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6506735513849579,
+          "linear": 0.6791014542785375,
+          "nonlinear": 0.6455761280219285
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.4117945910948104,
+          "linear": 0.41796840531885443,
+          "nonlinear": 0.4061839228094144
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6902156959117093,
+          "linear": 0.6944041187792501,
+          "nonlinear": 0.6668122179482592
+        }
+      ]
+    },
+    {
+      "seed": 24009,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.3864441470791041,
+          "linear": 0.4547284704301225,
+          "nonlinear": 0.4095669631253366
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6633099516286205,
+          "linear": 0.7379911941753513,
+          "nonlinear": 0.6881526405947743
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.31759937896364626,
+          "linear": 0.36430369719107586,
+          "nonlinear": 0.3252898854972083
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5661626177481823,
+          "linear": 0.6247286639170235,
+          "nonlinear": 0.5766706019488901
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.37347185841145475,
+          "linear": 0.35979441943496643,
+          "nonlinear": 0.32677319659967125
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6656484946287191,
+          "linear": 0.6185701367797984,
+          "nonlinear": 0.5926161701608115
+        }
+      ]
+    },
+    {
+      "seed": 24010,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.38826833883528006,
+          "linear": 0.4859803890422436,
+          "nonlinear": 0.41811023459249236
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6741788523994243,
+          "linear": 0.7724638955295826,
+          "nonlinear": 0.7144488675965025
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3185872836885316,
+          "linear": 0.39792906172824033,
+          "nonlinear": 0.33579370317883517
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5721652073284931,
+          "linear": 0.6696896510703106,
+          "nonlinear": 0.6024132127307626
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.39319704328147054,
+          "linear": 0.4461344475670736,
+          "nonlinear": 0.43520393759939985
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6783941185780956,
+          "linear": 0.728413817182709,
+          "nonlinear": 0.7227259678744111
+        }
+      ]
+    },
+    {
+      "seed": 24011,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.3758307659341334,
+          "linear": 0.4803912806104732,
+          "nonlinear": 0.37972379007757406
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6396790158068976,
+          "linear": 0.7585047675185282,
+          "nonlinear": 0.6525447588073894
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.31112783788238874,
+          "linear": 0.39181532497903865,
+          "nonlinear": 0.3035846131269521
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5447052557047348,
+          "linear": 0.6546967383046641,
+          "nonlinear": 0.5431716305953151
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3950035098872156,
+          "linear": 0.4274659165447792,
+          "nonlinear": 0.37608068901995073
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6719234753066232,
+          "linear": 0.6987401593458733,
+          "nonlinear": 0.6460626345891529
+        }
+      ]
+    },
+    {
+      "seed": 24012,
+      "plant": "nonlinear",
+      "bent": [
+        "lube_pressure",
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.43667727917508864,
+          "linear": 0.5006012996780642,
+          "nonlinear": 0.4389425108058337
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7232647941430652,
+          "linear": 0.783943012730464,
+          "nonlinear": 0.7178707728300845
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3616271995424835,
+          "linear": 0.4220999538285419,
+          "nonlinear": 0.365795909733549
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6258776555788328,
+          "linear": 0.6952456362154217,
+          "nonlinear": 0.6282573753527332
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.41125225091495005,
+          "linear": 0.4339594006558841,
+          "nonlinear": 0.41678676602818315
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6978860187728054,
+          "linear": 0.709596096450728,
+          "nonlinear": 0.687444990877826
+        }
+      ]
+    },
+    {
+      "seed": 24013,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.411730564526893,
+          "linear": 0.5214033707941604,
+          "nonlinear": 0.45439313544032045
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6823930894350773,
+          "linear": 0.808287120697484,
+          "nonlinear": 0.7181586137038793
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3421247321180346,
+          "linear": 0.4379214741579199,
+          "nonlinear": 0.37954027904366294
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5880386604576846,
+          "linear": 0.7174784246186443,
+          "nonlinear": 0.6335610334638249
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3883621303967783,
+          "linear": 0.4809022335909407,
+          "nonlinear": 0.4499747114237842
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6693926591231614,
+          "linear": 0.7664480255155274,
+          "nonlinear": 0.7298683512447396
+        }
+      ]
+    },
+    {
+      "seed": 24014,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4437292057543764,
+          "linear": 0.49179019764731335,
+          "nonlinear": 0.44198452599012206
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7132426161204685,
+          "linear": 0.7786967367098923,
+          "nonlinear": 0.6983230628450441
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3686867818028052,
+          "linear": 0.40770859519431085,
+          "nonlinear": 0.36518728013074936
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6247540774388568,
+          "linear": 0.6808276827785948,
+          "nonlinear": 0.61323427384769
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.41789314169757413,
+          "linear": 0.4128420040661982,
+          "nonlinear": 0.3885555007031729
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6970747607768237,
+          "linear": 0.6872950215451693,
+          "nonlinear": 0.6558780303844012
+        }
+      ]
+    },
+    {
+      "seed": 24015,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.35531953324246685,
+          "linear": 0.4752584924442235,
+          "nonlinear": 0.42727500124481
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6336602322012398,
+          "linear": 0.7623722925445697,
+          "nonlinear": 0.7217495068819206
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.29009578298857475,
+          "linear": 0.394723680178116,
+          "nonlinear": 0.3499075821263439
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5325220202707047,
+          "linear": 0.6662304993084203,
+          "nonlinear": 0.6199264962377986
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.37166563680597936,
+          "linear": 0.40227253413415615,
+          "nonlinear": 0.387738923128974
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6603129374838228,
+          "linear": 0.6759197551566933,
+          "nonlinear": 0.6739255140433245
+        }
+      ]
+    },
+    {
+      "seed": 24016,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.39260595991291525,
+          "linear": 0.4354732860283825,
+          "nonlinear": 0.39031922704597616
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6453509359928487,
+          "linear": 0.7095358557707602,
+          "nonlinear": 0.6465460246416167
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3268802428693618,
+          "linear": 0.3945813639088361,
+          "nonlinear": 0.3529416751673923
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5577159115958499,
+          "linear": 0.6590868561772277,
+          "nonlinear": 0.5985249250698295
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3701809500597536,
+          "linear": 0.40866806093943786,
+          "nonlinear": 0.4069397884513726
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6385015805390035,
+          "linear": 0.6768990538125548,
+          "nonlinear": 0.6766528707776366
+        }
+      ]
+    },
+    {
+      "seed": 24017,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4432983639518426,
+          "linear": 0.46953269493114075,
+          "nonlinear": 0.48270883529451825
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7544298768626014,
+          "linear": 0.752970047990647,
+          "nonlinear": 0.772859546186876
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.36357729627760654,
+          "linear": 0.3876175606418955,
+          "nonlinear": 0.39674681900407033
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6487622854062036,
+          "linear": 0.654523796828325,
+          "nonlinear": 0.6758452831104994
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.4113032515006226,
+          "linear": 0.36504260887469914,
+          "nonlinear": 0.3719209883456371
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.7148908256214781,
+          "linear": 0.6245239468605666,
+          "nonlinear": 0.6516988803381324
+        }
+      ]
+    },
+    {
+      "seed": 24018,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.41749691416207074,
+          "linear": 0.45714272385167165,
+          "nonlinear": 0.41275387541923614
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6926567977081133,
+          "linear": 0.7369464378318025,
+          "nonlinear": 0.682220942936875
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.34744212396919605,
+          "linear": 0.40008282867716144,
+          "nonlinear": 0.35942187983798896
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5957763187018907,
+          "linear": 0.6677656624265719,
+          "nonlinear": 0.6138801652970275
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.39749589054015677,
+          "linear": 0.3794070421063307,
+          "nonlinear": 0.3731739967140345
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6768233931388584,
+          "linear": 0.6408549428466833,
+          "nonlinear": 0.6212588766463449
+        }
+      ]
+    },
+    {
+      "seed": 24019,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4327720668633017,
+          "linear": 0.5008365386400729,
+          "nonlinear": 0.4610763796412092
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7241701918708398,
+          "linear": 0.78400759003009,
+          "nonlinear": 0.7429687910156678
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.35713394164080275,
+          "linear": 0.3913733579423979,
+          "nonlinear": 0.3553937391860454
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6252595735803345,
+          "linear": 0.6570749651486075,
+          "nonlinear": 0.6158975048117225
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.4087763844888217,
+          "linear": 0.4238382767922732,
+          "nonlinear": 0.42447449586933617
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6896010347525294,
+          "linear": 0.6977326863546881,
+          "nonlinear": 0.6977212419262145
+        }
+      ]
+    },
+    {
+      "seed": 24020,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.3947957254910121,
+          "linear": 0.4433775026666137,
+          "nonlinear": 0.4536823854631908
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6654785577877238,
+          "linear": 0.7275587027359866,
+          "nonlinear": 0.7323417709388748
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.32583253715792126,
+          "linear": 0.36223852697355824,
+          "nonlinear": 0.3711495348761065
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5706311813643683,
+          "linear": 0.6241452552553006,
+          "nonlinear": 0.6349593467150455
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3696001891873018,
+          "linear": 0.3820022715048922,
+          "nonlinear": 0.38394582853133713
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6605673396655891,
+          "linear": 0.6508137753221573,
+          "nonlinear": 0.6593741422235648
+        }
+      ]
+    },
+    {
+      "seed": 24021,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.46960139188820205,
+          "linear": 0.492987124949958,
+          "nonlinear": 0.47991695502191944
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7374207798376147,
+          "linear": 0.7658048190805864,
+          "nonlinear": 0.7505973148121007
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.39299716356322717,
+          "linear": 0.4294637057059591,
+          "nonlinear": 0.4114784787455564
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6507287282128236,
+          "linear": 0.6953057720490371,
+          "nonlinear": 0.669255855302109
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.44239264245140836,
+          "linear": 0.43771186775251786,
+          "nonlinear": 0.45529894409019717
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.7197038216153948,
+          "linear": 0.7049774448299209,
+          "nonlinear": 0.7186825762676146
+        }
+      ]
+    },
+    {
+      "seed": 24022,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.39637412367663516,
+          "linear": 0.44424435121467426,
+          "nonlinear": 0.3920566549424105
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6588712548530817,
+          "linear": 0.7218269943859885,
+          "nonlinear": 0.6504331212241454
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.32782300846240287,
+          "linear": 0.3673016825351742,
+          "nonlinear": 0.32205221355418706
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5685936480722712,
+          "linear": 0.6246351322695015,
+          "nonlinear": 0.558811398013655
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.38167666607259854,
+          "linear": 0.390650078801923,
+          "nonlinear": 0.3764400810928173
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6512608637035882,
+          "linear": 0.6555494260164523,
+          "nonlinear": 0.6344797554426108
+        }
+      ]
+    },
+    {
+      "seed": 24023,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.3967353397462658,
+          "linear": 0.48536750667976697,
+          "nonlinear": 0.4790723874873941
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6801694838512973,
+          "linear": 0.7730319702843238,
+          "nonlinear": 0.7649104649146297
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.32656075270248885,
+          "linear": 0.37546061530860625,
+          "nonlinear": 0.358432232654039
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5811889598997051,
+          "linear": 0.6402735691023808,
+          "nonlinear": 0.6278407799445345
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.38634674901201155,
+          "linear": 0.38961984219545803,
+          "nonlinear": 0.39212626862946176
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6658954955454287,
+          "linear": 0.6590347058794748,
+          "nonlinear": 0.6702507732649703
+        }
+      ]
+    },
+    {
+      "seed": 24024,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.3969535451680367,
+          "linear": 0.4756578718558523,
+          "nonlinear": 0.4330270026379485
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6686367134415735,
+          "linear": 0.7630907111728589,
+          "nonlinear": 0.7116484173747958
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3279578607399173,
+          "linear": 0.40934947029472873,
+          "nonlinear": 0.3705894417069567
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.573822510794803,
+          "linear": 0.6846259037277725,
+          "nonlinear": 0.6343722864231524
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.40260287121156474,
+          "linear": 0.4062314538805129,
+          "nonlinear": 0.4123941107196395
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6960661674252812,
+          "linear": 0.6806697440112801,
+          "nonlinear": 0.6969272836767039
+        }
+      ]
+    },
+    {
+      "seed": 24025,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4417551023282829,
+          "linear": 0.5005594345258582,
+          "nonlinear": 0.47678061068369115
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7158081952279671,
+          "linear": 0.7844628381990963,
+          "nonlinear": 0.7557774027282399
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.36732424336078845,
+          "linear": 0.4127872191448581,
+          "nonlinear": 0.3911569309505826
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.62428435515686,
+          "linear": 0.6843797009425248,
+          "nonlinear": 0.6576809403138201
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.39492836975564105,
+          "linear": 0.4246308786156305,
+          "nonlinear": 0.42570996233771535
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.676902194302689,
+          "linear": 0.6989761085419738,
+          "nonlinear": 0.6994272014665431
+        }
+      ]
+    },
+    {
+      "seed": 24026,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4445100871338736,
+          "linear": 0.4819257772516869,
+          "nonlinear": 0.47070523358235433
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7301488646376249,
+          "linear": 0.76404275710495,
+          "nonlinear": 0.7496234917887203
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3671335686463141,
+          "linear": 0.4184129406737777,
+          "nonlinear": 0.4072290389209888
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6356719167714351,
+          "linear": 0.6912198408343793,
+          "nonlinear": 0.6782448758811461
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.4211126646222989,
+          "linear": 0.4654484736841357,
+          "nonlinear": 0.46951471415708973
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.7135734504643253,
+          "linear": 0.7461046631813143,
+          "nonlinear": 0.7639155955831719
+        }
+      ]
+    },
+    {
+      "seed": 24027,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4198226892814305,
+          "linear": 0.47699975210159284,
+          "nonlinear": 0.4240060582819488
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6925755641557342,
+          "linear": 0.763411795600598,
+          "nonlinear": 0.6975652389486928
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.34679283505683484,
+          "linear": 0.40968735894235503,
+          "nonlinear": 0.3616287064110341
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6014796519679793,
+          "linear": 0.6842539485639932,
+          "nonlinear": 0.6207198969418772
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3890939639552798,
+          "linear": 0.40397440915628086,
+          "nonlinear": 0.3865940909079717
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6726332646558243,
+          "linear": 0.6770226433169726,
+          "nonlinear": 0.6647960283534736
+        }
+      ]
+    },
+    {
+      "seed": 24028,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.39250534943696347,
+          "linear": 0.45875774693929744,
+          "nonlinear": 0.41762199136675077
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6705288974912653,
+          "linear": 0.7348550876206756,
+          "nonlinear": 0.695374846935396
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.32342949145245004,
+          "linear": 0.3756847466146665,
+          "nonlinear": 0.3380199980917872
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5727674068591033,
+          "linear": 0.6344622831387927,
+          "nonlinear": 0.5920943933564852
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.38838621020185937,
+          "linear": 0.40574043778897184,
+          "nonlinear": 0.40956966328751765
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6638332221831915,
+          "linear": 0.6727201091067789,
+          "nonlinear": 0.6717188707076249
+        }
+      ]
+    },
+    {
+      "seed": 24029,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4605152327979986,
+          "linear": 0.4984147760354217,
+          "nonlinear": 0.4761369089657195
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7497064261092274,
+          "linear": 0.7801687868564317,
+          "nonlinear": 0.767514170850069
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3823382291261017,
+          "linear": 0.4325695594833408,
+          "nonlinear": 0.4104219369439293
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6534996149635562,
+          "linear": 0.7072502119601848,
+          "nonlinear": 0.6907086952731347
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.40571119812411016,
+          "linear": 0.4392584527658125,
+          "nonlinear": 0.43203581098114013
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.7041071956204545,
+          "linear": 0.7151377741290913,
+          "nonlinear": 0.7211265389483864
+        }
+      ]
+    },
+    {
+      "seed": 24030,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4118875791176388,
+          "linear": 0.5081467890344271,
+          "nonlinear": 0.47898110094594415
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6990872823033996,
+          "linear": 0.7999601507486279,
+          "nonlinear": 0.761640515994487
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.33883271465139575,
+          "linear": 0.4120747497842511,
+          "nonlinear": 0.38664442522985365
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6001443154212878,
+          "linear": 0.6910947509782835,
+          "nonlinear": 0.6564598031093367
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.38586373467252094,
+          "linear": 0.44220489192009504,
+          "nonlinear": 0.38657203737685303
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6715635206103039,
+          "linear": 0.7278422925314089,
+          "nonlinear": 0.6764954540792969
+        }
+      ]
+    },
+    {
+      "seed": 24031,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4137779540060381,
+          "linear": 0.5047672604992404,
+          "nonlinear": 0.4144216887569372
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7128589487508006,
+          "linear": 0.7880461427139621,
+          "nonlinear": 0.7047960432643589
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.33905346186570895,
+          "linear": 0.41691545321584056,
+          "nonlinear": 0.3338480393156648
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6092814480034997,
+          "linear": 0.6896377715387313,
+          "nonlinear": 0.5980419420521829
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.40753004072597826,
+          "linear": 0.43892419656866155,
+          "nonlinear": 0.4174658433795562
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6997573124071264,
+          "linear": 0.716073809452685,
+          "nonlinear": 0.700607147660762
+        }
+      ]
+    },
+    {
+      "seed": 24032,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.43357231322764717,
+          "linear": 0.4702494930275428,
+          "nonlinear": 0.45367760530759754
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.716082105276673,
+          "linear": 0.7484897615068382,
+          "nonlinear": 0.7292690039597028
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3589354795553929,
+          "linear": 0.38630482683566886,
+          "nonlinear": 0.37018263996907264
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6214441526956468,
+          "linear": 0.6485230237110698,
+          "nonlinear": 0.6319285408506322
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.4155545045516232,
+          "linear": 0.4314749507744113,
+          "nonlinear": 0.44105814819943173
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6983127626840583,
+          "linear": 0.7044177095036507,
+          "nonlinear": 0.7180478089470114
+        }
+      ]
+    },
+    {
+      "seed": 24033,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.3755853117813761,
+          "linear": 0.4625966877585501,
+          "nonlinear": 0.4167960963875821
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6476915996871219,
+          "linear": 0.7445021023901061,
+          "nonlinear": 0.690750589897237
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.30948954209305296,
+          "linear": 0.3878540156265821,
+          "nonlinear": 0.34658748932087363
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5502004663697148,
+          "linear": 0.6531790009707494,
+          "nonlinear": 0.6006603680984727
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3799385347592675,
+          "linear": 0.3907352114777263,
+          "nonlinear": 0.3408293015320256
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6689205088128685,
+          "linear": 0.6569338727152021,
+          "nonlinear": 0.6211159644825548
+        }
+      ]
+    },
+    {
+      "seed": 24034,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.43834009088148074,
+          "linear": 0.48369132993313935,
+          "nonlinear": 0.44004286206436377
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.711621230897926,
+          "linear": 0.7666416666196616,
+          "nonlinear": 0.7162319036393969
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3646032890431214,
+          "linear": 0.40165659573688134,
+          "nonlinear": 0.36267289993518514
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6199243102057014,
+          "linear": 0.6704852068232731,
+          "nonlinear": 0.6207345060010978
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.4170866841095099,
+          "linear": 0.41690579328439287,
+          "nonlinear": 0.39991933744319985
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.7044149948666193,
+          "linear": 0.6895764895512001,
+          "nonlinear": 0.6765750930021321
+        }
+      ]
+    },
+    {
+      "seed": 24035,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.3617482572169408,
+          "linear": 0.41890425663444003,
+          "nonlinear": 0.3729717578638337
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6414063425883316,
+          "linear": 0.6983694094620108,
+          "nonlinear": 0.6432679646546514
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.2953058690199398,
+          "linear": 0.3545633382067228,
+          "nonlinear": 0.312561018276039
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5410299786800595,
+          "linear": 0.6135258418559273,
+          "nonlinear": 0.561352356904327
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.36474668600559274,
+          "linear": 0.3673689019766074,
+          "nonlinear": 0.34205333666847204
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6684878181712662,
+          "linear": 0.6311963007513799,
+          "nonlinear": 0.6137724655741494
+        }
+      ]
+    },
+    {
+      "seed": 24036,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4166075062430397,
+          "linear": 0.5103083574868587,
+          "nonlinear": 0.46901620526221727
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.708920597149151,
+          "linear": 0.7978421079723451,
+          "nonlinear": 0.7578994239620711
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.342224692163718,
+          "linear": 0.4294203308920057,
+          "nonlinear": 0.3910051289472453
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6085028052693132,
+          "linear": 0.7085602907328089,
+          "nonlinear": 0.6663037231165474
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.39078350248733107,
+          "linear": 0.40666871580510416,
+          "nonlinear": 0.36326169753999266
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6798502150661514,
+          "linear": 0.6804622150910462,
+          "nonlinear": 0.6587551647130778
+        }
+      ]
+    },
+    {
+      "seed": 24037,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.45575725753475066,
+          "linear": 0.49628416146328364,
+          "nonlinear": 0.48247469860145226
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7303698024218519,
+          "linear": 0.7818943781240227,
+          "nonlinear": 0.7611066871279002
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3788166157169419,
+          "linear": 0.42966863968839036,
+          "nonlinear": 0.4169777246291065
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6411711849147378,
+          "linear": 0.7070906462547553,
+          "nonlinear": 0.6889326132409619
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.427003613378916,
+          "linear": 0.4463109533590995,
+          "nonlinear": 0.4402075555625301
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.7036659970345703,
+          "linear": 0.7268189604321541,
+          "nonlinear": 0.7216559001358978
+        }
+      ]
+    },
+    {
+      "seed": 24038,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.37498285927381775,
+          "linear": 0.4764466665181837,
+          "nonlinear": 0.4204329208280999
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6445266596105708,
+          "linear": 0.7601751582863044,
+          "nonlinear": 0.7004407597437502
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3089784926978834,
+          "linear": 0.38432032331734484,
+          "nonlinear": 0.33468486539782666
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5483700403302006,
+          "linear": 0.6493277338134276,
+          "nonlinear": 0.5880190049966483
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3736978424011398,
+          "linear": 0.4189998778425295,
+          "nonlinear": 0.4105434120372492
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6552490525055129,
+          "linear": 0.6934372484926745,
+          "nonlinear": 0.6908864745149826
+        }
+      ]
+    },
+    {
+      "seed": 24039,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4301433147603245,
+          "linear": 0.491674115132753,
+          "nonlinear": 0.44657167946517057
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7290429733962518,
+          "linear": 0.7710287425185034,
+          "nonlinear": 0.7057315030895438
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3537057710622911,
+          "linear": 0.4024485970831865,
+          "nonlinear": 0.3601450840963072
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6271859584924075,
+          "linear": 0.6682909276709038,
+          "nonlinear": 0.6187875156666439
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.42544191366559364,
+          "linear": 0.36250952546303494,
+          "nonlinear": 0.38005907805563405
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.707190801012146,
+          "linear": 0.6162874995666708,
+          "nonlinear": 0.6251749084428418
+        }
+      ]
+    },
+    {
+      "seed": 24040,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.44541181854464695,
+          "linear": 0.4819194121012539,
+          "nonlinear": 0.4475018527594063
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7243543174950439,
+          "linear": 0.7595553258332443,
+          "nonlinear": 0.7149875714786651
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.370856277935206,
+          "linear": 0.40673271842977454,
+          "nonlinear": 0.376306371210371
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6301461876755082,
+          "linear": 0.6729698788687366,
+          "nonlinear": 0.6308538960420189
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.4261718771734026,
+          "linear": 0.4306400792991003,
+          "nonlinear": 0.4129405161305465
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.7164391855644545,
+          "linear": 0.7019603481990144,
+          "nonlinear": 0.6737516196700165
+        }
+      ]
+    },
+    {
+      "seed": 24041,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4622062868809484,
+          "linear": 0.4862490187184254,
+          "nonlinear": 0.47980839229109234
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7246471586946558,
+          "linear": 0.7691644831166122,
+          "nonlinear": 0.7520074354542778
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3868921334483888,
+          "linear": 0.4030777731295726,
+          "nonlinear": 0.3981181875377147
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6397975776099588,
+          "linear": 0.6722784718154872,
+          "nonlinear": 0.6592224994890786
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.4098685052147908,
+          "linear": 0.3925341143631538,
+          "nonlinear": 0.3918457866595229
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6826461508578406,
+          "linear": 0.6588089529839752,
+          "nonlinear": 0.6517386763160148
+        }
+      ]
+    },
+    {
+      "seed": 24042,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.3636735229890163,
+          "linear": 0.48051359611955935,
+          "nonlinear": 0.41491265995011845
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6293862748302408,
+          "linear": 0.7702888933580601,
+          "nonlinear": 0.695067193328696
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.2989162447207034,
+          "linear": 0.3814746593792643,
+          "nonlinear": 0.32575865331752196
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5347697529752115,
+          "linear": 0.6504565858408983,
+          "nonlinear": 0.5752632899185884
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.36876695141028504,
+          "linear": 0.3947870022309612,
+          "nonlinear": 0.3501032283040815
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6464497519725166,
+          "linear": 0.6679756782094853,
+          "nonlinear": 0.6180554688827918
+        }
+      ]
+    },
+    {
+      "seed": 24043,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.379166153975371,
+          "linear": 0.4404710687576214,
+          "nonlinear": 0.39736583630114153
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6692553350377934,
+          "linear": 0.7224179260288284,
+          "nonlinear": 0.6819741430080705
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3089250553293497,
+          "linear": 0.36810062750169315,
+          "nonlinear": 0.3281286189128427
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5669686790202662,
+          "linear": 0.6303426384682079,
+          "nonlinear": 0.5867221835803812
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.35670541912180886,
+          "linear": 0.3701494044965092,
+          "nonlinear": 0.3576729136916043
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6486099182013416,
+          "linear": 0.6331194224051859,
+          "nonlinear": 0.6299016852204927
+        }
+      ]
+    },
+    {
+      "seed": 24044,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.3797726220617567,
+          "linear": 0.4795334208508074,
+          "nonlinear": 0.4060647053804476
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6414253843223829,
+          "linear": 0.7628781531293544,
+          "nonlinear": 0.6796402263277089
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3130028049001144,
+          "linear": 0.4053970834703624,
+          "nonlinear": 0.339771009867663
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5504968874102976,
+          "linear": 0.6761293636596073,
+          "nonlinear": 0.5913978583674222
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3654833272828747,
+          "linear": 0.42467254946589866,
+          "nonlinear": 0.40022458404360756
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6466404045214068,
+          "linear": 0.6999564135021733,
+          "nonlinear": 0.684286985987547
+        }
+      ]
+    },
+    {
+      "seed": 24045,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.33323406234187736,
+          "linear": 0.4391787917236275,
+          "nonlinear": 0.39481387723376815
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6085824875700425,
+          "linear": 0.7255102795462792,
+          "nonlinear": 0.6761558746701907
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.2706616764805135,
+          "linear": 0.37184758891295816,
+          "nonlinear": 0.3305055201369422
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5079363850553107,
+          "linear": 0.6392426788065859,
+          "nonlinear": 0.5902657876045689
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.35143790774650746,
+          "linear": 0.3979499159882119,
+          "nonlinear": 0.3737195995172817
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6310811732956282,
+          "linear": 0.6740084196453486,
+          "nonlinear": 0.6532971506835558
+        }
+      ]
+    },
+    {
+      "seed": 24046,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4899610038898948,
+          "linear": 0.4930605109117997,
+          "nonlinear": 0.46700086526381196
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.7701919525962357,
+          "linear": 0.7748890228423403,
+          "nonlinear": 0.7442839041679119
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.4097297366761546,
+          "linear": 0.4567070341272686,
+          "nonlinear": 0.431903156594429
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6809235696164653,
+          "linear": 0.7351138633754146,
+          "nonlinear": 0.7048565016571449
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.4527523605799878,
+          "linear": 0.4983966910531168,
+          "nonlinear": 0.45892571464211274
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.7479350885640369,
+          "linear": 0.7804563631567777,
+          "nonlinear": 0.7505395004014537
+        }
+      ]
+    },
+    {
+      "seed": 24047,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4143733747511179,
+          "linear": 0.45766603449163396,
+          "nonlinear": 0.4398112757673223
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6870275429981366,
+          "linear": 0.7315569433944203,
+          "nonlinear": 0.7141664982694051
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.34395526013199235,
+          "linear": 0.3756264258334167,
+          "nonlinear": 0.3586189544617089
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5925027628504137,
+          "linear": 0.631413121146523,
+          "nonlinear": 0.6143782687171256
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.36948058024645825,
+          "linear": 0.4051859783928553,
+          "nonlinear": 0.3723542860524763
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6537535495238908,
+          "linear": 0.6692716972002017,
+          "nonlinear": 0.65465782066391
+        }
+      ]
+    },
+    {
+      "seed": 24048,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.45455100311877417,
+          "linear": 0.48883401556757694,
+          "nonlinear": 0.4314354205642412
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.726647319485537,
+          "linear": 0.7697050984311451,
+          "nonlinear": 0.7051402777202406
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.37939023816372286,
+          "linear": 0.41988143526563076,
+          "nonlinear": 0.3676069749721054
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.6369648220869276,
+          "linear": 0.6916468187084975,
+          "nonlinear": 0.6268229907585408
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.44023307131384287,
+          "linear": 0.4594849105432909,
+          "nonlinear": 0.43891883762880085
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.7195331116039129,
+          "linear": 0.7379119111498084,
+          "nonlinear": 0.7250770627082168
+        }
+      ]
+    },
+    {
+      "seed": 24049,
+      "plant": "nonlinear",
+      "bent": [
+        "bearing_stress"
+      ],
+      "checks": [
+        {
+          "lever": "load",
+          "pct": -10.0,
+          "real": 0.4194382601036567,
+          "linear": 0.46696041404346084,
+          "nonlinear": 0.41752316683129476
+        },
+        {
+          "lever": "load",
+          "pct": -20.0,
+          "real": 0.6798992799261351,
+          "linear": 0.7429266929139918,
+          "nonlinear": 0.6869403946495882
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 10.0,
+          "real": 0.3491574421253953,
+          "linear": 0.387891988067359,
+          "nonlinear": 0.34313044291290457
+        },
+        {
+          "lever": "coolant_flow",
+          "pct": 20.0,
+          "real": 0.5918828693444789,
+          "linear": 0.6474397870757145,
+          "nonlinear": 0.5926474122975353
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -10.0,
+          "real": 0.3800391701323472,
+          "linear": 0.40832096117759625,
+          "nonlinear": 0.39684448122788085
+        },
+        {
+          "lever": "spindle_speed",
+          "pct": -20.0,
+          "real": 0.6566105642329566,
+          "linear": 0.6734158035694624,
+          "nonlinear": 0.6646297584045484
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,934 @@
+{
+  "data": "NASA C-MAPSS FD001 (train_FD001.txt), engines 51-100 held out",
+  "protocol": "Plant-change alarm on NASA C-MAPSS FD001 (real benchmark data we did not generate).\n\nProtocol (fixed before the run):\n  * Engines 1-50: learning set. Discovery (PCMCI+, ParCorr, tau_max 1, alpha 0.01) and\n    the structural equations use only the first 30% of each engine's life (healthy).\n    Engines differ slightly from new (build tolerances), so every engine is\n    calibrated on its own first 30 cycles: each equation's error and each raw\n    sensor is re-centred on its mean over those cycles (commissioning). Alarm\n    thresholds = 99.5th percentile of each 15-cycle window statistic over the\n    healthy cycles of engines 1-50 after that. Same for the raw-sensor baseline.\n  * Engines 51-100: test set, never used for fitting or thresholds.\n  * An alarm needs 3 consecutive cycles above threshold. Reported per test engine:\n    cycles between the alarm and failure (lead time), whether it fired in the healthy\n    first 30% (false alarm), and which sensor equation crossed first.\nWrites results/cmapss.json.",
+  "sensor_names": {
+    "s2": "T24 LPC outlet temp",
+    "s3": "T30 HPC outlet temp",
+    "s4": "T50 LPT outlet temp",
+    "s7": "P30 HPC outlet pressure",
+    "s8": "Nf fan speed",
+    "s9": "Nc core speed",
+    "s11": "Ps30 HPC outlet static pressure",
+    "s12": "phi fuel flow / Ps30",
+    "s13": "NRf corrected fan speed",
+    "s14": "NRc corrected core speed",
+    "s15": "BPR bypass ratio",
+    "s17": "htBleed bleed enthalpy",
+    "s20": "W31 HPT coolant bleed",
+    "s21": "W32 LPT coolant bleed"
+  },
+  "hpc_sensors": [
+    "s11",
+    "s12",
+    "s3",
+    "s7"
+  ],
+  "threshold_factor": {
+    "causal_equations": 1.1500000000000001,
+    "raw_sensors": 1.1
+  },
+  "n_links": 47,
+  "links": [
+    {
+      "source": "s2",
+      "target": "s3",
+      "lag": 1
+    },
+    {
+      "source": "s2",
+      "target": "s4",
+      "lag": 0
+    },
+    {
+      "source": "s3",
+      "target": "s4",
+      "lag": 0
+    },
+    {
+      "source": "s3",
+      "target": "s7",
+      "lag": 0
+    },
+    {
+      "source": "s3",
+      "target": "s11",
+      "lag": 1
+    },
+    {
+      "source": "s4",
+      "target": "s12",
+      "lag": 1
+    },
+    {
+      "source": "s4",
+      "target": "s20",
+      "lag": 0
+    },
+    {
+      "source": "s7",
+      "target": "s8",
+      "lag": 0
+    },
+    {
+      "source": "s7",
+      "target": "s12",
+      "lag": 0
+    },
+    {
+      "source": "s7",
+      "target": "s15",
+      "lag": 1
+    },
+    {
+      "source": "s8",
+      "target": "s4",
+      "lag": 0
+    },
+    {
+      "source": "s8",
+      "target": "s11",
+      "lag": 1
+    },
+    {
+      "source": "s8",
+      "target": "s12",
+      "lag": 1
+    },
+    {
+      "source": "s8",
+      "target": "s17",
+      "lag": 1
+    },
+    {
+      "source": "s9",
+      "target": "s8",
+      "lag": 0
+    },
+    {
+      "source": "s9",
+      "target": "s14",
+      "lag": 1
+    },
+    {
+      "source": "s11",
+      "target": "s4",
+      "lag": 0
+    },
+    {
+      "source": "s11",
+      "target": "s7",
+      "lag": 1
+    },
+    {
+      "source": "s11",
+      "target": "s8",
+      "lag": 0
+    },
+    {
+      "source": "s11",
+      "target": "s12",
+      "lag": 1
+    },
+    {
+      "source": "s11",
+      "target": "s17",
+      "lag": 1
+    },
+    {
+      "source": "s11",
+      "target": "s20",
+      "lag": 0
+    },
+    {
+      "source": "s11",
+      "target": "s21",
+      "lag": 1
+    },
+    {
+      "source": "s12",
+      "target": "s2",
+      "lag": 1
+    },
+    {
+      "source": "s12",
+      "target": "s4",
+      "lag": 0
+    },
+    {
+      "source": "s12",
+      "target": "s8",
+      "lag": 0
+    },
+    {
+      "source": "s12",
+      "target": "s11",
+      "lag": 0
+    },
+    {
+      "source": "s12",
+      "target": "s21",
+      "lag": 0
+    },
+    {
+      "source": "s13",
+      "target": "s4",
+      "lag": 0
+    },
+    {
+      "source": "s13",
+      "target": "s8",
+      "lag": 0
+    },
+    {
+      "source": "s13",
+      "target": "s15",
+      "lag": 0
+    },
+    {
+      "source": "s13",
+      "target": "s20",
+      "lag": 0
+    },
+    {
+      "source": "s14",
+      "target": "s8",
+      "lag": 0
+    },
+    {
+      "source": "s14",
+      "target": "s9",
+      "lag": 1
+    },
+    {
+      "source": "s15",
+      "target": "s8",
+      "lag": 0
+    },
+    {
+      "source": "s15",
+      "target": "s8",
+      "lag": 1
+    },
+    {
+      "source": "s15",
+      "target": "s11",
+      "lag": 0
+    },
+    {
+      "source": "s15",
+      "target": "s17",
+      "lag": 1
+    },
+    {
+      "source": "s17",
+      "target": "s13",
+      "lag": 0
+    },
+    {
+      "source": "s17",
+      "target": "s21",
+      "lag": 1
+    },
+    {
+      "source": "s20",
+      "target": "s7",
+      "lag": 0
+    },
+    {
+      "source": "s20",
+      "target": "s7",
+      "lag": 1
+    },
+    {
+      "source": "s21",
+      "target": "s3",
+      "lag": 0
+    },
+    {
+      "source": "s21",
+      "target": "s4",
+      "lag": 0
+    },
+    {
+      "source": "s21",
+      "target": "s8",
+      "lag": 0
+    },
+    {
+      "source": "s21",
+      "target": "s11",
+      "lag": 0
+    },
+    {
+      "source": "s21",
+      "target": "s12",
+      "lag": 1
+    }
+  ],
+  "equations": [
+    "s2",
+    "s3",
+    "s4",
+    "s7",
+    "s8",
+    "s9",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s17",
+    "s20",
+    "s21"
+  ],
+  "summary": {
+    "engines": 50,
+    "causal_equation_alarm": {
+      "caught_before_failure": 41,
+      "false_alarm_in_healthy_30pct": 7,
+      "missed": 2,
+      "lead_cycles_median": 76.0,
+      "lead_cycles_p10": 22.0,
+      "first_named": {
+        "s9": 7,
+        "s15": 7,
+        "s2": 6,
+        "s3": 5,
+        "s21": 4,
+        "s12": 3,
+        "s4": 2,
+        "s13": 2,
+        "s7": 1,
+        "s20": 1,
+        "s11": 1,
+        "s17": 1,
+        "s8": 1
+      },
+      "first_named_is_hpc_sensor": 10
+    },
+    "raw_sensor_monitor": {
+      "caught_before_failure": 46,
+      "false_alarm_in_healthy_30pct": 4,
+      "missed": 0,
+      "lead_cycles_median": 117.0,
+      "lead_cycles_p10": 73.0,
+      "first_named": {
+        "s14": 8,
+        "s8": 7,
+        "s4": 6,
+        "s21": 6,
+        "s9": 5,
+        "s12": 4,
+        "s11": 4,
+        "s13": 3,
+        "s2": 1,
+        "s17": 1,
+        "s15": 1
+      },
+      "first_named_is_hpc_sensor": 8
+    }
+  },
+  "engines": [
+    {
+      "unit": 51,
+      "life": 213,
+      "twin_alarm_cycle": 75,
+      "twin_lead": 138,
+      "twin_false": false,
+      "twin_first_equation": "s7",
+      "raw_alarm_cycle": 89,
+      "raw_lead": 124,
+      "raw_false": false,
+      "raw_first_sensor": "s9"
+    },
+    {
+      "unit": 52,
+      "life": 213,
+      "twin_alarm_cycle": 174,
+      "twin_lead": 39,
+      "twin_false": false,
+      "twin_first_equation": "s9",
+      "raw_alarm_cycle": 95,
+      "raw_lead": 118,
+      "raw_false": false,
+      "raw_first_sensor": "s4"
+    },
+    {
+      "unit": 53,
+      "life": 195,
+      "twin_alarm_cycle": 142,
+      "twin_lead": 53,
+      "twin_false": false,
+      "twin_first_equation": "s9",
+      "raw_alarm_cycle": 85,
+      "raw_lead": 110,
+      "raw_false": false,
+      "raw_first_sensor": "s14"
+    },
+    {
+      "unit": 54,
+      "life": 257,
+      "twin_alarm_cycle": 103,
+      "twin_lead": 154,
+      "twin_false": false,
+      "twin_first_equation": "s20",
+      "raw_alarm_cycle": 126,
+      "raw_lead": 131,
+      "raw_false": false,
+      "raw_first_sensor": "s14"
+    },
+    {
+      "unit": 55,
+      "life": 193,
+      "twin_alarm_cycle": 45,
+      "twin_lead": 148,
+      "twin_false": true,
+      "twin_first_equation": "s14",
+      "raw_alarm_cycle": 84,
+      "raw_lead": 109,
+      "raw_false": false,
+      "raw_first_sensor": "s9"
+    },
+    {
+      "unit": 56,
+      "life": 275,
+      "twin_alarm_cycle": 192,
+      "twin_lead": 83,
+      "twin_false": false,
+      "twin_first_equation": "s9",
+      "raw_alarm_cycle": 116,
+      "raw_lead": 159,
+      "raw_false": false,
+      "raw_first_sensor": "s14"
+    },
+    {
+      "unit": 57,
+      "life": 137,
+      "twin_alarm_cycle": 124,
+      "twin_lead": 13,
+      "twin_false": false,
+      "twin_first_equation": "s15",
+      "raw_alarm_cycle": 75,
+      "raw_lead": 62,
+      "raw_false": false,
+      "raw_first_sensor": "s12"
+    },
+    {
+      "unit": 58,
+      "life": 147,
+      "twin_alarm_cycle": 120,
+      "twin_lead": 27,
+      "twin_false": false,
+      "twin_first_equation": "s15",
+      "raw_alarm_cycle": 73,
+      "raw_lead": 74,
+      "raw_false": false,
+      "raw_first_sensor": "s8"
+    },
+    {
+      "unit": 59,
+      "life": 231,
+      "twin_alarm_cycle": 85,
+      "twin_lead": 146,
+      "twin_false": false,
+      "twin_first_equation": "s15",
+      "raw_alarm_cycle": 93,
+      "raw_lead": 138,
+      "raw_false": false,
+      "raw_first_sensor": "s11"
+    },
+    {
+      "unit": 60,
+      "life": 172,
+      "twin_alarm_cycle": 33,
+      "twin_lead": 139,
+      "twin_false": true,
+      "twin_first_equation": "s8",
+      "raw_alarm_cycle": 33,
+      "raw_lead": 139,
+      "raw_false": true,
+      "raw_first_sensor": "s8"
+    },
+    {
+      "unit": 61,
+      "life": 185,
+      "twin_alarm_cycle": 45,
+      "twin_lead": 140,
+      "twin_false": true,
+      "twin_first_equation": "s15",
+      "raw_alarm_cycle": 90,
+      "raw_lead": 95,
+      "raw_false": false,
+      "raw_first_sensor": "s8"
+    },
+    {
+      "unit": 62,
+      "life": 180,
+      "twin_alarm_cycle": null,
+      "twin_lead": null,
+      "twin_false": false,
+      "twin_first_equation": null,
+      "raw_alarm_cycle": 108,
+      "raw_lead": 72,
+      "raw_false": false,
+      "raw_first_sensor": "s13"
+    },
+    {
+      "unit": 63,
+      "life": 174,
+      "twin_alarm_cycle": 86,
+      "twin_lead": 88,
+      "twin_false": false,
+      "twin_first_equation": "s3",
+      "raw_alarm_cycle": 76,
+      "raw_lead": 98,
+      "raw_false": false,
+      "raw_first_sensor": "s14"
+    },
+    {
+      "unit": 64,
+      "life": 283,
+      "twin_alarm_cycle": 114,
+      "twin_lead": 169,
+      "twin_false": false,
+      "twin_first_equation": "s2",
+      "raw_alarm_cycle": 117,
+      "raw_lead": 166,
+      "raw_false": false,
+      "raw_first_sensor": "s2"
+    },
+    {
+      "unit": 65,
+      "life": 153,
+      "twin_alarm_cycle": 131,
+      "twin_lead": 22,
+      "twin_false": false,
+      "twin_first_equation": "s3",
+      "raw_alarm_cycle": 85,
+      "raw_lead": 68,
+      "raw_false": false,
+      "raw_first_sensor": "s8"
+    },
+    {
+      "unit": 66,
+      "life": 202,
+      "twin_alarm_cycle": 174,
+      "twin_lead": 28,
+      "twin_false": false,
+      "twin_first_equation": "s15",
+      "raw_alarm_cycle": 101,
+      "raw_lead": 101,
+      "raw_false": false,
+      "raw_first_sensor": "s11"
+    },
+    {
+      "unit": 67,
+      "life": 313,
+      "twin_alarm_cycle": 90,
+      "twin_lead": 223,
+      "twin_false": true,
+      "twin_first_equation": "s7",
+      "raw_alarm_cycle": 151,
+      "raw_lead": 162,
+      "raw_false": false,
+      "raw_first_sensor": "s21"
+    },
+    {
+      "unit": 68,
+      "life": 199,
+      "twin_alarm_cycle": 152,
+      "twin_lead": 47,
+      "twin_false": false,
+      "twin_first_equation": "s21",
+      "raw_alarm_cycle": 83,
+      "raw_lead": 116,
+      "raw_false": false,
+      "raw_first_sensor": "s14"
+    },
+    {
+      "unit": 69,
+      "life": 362,
+      "twin_alarm_cycle": 236,
+      "twin_lead": 126,
+      "twin_false": false,
+      "twin_first_equation": "s12",
+      "raw_alarm_cycle": 162,
+      "raw_lead": 200,
+      "raw_false": false,
+      "raw_first_sensor": "s21"
+    },
+    {
+      "unit": 70,
+      "life": 137,
+      "twin_alarm_cycle": 68,
+      "twin_lead": 69,
+      "twin_false": false,
+      "twin_first_equation": "s4",
+      "raw_alarm_cycle": 66,
+      "raw_lead": 71,
+      "raw_false": false,
+      "raw_first_sensor": "s4"
+    },
+    {
+      "unit": 71,
+      "life": 208,
+      "twin_alarm_cycle": 137,
+      "twin_lead": 71,
+      "twin_false": false,
+      "twin_first_equation": "s21",
+      "raw_alarm_cycle": 77,
+      "raw_lead": 131,
+      "raw_false": false,
+      "raw_first_sensor": "s9"
+    },
+    {
+      "unit": 72,
+      "life": 213,
+      "twin_alarm_cycle": 175,
+      "twin_lead": 38,
+      "twin_false": false,
+      "twin_first_equation": "s12",
+      "raw_alarm_cycle": 104,
+      "raw_lead": 109,
+      "raw_false": false,
+      "raw_first_sensor": "s12"
+    },
+    {
+      "unit": 73,
+      "life": 213,
+      "twin_alarm_cycle": 137,
+      "twin_lead": 76,
+      "twin_false": false,
+      "twin_first_equation": "s2",
+      "raw_alarm_cycle": 33,
+      "raw_lead": 180,
+      "raw_false": true,
+      "raw_first_sensor": "s8"
+    },
+    {
+      "unit": 74,
+      "life": 166,
+      "twin_alarm_cycle": 149,
+      "twin_lead": 17,
+      "twin_false": false,
+      "twin_first_equation": "s21",
+      "raw_alarm_cycle": 76,
+      "raw_lead": 90,
+      "raw_false": false,
+      "raw_first_sensor": "s8"
+    },
+    {
+      "unit": 75,
+      "life": 229,
+      "twin_alarm_cycle": 103,
+      "twin_lead": 126,
+      "twin_false": false,
+      "twin_first_equation": "s21",
+      "raw_alarm_cycle": 92,
+      "raw_lead": 137,
+      "raw_false": false,
+      "raw_first_sensor": "s4"
+    },
+    {
+      "unit": 76,
+      "life": 210,
+      "twin_alarm_cycle": 104,
+      "twin_lead": 106,
+      "twin_false": false,
+      "twin_first_equation": "s11",
+      "raw_alarm_cycle": 87,
+      "raw_lead": 123,
+      "raw_false": false,
+      "raw_first_sensor": "s11"
+    },
+    {
+      "unit": 77,
+      "life": 154,
+      "twin_alarm_cycle": 140,
+      "twin_lead": 14,
+      "twin_false": false,
+      "twin_first_equation": "s9",
+      "raw_alarm_cycle": 63,
+      "raw_lead": 91,
+      "raw_false": false,
+      "raw_first_sensor": "s21"
+    },
+    {
+      "unit": 78,
+      "life": 231,
+      "twin_alarm_cycle": 47,
+      "twin_lead": 184,
+      "twin_false": true,
+      "twin_first_equation": "s15",
+      "raw_alarm_cycle": 47,
+      "raw_lead": 184,
+      "raw_false": true,
+      "raw_first_sensor": "s15"
+    },
+    {
+      "unit": 79,
+      "life": 199,
+      "twin_alarm_cycle": 83,
+      "twin_lead": 116,
+      "twin_false": false,
+      "twin_first_equation": "s2",
+      "raw_alarm_cycle": 91,
+      "raw_lead": 108,
+      "raw_false": false,
+      "raw_first_sensor": "s21"
+    },
+    {
+      "unit": 80,
+      "life": 185,
+      "twin_alarm_cycle": 58,
+      "twin_lead": 127,
+      "twin_false": false,
+      "twin_first_equation": "s9",
+      "raw_alarm_cycle": 81,
+      "raw_lead": 104,
+      "raw_false": false,
+      "raw_first_sensor": "s9"
+    },
+    {
+      "unit": 81,
+      "life": 240,
+      "twin_alarm_cycle": 118,
+      "twin_lead": 122,
+      "twin_false": false,
+      "twin_first_equation": "s2",
+      "raw_alarm_cycle": 85,
+      "raw_lead": 155,
+      "raw_false": false,
+      "raw_first_sensor": "s21"
+    },
+    {
+      "unit": 82,
+      "life": 214,
+      "twin_alarm_cycle": 138,
+      "twin_lead": 76,
+      "twin_false": false,
+      "twin_first_equation": "s15",
+      "raw_alarm_cycle": 85,
+      "raw_lead": 129,
+      "raw_false": false,
+      "raw_first_sensor": "s14"
+    },
+    {
+      "unit": 83,
+      "life": 293,
+      "twin_alarm_cycle": 229,
+      "twin_lead": 64,
+      "twin_false": false,
+      "twin_first_equation": "s2",
+      "raw_alarm_cycle": 118,
+      "raw_lead": 175,
+      "raw_false": false,
+      "raw_first_sensor": "s13"
+    },
+    {
+      "unit": 84,
+      "life": 267,
+      "twin_alarm_cycle": 205,
+      "twin_lead": 62,
+      "twin_false": false,
+      "twin_first_equation": "s3",
+      "raw_alarm_cycle": 138,
+      "raw_lead": 129,
+      "raw_false": false,
+      "raw_first_sensor": "s4"
+    },
+    {
+      "unit": 85,
+      "life": 188,
+      "twin_alarm_cycle": 177,
+      "twin_lead": 11,
+      "twin_false": false,
+      "twin_first_equation": "s3",
+      "raw_alarm_cycle": 81,
+      "raw_lead": 107,
+      "raw_false": false,
+      "raw_first_sensor": "s8"
+    },
+    {
+      "unit": 86,
+      "life": 278,
+      "twin_alarm_cycle": 50,
+      "twin_lead": 228,
+      "twin_false": true,
+      "twin_first_equation": "s13",
+      "raw_alarm_cycle": 129,
+      "raw_lead": 149,
+      "raw_false": false,
+      "raw_first_sensor": "s8"
+    },
+    {
+      "unit": 87,
+      "life": 178,
+      "twin_alarm_cycle": 68,
+      "twin_lead": 110,
+      "twin_false": false,
+      "twin_first_equation": "s17",
+      "raw_alarm_cycle": 70,
+      "raw_lead": 108,
+      "raw_false": false,
+      "raw_first_sensor": "s17"
+    },
+    {
+      "unit": 88,
+      "life": 213,
+      "twin_alarm_cycle": 65,
+      "twin_lead": 148,
+      "twin_false": false,
+      "twin_first_equation": "s13",
+      "raw_alarm_cycle": 95,
+      "raw_lead": 118,
+      "raw_false": false,
+      "raw_first_sensor": "s9"
+    },
+    {
+      "unit": 89,
+      "life": 217,
+      "twin_alarm_cycle": 153,
+      "twin_lead": 64,
+      "twin_false": false,
+      "twin_first_equation": "s15",
+      "raw_alarm_cycle": 63,
+      "raw_lead": 154,
+      "raw_false": true,
+      "raw_first_sensor": "s11"
+    },
+    {
+      "unit": 90,
+      "life": 154,
+      "twin_alarm_cycle": 89,
+      "twin_lead": 65,
+      "twin_false": false,
+      "twin_first_equation": "s9",
+      "raw_alarm_cycle": 62,
+      "raw_lead": 92,
+      "raw_false": false,
+      "raw_first_sensor": "s11"
+    },
+    {
+      "unit": 91,
+      "life": 135,
+      "twin_alarm_cycle": null,
+      "twin_lead": null,
+      "twin_false": false,
+      "twin_first_equation": null,
+      "raw_alarm_cycle": 78,
+      "raw_lead": 57,
+      "raw_false": false,
+      "raw_first_sensor": "s13"
+    },
+    {
+      "unit": 92,
+      "life": 341,
+      "twin_alarm_cycle": 134,
+      "twin_lead": 207,
+      "twin_false": false,
+      "twin_first_equation": "s12",
+      "raw_alarm_cycle": 133,
+      "raw_lead": 208,
+      "raw_false": false,
+      "raw_first_sensor": "s12"
+    },
+    {
+      "unit": 93,
+      "life": 155,
+      "twin_alarm_cycle": 45,
+      "twin_lead": 110,
+      "twin_false": true,
+      "twin_first_equation": "s11",
+      "raw_alarm_cycle": 49,
+      "raw_lead": 106,
+      "raw_false": false,
+      "raw_first_sensor": "s15"
+    },
+    {
+      "unit": 94,
+      "life": 258,
+      "twin_alarm_cycle": 142,
+      "twin_lead": 116,
+      "twin_false": false,
+      "twin_first_equation": "s2",
+      "raw_alarm_cycle": 110,
+      "raw_lead": 148,
+      "raw_false": false,
+      "raw_first_sensor": "s14"
+    },
+    {
+      "unit": 95,
+      "life": 283,
+      "twin_alarm_cycle": 169,
+      "twin_lead": 114,
+      "twin_false": false,
+      "twin_first_equation": "s13",
+      "raw_alarm_cycle": 102,
+      "raw_lead": 181,
+      "raw_false": false,
+      "raw_first_sensor": "s4"
+    },
+    {
+      "unit": 96,
+      "life": 336,
+      "twin_alarm_cycle": 247,
+      "twin_lead": 89,
+      "twin_false": false,
+      "twin_first_equation": "s3",
+      "raw_alarm_cycle": 145,
+      "raw_lead": 191,
+      "raw_false": false,
+      "raw_first_sensor": "s8"
+    },
+    {
+      "unit": 97,
+      "life": 202,
+      "twin_alarm_cycle": 86,
+      "twin_lead": 116,
+      "twin_false": false,
+      "twin_first_equation": "s8",
+      "raw_alarm_cycle": 77,
+      "raw_lead": 125,
+      "raw_false": false,
+      "raw_first_sensor": "s14"
+    },
+    {
+      "unit": 98,
+      "life": 156,
+      "twin_alarm_cycle": 78,
+      "twin_lead": 78,
+      "twin_false": false,
+      "twin_first_equation": "s9",
+      "raw_alarm_cycle": 64,
+      "raw_lead": 92,
+      "raw_false": false,
+      "raw_first_sensor": "s21"
+    },
+    {
+      "unit": 99,
+      "life": 185,
+      "twin_alarm_cycle": 139,
+      "twin_lead": 46,
+      "twin_false": false,
+      "twin_first_equation": "s4",
+      "raw_alarm_cycle": 104,
+      "raw_lead": 81,
+      "raw_false": false,
+      "raw_first_sensor": "s12"
+    },
+    {
+      "unit": 100,
+      "life": 200,
+      "twin_alarm_cycle": 146,
+      "twin_lead": 54,
+      "twin_false": false,
+      "twin_first_equation": "s15",
+      "raw_alarm_cycle": 72,
+      "raw_lead": 128,
+      "raw_false": false,
+      "raw_first_sensor": "s4"
+    }
+  ],
+  "runtime_s": 1.9
+}

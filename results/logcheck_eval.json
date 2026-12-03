@@ -1,0 +1,3692 @@
+{
+  "data": "SIMULATED",
+  "protocol": "Checking fixes on logged data, without the simulator: does it work, and does it know\nwhen it cannot?\n\n50 fresh simulated machines (seeds 23000-23049), 3,000 steps each, graph discovered\nby PCMCI. Three situations per machine and lever (load, coolant flow, spindle speed):\n\n  logged     - operators moved every setpoint every 150-300 steps (logged history).\n               The log estimate should agree with the twin (\"verified\").\n  no moves   - setpoints only drift naturally; nobody ever moved them on purpose.\n               The check should say \"logs cannot tell\" and size an experiment.\n  stale twin - the twin was learned BEFORE the plant changed (regime 1), the logs come\n               from AFTER (regime 2: coolant lost half its effect, spindle now heats the\n               motor). The check should flag the levers whose effect changed.\nGround truth for \"should agree\" is the effect in the true graph of the logged regime.\nALL DATA SIMULATED. Writes results/logcheck_eval.json.",
+  "seeds": [
+    23000,
+    23049
+  ],
+  "runtime_s": 183.5,
+  "summary": {
+    "machines": 50,
+    "levers": [
+      "load",
+      "coolant_flow",
+      "spindle_speed"
+    ],
+    "true_effect_regime1": {
+      "load": 1.012040745654833,
+      "coolant_flow": -1.2161514304248797,
+      "spindle_speed": 0.7031814047047141
+    },
+    "true_effect_regime2": {
+      "load": 1.0028994359713592,
+      "coolant_flow": -0.6023802819562204,
+      "spindle_speed": 1.5045002443789603
+    },
+    "levers_changed_by_plant_change": [
+      "coolant_flow",
+      "spindle_speed"
+    ],
+    "logged": {
+      "load": {
+        "verified": 40,
+        "logs disagree": 1,
+        "logs cannot tell": 9
+      },
+      "coolant_flow": {
+        "verified": 29,
+        "logs disagree": 4,
+        "logs cannot tell": 17
+      },
+      "spindle_speed": {
+        "verified": 41,
+        "logs disagree": 0,
+        "logs cannot tell": 9
+      }
+    },
+    "no_moves": {
+      "load": {
+        "verified": 0,
+        "logs disagree": 0,
+        "logs cannot tell": 50
+      },
+      "coolant_flow": {
+        "verified": 0,
+        "logs disagree": 0,
+        "logs cannot tell": 50
+      },
+      "spindle_speed": {
+        "verified": 0,
+        "logs disagree": 0,
+        "logs cannot tell": 50
+      }
+    },
+    "stale_twin": {
+      "load": {
+        "verified": 41,
+        "logs disagree": 0,
+        "logs cannot tell": 9
+      },
+      "coolant_flow": {
+        "verified": 0,
+        "logs disagree": 33,
+        "logs cannot tell": 17
+      },
+      "spindle_speed": {
+        "verified": 0,
+        "logs disagree": 41,
+        "logs cannot tell": 9
+      }
+    },
+    "logged_log_over_true_effect_median": {
+      "load": 1.01,
+      "coolant_flow": 1.02,
+      "spindle_speed": 1.01
+    },
+    "no_moves_cannot_tell_with_experiment": 150,
+    "stale_twin_flagged_changed_levers": 100,
+    "stale_twin_changed_lever_checks": 100
+  },
+  "machines": [
+    {
+      "seed": 23000,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": 1.0522418532850377,
+          "twin_effect": 1.0205896872037539,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": -1.2048569477244848,
+          "twin_effect": -1.2323401807238186,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 0.668318164537871,
+          "twin_effect": 0.707282387346568,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 1.0056008089240973,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": -1.184284790245875,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.6748775968979217,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": 1.0407496810153893,
+          "twin_effect": 1.0205896872037539,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": -0.555679072326547,
+          "twin_effect": -1.2323401807238186,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": 1.4890878888661683,
+          "twin_effect": 0.707282387346568,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23001,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.04986807820355,
+          "twin_effect": 1.018030043677331,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": -1.210877967694411,
+          "twin_effect": -1.2202487060988478,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 0.7256301430693491,
+          "twin_effect": 0.7197202197893641,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 1.0399636844689564,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": -1.222430738101377,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.7020235041719577,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0801127872553142,
+          "twin_effect": 1.018030043677331,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": -0.5773680602304421,
+          "twin_effect": -1.2202487060988478,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": 1.552290132441638,
+          "twin_effect": 0.7197202197893641,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23002,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.9740939400348353,
+          "twin_effect": 1.0201539268056696,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": -1.2072961166212461,
+          "twin_effect": -1.2222472659558128,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 0.7610702845831017,
+          "twin_effect": 0.7118789656743406,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": 1.0337267920948185,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": -1.2555074195573237,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 0.7258164359668832,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.9621377862788434,
+          "twin_effect": 1.0201539268056696,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": -0.5894297961212523,
+          "twin_effect": -1.2222472659558128,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": 1.580187287561944,
+          "twin_effect": 0.7118789656743406,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23003,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0028141692431218,
+          "twin_effect": 1.009126279573195,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": -1.2410817875444073,
+          "twin_effect": -1.2250515858989608,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.667897640858466,
+          "twin_effect": 0.7004884844438855,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 1.013531538971667,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": -1.2516811173406737,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.6919547364139712,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.02765493357461,
+          "twin_effect": 1.009126279573195,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": -0.6178907000952559,
+          "twin_effect": -1.2250515858989608,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.5018478047624193,
+          "twin_effect": 0.7004884844438855,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23004,
+      "logged": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": 1.046414632473328,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": -1.265634162258338,
+          "twin_effect": -1.2377990188902541,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.72417960812204,
+          "twin_effect": 0.7161933408253848,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 1.0447470860484582,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": -1.248979085614961,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 0.7319483380519447,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": 1.046414632473328,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": -0.6312524382177338,
+          "twin_effect": -1.2377990188902541,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.5493526327040545,
+          "twin_effect": 0.7161933408253848,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23005,
+      "logged": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": 1.0226704414772316,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": -1.2453596692602737,
+          "twin_effect": -1.2324406563452037,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.6918351263976312,
+          "twin_effect": 0.7010637407388928,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 1.0374690016757901,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": -1.199792620328527,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.6574318935750886,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": 1.0226704414772316,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": -0.638324879989437,
+          "twin_effect": -1.2324406563452037,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.501066055089973,
+          "twin_effect": 0.7010637407388928,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23006,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 12,
+          "log_effect": 1.0374758437322287,
+          "twin_effect": 1.009153544770458,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": -1.2306922224424903,
+          "twin_effect": -1.2257387317215445,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 0.7325094918264787,
+          "twin_effect": 0.7276748135570451,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 1.028512761038795,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": -1.2525513055548545,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.7166839737335919,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 12,
+          "log_effect": 1.027401262810899,
+          "twin_effect": 1.009153544770458,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 11,
+          "log_effect": -0.6182328864276152,
+          "twin_effect": -1.2257387317215445,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": 1.5533686479424014,
+          "twin_effect": 0.7276748135570451,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23007,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0117210180421552,
+          "twin_effect": 1.0349324879516586,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": -1.2514366585376804,
+          "twin_effect": -1.2307314191365835,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 0.6372360201580775,
+          "twin_effect": 0.7199442050752843,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 1.0302563889670682,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": -1.2139532815028924,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.7127468558872413,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0388480953346324,
+          "twin_effect": 1.0349324879516586,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": -0.6229940660080449,
+          "twin_effect": -1.2307314191365835,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": 1.4659005894363457,
+          "twin_effect": 0.7199442050752843,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23008,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 1.0152000145227082,
+          "twin_effect": 1.0321565905476229,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": -1.2344705285549888,
+          "twin_effect": -1.2210345751377583,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 0.7882795313428358,
+          "twin_effect": 0.7360462606178575,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 1.0470056154045408,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": -1.2274123692274108,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.7428939932907012,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 1.0198749084660903,
+          "twin_effect": 1.0321565905476229,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 11,
+          "log_effect": -0.6138978033709389,
+          "twin_effect": -1.2210345751377583,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": 1.6123929617864594,
+          "twin_effect": 0.7360462606178575,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23009,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0399925142322854,
+          "twin_effect": 1.0340715073712812,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": -1.1945489060917618,
+          "twin_effect": -1.219023469479012,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": 0.6652644673603392,
+          "twin_effect": 0.7073763345529951,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 1.0480338341535034,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": -1.2077936742903177,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.7387900193982192,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0553790313713776,
+          "twin_effect": 1.0340715073712812,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": -0.5892803970969696,
+          "twin_effect": -1.219023469479012,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 11,
+          "log_effect": 1.5078072311553476,
+          "twin_effect": 0.7073763345529951,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23010,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 13,
+          "log_effect": 0.9709176504922835,
+          "twin_effect": 0.9992351322684984,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": -1.1910789115958673,
+          "twin_effect": -1.201495867094531,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.7495184133937584,
+          "twin_effect": 0.7083009330602846,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 1.0221661634530126,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": -1.2102630415419935,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.6668272189914378,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 13,
+          "log_effect": 0.9578630061561288,
+          "twin_effect": 0.9992351322684984,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": -0.6300522618297341,
+          "twin_effect": -1.201495867094531,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.5647474536427761,
+          "twin_effect": 0.7083009330602846,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23011,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.036707054188995,
+          "twin_effect": 1.027239584819093,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": -1.2293841527363896,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 0.607098422838706,
+          "twin_effect": 0.7070550826444317,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": 0.9861465202127053,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": -1.218665646547092,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 0.7092048903621205,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.042564308272314,
+          "twin_effect": 1.027239584819093,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": -1.2293841527363896,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": 1.4555678087742918,
+          "twin_effect": 0.7070550826444317,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23012,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0313094853760874,
+          "twin_effect": 1.0378582477802532,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": -1.2537617200935525,
+          "twin_effect": -1.2381674793094797,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 0.6934636356139621,
+          "twin_effect": 0.7173290521132749,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 1.0294335688185812,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": -1.2350932351520376,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.6874756853814618,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0648286312536266,
+          "twin_effect": 1.0378582477802532,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": -0.6390820983156658,
+          "twin_effect": -1.2381674793094797,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": 1.5227902036393692,
+          "twin_effect": 0.7173290521132749,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23013,
+      "logged": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": 0.9873753658951993,
+          "twin_effect": 1.0326023225406973,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": -1.2723218070394626,
+          "twin_effect": -1.214887645626609,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.7100527235412133,
+          "twin_effect": 0.7111223438789774,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 0,
+          "log_effect": NaN,
+          "twin_effect": 1.0412160436077629,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": -1.1741262964046355,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": 0.69407051235017,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": 0.9714968900422009,
+          "twin_effect": 1.0326023225406973,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": -0.6594714606200196,
+          "twin_effect": -1.214887645626609,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.5398071342347521,
+          "twin_effect": 0.7111223438789774,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23014,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0028605633456715,
+          "twin_effect": 1.0256517267016032,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": -1.2115010748241763,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": 0.6239241323040826,
+          "twin_effect": 0.7213341096174769,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 0,
+          "log_effect": NaN,
+          "twin_effect": 1.0387654101222021,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": -1.191244202560587,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.698072351463988,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 0.9889060025895474,
+          "twin_effect": 1.0256517267016032,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": -1.2115010748241763,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": 1.431722452726368,
+          "twin_effect": 0.7213341096174769,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23015,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.0836881663248659,
+          "twin_effect": 1.0341213235686189,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": -1.224908897758908,
+          "twin_effect": -1.2355230064701859,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": 0.7052544982312549,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 0,
+          "log_effect": NaN,
+          "twin_effect": 0.9886839607789365,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 0,
+          "log_effect": NaN,
+          "twin_effect": -1.2397513172159775,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.6977811178378074,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.050896362280196,
+          "twin_effect": 1.0341213235686189,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 11,
+          "log_effect": -0.6128912672312955,
+          "twin_effect": -1.2355230064701859,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": 0.7052544982312549,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23016,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.0290657417920823,
+          "twin_effect": 1.0149584053306426,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": -1.1533853390764237,
+          "twin_effect": -1.2134929795754366,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.7841457803682295,
+          "twin_effect": 0.728423930677165,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": 1.0140775052520812,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 0,
+          "log_effect": NaN,
+          "twin_effect": -1.2116369260499245,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.704172198391382,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.0167839659368942,
+          "twin_effect": 1.0149584053306426,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": -0.5425956963693027,
+          "twin_effect": -1.2134929795754366,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.59757861839584,
+          "twin_effect": 0.728423930677165,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23017,
+      "logged": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": 1.0243898790473842,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 12,
+          "log_effect": -1.254014126696342,
+          "twin_effect": -1.230720199207234,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.7310540295731661,
+          "twin_effect": 0.7047494963795349,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 1.0519185210958795,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": -1.2408996663526335,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 0.7124854049097066,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": 1.0243898790473842,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 12,
+          "log_effect": -0.6253615726427552,
+          "twin_effect": -1.230720199207234,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.5701856361413302,
+          "twin_effect": 0.7047494963795349,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23018,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.0936641030465666,
+          "twin_effect": 1.025398464948446,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": -1.2157342630470074,
+          "twin_effect": -1.2256306770833432,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": 0.7066426825286086,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.9806050717854906,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": -1.209388623382131,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.7092973760458287,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.0879397673618223,
+          "twin_effect": 1.025398464948446,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": -0.5841748502147462,
+          "twin_effect": -1.2256306770833432,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": 0.7066426825286086,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23019,
+      "logged": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": 1.0115747509636128,
+          "twin_effect": 1.024484566111235,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": -1.2397172185481786,
+          "twin_effect": -1.2230535327167196,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.676246124793296,
+          "twin_effect": 0.7189996305961246,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": 1.0280044007920703,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": -1.2929826353715472,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.7304022338289923,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": 1.0060492089775337,
+          "twin_effect": 1.024484566111235,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": -0.62957243040719,
+          "twin_effect": -1.2230535327167196,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.5203968337981009,
+          "twin_effect": 0.7189996305961246,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23020,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": 1.0441184903023675,
+          "twin_effect": 1.015207158899649,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": -1.2276404236189138,
+          "twin_effect": -1.24262701913821,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.6775113894482458,
+          "twin_effect": 0.7108177613227057,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 0.973805627301204,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": -1.264435685876681,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 0.6723316387131881,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": 1.0183958824615067,
+          "twin_effect": 1.015207158899649,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": -0.5950763984491757,
+          "twin_effect": -1.24262701913821,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.5157751648138693,
+          "twin_effect": 0.7108177613227057,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23021,
+      "logged": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": 1.029074229065077,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": -1.2257969264382762,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 0.7480867426068564,
+          "twin_effect": 0.7096116052278691,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": 1.0251488182227693,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": -1.2524235743377272,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.6958393497170514,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": 1.029074229065077,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": -1.2257969264382762,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": 1.560483807288827,
+          "twin_effect": 0.7096116052278691,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23022,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.0137206594329986,
+          "twin_effect": 1.0488364837970174,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": -1.2579041645666464,
+          "twin_effect": -1.2247670253878764,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 0.7033483808824486,
+          "twin_effect": 0.7133961522464366,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 1.0511414874023837,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": -1.2015143580249192,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 0,
+          "log_effect": NaN,
+          "twin_effect": 0.7404465276386328,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.0214198010434143,
+          "twin_effect": 1.0488364837970174,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 11,
+          "log_effect": -0.6347805832701681,
+          "twin_effect": -1.2247670253878764,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": 1.5268044550777318,
+          "twin_effect": 0.7133961522464366,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23023,
+      "logged": {
+        "load": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": 1.1519890987626646,
+          "twin_effect": 1.0390707728086133,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": -1.252397477929993,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": 0.700680491521038,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 1.0292846967924936,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": -1.2688600913289705,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.6891893954253043,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.1146660172385632,
+          "twin_effect": 1.0390707728086133,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": -1.252397477929993,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": 0.700680491521038,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23024,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.023543563764064,
+          "twin_effect": 1.0147415024239317,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": -1.248659986533083,
+          "twin_effect": -1.239329107634235,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 0.7053188760549244,
+          "twin_effect": 0.7180341130940678,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 1.0165147004437547,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 0,
+          "log_effect": NaN,
+          "twin_effect": -1.2450485842187824,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.7278560869086659,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.03841671889814,
+          "twin_effect": 1.0147415024239317,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": -0.6170960772546855,
+          "twin_effect": -1.239329107634235,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": 1.5286788383687413,
+          "twin_effect": 0.7180341130940678,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23025,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 1.0330638978933473,
+          "twin_effect": 1.0213848042024047,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": -1.2404467526284753,
+          "twin_effect": -1.233325818725788,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": 0.7614752639840058,
+          "twin_effect": 0.7156839873548468,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 1.0086907331206931,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": -1.2336406205681754,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": 0.7351539629132087,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 1.0418521280651958,
+          "twin_effect": 1.0213848042024047,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": -0.6109769018159158,
+          "twin_effect": -1.233325818725788,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 11,
+          "log_effect": 1.5619928310437494,
+          "twin_effect": 0.7156839873548468,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23026,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 12,
+          "log_effect": 1.0199312645892686,
+          "twin_effect": 1.032157518403081,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": -1.231046992923969,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 0.729531264176026,
+          "twin_effect": 0.7251953606431017,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 1.0279746374068774,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": -1.1973897023564335,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 0,
+          "log_effect": NaN,
+          "twin_effect": 0.7590580667017613,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 12,
+          "log_effect": 1.0063477300349195,
+          "twin_effect": 1.032157518403081,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": -1.231046992923969,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": 1.5651588211391396,
+          "twin_effect": 0.7251953606431017,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23027,
+      "logged": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": 1.0940725463046133,
+          "twin_effect": 1.0269356750453904,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": -1.2160106551340888,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": 0.7271553858411968,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 1.0819614061735308,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": -1.2470318536365421,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.7303872839191357,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": 1.0809593742404537,
+          "twin_effect": 1.0269356750453904,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": -1.2160106551340888,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": 0.7271553858411968,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23028,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.0162773780147476,
+          "twin_effect": 1.0130634301027854,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": -1.210836695964673,
+          "twin_effect": -1.2238118032083058,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.7075665188247513,
+          "twin_effect": 0.7174170321236488,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.99857019474573,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 0,
+          "log_effect": NaN,
+          "twin_effect": -1.1878522368969067,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": 0.7053913831001051,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.0762984209819406,
+          "twin_effect": 1.0130634301027854,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": -0.5714497822896089,
+          "twin_effect": -1.2238118032083058,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.5415205669358643,
+          "twin_effect": 0.7174170321236488,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23029,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 1.0598073639216856,
+          "twin_effect": 1.025344441757279,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": -1.2332607596334493,
+          "twin_effect": -1.2295313757147017,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.7649933289819982,
+          "twin_effect": 0.7224062355753753,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 1.042833804600994,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": -1.2100196417743783,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": 0.6987198735718166,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 1.0553626182469642,
+          "twin_effect": 1.025344441757279,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": -0.632547871291659,
+          "twin_effect": -1.2295313757147017,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.594417320964734,
+          "twin_effect": 0.7224062355753753,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23030,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0775663969108822,
+          "twin_effect": 1.0439161273744375,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": -1.2441377041619697,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": 0.7028314496428564,
+          "twin_effect": 0.7263530069237626,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": 1.0379305906599352,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": -1.2777231685938408,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.7181307226693754,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0551876194041794,
+          "twin_effect": 1.0439161273744375,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": -1.2441377041619697,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": 1.53214306154531,
+          "twin_effect": 0.7263530069237626,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23031,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0029423153975892,
+          "twin_effect": 1.020972090884651,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": -1.2390107999792888,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 0.8106845401081871,
+          "twin_effect": 0.7111286190305058,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 1.0195124599796723,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": -1.2524588323585304,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 0.7115102937694983,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0080614203462057,
+          "twin_effect": 1.020972090884651,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": -1.2390107999792888,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": 1.5709897472452794,
+          "twin_effect": 0.7111286190305058,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23032,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0020563011440058,
+          "twin_effect": 1.0210055737172103,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": -1.2226031702589013,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 12,
+          "log_effect": 0.6885619653832951,
+          "twin_effect": 0.719021068457471,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 1.0416219233131963,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": -1.2307476863108486,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.7047776390867724,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0063217986522837,
+          "twin_effect": 1.0210055737172103,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 5,
+          "log_effect": NaN,
+          "twin_effect": -1.2226031702589013,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 12,
+          "log_effect": 1.5293774019108497,
+          "twin_effect": 0.719021068457471,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23033,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 1.0115616427827268,
+          "twin_effect": 1.0242428573848579,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": -1.2291463700444252,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.7198128708936923,
+          "twin_effect": 0.7089800574730482,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 1.0161152525069002,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": -1.2191783637912206,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.6865054059816299,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 1.0032641647054559,
+          "twin_effect": 1.0242428573848579,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": -1.2291463700444252,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.5474908779735357,
+          "twin_effect": 0.7089800574730482,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23034,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.011051579943361,
+          "twin_effect": 1.0302027034754528,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": -1.244276721497625,
+          "twin_effect": -1.223218857023709,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 0.7775729171860006,
+          "twin_effect": 0.7110842116709846,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 1.0507174428124293,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": -1.2366696031181639,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.6985580741313794,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.0291526467706378,
+          "twin_effect": 1.0302027034754528,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": -0.5999758527452724,
+          "twin_effect": -1.223218857023709,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": 1.5780651151374643,
+          "twin_effect": 0.7110842116709846,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23035,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.014277793100041,
+          "twin_effect": 1.0310738193084332,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": -1.2832866008051407,
+          "twin_effect": -1.2180691522175053,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": 0.6805407185399592,
+          "twin_effect": 0.7061951976672489,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 1.0275887108473385,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": -1.208500876513661,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 0.6778357201655268,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0410870517737743,
+          "twin_effect": 1.0310738193084332,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": -0.6704154125846936,
+          "twin_effect": -1.2180691522175053,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 11,
+          "log_effect": 1.4988691535951217,
+          "twin_effect": 0.7061951976672489,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23036,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.9843434684896109,
+          "twin_effect": 1.013486457672907,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": -1.214184587134309,
+          "twin_effect": -1.2277945750187507,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": 0.7482054958941062,
+          "twin_effect": 0.7054366430054589,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": 1.0516325402860471,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": -1.2729470739575168,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.7058828378199994,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.0157192726017736,
+          "twin_effect": 1.013486457672907,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": -0.6122191519914968,
+          "twin_effect": -1.2277945750187507,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 11,
+          "log_effect": 1.5652575735444567,
+          "twin_effect": 0.7054366430054589,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23037,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.047328566628965,
+          "twin_effect": 1.0235178953347157,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": -1.1976412168426105,
+          "twin_effect": -1.2348601041753409,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 12,
+          "log_effect": 0.7063928582806484,
+          "twin_effect": 0.7221151423316602,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 1.0190195588829265,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": -1.2461835113876412,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.7431160837679928,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0510690890112628,
+          "twin_effect": 1.0235178953347157,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": -0.5756765282628605,
+          "twin_effect": -1.2348601041753409,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 12,
+          "log_effect": 1.5233288302012995,
+          "twin_effect": 0.7221151423316602,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23038,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.004844336690247,
+          "twin_effect": 1.021391004597949,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": -1.3485960162083448,
+          "twin_effect": -1.2272266430467142,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 0.7156689100292759,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 1.0362288940318514,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": -1.226175020759184,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.7239807923405841,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 0.9984305455215043,
+          "twin_effect": 1.021391004597949,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": -0.7320591300300866,
+          "twin_effect": -1.2272266430467142,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 0.7156689100292759,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23039,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": 1.009778340154305,
+          "twin_effect": 1.026739311349809,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": -1.2307531373374305,
+          "twin_effect": -1.2346966909376955,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 0.7120502918594461,
+          "twin_effect": 0.7052441941558432,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 1.033354626460681,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 0,
+          "log_effect": NaN,
+          "twin_effect": -1.240614638795275,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.7119220099926871,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": 1.0242492959922638,
+          "twin_effect": 1.026739311349809,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": -0.5925632960058207,
+          "twin_effect": -1.2346966909376955,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": 1.5322677391809378,
+          "twin_effect": 0.7052441941558432,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23040,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 0.9843247488020279,
+          "twin_effect": 1.0293795743786416,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": -1.2734318057682825,
+          "twin_effect": -1.219726435807973,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": 0.7122144251637968,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.9939562940207214,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": -1.2012339461680732,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": 0.6962828198281841,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0138634164367553,
+          "twin_effect": 1.0293795743786416,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": -0.6635988847087486,
+          "twin_effect": -1.219726435807973,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": 0.7122144251637968,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23041,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.033325990949056,
+          "twin_effect": 1.0134002259120953,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": -1.2495657448558217,
+          "twin_effect": -1.2231836200856185,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.7186628526888075,
+          "twin_effect": 0.7265036372361686,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.9869342790313819,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 0,
+          "log_effect": NaN,
+          "twin_effect": -1.233254884492247,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.7484762746293881,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0592966917363424,
+          "twin_effect": 1.0134002259120953,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": -0.6219528334396471,
+          "twin_effect": -1.2231836200856185,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.5417062890586317,
+          "twin_effect": 0.7265036372361686,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23042,
+      "logged": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": 1.0140541811148194,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": -1.2852220642945247,
+          "twin_effect": -1.222116654637714,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": 0.7117896365969936,
+          "twin_effect": 0.725982066854024,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 1.0200062288543335,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": -1.1939336956316478,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.7189556692455694,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 6,
+          "log_effect": NaN,
+          "twin_effect": 1.0140541811148194,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": -0.6855388315447594,
+          "twin_effect": -1.222116654637714,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 11,
+          "log_effect": 1.5559647500696845,
+          "twin_effect": 0.725982066854024,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23043,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": 1.041030038052981,
+          "twin_effect": 1.0246443931493932,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": -1.3027138053843346,
+          "twin_effect": -1.2231425610743503,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.6547270536278875,
+          "twin_effect": 0.7222699982360669,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 1.0519489996479474,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": -1.2636649144397822,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.7703629391675197,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": 1.0439415445126117,
+          "twin_effect": 1.0246443931493932,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": -0.6302772078810875,
+          "twin_effect": -1.2231425610743503,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.4716263031241832,
+          "twin_effect": 0.7222699982360669,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23044,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 1.1149427451792717,
+          "twin_effect": 1.016878328847591,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": -1.1667185555714978,
+          "twin_effect": -1.229778600420817,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.7326785621229676,
+          "twin_effect": 0.7152528564854528,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 1.050439784950422,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": -1.250722810719167,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.7012812508598046,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 1.0966692288444084,
+          "twin_effect": 1.016878328847591,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 11,
+          "log_effect": -0.5384999032233276,
+          "twin_effect": -1.229778600420817,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.566538025751612,
+          "twin_effect": 0.7152528564854528,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23045,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.025450276789397,
+          "twin_effect": 1.0261366228374822,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": -1.1762449780640662,
+          "twin_effect": -1.2301981752506317,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.7311678966020343,
+          "twin_effect": 0.7092205892022566,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 0.9926171495068548,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 0,
+          "log_effect": NaN,
+          "twin_effect": -1.2059627921040172,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.7079158030250948,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 1.0497923091592083,
+          "twin_effect": 1.0261366228374822,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": -0.5462566615033057,
+          "twin_effect": -1.2301981752506317,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.5405153682169193,
+          "twin_effect": 0.7092205892022566,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23046,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.0453706454184242,
+          "twin_effect": 1.02863268261859,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": -1.236447294259048,
+          "twin_effect": -1.2172569560893387,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 0.7564260217680732,
+          "twin_effect": 0.7010708657558115,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": 1.0117063840819318,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 1,
+          "log_effect": NaN,
+          "twin_effect": -1.210741180221141,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.7059457039171845,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 1.0633848417630007,
+          "twin_effect": 1.02863268261859,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": -0.6014273646672627,
+          "twin_effect": -1.2172569560893387,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": 1.568964905656678,
+          "twin_effect": 0.7010708657558115,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23047,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": 1.0161352146259468,
+          "twin_effect": 1.0293259551623124,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": -1.170344868392411,
+          "twin_effect": -1.2393553010123866,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": 0.7651662284834204,
+          "twin_effect": 0.7057611582887314,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": 1.0242521308957688,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": -1.235319059395161,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 0.675356801222999,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": 1.0054294925449863,
+          "twin_effect": 1.0293259551623124,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": -0.5459231021765253,
+          "twin_effect": -1.2393553010123866,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": 1.5911261406922284,
+          "twin_effect": 0.7057611582887314,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23048,
+      "logged": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 1.013830675789027,
+          "twin_effect": 1.0134052078844318,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 11,
+          "log_effect": -1.2500946763465082,
+          "twin_effect": -1.2228594915416648,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 8,
+          "log_effect": 0.6688014796614109,
+          "twin_effect": 0.7039452351313642,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 1.0045129653891918,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 0,
+          "log_effect": NaN,
+          "twin_effect": -1.2344916547388822,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 4,
+          "log_effect": NaN,
+          "twin_effect": 0.7067000952416163,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": 1.013945509900145,
+          "twin_effect": 1.0134052078844318,
+          "has_experiment": false
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 11,
+          "log_effect": -0.6596136105390835,
+          "twin_effect": -1.2228594915416648,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 8,
+          "log_effect": 1.5129211927044957,
+          "twin_effect": 0.7039452351313642,
+          "has_experiment": false
+        }
+      }
+    },
+    {
+      "seed": 23049,
+      "logged": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": 0.9983054727134841,
+          "twin_effect": 1.0306799497367336,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "verified",
+          "n_events": 10,
+          "log_effect": -1.2836127552767176,
+          "twin_effect": -1.2335073403979413,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "verified",
+          "n_events": 9,
+          "log_effect": 0.6845514150806286,
+          "twin_effect": 0.7214994923467167,
+          "has_experiment": false
+        }
+      },
+      "no_moves": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 3,
+          "log_effect": NaN,
+          "twin_effect": 1.0338726934230285,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": -1.2484991940147292,
+          "has_experiment": true
+        },
+        "spindle_speed": {
+          "verdict": "logs cannot tell",
+          "n_events": 2,
+          "log_effect": NaN,
+          "twin_effect": 0.714969468602146,
+          "has_experiment": true
+        }
+      },
+      "stale_twin": {
+        "load": {
+          "verdict": "logs cannot tell",
+          "n_events": 7,
+          "log_effect": 0.9980877500775982,
+          "twin_effect": 1.0306799497367336,
+          "has_experiment": true
+        },
+        "coolant_flow": {
+          "verdict": "logs disagree",
+          "n_events": 10,
+          "log_effect": -0.6629362040955757,
+          "twin_effect": -1.2335073403979413,
+          "has_experiment": false
+        },
+        "spindle_speed": {
+          "verdict": "logs disagree",
+          "n_events": 9,
+          "log_effect": 1.5327756022539984,
+          "twin_effect": 0.7214994923467167,
+          "has_experiment": false
+        }
+      }
+    }
+  ]
+}
