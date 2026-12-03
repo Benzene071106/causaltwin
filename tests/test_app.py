@@ -174,3 +174,13 @@ def test_evidence_shows_sealed_rerun_and_fix_checks_from_results():
     assert hs["method_commit"][:7] in html
     assert f"{r1['causaltwin']['matched_oracle']}/{r1['episodes']}" in html
     assert f"{fx['fluke_link_flagged']}/{fx['machines']} flukes caught" in html
+
+
+def test_beyond_tab_renders_numbers_from_results():
+    rb = json.loads((ROOT / "results" / "robust_eval.json").read_text())["summary"]
+    at = AppTest.from_file(APP, default_timeout=180).run()
+    at.switch_page("views/evidence.py").run()
+    assert not at.exception
+    html = " ".join(m.value for m in at.markdown)
+    assert "Plan for the bad case" in html and "C-MAPSS" in html
+    assert f"{rb['robust_fix_reached_target']}/{rb['robust_fix_found']}" in html

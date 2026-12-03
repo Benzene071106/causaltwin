@@ -185,6 +185,33 @@ A recommendation an operator acts on should survive attempts to break it. Three 
 - **Combined fix and "call maintenance"** (`twin.combined_fix`, `twin.fix_plan`). Two or three setpoints move together by the same smallest %, each in its helpful direction. For a 50% cut, the largest single move fell from 11.7% (one setpoint) to 4.6% (three together), and the simulator gave 51% against a predicted 50% (mean error 0.8 pts, worst 3.5). When no allowed change reaches the target (95% cut with moves capped at 3%), the twin said "call maintenance" on 50 of 50 machines and named ambient temperature, which the operator cannot set. In a linear twin one setpoint is always cheapest in *total* % moved, so the combination is offered as a gentler alternative, not as the default.
 - **Incident report** (`causaltwin/report.py`). One click on the Diagnosis page downloads the diagnosis as Markdown, with a sign-off block, built from the same numbers the screen shows.
 
+## Beyond the simulator: four more ways to trust a fix
+
+App: Evidence → Beyond the simulator. Each feature is something other causal-twin projects also offer; each adds a twist that ties into CausalTwin's plant-change alarm and next-experiment planner.
+
+**1. Worst-10% rule (`causaltwin/robust.py`, `scripts/robust_eval.py`).** The twin is refitted on 100 block-bootstrap resamples; the robust fix is the smallest change whose *mean over the worst 10%* of those twins (CVaR) still reaches the target. On 50 fresh machines (50% target, simulator as judge) the plain fix reached the target on 36, the robust fix on **50 / 50** (worst machine 56%), for 3.2 more points of setpoint change. *Twist:* after the plant change the old robust fix still worked (50/50) but its margin shrank (61% → 58% average cut); the re-learned twin flagged it as no longer guaranteed on 39 machines and the re-planned fix reached the target on 50/50.
+
+**2. Checking a fix on logged data, without the simulator (`causaltwin/logcheck.py`, `scripts/logcheck_eval.py`).** Each logged setpoint move is a natural experiment: KPI after minus before, regressed on the size of the move, adjusted for the other setpoints and ambient temperature, compared with the twin within their combined uncertainty. 50 fresh machines, three levers each:
+
+| Situation | verified | logs disagree | logs cannot tell |
+|---|---|---|---|
+| Operators moved setpoints (logged history) | 110 | 5 | 35 |
+| Setpoints never moved on purpose | 0 | 0 | 150 |
+| Twin learned before the plant change, logs from after | 41 | 74 | 35 |
+
+The log estimate is unbiased (median ratio to the true effect 1.01, 1.02, 1.01). *Twist:* it never pretends. With no deliberate moves, all 150 checks said "logs cannot tell" and came with a switchback test sized for 90% power; with a stale twin, it refused to verify every lever whose effect had changed (100/100).
+
+**3. Nonlinear option (`causaltwin/nonlinear.py`, `scripts/nonlinear_eval.py`).** Each equation is fitted straight and cubic; a nested F-test (p < 0.001) keeps the curve only where needed, and what-if answers come from a counterfactual rollout. On a plant whose causes saturate, the error of a 20% change fell from 5.5 to **2.7 points** (90th percentile 11.0 → 5.7); on the straight plant it changed nothing (1.3 vs 1.4). *Twist:* it names where the plant bends: the bearing-stress equation on 50/50 bending machines, 1 false bend in 50 straight ones.
+
+**4. Second domain: NASA C-MAPSS FD001 turbofan engines (`causaltwin/cmapss.py`, `scripts/cmapss_alarm.py`).** Real benchmark data we did not generate (Saxena et al. 2008; file `data/cmapss/train_FD001.txt`). PCMCI+ learned 47 links between 14 sensors from the healthy first 30% of engines 1–50; the plant-change alarm then watched engines 51–100 wear out. Both monitors were set to the same false-alarm rate on the learning engines.
+
+| Engines 51–100 | caught before failure | median cycles ahead | early alarms | missed |
+|---|---|---|---|---|
+| Plant-change alarm (sensor equations) | 41 | 76 | 7 | 2 |
+| Raw sensor-level monitor | 46 | 117 | 4 | 0 |
+
+**Honest result: on engine wear the simple level monitor is earlier.** FD001 has one slow fault that moves all sensors together along their normal relationships, so the equations keep fitting for longer. The equation alarm is built for a mechanism that changes (the degraded coolant: 99/100 caught vs 2/100 for a KPI monitor). Use both. The first equation to break was a compressor-outlet sensor on only 10 of 41 engines, so we do not claim it localises the HPC fault.
+
 ## Plant-change alarm: is yesterday's fix still good?
 
 `python scripts/stale_fix.py` → `results/stale_fix.json` (simulated, about 2 minutes). Code: `causaltwin/drift.py`.
@@ -514,6 +541,10 @@ causaltwin/live.py         live monitor: follow, alarm, re-learn, re-plan
 causaltwin/twin.py         SCM fit, what-if, smallest fix, combined fix, call-maintenance verdict
 causaltwin/refute.py       refutation checks: placebo, random common cause, split halves
 causaltwin/report.py       one-click incident report (Markdown)
+causaltwin/robust.py       worst-10% (CVaR) robust fix over bootstrap twins
+causaltwin/logcheck.py     check a fix on logged setpoint moves, without the simulator
+causaltwin/nonlinear.py    nonlinear option: curves only the equations that bend
+causaltwin/cmapss.py       NASA C-MAPSS FD001 loader and alarm helpers
 causaltwin/ai4i.py         AI4I rule twin
 causaltwin/tep.py          Tennessee Eastman root-cause diagnosis
 causaltwin/experiment.py   next-best experiment: switchback design, sizing, analysis
@@ -528,7 +559,7 @@ CHECKPOINTS.md             known-good states and how to roll back
 ## Disclosure
 
 - **Libraries:** numpy, pandas, scipy, tigramite, statsmodels, streamlit, plotly, matplotlib, joblib, numba, pytest; xgboost and shap for the SHAP baseline only (offline).
-- **Datasets:** our own simulator (simulated data, labelled as such everywhere); AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, CC BY 4.0; Tennessee Eastman Process data of Russell, Chiang & Braatz (University of Illinois), via github.com/camaramm/tennessee-eastman-profBraatz.
+- **Datasets:** our own simulator (simulated data, labelled as such everywhere); AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, CC BY 4.0; Tennessee Eastman Process data of Russell, Chiang & Braatz (University of Illinois), via github.com/camaramm/tennessee-eastman-profBraatz; NASA C-MAPSS turbofan degradation data (Saxena, Goebel, Simon & Eklund 2008, NASA Prognostics Data Repository, US Government work), FD001 training file via github.com/hankroark/Turbofan-Engine-Degradation.
 - **AI assistance:** Claude (Anthropic) was used as a coding assistant to help write code and documentation.
 
 ## License
