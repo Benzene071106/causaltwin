@@ -119,6 +119,8 @@ with l1:
     CM2A, CM2B = (v["summary"] for v in D.load_json("cmapss_v2.json")["sealed"].values())
     CH = D.load_json("chambers.json")
     CHg, CHe = CH["graph_summary"], CH["effect_summary"]
+    LT = D.load_json("chambers_lt.json")
+    LTg, LTe = LT["graph_summary"], LT["effect_summary"]
     C.ledger([
         ("good", "Head-to-head vs. correlation, Granger, SHAP",
          f"One simulated plant, {hh['episodes']} noise draws per condition, three conditions",
@@ -160,6 +162,11 @@ with l1:
          f"{100 * CHe['corr_slope']['I3_best_lever']:.0f}%; graph F1 ties Granger, below 'every lever "
          f"affects every sensor' {CHg['knowledge_only']['f1']:.2f}",
          f"best lever {100 * CHe['twin_M2']['I3_best_lever']:.0f}% · graph F1 {CHg['twin_M2']['f1']:.2f}"),
+        ("bad", "Causal Chambers light tunnel (real lab hardware, not a plant)",
+         f"Pre-registered, run once; the light responds within one sample and the app learns only delayed "
+         f"links. Correlation picks the best lever {100 * LTe['corr_slope']['I3_best_lever']:.0f}%; a same-step "
+         f"variant (not in the app) {100 * LTe['same_step_variant_C']['I3_best_lever']:.0f}%",
+         f"best lever {100 * LTe['twin_M2']['I3_best_lever']:.0f}% · graph F1 {LTg['twin_M2']['f1']:.2f}"),
         ("warn", "Tennessee Eastman root cause",
          f"{tt['faults']} faults, 52 variables; ties the first-alarm rule at 3 h, behind at longer windows",
          f"top-3 {tt['summary']['causal']['top3']}/{tt['faults']}"),
