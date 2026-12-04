@@ -15,10 +15,13 @@ MIN_FAILURES = 5   # fewer failures cannot pin down P(failure | KPI)
 
 def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[str] | None = None,
             failure_col: str = "failure", tau_max: int = 3, alpha: float = 0.01,
-            fdr: bool = False, target_rel_reduction: float = 0.5) -> dict:
+            fdr: bool = False, target_rel_reduction: float = 0.5, kpi_bad: str = "high") -> dict:
     """Discover causes of `kpi`, compare with correlation, and find the smallest fix among
-    `levers`. Without a failure column, failure is defined as the KPI in its top 10%
-    (reported as `failure_derived`)."""
+    `levers`. Without a failure column, failure is defined as the KPI in its worst 10%
+    (reported as `failure_derived`): its top 10% when `kpi_bad="high"` (temperature,
+    vibration), its bottom 10% when `kpi_bad="low"` (yield, oil pressure, efficiency)."""
+    if kpi_bad not in ("high", "low"):
+        raise ValueError("kpi_bad must be 'high' or 'low'.")
     cols = [c for c in frame.columns if c != failure_col]
     X = frame[cols]
     derived = failure_col not in frame.columns or frame[failure_col].nunique() < 2
@@ -27,8 +30,11 @@ def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[st
         if other:
             raise ValueError(f"The '{failure_col}' column must hold 0 (no failure) or 1 (failure) per sample; "
                              f"it also has {', '.join(f'{v:g}' for v in other[:3])}.")
-    failure = ((frame[kpi] > frame[kpi].quantile(0.9)).astype(int) if derived
-               else frame[failure_col].astype(int))
+    if derived:
+        failure = ((frame[kpi] > frame[kpi].quantile(0.9)) if kpi_bad == "high"
+                   else (frame[kpi] < frame[kpi].quantile(0.1))).astype(int)
+    else:
+        failure = frame[failure_col].astype(int)
     if int(failure.sum()) < MIN_FAILURES:
         raise ValueError(f"Only {int(failure.sum())} failure(s) in the data. At least {MIN_FAILURES} are needed "
                          "to learn how the KPI drives failure risk.")
@@ -69,7 +75,7 @@ def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[st
             "correlation_table": corr, "recommendation": rec,
             "sentence": twin.sentence(rec, units), "units": units, "combos": combos, "plan": plan,
             "plan_sentence": twin.plan_sentence(plan, units, target_rel_reduction), "scm": scm, "fm": fm,
-            "failure_derived": bool(derived), "failure_rate": float(failure.mean()),
+            "failure_derived": bool(derived), "kpi_bad": kpi_bad if derived else ("high" if fm.b1 >= 0 else "low"), "failure_rate": float(failure.mean()),
             "total_effects": {v: (effects or {}).get(v, twin.total_effect(scm, v, kpi)) for v in levers},
             "open_loop_effects": {v: twin.total_effect(scm, v, kpi) for v in fb},
             "checks": checks, "structure_ok": checks["structure_ok"],

@@ -174,7 +174,8 @@ def smallest_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
             if best:
                 break
         # effect of the max allowed change, to show "negligible" variables
-        sign = -1 if eff > 0 else 1
+        # helpful direction: lower the KPI if failures rise with it, raise it if they fall
+        sign = -1 if eff * _kpi_dir(fm) > 0 else 1
         lim = min(max_pct, down if sign < 0 else up)
         at_max = what_if(scm, fm, kpi_series, kpi, {v: to_model_delta(v, sign * lim, units)},
                          effects)
@@ -183,6 +184,11 @@ def smallest_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
                     "max_pct": lim})
     out.sort(key=lambda r: abs(r["fix"]["pct"]) if r["fix"] else np.inf)
     return out
+
+
+def _kpi_dir(fm: FailureModel) -> int:
+    """+1 when failure risk rises with the KPI (high is bad), -1 when it falls (low is bad)."""
+    return 1 if fm.b1 >= 0 else -1
 
 
 def _per_pct_kpi_effect(scm: SCM, kpi: str, v: str, units: dict,
@@ -212,7 +218,9 @@ def combined_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
     """
     from itertools import combinations
 
-    per = {v: _per_pct_kpi_effect(scm, kpi, v, units, effects) for v in levers}
+    # signed so that moving a lever AGAINST per[v] lowers failure risk, whichever way the
+    # KPI is bad (failures may rise or fall with it)
+    per = {v: _per_pct_kpi_effect(scm, kpi, v, units, effects) * _kpi_dir(fm) for v in levers}
     useful = [v for v in levers if abs(per[v]) > 1e-12]
 
     def apply(combo, pct):
