@@ -154,20 +154,36 @@ if r["look_alikes"]:
               "They move with the KPI, so a dashboard would flag them, but nothing in the discovered graph "
               "connects them to it. Changing them should do nothing.", tone="warn")
 
-C.section("4 · Smallest fix")
+C.section("4 · Structure checks", "The twin is linear and only sees effects that take at least one sample. "
+          "These checks look for the ways that breaks, before you trust any number below.")
+_msgs = r["check_messages"]
+_warn = [m for m in _msgs if m["tone"] == "warn"]
+C.ledger([("good" if r["structure_ok"] else "bad",
+           "All checks passed" if r["structure_ok"] else f"{len(_warn)} check(s) failed",
+           "No feedback loop, curved effect or same-step link on the levers."
+           if r["structure_ok"] else "Treat the recommendation below as unconfirmed until tested on the plant.",
+           "passed" if r["structure_ok"] else "failed")]
+         + [("warn" if m["tone"] == "warn" else "", P(m["lever"]), m["text"],
+             {"feedback": "feedback loop", "curvature": "curved effect", "same_step": "same-step link",
+              "hidden_cause": "hidden cause"}[m["check"]]) for m in _msgs])
+
+C.section("5 · Smallest fix")
 _kind = r["plan"]["kind"]
 if _kind != "single":
-    C.callout("Verdict", "Change several levers together" if _kind == "combined" else "Call maintenance",
-              r["plan_sentence"], tone="warn" if _kind == "combined" else "bad")
+    C.callout("Verdict", {"combined": "Change several levers together", "cannot_tell": "Cannot tell from this data",
+                          "maintenance": "Call maintenance"}[_kind],
+              r["plan_sentence"], tone="warn" if _kind in ("combined", "cannot_tell") else "bad")
 elif r["plan"]["gentler"]:
     st.caption(f":material/call_split: {r['plan_sentence']}")
 C.callout("Recommendation", r["sentence"],
           ("Failure label derived from the KPI's top 10%, because no failure events were given. "
            if r["failure_derived"] else "") + "A change of an event lever means doing that event more or less "
-          "often (e.g. +20% maintenance intensity = maintenance about 20% more often).",
-          tone="good" if _kind == "single" else "warn")
+          "often (e.g. +20% maintenance intensity = maintenance about 20% more often). Moves are capped to the "
+          "range each lever covered in the data." + ("" if r["structure_ok"] else
+          " **A structure check failed (section 4): this number is unconfirmed.**"),
+          tone="good" if _kind == "single" and r["structure_ok"] else "warn")
 rec_rows = [{"lever": P(x["variable"]),
-             "smallest change for a 50% cut": f"{x['fix']['pct']:+.1f}%" if x["fix"] else "not reachable within ±30%",
+             "smallest change for a 50% cut": f"{x['fix']['pct']:+.1f}%" if x["fix"] else f"not reachable within the allowed ±{x['max_pct']:.0f}%",
              "cut at ±30%": f"{100 * x['rel_reduction_at_max_change']:.0f}%"} for x in r["recommendation"]]
 st.dataframe(pd.DataFrame(rec_rows), hide_index=True, width="stretch")
 with st.expander("All discovered links"):

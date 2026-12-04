@@ -1,0 +1,45 @@
+{"kind": "control", "seed": 0, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -6.5, "pred_cut": 0.524, "effects": {"a": 3.027, "b": 0.0}, "true_cut": 0.52}
+{"kind": "control", "seed": 1, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -7.0, "pred_cut": 0.53, "effects": {"a": 3.029, "b": 0.0}, "true_cut": 0.527}
+{"kind": "control", "seed": 2, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -6.5, "pred_cut": 0.511, "effects": {"a": 2.993, "b": 0.0}, "true_cut": 0.519}
+{"kind": "control", "seed": 3, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -7.0, "pred_cut": 0.508, "effects": {"a": 2.967, "b": 0.0}, "true_cut": 0.516}
+{"kind": "control", "seed": 4, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -6.5, "pred_cut": 0.521, "effects": {"a": 3.022, "b": 0.0}, "true_cut": 0.52}
+{"kind": "same_step", "seed": 0, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -9.0, "pred_cut": 0.513, "effects": {"a": 2.104, "b": 0.0}, "true_cut": 0.654}
+{"kind": "same_step", "seed": 1, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -9.5, "pred_cut": 0.512, "effects": {"a": 2.145, "b": 0.0}, "true_cut": 0.659}
+{"kind": "same_step", "seed": 2, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -9.5, "pred_cut": 0.513, "effects": {"a": 2.056, "b": 0.0}, "true_cut": 0.669}
+{"kind": "same_step", "seed": 3, "plan": "single", "kpi_causes": ["a", "b"], "pick": "a", "pct": -10.0, "pred_cut": 0.506, "effects": {"a": 2.101, "b": -0.081}, "true_cut": 0.665}
+{"kind": "same_step", "seed": 4, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -9.0, "pred_cut": 0.503, "effects": {"a": 2.081, "b": 0.0}, "true_cut": 0.653}
+{"kind": "coarse", "seed": 0, "plan": "maintenance", "kpi_causes": [], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.0, "b": 0.0}}
+{"kind": "coarse", "seed": 1, "plan": "maintenance", "kpi_causes": [], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.0, "b": 0.0}}
+{"kind": "coarse", "seed": 2, "plan": "maintenance", "kpi_causes": [], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.0, "b": 0.0}}
+{"kind": "coarse", "seed": 3, "plan": "maintenance", "kpi_causes": [], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.0, "b": 0.0}}
+{"kind": "coarse", "seed": 4, "plan": "maintenance", "kpi_causes": [], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.0, "b": 0.0}}
+{"kind": "u_shape", "seed": 0, "plan": "maintenance", "kpi_causes": ["a"], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": -0.32, "b": 0.0}}
+{"kind": "u_shape", "seed": 1, "plan": "maintenance", "kpi_causes": [], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.0, "b": 0.0}}
+{"kind": "u_shape", "seed": 2, "plan": "maintenance", "kpi_causes": [], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.0, "b": 0.0}}
+{"kind": "u_shape", "seed": 3, "plan": "maintenance", "kpi_causes": ["a"], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.267, "b": 0.0}}
+{"kind": "u_shape", "seed": 4, "plan": "maintenance", "kpi_causes": [], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.0, "b": 0.0}}
+{"kind": "u_shape_offset", "seed": 0, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -11.0, "pred_cut": 0.505, "effects": {"a": 2.202, "b": 0.0}, "true_cut": 0.269}
+{"kind": "u_shape_offset", "seed": 1, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -11.5, "pred_cut": 0.511, "effects": {"a": 2.452, "b": 0.0}, "true_cut": 0.328}
+{"kind": "u_shape_offset", "seed": 2, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -10.0, "pred_cut": 0.505, "effects": {"a": 2.485, "b": 0.0}, "true_cut": 0.293}
+{"kind": "u_shape_offset", "seed": 3, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -10.5, "pred_cut": 0.509, "effects": {"a": 2.764, "b": 0.0}, "true_cut": 0.331}
+{"kind": "u_shape_offset", "seed": 4, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -11.0, "pred_cut": 0.515, "effects": {"a": 2.368, "b": 0.0}, "true_cut": 0.337}
+{"kind": "controller", "seed": 0, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -5.0, "pred_cut": 0.531, "effects": {"a": 2.983, "b": 0.0}, "true_cut": 0.223}
+{"kind": "controller", "seed": 1, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -5.5, "pred_cut": 0.516, "effects": {"a": 2.97, "b": 0.0}, "true_cut": 0.213}
+{"kind": "controller", "seed": 2, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -5.5, "pred_cut": 0.513, "effects": {"a": 3.049, "b": 0.0}, "true_cut": 0.21}
+{"kind": "controller", "seed": 3, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -5.0, "pred_cut": 0.506, "effects": {"a": 3.05, "b": 0.0}, "true_cut": 0.207}
+{"kind": "controller", "seed": 4, "plan": "single", "kpi_causes": ["a"], "pick": "a", "pct": -5.5, "pred_cut": 0.523, "effects": {"a": 3.011, "b": 0.0}, "true_cut": 0.221}
+{"kind": "hidden_confounder", "seed": 0, "plan": "maintenance", "kpi_causes": ["a"], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.581, "b": 0.0}}
+{"kind": "hidden_confounder", "seed": 1, "plan": "maintenance", "kpi_causes": ["a"], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.604, "b": 0.0}}
+{"kind": "hidden_confounder", "seed": 2, "plan": "maintenance", "kpi_causes": ["a"], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.599, "b": 0.0}}
+{"kind": "hidden_confounder", "seed": 3, "plan": "maintenance", "kpi_causes": ["a"], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.65, "b": 0.0}}
+{"kind": "hidden_confounder", "seed": 4, "plan": "maintenance", "kpi_causes": ["a"], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.632, "b": 0.0}}
+{"kind": "random_walk", "seed": 0, "plan": "maintenance", "kpi_causes": [], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.0, "b": 0.0}}
+{"kind": "random_walk", "seed": 1, "plan": "maintenance", "kpi_causes": [], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.0, "b": 0.0}}
+{"kind": "random_walk", "seed": 2, "plan": "maintenance", "kpi_causes": [], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.0, "b": 0.0}}
+{"kind": "random_walk", "seed": 3, "plan": "maintenance", "kpi_causes": [], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.0, "b": 0.0}}
+{"kind": "random_walk", "seed": 4, "plan": "maintenance", "kpi_causes": [], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 0.0, "b": 0.0}}
+{"kind": "fail_not_kpi", "seed": 0, "plan": "maintenance", "kpi_causes": ["a"], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 3.027, "b": 0.0}}
+{"kind": "fail_not_kpi", "seed": 1, "plan": "maintenance", "kpi_causes": ["a"], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 3.029, "b": 0.0}}
+{"kind": "fail_not_kpi", "seed": 2, "plan": "maintenance", "kpi_causes": ["a"], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 2.993, "b": 0.0}}
+{"kind": "fail_not_kpi", "seed": 3, "plan": "maintenance", "kpi_causes": ["a"], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 2.967, "b": 0.0}}
+{"kind": "fail_not_kpi", "seed": 4, "plan": "maintenance", "kpi_causes": ["a"], "pick": null, "pct": null, "pred_cut": null, "effects": {"a": 3.022, "b": 0.0}}
