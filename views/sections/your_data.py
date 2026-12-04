@@ -44,7 +44,7 @@ st.markdown("")
 
 C.section("1 · Load data", "Sensor CSV: one row per sample, a `timestamp` column and numeric sensors. "
           "Event CSV (optional): `timestamp` and `event` columns. Events named `failure` become the "
-          "failure label. Without one, failure = KPI in its top 10%.")
+          "failure label. Without one, failure = KPI in its worst 10% (you choose whether high or low values are bad).")
 src = st.radio("Source", ["Demo machine with an event log (simulated)", "Upload my own CSV files"],
                horizontal=True, key="yd_src")
 sensors = evs = None
@@ -115,6 +115,15 @@ exo_default = ([c for c in ("ambient_temp", "load", "coolant_flow", "spindle_spe
                             "evt_shift_change") if c in others] if is_demo else [])
 exo = st.multiselect("Set from outside (nothing in the plant can cause them: setpoints, weather, scheduled events)",
                      others, default=exo_default, format_func=P, key=f"yd_exo_{sig}")
+has_failures = "failure" in frame.columns and frame["failure"].nunique() >= 2
+kpi_bad = "high"
+if not has_failures:
+    kpi_bad = st.radio(f"No failure events given. Which values of {P(kpi)} are bad?",
+                       ["high", "low"], horizontal=True, key=f"yd_bad_{sig}",
+                       format_func=lambda x: {"high": "High is bad (temperature, vibration, stress)",
+                                              "low": "Low is bad (yield, oil pressure, efficiency)"}[x],
+                       help="Without failure events, a failure is defined as the KPI in its worst 10%. "
+                            "Pick the wrong side and every recommendation points the wrong way.")
 if not levers:
     C.empty("Pick at least one lever.")
     st.stop()
@@ -122,13 +131,13 @@ if not levers:
 
 # Bounded: every distinct upload/choice is one entry, and the server has little memory.
 @st.cache_resource(show_spinner="Discovering causes (PCMCI)…", max_entries=8, ttl=3600)
-def run(frame_json: str, kpi: str, levers: tuple, exo: tuple):
+def run(frame_json: str, kpi: str, levers: tuple, exo: tuple, kpi_bad: str = "high"):
     f = pd.read_json(io.StringIO(frame_json), orient="split")
-    return pipeline.analyse(f, kpi, list(levers), list(exo) or None)
+    return pipeline.analyse(f, kpi, list(levers), list(exo) or None, kpi_bad=kpi_bad)
 
 
 try:
-    r = run(frame.to_json(orient="split"), kpi, tuple(levers), tuple(exo))
+    r = run(frame.to_json(orient="split"), kpi, tuple(levers), tuple(exo), kpi_bad)
 except ValueError as e:
     st.error(f"The analysis could not run on this data: {e}")
     st.stop()
@@ -176,7 +185,8 @@ if _kind != "single":
 elif r["plan"]["gentler"]:
     st.caption(f":material/call_split: {r['plan_sentence']}")
 C.callout("Recommendation", r["sentence"],
-          ("Failure label derived from the KPI's top 10%, because no failure events were given. "
+          (f"Failure label derived from the KPI's {'top' if r['kpi_bad'] == 'high' else 'bottom'} 10% "
+           f"({r['kpi_bad']} values are bad, as chosen above), because no failure events were given. "
            if r["failure_derived"] else "") + "A change of an event lever means doing that event more or less "
           "often (e.g. +20% maintenance intensity = maintenance about 20% more often). Moves are capped to the "
           "range each lever covered in the data." + ("" if r["structure_ok"] else
