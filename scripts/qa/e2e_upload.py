@@ -37,6 +37,11 @@ def make_files():
     big.insert(0, "timestamp", pd.date_range("2026", periods=140000, freq="s").astype(str))
     big.iloc[:50000].to_csv(f"{D}/rows50k_9mb.csv", index=False)
     big.to_csv(f"{D}/big25mb.csv", index=False)
+    import shutil
+    shutil.copy(os.path.join(os.path.dirname(__file__), "..", "..", "data", "ai4i2020.csv"), f"{D}/ai4i_raw.csv")
+    wide = pd.DataFrame(rng.normal(size=(500, 12)).cumsum(0), columns=[f"s{i}" for i in range(12)])
+    wide.insert(0, "Timestamp", pd.date_range("2026", periods=500, freq="min").astype(str))
+    wide.to_csv(f"{D}/wide12.csv", index=False)
 
 
 # (sensor file, event file, text that must appear on the page)
@@ -47,7 +52,9 @@ CASES = [
     ("binary.csv", None, "not a text CSV"),
     ("few_rows.csv", None, "needs at least 100 samples"),
     ("good_xss.csv", "events_badcols.csv", "The event file needs columns"),
-    ("rows50k_9mb.csv", None, "Using the first 6,000 rows"),
+    ("rows50k_9mb.csv", None, "Using the first 2,000 rows"),
+    ("ai4i_raw.csv", None, "Column 'Product ID' not analysed: it holds text"),
+    ("wide12.csv", None, "choose up to 10 to analyse"),
     ("big25mb.csv", None, "File must be 10.0MB or smaller"),
     ("notcsv.txt", None, "files are not allowed"),
 ]

@@ -9,7 +9,11 @@ from causaltwin import events, pipeline, twin, validate
 from ctui import components as C
 from ctui import data as D
 
-MAX_ROWS, MAX_COLS = 6000, 16
+MAX_ROWS, MAX_COLS = 6000, 16          # the demo machine (3,000 x 13) stays well inside these
+# Uploads run causal discovery live on a small free server (0.1 CPU). A dense 6,000 x 16 upload took
+# 304 CPU-seconds locally (red-team, 4 Dec), which there would block the app for every visitor for
+# most of an hour. 2,000 x 10 took 14 CPU-seconds.
+UPLOAD_MAX_ROWS, UPLOAD_MAX_COLS = 2000, 10
 DEMO_DIR = D.ROOT / "data" / "events_demo"
 
 
@@ -48,6 +52,8 @@ C.section("1 · Load data", "Sensor CSV: one row per sample, a `timestamp` colum
 src = st.radio("Source", ["Demo machine with an event log (simulated)", "Upload my own CSV files"],
                horizontal=True, key="yd_src")
 sensors = evs = None
+tidy_notes: list[str] = []
+max_rows = MAX_ROWS if src.startswith("Demo") else UPLOAD_MAX_ROWS
 if src.startswith("Demo"):
     sensors = pd.read_csv(DEMO_DIR / "sensors.csv")
     evs = pd.read_csv(DEMO_DIR / "events.csv")
@@ -62,9 +68,12 @@ else:
     fe = u2.file_uploader("Event CSV (optional)", type="csv", key="yd_events")
     try:
         if fs is not None:
-            sensors = validate.read_csv(fs.getvalue(), "sensor", max_rows=MAX_ROWS)
+            sensors, tidy_notes = validate.tidy_upload(
+                validate.read_csv(fs.getvalue(), "sensor", max_rows=UPLOAD_MAX_ROWS), "sensor")
         if fe is not None:
-            evs = validate.read_csv(fe.getvalue(), "event")
+            evs, ev_notes = validate.tidy_upload(validate.read_csv(fe.getvalue(), "event"), "event",
+                                                 event_col="event")
+            tidy_notes += ev_notes
     except ValueError as e:
         st.error(str(e))
         st.stop()
@@ -72,9 +81,9 @@ else:
         C.empty("Upload a sensor CSV to start, or switch to the demo machine.")
         st.stop()
 
-if len(sensors) > MAX_ROWS:
-    st.warning(f"Using the first {MAX_ROWS:,} rows to keep the analysis interactive.")
-    sensors = sensors.iloc[:MAX_ROWS]
+if len(sensors) > max_rows:
+    st.warning(f"Using the first {max_rows:,} rows: causal discovery runs live on a small free server.")
+    sensors = sensors.iloc[:max_rows]
 half_life = st.slider("Event effect half-life (samples)", 5, 120, 30, 5, key="yd_hl",
                       help="How long an event's influence is assumed to last before fading by half.")
 try:
@@ -83,10 +92,18 @@ try:
 except ValueError as e:
     st.error(str(e))
     st.stop()
-if frame.shape[1] > MAX_COLS:
-    st.error(f"{frame.shape[1]} columns after adding events; at most {MAX_COLS} are analysed live. "
-             "Drop some columns and upload again.")
-    st.stop()
+max_cols = MAX_COLS if src.startswith("Demo") else UPLOAD_MAX_COLS
+_inputs = [c for c in frame.columns if c != "failure"]
+_cap = max_cols - ("failure" in frame.columns)
+if len(_inputs) > _cap:
+    keep = st.multiselect(f"{len(_inputs)} columns found; choose up to {_cap} to analyse "
+                          "(causal discovery runs live on a small free server)",
+                          _inputs, default=_inputs[:_cap], max_selections=_cap, format_func=P,
+                          key=f"yd_cols_{abs(hash(tuple(_inputs))) % 10**8}")
+    if len(keep) < 2:
+        C.empty("Choose at least two columns: a KPI and something that might drive it.")
+        st.stop()
+    frame = frame[keep + (["failure"] if "failure" in frame.columns else [])]
 
 ec = rep["event_types"]
 C.ledger([("", f"{rep['samples']:,} samples × {len(rep['sensors'])} sensors", ", ".join(map(P, rep["sensors"])), "sensors")]
@@ -95,7 +112,7 @@ C.ledger([("", f"{rep['samples']:,} samples × {len(rep['sensors'])} sensors", "
             for t, n in ec.items()]
          + ([("bad", f"{rep['events_outside_range']} events outside the sensor time range", "ignored", "")]
             if rep["events_outside_range"] else [])
-         + [("warn", note, "", "") for note in fixes])
+         + [("warn", note, "", "") for note in tidy_notes + fixes])
 
 C.section("2 · Choose the question")
 cols = [c for c in frame.columns if c != "failure"]
