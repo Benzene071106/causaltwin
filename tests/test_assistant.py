@@ -283,3 +283,26 @@ def test_ask_button_on_every_page():
         at.switch_page(page).run()
         assert not at.exception, page
         assert at.button(key="ask_fab").label == "Twin Analyst", page
+
+
+# ---- break-it pass 3 (4 Dec): template router mis-answers
+@pytest.mark.parametrize("q,want", [
+    ("What if I cut load by 10% and coolant by 20%?", [("load", -10.0), ("coolant_flow", -20.0)]),
+    ("what if I cut load by 10% and coolant by 20% and speed by 30%",
+     [("load", -10.0), ("coolant_flow", -20.0), ("spindle_speed", -30.0)]),
+    ("what if I cut load by 10% and raise coolant by 5%?", [("load", -10.0), ("coolant_flow", 5.0)]),
+    ("what if coolant flow down 10% and load up 5%", [("coolant_flow", -10.0), ("load", 5.0)]),
+    ("what if speed is lowered by 4%", [("spindle_speed", -4.0)]),
+    ("What if I raise coolant by 10%?", [("coolant_flow", 10.0)]),
+    ("What if load +5%?", [("load", 5.0)]),
+])
+def test_parse_change_carries_direction_across_clauses(q, want):
+    assert [(c["variable"], c["pct"]) for c in A.parse_change(q)] == want
+
+
+@pytest.mark.parametrize("q", ["What if I cut ambient temperature by 10%?", "what if ambient goes up 5%"])
+def test_ambient_what_if_says_it_is_not_a_setpoint(q):
+    a = A.template_answer(q, 0)
+    assert a.text.startswith("Ambient temperature is set from outside")
+    assert [t["tool"] for t in a.trace] == ["get_causes"]
+    assert not a.unverified
