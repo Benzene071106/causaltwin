@@ -112,7 +112,7 @@ C.ledger([("", f"{rep['samples']:,} samples × {len(rep['sensors'])} sensors", "
             for t, n in ec.items()]
          + ([("bad", f"{rep['events_outside_range']} events outside the sensor time range", "ignored", "")]
             if rep["events_outside_range"] else [])
-         + [("warn", note, "", "") for note in tidy_notes + fixes])
+         + [("warn", note, "", "") for note in tidy_notes + rep.get("notes", []) + fixes])
 
 C.section("2 · Choose the question")
 cols = [c for c in frame.columns if c != "failure"]
@@ -154,7 +154,7 @@ def run(frame_json: str, kpi: str, levers: tuple, exo: tuple, kpi_bad: str = "hi
 
 
 try:
-    r = run(frame.to_json(orient="split"), kpi, tuple(levers), tuple(exo), kpi_bad)
+    r = run(frame.to_json(orient="split", double_precision=15), kpi, tuple(levers), tuple(exo), kpi_bad)
 except ValueError as e:
     st.error(f"The analysis could not run on this data: {e}")
     st.stop()

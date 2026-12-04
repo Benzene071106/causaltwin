@@ -15,6 +15,7 @@ import pandas as pd
 
 MIN_ROWS = 100           # PCMCI with lags up to 3 needs real history; fewer rows give noise
 MAX_NAN_SHARE = 0.5      # a column more than half empty is dropped, not interpolated
+MIN_ABS = 1e-9           # below this the twin's numerical tolerances treat a column as constant
 MAX_ABS = 1e12           # beyond this, squares overflow float64 in the partial-correlation tests
 
 
@@ -24,18 +25,34 @@ def read_csv(raw: bytes, what: str, max_rows: int | None = None) -> pd.DataFrame
     can tell that rows were cut."""
     if not raw or not raw.strip():
         raise ValueError(f"The {what} file is empty.")
-    if b"\x00" in raw[:4096]:
-        raise ValueError(f"The {what} file is not a text CSV (it contains binary data).")
+    text = None
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):        # Excel "Unicode text" / UTF-16 exports
+        try:
+            text = raw.decode("utf-16")
+        except UnicodeDecodeError:
+            text = None
+    if text is None:
+        if b"\x00" in raw[:4096]:
+            raise ValueError(f"The {what} file is not a text CSV (it contains binary data).")
+        try:
+            text = raw.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            text = raw.decode("latin-1")
+    sep = None
+    first, _, rest = text.lstrip("\ufeff").partition("\n")
+    m = re.fullmatch(r"\s*sep=(.)\s*", first)
+    if m:                                            # Excel's "sep=;" hint line
+        sep, text = m.group(1), rest
+    if sep is None:
+        try:
+            sep = csv.Sniffer().sniff(text[:4096], delimiters=",;\t").delimiter
+        except csv.Error:
+            sep = ","
+    nrows = None if max_rows is None else max_rows + 1
     try:
-        text = raw.decode("utf-8-sig")
-    except UnicodeDecodeError:
-        text = raw.decode("latin-1")
-    try:
-        sep = csv.Sniffer().sniff(text[:4096], delimiters=",;\t").delimiter
-    except csv.Error:
-        sep = ","
-    try:
-        df = pd.read_csv(io.StringIO(text), sep=sep, nrows=None if max_rows is None else max_rows + 1)
+        df = pd.read_csv(io.StringIO(text), sep=sep, nrows=nrows)
+        if sep != "," and _decimal_comma(df):           # European export: 12,5 means 12.5
+            df = pd.read_csv(io.StringIO(text), sep=sep, nrows=nrows, decimal=",")
     except (pd.errors.ParserError, pd.errors.EmptyDataError, csv.Error) as e:
         raise ValueError(f"The {what} file could not be read as a CSV ({str(e).splitlines()[0]}).") from None
     if df.shape[1] == 0 or len(df) == 0:
@@ -44,6 +61,20 @@ def read_csv(raw: bytes, what: str, max_rows: int | None = None) -> pd.DataFrame
     if len(set(df.columns)) != len(df.columns):
         raise ValueError(f"The {what} file has duplicate column names. Give every column a unique name.")
     return df
+
+
+_DEC_COMMA = re.compile(r"^[-+]?\d*,\d+([eE][-+]?\d+)?$")
+
+
+def _decimal_comma(df: pd.DataFrame) -> bool:
+    """True when some text column holds numbers written with a decimal comma (12,5) in nearly
+    every row: the file was saved with a European number format."""
+    for c in df.columns:
+        if not pd.api.types.is_numeric_dtype(df[c]) and not pd.api.types.is_datetime64_any_dtype(df[c]):
+            t = df[c].dropna().astype(str).str.strip()
+            if len(t) and t.str.match(_DEC_COMMA).mean() >= 0.95:
+                return True
+    return False
 
 
 TIME_NAMES = ("timestamp", "time", "date", "datetime", "date_time", "time_stamp", "ts")
@@ -163,6 +194,10 @@ def clean_frame(frame: pd.DataFrame, keep: tuple[str, ...] = ("failure",)) -> tu
     - at least MIN_ROWS rows and two usable columns are required."""
     notes: list[str] = []
     f = frame.replace([np.inf, -np.inf], np.nan)
+    for k in keep:
+        if k in f.columns and f[k].isna().any():
+            raise ValueError(f"The '{k}' column has {int(f[k].isna().sum()):,} empty or non-numeric cells. "
+                             "Fill each with 0 (no failure) or 1 (failure).")
     drop = {}
     for c in f.columns:
         if c in keep:
@@ -172,6 +207,8 @@ def clean_frame(frame: pd.DataFrame, keep: tuple[str, ...] = ("failure",)) -> tu
             drop[c] = "more than half of its values are missing"
         elif x.abs().max() > MAX_ABS:
             drop[c] = "values beyond ±1e12 (rescale it, e.g. to thousands)"
+        elif 0 < x.abs().max() < MIN_ABS:
+            drop[c] = "all values are below 1e-9 (rescale it, e.g. to micro-units)"
         elif x.nunique(dropna=True) < 2:
             drop[c] = "it never changes"
     if drop:

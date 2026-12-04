@@ -102,21 +102,35 @@ def ingest(sensors: pd.DataFrame, events: pd.DataFrame | None = None,
            half_life: float = 30.0, failure_event: str = "failure") -> tuple[pd.DataFrame, dict]:
     """Align an event log with sensor samples and turn it into model inputs.
 
-    Each event is assigned to the first sample at or after its timestamp. Every event type
+    Each event is assigned to the first sample at or after its timestamp; events before the
+    first sample or after the last are counted in `events_outside_range` and left out. Rows
+    without a timestamp are left out; unsorted rows are sorted (both reported in `notes`). Every event type
     becomes a column evt_<type> (intensity, see event_intensity). Events of type
     `failure_event` become a 0/1 `failure` column instead. Sensor columns must be numeric.
     Returns (frame indexed by step, report)."""
     s = sensors.copy()
+    notes: list[str] = []
     if time_col in s.columns:
         s[time_col] = to_naive_utc(s[time_col], "sensor")
-        s = s.sort_values(time_col).reset_index(drop=True)
+        n_missing = int(s[time_col].isna().sum())
+        if n_missing:
+            # a row without a time has no place in the series: sorting would move it to the end
+            s = s[s[time_col].notna()]
+            notes.append(f"{n_missing:,} row(s) without a readable timestamp left out.")
+        if not s[time_col].is_monotonic_increasing:
+            notes.append("Rows were not in time order; they were sorted by timestamp.")
+        s = s.sort_values(time_col, kind="stable").reset_index(drop=True)
+        n_dup = int(s[time_col].duplicated().sum())
+        if n_dup:
+            notes.append(f"{n_dup:,} row(s) repeat an earlier timestamp. Each row is treated as its own "
+                         "sample, so check the file is not two machines or a doubled export mixed together.")
     num = s.drop(columns=[time_col], errors="ignore")
     bad = [c for c in num.columns if not pd.api.types.is_numeric_dtype(num[c])]
     if bad:
         raise ValueError(f"Non-numeric sensor columns: {bad}")
     out = num.reset_index(drop=True).astype(float)
     report = {"samples": len(out), "sensors": list(num.columns), "event_types": {},
-              "events_outside_range": 0}
+              "events_outside_range": 0, "notes": notes}
     if events is None or len(events) == 0:
         return out, report
     if time_col not in s.columns:
@@ -132,8 +146,11 @@ def ingest(sensors: pd.DataFrame, events: pd.DataFrame | None = None,
         raise ValueError(f"{n_types} different event types; at most {MAX_EVENT_TYPES} (plus 'failure') "
                          "can be analysed live. Merge rare types or drop them.")
     times = s[time_col].to_numpy()
-    pos = np.searchsorted(times, e[time_col].to_numpy(), side="left")
-    inside = pos < len(s)
+    et = e[time_col].to_numpy()
+    pos = np.searchsorted(times, et, side="left")
+    # an event before the first sample (or after the last) has no sample to attach to; without the
+    # first check every early event piled onto step 0 (red-team, 4 Dec)
+    inside = (pos < len(s)) & (et >= times[0]) if len(s) else np.zeros(len(e), dtype=bool)
     report["events_outside_range"] = int((~inside).sum())
     e, pos = e[inside], pos[inside]
     T = len(out)
@@ -141,10 +158,15 @@ def ingest(sensors: pd.DataFrame, events: pd.DataFrame | None = None,
         steps = pos[(e[event_col].astype(str) == typ).to_numpy()]
         report["event_types"][typ] = int(len(steps))
         if typ == failure_event:
+            if "failure" in out.columns:
+                notes.append("The sensor file's failure column was replaced by the failure events in the event file.")
             f = np.zeros(T, dtype=int)
             f[steps] = 1
             out["failure"] = f
         else:
+            if EVENT_PREFIX + typ in out.columns:
+                raise ValueError(f"The sensor file already has a column '{EVENT_PREFIX + typ}', the name given to "
+                                 f"'{typ}' events. Rename that sensor column.")
             out[EVENT_PREFIX + typ] = event_intensity(steps, T, half_life)
     return out, report
 
