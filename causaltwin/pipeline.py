@@ -79,6 +79,8 @@ def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[st
         by_sd = min(fixed, key=lambda x: twin.move_size(x["variable"], x["fix"]["pct"], units))
         if by_sd["variable"] != fixed[0]["variable"]:
             unit_sensitive = {"smallest_pct": fixed[0], "smallest_sd": by_sd}
+    # Failure is modelled only through the KPI: check that the KPI is what failures follow.
+    driver = None if derived else assumptions.failure_driver_check(X, kpi, failure)
     corr = lagged_correlation_parents(X, kpi, max_lag=tau_max)
     causes = parents_of(res["edges"], kpi)
     corr_flag = corr.loc[corr.flagged, "source"].tolist()
@@ -96,4 +98,5 @@ def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[st
             "open_loop_effects": {v: twin.total_effect(scm, v, kpi) for v in fb},
             "checks": checks, "structure_ok": checks["structure_ok"],
             "check_messages": assumptions.messages(
-                checks, kpi, {v: (twin.total_effect(scm, v, kpi), effects[v]) for v in fb}), "caps": caps, "unit_sensitive": unit_sensitive}
+                checks, kpi, {v: (twin.total_effect(scm, v, kpi), effects[v]) for v in fb}), "caps": caps, "unit_sensitive": unit_sensitive,
+            "failure_driver": driver}

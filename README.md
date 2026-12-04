@@ -158,10 +158,11 @@ The checks run on the *Your data* page (section 4, with the verdict in section 5
 
 ### Uploads: units, zero-centred columns and KPI direction
 
-Three more red-team findings were on the *Your data* page and are fixed there (the simulated plant's pages keep their fixed physical units and are unchanged):
+Four more red-team findings were on the *Your data* page and are fixed there (the simulated plant's pages keep their fixed physical units and are unchanged):
 
 - **Which values are bad.** Without failure events, failure is the KPI's worst 10%, and the user now says whether high or low values are bad. Before, it was always the top 10%, so on a yield-like KPI every recommendation pointed the wrong way. The "several levers together" fix also assumed failures rise with the KPI; with real failure events at low KPI values it moved the levers the wrong way (+261% risk in the test). Both now follow the failure model's direction.
 - **Zero-centred columns** (z-scored exports, signals that cross zero) have no meaningful "%". Their moves are now in standard deviations; before, such a file got "Call maintenance" although its levers worked.
+- **Failures that follow another sensor.** The twin models failure only through the chosen KPI. With failure events given, the page now compares how well each column tells failure steps apart (AUC) and warns when another column beats the KPI by 0.05 or more. On the red-team plant (failures driven by vibration, KPI = temperature) it flagged vibration on 5/5 seeds (AUC 0.94–0.95 vs 0.51–0.52); with vibration as the KPI the twin names the right lever. It did not fire on the control plants or the event demo.
 - **Units.** "Smallest % change" depends on where a unit puts its zero: the same lever logged in kelvin instead of °C moves by a tiny % and wins. This cannot be fixed from data, because only the user knows whether a unit's zero is a true zero. The page now also ranks levers by how far they must move relative to their normal variation (SDs, which no unit changes), and when the two rankings disagree it shows both and says to choose by cost. Every move is shown with its size in SDs.
 
 ## Results: simulated machine (ground truth known)

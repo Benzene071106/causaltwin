@@ -163,6 +163,14 @@ if r["look_alikes"]:
               "They move with the KPI, so a dashboard would flag them, but nothing in the discovered graph "
               "connects them to it. Changing them should do nothing.", tone="warn")
 
+_drv = r["failure_driver"]
+if _drv and _drv["flagged"]:
+    C.callout("Failures follow another sensor", f"{P(_drv['best'])} predicts failures better than {P(kpi)}",
+              f"How well each one tells failure steps apart from normal ones (AUC, 0.5 = no better than chance): "
+              f"**{P(_drv['best'])} {_drv['best_auc']:.2f}** vs {P(kpi)} {_drv['kpi_auc']:.2f}. The twin models "
+              f"failure only through the KPI, so with {P(kpi)} as the KPI it can miss the lever that matters. "
+              f"Choose **{P(_drv['best'])}** as the KPI above and compare.", tone="warn")
+
 C.section("4 · Structure checks", "The twin is linear and only sees effects that take at least one sample. "
           "These checks look for the ways that breaks, before you trust any number below.")
 _msgs = r["check_messages"]

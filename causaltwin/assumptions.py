@@ -277,3 +277,35 @@ def messages(checks: dict, kpi: str, loop_effects: dict | None = None) -> list[d
                                 "variable on its path to erase the link. Logs alone cannot rule that out; "
                                 "a switchback test can."})
     return out
+
+
+# ---------------------------------------------------------------- failure driver
+def auc(x: np.ndarray, y: np.ndarray) -> float:
+    """Area under the ROC curve of score x for 0/1 labels y, direction-free (>= 0.5)."""
+    from scipy.stats import rankdata
+    y = np.asarray(y, dtype=int)
+    n1, n0 = int(y.sum()), int(len(y) - y.sum())
+    if n1 == 0 or n0 == 0:
+        return 0.5
+    r = rankdata(np.asarray(x, dtype=float))
+    a = (r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)
+    return float(max(a, 1 - a))
+
+
+def failure_driver_check(frame: pd.DataFrame, kpi: str, failure: pd.Series,
+                         margin: float = 0.05) -> dict:
+    """Does another column tell failures apart better than the chosen KPI?
+
+    The twin models failure ONLY through the KPI (P(failure | KPI)), so if failures follow
+    another sensor, every recommendation targets the wrong quantity (red-team, 4 Dec:
+    failures driven by vibration, KPI = temperature -> 'Call maintenance' on 5/5 plants,
+    never naming the lever that drives vibration). Compares each column's AUC for the
+    failure label, at the same step; flags the best other column when it beats the KPI
+    by at least `margin`."""
+    y = failure.to_numpy()
+    scores = {c: auc(frame[c].to_numpy(), y) for c in frame.columns if c != "failure"}
+    k = scores[kpi]
+    best = max((c for c in scores if c != kpi), key=scores.get, default=None)
+    flagged = best is not None and scores[best] >= k + margin
+    return {"kpi": kpi, "kpi_auc": k, "best": best, "best_auc": scores.get(best),
+            "flagged": bool(flagged), "aucs": scores}
