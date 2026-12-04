@@ -214,3 +214,12 @@ def test_server_config_fits_free_plan():
     assert cfg["client"]["showErrorDetails"] in ("type", "none", False)
     import streamlit.config as stc  # the option name must exist in the pinned Streamlit
     assert stc.get_option("server.disconnectedSessionTTL") is not None
+
+
+def test_ai4i_tab_does_not_call_rows_machines():
+    """AI4I is synthetic: one row is a data point, not a machine (3 Dec review). The stat cards
+    said 'Machines 10,000' right under the sentence saying the opposite."""
+    at = AppTest.from_file(str(ROOT / "views" / "sections" / "data_ai4i.py"), default_timeout=300).run()
+    assert not at.exception
+    labels = [m.label for m in at.metric] + [s.label for s in at.selectbox]
+    assert labels and not any("achine" in x for x in labels), labels
