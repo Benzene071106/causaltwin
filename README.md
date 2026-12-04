@@ -671,7 +671,7 @@ python scripts/chambers_eval.py     # real lab wind tunnel (Causal Chambers), do
 python scripts/chambers_lt_eval.py  # real lab light tunnel (Causal Chambers), downloads ~6 MB, ~6 min
 python scripts/scrambled_clock_eval.py  # scrambled-clock control for the graph (run once; about 2 min)
 python scripts/check_numbers.py        # number ledger: every quoted number re-read from results/*.json
-pytest -q                            # 352 pass, 10 skip (4 Dec; skips need xgboost/shap or downloaded data)
+pytest -q                            # 352 pass, 10 skip (4 Dec; skips need xgboost/shap or the causalchamber package)
 # QA against a running app (streamlit run app.py), see docs/QA-REPORT.md:
 python scripts/qa/e2e_browser.py       # every page x 6 viewports x every tab (Playwright)
 python scripts/qa/e2e_upload.py        # 9 good, broken, hostile and oversized uploads
