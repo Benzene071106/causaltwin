@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 
 import numpy as np
 import pandas as pd
@@ -43,6 +44,104 @@ def read_csv(raw: bytes, what: str, max_rows: int | None = None) -> pd.DataFrame
     if len(set(df.columns)) != len(df.columns):
         raise ValueError(f"The {what} file has duplicate column names. Give every column a unique name.")
     return df
+
+
+TIME_NAMES = ("timestamp", "time", "date", "datetime", "date_time", "time_stamp", "ts")
+INDEX_NAMES = ("unnamed: 0", "index", "idx", "id", "row", "row_id", "udi")
+FAILURE_WORDS = {"0": 0, "1": 1, "no": 0, "yes": 1, "false": 0, "true": 1, "n": 0, "y": 1,
+                 "ok": 0, "fail": 1, "failure": 1, "failed": 1}
+MIN_NUMERIC_SHARE = 0.95   # a text column whose values are numbers this often is a numeric column
+_THOUSANDS = re.compile(r"^-?\d{1,3}(,\d{3})+(\.\d+)?$")
+
+
+def _key(name: str) -> str:
+    return str(name).strip().lower().replace(" ", "_").replace("-", "_")
+
+
+def find_time_column(df: pd.DataFrame, time_col: str = "timestamp") -> str | None:
+    """The column that holds the time: `time_col` itself, else the first whose name is a usual
+    time name in any case (Timestamp, time, Date, DateTime, ...)."""
+    if time_col in df.columns:
+        return time_col
+    return next((c for c in df.columns if _key(c) in TIME_NAMES), None)
+
+
+def _as_number(s: pd.Series) -> pd.Series | None:
+    """A text column as numbers when nearly all of its values are numbers (thousands
+    separators such as 1,234.5 allowed); None when it is really text."""
+    t = s.dropna().astype(str).str.strip()
+    if t.empty:
+        return None
+    t = t.where(~t.str.match(_THOUSANDS), t.str.replace(",", "", regex=False))
+    num = pd.to_numeric(t, errors="coerce")
+    if num.notna().mean() < MIN_NUMERIC_SHARE:
+        return None
+    return pd.to_numeric(s.astype(str).str.strip().str.replace(",", "", regex=False)
+                         .where(s.notna()), errors="coerce")
+
+
+def _is_row_counter(name: str, s: pd.Series) -> bool:
+    """A row number or record id: named like one, or whole numbers that rise by exactly 1."""
+    if _key(name) in INDEX_NAMES:
+        return True
+    x = s.dropna().to_numpy(dtype=float)
+    return len(x) > 2 and bool(np.all(x == np.round(x))) and bool(np.all(np.diff(x) == 1))
+
+
+def tidy_upload(df: pd.DataFrame, what: str, time_col: str = "timestamp",
+                event_col: str | None = None, failure_col: str = "failure") -> tuple[pd.DataFrame, list[str]]:
+    """Make an uploaded table usable instead of rejecting it, and say what changed:
+
+    - a time column named Timestamp / time / date / ... becomes `time_col`;
+    - (event file) an Event / event_type column becomes `event_col`;
+    - text columns that are numbers (thousands separators allowed) become numbers;
+    - a failure column of yes/no, true/false, ok/fail becomes 0/1;
+    - other text columns (machine id, product type) and row counters (an exported index,
+      a record id rising by 1) are left out, because they are not measurements.
+    Returns (frame, notes)."""
+    notes: list[str] = []
+    d = df.copy()
+    tc = find_time_column(d, time_col)
+    if tc is not None and tc != time_col:
+        d = d.rename(columns={tc: time_col})
+        notes.append(f"Column '{tc}' used as the time column.")
+    if event_col is not None:
+        if event_col not in d.columns:
+            ec = next((c for c in d.columns if _key(c) in (event_col, event_col + "_type", event_col + "s")), None)
+            if ec is not None:
+                d = d.rename(columns={ec: event_col})
+                notes.append(f"Column '{ec}' used as the event column.")
+        return d, notes
+    fc = next((c for c in d.columns if c != failure_col and _key(c) == failure_col), None)
+    if fc is not None and failure_col not in d.columns:
+        d = d.rename(columns={fc: failure_col})
+        notes.append(f"Column '{fc}' used as the failure label.")
+    drop = {}
+    for c in [c for c in d.columns if c != time_col]:
+        s = d[c]
+        if c == failure_col and not pd.api.types.is_numeric_dtype(s):
+            m = s.dropna().astype(str).str.strip().str.lower().map(FAILURE_WORDS)
+            if m.notna().all():
+                d[c] = s.astype(str).str.strip().str.lower().map(FAILURE_WORDS).where(s.notna())
+                notes.append(f"Failure column '{c}' read as 0/1 ({', '.join(sorted(set(s.dropna().astype(str).str.strip())))[:60]}).")
+                continue
+            raise ValueError(f"The '{c}' column must hold 0/1 (or yes/no, true/false) per sample.")
+        if pd.api.types.is_bool_dtype(s):
+            d[c] = s.astype(float)
+            continue
+        if not pd.api.types.is_numeric_dtype(s):
+            num = _as_number(s)
+            if num is None:
+                drop[c] = "it holds text, not measurements"
+                continue
+            d[c] = num
+            notes.append(f"Column '{c}' read as numbers.")
+        if c != failure_col and _is_row_counter(c, d[c]):
+            drop[c] = "it is a row number or record id, not a measurement"
+    if drop:
+        d = d.drop(columns=list(drop))
+        notes += [f"Column '{c}' not analysed: {why}." for c, why in drop.items()]
+    return d, notes
 
 
 def to_naive_utc(s: pd.Series, what: str) -> pd.Series:
