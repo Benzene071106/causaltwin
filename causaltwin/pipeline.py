@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from . import twin
+from . import assumptions, twin
 from .baselines import lagged_correlation_parents
 from .discovery import parents_of, run_pcmci
 from .events import physical_units
@@ -35,14 +35,28 @@ def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[st
     res = run_pcmci(X, tau_max=tau_max, alpha=alpha, exogenous=exogenous,
                     fdr_method="fdr_bh" if fdr else "none")
     edges = [(e["source"], e["target"], e["lag"]) for e in res["edges"]]
-    scm = twin.fit_scm(X, edges)
+    # Structure checks (assumptions.py): feedback, curvature, same-step, hidden-cause robustness.
+    checks = assumptions.check_all(X, edges, kpi, levers, exogenous, tau_max)
+    edges_twin = edges + [link for link in checks["feedback_links"] if link not in edges]
+    scm = twin.fit_scm(X, edges_twin)
     fm = twin.fit_failure(frame[kpi], failure)
     units = physical_units(X)
+    # Closed loop: a lever that follows the plant is moved by shifting its target, and the
+    # loop keeps acting, so use the closed-loop effect instead of the open-loop one.
+    fb = [v for v in levers if checks["levers"][v]["feedback"]["feedback"]]
+    effects = {v: assumptions.closed_loop_effect(scm, v, kpi) for v in fb} or None
+    # Never recommend a level the data never showed, nor past a detected turning point.
+    caps = {v: assumptions.observed_range_cap(
+                X[v], units[v]["nominal"], units[v]["scale"],
+                vertex=checks["levers"][v]["curvature"]["vertex"] if checks["levers"][v]["curvature"]["curved"] else None)
+            for v in levers}
     rec = twin.smallest_fix(scm, fm, frame[kpi], kpi, levers, units,
-                            target_rel_reduction=target_rel_reduction)
+                            target_rel_reduction=target_rel_reduction, effects=effects, caps=caps)
     combos = twin.combined_fix(scm, fm, frame[kpi], kpi, levers, units,
-                               target_rel_reduction=target_rel_reduction, max_size=min(3, len(levers)))
-    plan = twin.fix_plan(rec, combos, scm, kpi, [c for c in cols if c not in levers])
+                               target_rel_reduction=target_rel_reduction, max_size=min(3, len(levers)),
+                               effects=effects, caps=caps)
+    same_step = [v for v in levers if checks["levers"][v]["same_step"]["same_step"]]
+    plan = twin.fix_plan(rec, combos, scm, kpi, [c for c in cols if c not in levers], same_step=same_step)
     corr = lagged_correlation_parents(X, kpi, max_lag=tau_max)
     causes = parents_of(res["edges"], kpi)
     corr_flag = corr.loc[corr.flagged, "source"].tolist()
@@ -56,4 +70,8 @@ def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[st
             "sentence": twin.sentence(rec, units), "units": units, "combos": combos, "plan": plan,
             "plan_sentence": twin.plan_sentence(plan, units, target_rel_reduction), "scm": scm, "fm": fm,
             "failure_derived": bool(derived), "failure_rate": float(failure.mean()),
-            "total_effects": {v: twin.total_effect(scm, v, kpi) for v in levers}}
+            "total_effects": {v: (effects or {}).get(v, twin.total_effect(scm, v, kpi)) for v in levers},
+            "open_loop_effects": {v: twin.total_effect(scm, v, kpi) for v in fb},
+            "checks": checks, "structure_ok": checks["structure_ok"],
+            "check_messages": assumptions.messages(
+                checks, kpi, {v: (twin.total_effect(scm, v, kpi), effects[v]) for v in fb}), "caps": caps}

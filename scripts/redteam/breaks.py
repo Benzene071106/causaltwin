@@ -110,6 +110,7 @@ def run(kind, seed, transform=None, drop_failure=False, n=None, missing=0.0):
     r = pipeline.analyse(frame, "y", levers, exogenous=["a", "b"] if kind != "controller" else ["a", "b"])
     best = next((x for x in r["recommendation"] if x["fix"]), None)
     out = {"kind": kind, "seed": seed, "plan": r["plan"]["kind"], "kpi_causes": r["kpi_causes"],
+           "structure_ok": r["structure_ok"], "flags": r["checks"]["flags"],
            "pick": best["variable"] if best else None,
            "pct": best["fix"]["pct"] if best else None,
            "pred_cut": round(best["fix"]["rel_reduction"], 3) if best else None,

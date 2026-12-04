@@ -225,3 +225,17 @@ def pct_label(v: str, pct: float) -> str:
     phys = u["nominal"] * (1 + pct / 100)
     sep = "" if u["unit"] == "%" else " "
     return f"{pct:+.1f}% ({u['nominal']:g} → {phys:.4g}{sep}{u['unit']})"
+
+
+@st.cache_data
+def cached_checks(regime_idx: int) -> dict:
+    """Structure checks (feedback, curvature, same-step, hidden-cause robustness) on the
+    exact twin the page shows, for the actionable setpoints."""
+    from causaltwin import assumptions
+    _, _, seg_ = fitted_twin(regime_idx)
+    truth_ = load()[1]
+    exo = [truth_["confounder"]] + truth_["actionable"]
+    c = assumptions.check_all(seg_[truth_["variables"]], _stable_edges(regime_idx), truth_["kpi"],
+                              truth_["actionable"], exo)
+    c["messages"] = assumptions.messages(c, truth_["kpi"])
+    return c

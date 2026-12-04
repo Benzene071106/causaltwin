@@ -1,0 +1,3624 @@
+{
+ "data": "SIMULATED",
+ "alpha": 0.01,
+ "all_logged": {
+  "summary": {
+   "plants": 100,
+   "plants_with_any_flag": 9,
+   "lever_checks_run": 300,
+   "flags_by_check": {
+    "feedback": 7,
+    "curvature": 2,
+    "same_step": 0
+   },
+   "pick_flagged": 1,
+   "pick_wrong": 3,
+   "pick_wrong_and_flagged": 0,
+   "pick_right_but_flagged": 1,
+   "mean_abs_err_pts_flagged": 1.6420317023346953,
+   "mean_abs_err_pts_unflagged": 0.920963912364777
+  },
+  "plants": [
+   {
+    "seed": 0,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6460469716446868,
+    "real_cut": 0.6314400453790439
+   },
+   {
+    "seed": 1,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4103291147753575,
+    "real_cut": 0.3945847927183233
+   },
+   {
+    "seed": 2,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4556467457475017,
+    "real_cut": 0.4339933944157914
+   },
+   {
+    "seed": 3,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.41705040572592983,
+    "real_cut": 0.41582947354249206
+   },
+   {
+    "seed": 4,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.29576829277136063,
+    "real_cut": 0.31636597469199823
+   },
+   {
+    "seed": 5,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.2788925145170189,
+    "real_cut": 0.2866114461012983
+   },
+   {
+    "seed": 6,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4490752814338195,
+    "real_cut": 0.4484764364284658
+   },
+   {
+    "seed": 7,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5646435632951226,
+    "real_cut": 0.5739763272623682
+   },
+   {
+    "seed": 8,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4478847537858279,
+    "real_cut": 0.4446089967107493
+   },
+   {
+    "seed": 9,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.624169292834714,
+    "real_cut": 0.6213243899123901
+   },
+   {
+    "seed": 10,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4847380293367126,
+    "real_cut": 0.4996607197518289
+   },
+   {
+    "seed": 11,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5722825458986309,
+    "real_cut": 0.5945251221853884
+   },
+   {
+    "seed": 12,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5082174808328092,
+    "real_cut": 0.5028888534899799
+   },
+   {
+    "seed": 13,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.44066728678781053,
+    "real_cut": 0.4329708053173517
+   },
+   {
+    "seed": 14,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4020953351779021,
+    "real_cut": 0.4063046624462279
+   },
+   {
+    "seed": 15,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.37394469041438266,
+    "real_cut": 0.3698611351462427
+   },
+   {
+    "seed": 16,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4853765228706245,
+    "real_cut": 0.49710500701480326
+   },
+   {
+    "seed": 17,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.3209971394192148,
+    "real_cut": 0.31748874477264755
+   },
+   {
+    "seed": 18,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5029370672180633,
+    "real_cut": 0.4838061951085258
+   },
+   {
+    "seed": 19,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5878630669577006,
+    "real_cut": 0.6007955128525297
+   },
+   {
+    "seed": 20,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.3743512731208765,
+    "real_cut": 0.36565433137373166
+   },
+   {
+    "seed": 21,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.44718635026775944,
+    "real_cut": 0.4449054406824078
+   },
+   {
+    "seed": 22,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.45439800554360404,
+    "real_cut": 0.4404245993217407
+   },
+   {
+    "seed": 23,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.7548494885560988,
+    "real_cut": 0.7580792478513894
+   },
+   {
+    "seed": 24,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.49633962672543597,
+    "real_cut": 0.5143772445086692
+   },
+   {
+    "seed": 25,
+    "flags": {
+     "load": [
+      "feedback"
+     ],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": true,
+    "any_flag": true,
+    "pick_is_best": true,
+    "pred_cut": 0.35318606591372176,
+    "real_cut": 0.3696063829370687
+   },
+   {
+    "seed": 26,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4003564211287654,
+    "real_cut": 0.3887436194784205
+   },
+   {
+    "seed": 27,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4707589447904123,
+    "real_cut": 0.4661348329186292
+   },
+   {
+    "seed": 28,
+    "flags": {
+     "load": [],
+     "coolant_flow": [
+      "feedback"
+     ],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": true,
+    "pred_cut": 0.42279601106285397,
+    "real_cut": 0.40601548210321736
+   },
+   {
+    "seed": 29,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4077814519740244,
+    "real_cut": 0.40497431565914654
+   },
+   {
+    "seed": 30,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.295897669356605,
+    "real_cut": 0.31339903497210486
+   },
+   {
+    "seed": 31,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.39451466625292614,
+    "real_cut": 0.4032549528177308
+   },
+   {
+    "seed": 32,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.3016507643131493,
+    "real_cut": 0.30975312652750536
+   },
+   {
+    "seed": 33,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5262810977550824,
+    "real_cut": 0.5170031452390217
+   },
+   {
+    "seed": 34,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5048147388099148,
+    "real_cut": 0.5037169121127932
+   },
+   {
+    "seed": 35,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": [
+      "feedback"
+     ]
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": true,
+    "pred_cut": 0.418384494149063,
+    "real_cut": 0.4353133291874316
+   },
+   {
+    "seed": 36,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.365797376497199,
+    "real_cut": 0.3879126449906235
+   },
+   {
+    "seed": 37,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.3970154616611967,
+    "real_cut": 0.39528245888349167
+   },
+   {
+    "seed": 38,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4183821687997309,
+    "real_cut": 0.3919138242505544
+   },
+   {
+    "seed": 39,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6019603939043261,
+    "real_cut": 0.6138866300562095
+   },
+   {
+    "seed": 40,
+    "flags": {
+     "load": [],
+     "coolant_flow": [
+      "curvature"
+     ],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": true,
+    "pred_cut": 0.3856303266316948,
+    "real_cut": 0.3961058427352696
+   },
+   {
+    "seed": 41,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5120896116824483,
+    "real_cut": 0.510361024026292
+   },
+   {
+    "seed": 42,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.4512085580528184,
+    "real_cut": 0.4462607139474966
+   },
+   {
+    "seed": 43,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.447051858137725,
+    "real_cut": 0.4421299133157458
+   },
+   {
+    "seed": 44,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4671653530750355,
+    "real_cut": 0.463751401519878
+   },
+   {
+    "seed": 45,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.29454329733303664,
+    "real_cut": 0.29517912137322366
+   },
+   {
+    "seed": 46,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5177880318530904,
+    "real_cut": 0.5236113533196242
+   },
+   {
+    "seed": 47,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4850425290723325,
+    "real_cut": 0.48137811425492427
+   },
+   {
+    "seed": 48,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6653343030378923,
+    "real_cut": 0.6474232458537894
+   },
+   {
+    "seed": 49,
+    "flags": {
+     "load": [
+      "curvature"
+     ],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": true,
+    "pred_cut": 0.42449127783658336,
+    "real_cut": 0.42788065389902474
+   },
+   {
+    "seed": 50,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4652470011590303,
+    "real_cut": 0.44879330079530766
+   },
+   {
+    "seed": 51,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4679759798171799,
+    "real_cut": 0.4459046232176285
+   },
+   {
+    "seed": 52,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.38936113836972686,
+    "real_cut": 0.39399688213139006
+   },
+   {
+    "seed": 53,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6423960336217526,
+    "real_cut": 0.6550988761148689
+   },
+   {
+    "seed": 54,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6179882366115329,
+    "real_cut": 0.5882305349943214
+   },
+   {
+    "seed": 55,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.38227181960915857,
+    "real_cut": 0.3855387840567898
+   },
+   {
+    "seed": 56,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5372138592448832,
+    "real_cut": 0.5516355952206419
+   },
+   {
+    "seed": 57,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.3160417720171589,
+    "real_cut": 0.3234290521024302
+   },
+   {
+    "seed": 58,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.3971488538768269,
+    "real_cut": 0.4019753254432578
+   },
+   {
+    "seed": 59,
+    "flags": {
+     "load": [],
+     "coolant_flow": [
+      "feedback"
+     ],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": true,
+    "pred_cut": 0.6593821789709874,
+    "real_cut": 0.6626849287792562
+   },
+   {
+    "seed": 60,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6066971008050855,
+    "real_cut": 0.5987047423415383
+   },
+   {
+    "seed": 61,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.43301125461827183,
+    "real_cut": 0.4304932274053479
+   },
+   {
+    "seed": 62,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5541501152712872,
+    "real_cut": 0.5461026576570757
+   },
+   {
+    "seed": 63,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4637015616252431,
+    "real_cut": 0.46258141533827896
+   },
+   {
+    "seed": 64,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.26741612129156295,
+    "real_cut": 0.28032811141713837
+   },
+   {
+    "seed": 65,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.22725945216876045,
+    "real_cut": 0.22069526232779266
+   },
+   {
+    "seed": 66,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.3355968178931535,
+    "real_cut": 0.3328826282332674
+   },
+   {
+    "seed": 67,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5788015294236601,
+    "real_cut": 0.5737728160220713
+   },
+   {
+    "seed": 68,
+    "flags": {
+     "load": [
+      "feedback"
+     ],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": true,
+    "pred_cut": 0.28261205133517275,
+    "real_cut": 0.27965472985008216
+   },
+   {
+    "seed": 69,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4971016479839714,
+    "real_cut": 0.5141370938084054
+   },
+   {
+    "seed": 70,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": [
+      "feedback"
+     ]
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": true,
+    "pred_cut": 0.47891167503948207,
+    "real_cut": 0.466612089967527
+   },
+   {
+    "seed": 71,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.41592496175960453,
+    "real_cut": 0.4061793934315372
+   },
+   {
+    "seed": 72,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": [
+      "feedback"
+     ]
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": true,
+    "pred_cut": 0.4564944329746808,
+    "real_cut": 0.45902592442651735
+   },
+   {
+    "seed": 73,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.584314848370687,
+    "real_cut": 0.5975158826483338
+   },
+   {
+    "seed": 74,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5400921003406849,
+    "real_cut": 0.5381764637602509
+   },
+   {
+    "seed": 75,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.46941662011574403,
+    "real_cut": 0.4604330861399648
+   },
+   {
+    "seed": 76,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.461112617541084,
+    "real_cut": 0.4542761824421383
+   },
+   {
+    "seed": 77,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5040033892828591,
+    "real_cut": 0.5071605395322271
+   },
+   {
+    "seed": 78,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.47954181550115543,
+    "real_cut": 0.4723347461956886
+   },
+   {
+    "seed": 79,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5645704238298641,
+    "real_cut": 0.5693729775207901
+   },
+   {
+    "seed": 80,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.32159080775103766,
+    "real_cut": 0.3080216200702695
+   },
+   {
+    "seed": 81,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6715976783217568,
+    "real_cut": 0.6632793028888975
+   },
+   {
+    "seed": 82,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.2564065427149529,
+    "real_cut": 0.2526407419092312
+   },
+   {
+    "seed": 83,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5243555484448212,
+    "real_cut": 0.5205054648427615
+   },
+   {
+    "seed": 84,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6358920961604101,
+    "real_cut": 0.6254695034406611
+   },
+   {
+    "seed": 85,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.3506939988463359,
+    "real_cut": 0.3526535342095339
+   },
+   {
+    "seed": 86,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.40305707057871787,
+    "real_cut": 0.4066446951467022
+   },
+   {
+    "seed": 87,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.4558490210219478,
+    "real_cut": 0.4327896456249968
+   },
+   {
+    "seed": 88,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4360193103540112,
+    "real_cut": 0.43528455643444497
+   },
+   {
+    "seed": 89,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5089259053870073,
+    "real_cut": 0.5116191955740421
+   },
+   {
+    "seed": 90,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.527759949722244,
+    "real_cut": 0.5316834717204657
+   },
+   {
+    "seed": 91,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6125177841821866,
+    "real_cut": 0.6127241457721013
+   },
+   {
+    "seed": 92,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.3568148350644186,
+    "real_cut": 0.34966047670688194
+   },
+   {
+    "seed": 93,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.35690631323055705,
+    "real_cut": 0.36438232113453806
+   },
+   {
+    "seed": 94,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5562201228440871,
+    "real_cut": 0.5535902552496927
+   },
+   {
+    "seed": 95,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.39264577657387406,
+    "real_cut": 0.39301546342258237
+   },
+   {
+    "seed": 96,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.49984634676508355,
+    "real_cut": 0.5068147761513674
+   },
+   {
+    "seed": 97,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.49098497052814616,
+    "real_cut": 0.534231938809868
+   },
+   {
+    "seed": 98,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5945233843594218,
+    "real_cut": 0.628953122135124
+   },
+   {
+    "seed": 99,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6037228696487614,
+    "real_cut": 0.5929550015045043
+   }
+  ]
+ },
+ "ambient_hidden": {
+  "summary": {
+   "plants": 100,
+   "plants_with_any_flag": 8,
+   "lever_checks_run": 300,
+   "flags_by_check": {
+    "feedback": 6,
+    "curvature": 2,
+    "same_step": 0
+   },
+   "pick_flagged": 0,
+   "pick_wrong": 26,
+   "pick_wrong_and_flagged": 0,
+   "pick_right_but_flagged": 0,
+   "mean_abs_err_pts_flagged": NaN,
+   "mean_abs_err_pts_unflagged": 16.22473618396321
+  },
+  "plants": [
+   {
+    "seed": 0,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.7939736900351213,
+    "real_cut": 0.6314400453790439
+   },
+   {
+    "seed": 1,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.528520042953669,
+    "real_cut": 0.3945847927183233
+   },
+   {
+    "seed": 2,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5750113144573055,
+    "real_cut": 0.4339933944157914
+   },
+   {
+    "seed": 3,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4170982818531094,
+    "real_cut": 0.41582947354249206
+   },
+   {
+    "seed": 4,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.347645736948259,
+    "real_cut": 0.31636597469199823
+   },
+   {
+    "seed": 5,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.31856379032032844,
+    "real_cut": 0.2866114461012983
+   },
+   {
+    "seed": 6,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4536117654250814,
+    "real_cut": 0.4484764364284658
+   },
+   {
+    "seed": 7,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.8270183930639166,
+    "real_cut": 0.5739763272623682
+   },
+   {
+    "seed": 8,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5537745643383852,
+    "real_cut": 0.4446089967107493
+   },
+   {
+    "seed": 9,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6495304158076759,
+    "real_cut": 0.6213243899123901
+   },
+   {
+    "seed": 10,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.614219527486781,
+    "real_cut": 0.4996607197518289
+   },
+   {
+    "seed": 11,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5721858272318152,
+    "real_cut": 0.5945251221853884
+   },
+   {
+    "seed": 12,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.6167964107831984,
+    "real_cut": 0.3401510641879536
+   },
+   {
+    "seed": 13,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.4498266305845693,
+    "real_cut": 0.4329708053173517
+   },
+   {
+    "seed": 14,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5061922457473643,
+    "real_cut": 0.4063046624462279
+   },
+   {
+    "seed": 15,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.5155224889935142,
+    "real_cut": 0.3171474853391961
+   },
+   {
+    "seed": 16,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.7220930442884872,
+    "real_cut": 0.49710500701480326
+   },
+   {
+    "seed": 17,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.5193737756386294,
+    "real_cut": 0.28896047298507616
+   },
+   {
+    "seed": 18,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.7394443071801228,
+    "real_cut": 0.29577919656309476
+   },
+   {
+    "seed": 19,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5886017839463685,
+    "real_cut": 0.6007955128525297
+   },
+   {
+    "seed": 20,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.37338670857788814,
+    "real_cut": 0.36565433137373166
+   },
+   {
+    "seed": 21,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5597589009555405,
+    "real_cut": 0.4449054406824078
+   },
+   {
+    "seed": 22,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.468931531245163,
+    "real_cut": 0.4404245993217407
+   },
+   {
+    "seed": 23,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.7581538884727766,
+    "real_cut": 0.7580792478513894
+   },
+   {
+    "seed": 24,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.8560698862760305,
+    "real_cut": 0.5143772445086692
+   },
+   {
+    "seed": 25,
+    "flags": {
+     "load": [
+      "feedback"
+     ],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": false,
+    "pred_cut": 0.5365955642769165,
+    "real_cut": 0.21930182142374682
+   },
+   {
+    "seed": 26,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.6647372661202161,
+    "real_cut": 0.35247265821712204
+   },
+   {
+    "seed": 27,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.5135837840643389,
+    "real_cut": 0.4599106646517011
+   },
+   {
+    "seed": 28,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.7420266520186911,
+    "real_cut": 0.33722028909525126
+   },
+   {
+    "seed": 29,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.5538992778839327,
+    "real_cut": 0.31520827693603726
+   },
+   {
+    "seed": 30,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6329483303224394,
+    "real_cut": 0.31339903497210486
+   },
+   {
+    "seed": 31,
+    "flags": {
+     "load": [
+      "feedback"
+     ],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": false,
+    "pred_cut": 0.4222534656975564,
+    "real_cut": 0.3289383924037915
+   },
+   {
+    "seed": 32,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.5081686628956895,
+    "real_cut": 0.20416420555235348
+   },
+   {
+    "seed": 33,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5798895500408149,
+    "real_cut": 0.5170031452390217
+   },
+   {
+    "seed": 34,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6301092476462276,
+    "real_cut": 0.5037169121127932
+   },
+   {
+    "seed": 35,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": [
+      "feedback"
+     ]
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": true,
+    "pred_cut": 0.7151544908145968,
+    "real_cut": 0.4353133291874316
+   },
+   {
+    "seed": 36,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.47903158931447637,
+    "real_cut": 0.3879126449906235
+   },
+   {
+    "seed": 37,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.40498796418353267,
+    "real_cut": 0.39528245888349167
+   },
+   {
+    "seed": 38,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5084194860797419,
+    "real_cut": 0.3919138242505544
+   },
+   {
+    "seed": 39,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6019603939043263,
+    "real_cut": 0.6138866300562095
+   },
+   {
+    "seed": 40,
+    "flags": {
+     "load": [],
+     "coolant_flow": [
+      "curvature"
+     ],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": true,
+    "pred_cut": 0.729227825422314,
+    "real_cut": 0.3961058427352696
+   },
+   {
+    "seed": 41,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.7551318649915957,
+    "real_cut": 0.510361024026292
+   },
+   {
+    "seed": 42,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.6712624223242846,
+    "real_cut": 0.4462607139474966
+   },
+   {
+    "seed": 43,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.574764246390268,
+    "real_cut": 0.4421299133157458
+   },
+   {
+    "seed": 44,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.579055048753554,
+    "real_cut": 0.30157602413092116
+   },
+   {
+    "seed": 45,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.7690141037131246,
+    "real_cut": 0.2747173207840291
+   },
+   {
+    "seed": 46,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.556497250404428,
+    "real_cut": 0.49760135219315804
+   },
+   {
+    "seed": 47,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.660161438393875,
+    "real_cut": 0.48137811425492427
+   },
+   {
+    "seed": 48,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.754659331507633,
+    "real_cut": 0.6474232458537894
+   },
+   {
+    "seed": 49,
+    "flags": {
+     "load": [
+      "curvature"
+     ],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": true,
+    "pred_cut": 0.4244637720780565,
+    "real_cut": 0.42788065389902474
+   },
+   {
+    "seed": 50,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.7426984023284948,
+    "real_cut": 0.44879330079530766
+   },
+   {
+    "seed": 51,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6576693228937867,
+    "real_cut": 0.4459046232176285
+   },
+   {
+    "seed": 52,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5201836503070145,
+    "real_cut": 0.39399688213139006
+   },
+   {
+    "seed": 53,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.7727819559695582,
+    "real_cut": 0.6550988761148689
+   },
+   {
+    "seed": 54,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6713705659673626,
+    "real_cut": 0.5882305349943214
+   },
+   {
+    "seed": 55,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.38854696660224997,
+    "real_cut": 0.3855387840567898
+   },
+   {
+    "seed": 56,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6066806920452881,
+    "real_cut": 0.5516355952206419
+   },
+   {
+    "seed": 57,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.4876214320571486,
+    "real_cut": 0.27748703774800254
+   },
+   {
+    "seed": 58,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.5551165594071842,
+    "real_cut": 0.3541163008893595
+   },
+   {
+    "seed": 59,
+    "flags": {
+     "load": [],
+     "coolant_flow": [
+      "feedback"
+     ],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": true,
+    "pred_cut": 0.7313899088707321,
+    "real_cut": 0.6626849287792562
+   },
+   {
+    "seed": 60,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6544749065892522,
+    "real_cut": 0.5987047423415383
+   },
+   {
+    "seed": 61,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.4879122453420205,
+    "real_cut": 0.23370545920140268
+   },
+   {
+    "seed": 62,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.7836523746648361,
+    "real_cut": 0.5461026576570757
+   },
+   {
+    "seed": 63,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.8678082853128305,
+    "real_cut": 0.46258141533827896
+   },
+   {
+    "seed": 64,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.7328342111947257,
+    "real_cut": 0.28032811141713837
+   },
+   {
+    "seed": 65,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.6732062462860418,
+    "real_cut": 0.19138889183487798
+   },
+   {
+    "seed": 66,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.48819334219262844,
+    "real_cut": 0.24085896133356466
+   },
+   {
+    "seed": 67,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5810013156987683,
+    "real_cut": 0.5737728160220713
+   },
+   {
+    "seed": 68,
+    "flags": {
+     "load": [
+      "feedback"
+     ],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": true,
+    "pred_cut": 0.6489847129181576,
+    "real_cut": 0.27965472985008216
+   },
+   {
+    "seed": 69,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6909549420777245,
+    "real_cut": 0.5141370938084054
+   },
+   {
+    "seed": 70,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": [
+      "feedback"
+     ]
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": true,
+    "pick_is_best": true,
+    "pred_cut": 0.4754591906575237,
+    "real_cut": 0.466612089967527
+   },
+   {
+    "seed": 71,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5116717049047608,
+    "real_cut": 0.4061793934315372
+   },
+   {
+    "seed": 72,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.582146972174621,
+    "real_cut": 0.45902592442651735
+   },
+   {
+    "seed": 73,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.7348478375186367,
+    "real_cut": 0.5975158826483338
+   },
+   {
+    "seed": 74,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6300875569052826,
+    "real_cut": 0.5381764637602509
+   },
+   {
+    "seed": 75,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.45761140115437104,
+    "real_cut": 0.4604330861399648
+   },
+   {
+    "seed": 76,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6043950975856179,
+    "real_cut": 0.4542761824421383
+   },
+   {
+    "seed": 77,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5614935136138766,
+    "real_cut": 0.5071605395322271
+   },
+   {
+    "seed": 78,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6576141281588509,
+    "real_cut": 0.4723347461956886
+   },
+   {
+    "seed": 79,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.604984916812404,
+    "real_cut": 0.5693729775207901
+   },
+   {
+    "seed": 80,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.31351818795497416,
+    "real_cut": 0.3080216200702695
+   },
+   {
+    "seed": 81,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6878930114774783,
+    "real_cut": 0.6632793028888975
+   },
+   {
+    "seed": 82,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.30156173821020327,
+    "real_cut": 0.2526407419092312
+   },
+   {
+    "seed": 83,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.7701100863752913,
+    "real_cut": 0.5205054648427615
+   },
+   {
+    "seed": 84,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.8307057512918722,
+    "real_cut": 0.6254695034406611
+   },
+   {
+    "seed": 85,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.40790280849464444,
+    "real_cut": 0.3265376850676077
+   },
+   {
+    "seed": 86,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.7385363753809833,
+    "real_cut": 0.38826476199897453
+   },
+   {
+    "seed": 87,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.7061674261267298,
+    "real_cut": 0.4327896456249968
+   },
+   {
+    "seed": 88,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.743214584257318,
+    "real_cut": 0.43528455643444497
+   },
+   {
+    "seed": 89,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5604800628219082,
+    "real_cut": 0.5116191955740421
+   },
+   {
+    "seed": 90,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5582119661858045,
+    "real_cut": 0.5316834717204657
+   },
+   {
+    "seed": 91,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.904467961238156,
+    "real_cut": 0.6127241457721013
+   },
+   {
+    "seed": 92,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.3567961395853847,
+    "real_cut": 0.34966047670688194
+   },
+   {
+    "seed": 93,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.7687929281534964,
+    "real_cut": 0.3424386297390173
+   },
+   {
+    "seed": 94,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.5902125481542327,
+    "real_cut": 0.22097565231172514
+   },
+   {
+    "seed": 95,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": false,
+    "pred_cut": 0.8040585658669829,
+    "real_cut": 0.30374131408756233
+   },
+   {
+    "seed": 96,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "coolant_flow",
+     1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6562112018540368,
+    "real_cut": 0.5068147761513674
+   },
+   {
+    "seed": 97,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5690527259362516,
+    "real_cut": 0.534231938809868
+   },
+   {
+    "seed": 98,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "load",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.5974587528231695,
+    "real_cut": 0.628953122135124
+   },
+   {
+    "seed": 99,
+    "flags": {
+     "load": [],
+     "coolant_flow": [],
+     "spindle_speed": []
+    },
+    "pick": [
+     "spindle_speed",
+     -1
+    ],
+    "pick_flagged": false,
+    "any_flag": false,
+    "pick_is_best": true,
+    "pred_cut": 0.6038273477132162,
+    "real_cut": 0.5929550015045043
+   }
+  ]
+ },
+ "redteam": {
+  "control": {
+   "plans": [
+    "single",
+    "single",
+    "single",
+    "single",
+    "single"
+   ],
+   "flagged": 0,
+   "pred_cut": [
+    0.524,
+    0.53,
+    0.511,
+    0.508,
+    0.521
+   ],
+   "true_cut": [
+    0.52,
+    0.527,
+    0.519,
+    0.516,
+    0.52
+   ]
+  },
+  "controller": {
+   "plans": [
+    "single",
+    "single",
+    "single",
+    "single",
+    "single"
+   ],
+   "flagged": 5,
+   "pred_cut": [
+    0.514,
+    0.511,
+    0.512,
+    0.513,
+    0.506
+   ],
+   "true_cut": [
+    0.521,
+    0.506,
+    0.514,
+    0.516,
+    0.505
+   ]
+  },
+  "hidden_confounder": {
+   "plans": [
+    "cannot_tell",
+    "cannot_tell",
+    "cannot_tell",
+    "cannot_tell",
+    "cannot_tell"
+   ],
+   "flagged": 5,
+   "pred_cut": [
+    0.503,
+    0.506,
+    0.502,
+    0.508,
+    0.504
+   ],
+   "true_cut": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "u_shape_offset": {
+   "plans": [
+    "maintenance",
+    "maintenance",
+    "maintenance",
+    "single",
+    "maintenance"
+   ],
+   "flagged": 5,
+   "pred_cut": [
+    null,
+    null,
+    null,
+    0.509,
+    null
+   ],
+   "true_cut": [
+    null,
+    null,
+    null,
+    0.331,
+    null
+   ]
+  },
+  "coarse": {
+   "plans": [
+    "cannot_tell",
+    "cannot_tell",
+    "cannot_tell",
+    "cannot_tell",
+    "cannot_tell"
+   ],
+   "flagged": 5,
+   "pred_cut": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "true_cut": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "same_step": {
+   "plans": [
+    "cannot_tell",
+    "cannot_tell",
+    "cannot_tell",
+    "cannot_tell",
+    "cannot_tell"
+   ],
+   "flagged": 5,
+   "pred_cut": [
+    0.513,
+    0.512,
+    0.513,
+    0.506,
+    0.503
+   ],
+   "true_cut": [
+    0.654,
+    0.659,
+    0.669,
+    0.665,
+    0.653
+   ]
+  }
+ }
+}

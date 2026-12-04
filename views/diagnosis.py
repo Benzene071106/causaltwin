@@ -211,6 +211,22 @@ with f1:
                          f"{abs(rbf['pct']):.1f}%: even the worst 10% of {rbf['n']} refitted twins get a "
                          f"{100 * rbf['cvar10']:.0f}% cut (average {100 * rbf['mean']:.0f}%).",
                          f"{rbf['pct']:+.1f}%"))
+        sc = D.cached_checks(R)
+        lev = best0["variable"]
+        fl = sc["flags"].get(lev, [])
+        rv = sc["levers"][lev]["robustness"]
+        if fl:
+            rows.append(("bad", "Structure checks",
+                         f"The 90% range is not reliable: {', '.join(f.replace('_', '-') for f in fl)} found on "
+                         f"{D.pretty(lev)}. The range only covers noise in the data, not a wrong structure.",
+                         "failed"))
+        else:
+            rows.append(("good", "Structure checks",
+                         "No feedback loop, curved effect or same-step link found, so the 90% range "
+                         "(which covers noise in the data, not a wrong structure) can be read as is."
+                         + (f" A hidden cause would have to explain {100 * rv:.0f}% of the leftover variation "
+                            "on the weakest link of this path to erase it; logs cannot rule that out."
+                            if rv is not None else ""), "passed"))
         if fc["log"]:
             vd = fc["log"]["verdict"]
             rows.append(({"verified": "good", "logs disagree": "bad"}.get(vd, "warn"), "Checked on logged data",
