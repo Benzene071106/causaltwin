@@ -138,6 +138,32 @@ def what_if(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
             "abs_reduction": p0 - p1, "rel_reduction": (p0 - p1) / p0 if p0 else 0.0}
 
 
+def sd_per_pct(var: str, units: dict) -> float | None:
+    """Standard deviations of the lever moved by a 1% change (None when units carry no
+    `sd`, as for the simulator's fixed physical units)."""
+    u = units[var]
+    return u["nominal"] / u["scale"] / 100.0 / u["sd"] if u.get("sd") else None
+
+
+def move_size(var: str, pct: float, units: dict) -> float:
+    """Size of a move used to compare levers: in SDs when known (unit-free), else in %."""
+    k = sd_per_pct(var, units)
+    return abs(pct) * k if k else abs(pct)
+
+
+def move_text(var: str, pct: float, units: dict) -> str:
+    """'8.0% (0.57 SD)' for a %-basis column, '0.8 (0.57 SD)' for an SD-basis one, '8.0%'
+    for the simulator's units. Unsigned; the caller says reduce or increase."""
+    u = units[var]
+    k = sd_per_pct(var, units)
+    if not k:
+        return f"{abs(pct):.1f}%"
+    if u.get("basis") == "sd":
+        return f"{abs(pct) / 100 * u['nominal']:.3g} ({abs(pct) * k:.2f} SD)"
+    p = f"{abs(pct):.1f}" if abs(pct) >= 1 else f"{abs(pct):.2g}"
+    return f"{p}% ({abs(pct) * k:.2f} SD)"
+
+
 def to_model_delta(var: str, pct: float, units: dict) -> float:
     """Convert a % change of the physical nominal value into model units."""
     u = units[var]
@@ -161,15 +187,19 @@ def smallest_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
     for v in candidates:
         eff = (effects or {}).get(v, total_effect(scm, v, kpi))
         down, up = caps.get(v, (max_pct, max_pct))
+        k = sd_per_pct(v, units)
+        # with SDs known, search in steps of 0.01 SD: a lever whose whole range is a fraction
+        # of a % of its level (a temperature logged far from zero) must still be searchable
+        vgrid = np.arange(0.01 / k, max_pct + 1e-9, 0.01 / k) if k else grid
         best = None
-        for pct in grid:
+        for pct in vgrid:
             for sign in (-1, 1):
                 if pct > (down if sign < 0 else up) + 1e-9:
                     continue
                 r = what_if(scm, fm, kpi_series, kpi, {v: to_model_delta(v, sign * pct, units)},
                             effects)
                 if r["rel_reduction"] >= target_rel_reduction:
-                    best = {"pct": sign * pct, **r}
+                    best = {"pct": float(round(sign * pct, 6)), **r}
                     break
             if best:
                 break
@@ -182,7 +212,11 @@ def smallest_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
         out.append({"variable": v, "total_effect_on_kpi": eff, "fix": best,
                     "rel_reduction_at_max_change": at_max["rel_reduction"],
                     "max_pct": lim})
-    out.sort(key=lambda r: abs(r["fix"]["pct"]) if r["fix"] else np.inf)
+    # Smallest move first: in % of level, unless some lever has no meaningful % (a column
+    # that crosses zero), in which case every lever is compared in SDs.
+    by_sd = any(units[v].get("basis") == "sd" for v in candidates)
+    out.sort(key=lambda r: (move_size(r["variable"], r["fix"]["pct"], units) if by_sd
+                            else abs(r["fix"]["pct"])) if r["fix"] else np.inf)
     return out
 
 
@@ -223,14 +257,20 @@ def combined_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
     per = {v: _per_pct_kpi_effect(scm, kpi, v, units, effects) * _kpi_dir(fm) for v in levers}
     useful = [v for v in levers if abs(per[v]) > 1e-12]
 
-    def apply(combo, pct):
-        shifts = {v: to_model_delta(v, -np.sign(per[v]) * pct, units) for v in combo}
+    # Moves are equal in SIZE: in SDs when the units carry them (uploads: unit-free), else in %.
+    g = {v: (1.0 / sd_per_pct(v, units) if sd_per_pct(v, units) else 1.0) for v in levers}  # % per size unit
+    in_sd = any(sd_per_pct(v, units) for v in levers)
+    tol = 0.005 if in_sd else tol
+
+    def apply(combo, size):
+        shifts = {v: to_model_delta(v, -np.sign(per[v]) * size * g[v], units) for v in combo}
         return what_if(scm, fm, kpi_series, kpi, shifts, effects)
 
     caps = caps or {}
 
-    def limit(combo):  # every lever moves the same %, so the tightest cap binds them all
-        return min([max_pct] + [caps[v][0 if per[v] > 0 else 1] for v in combo if v in caps])
+    def limit(combo):  # every lever moves the same size, so the tightest cap binds them all
+        return min([max_pct / g[v] for v in combo] +
+                   [caps[v][0 if per[v] > 0 else 1] / g[v] for v in combo if v in caps])
 
     out = []
     for k in range(2, max_size + 1):
@@ -249,17 +289,18 @@ def combined_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
                         lo = mid
                 pct = float(np.ceil(hi / tol) * tol)
                 r = apply(combo, pct)
-                entry["fix"] = {"pct_each": pct,
-                                "moves": {v: float(-np.sign(per[v]) * pct) for v in combo},
+                entry["fix"] = {"pct_each": pct, "size_unit": "sd" if in_sd else "%",
+                                "moves": {v: float(-np.sign(per[v]) * pct * g[v]) for v in combo},
                                 **{k2: r[k2] for k2 in ("p_fail_before", "p_fail_after",
                                                         "abs_reduction", "rel_reduction")}}
             out.append(entry)
     out.sort(key=lambda e: e["fix"]["pct_each"] if e["fix"] else np.inf)
-    return out
+    return out  # pct_each is the common move size, in the unit given by fix["size_unit"]
 
 
 def fix_plan(rec: list[dict], combos: list[dict], scm: SCM, kpi: str,
-             not_actionable: list[str], same_step: list[str] | None = None) -> dict:
+             not_actionable: list[str], same_step: list[str] | None = None,
+             units: dict | None = None) -> dict:
     """One verdict for the operator.
 
     single      - one setpoint change reaches the target (the usual answer);
@@ -283,7 +324,9 @@ def fix_plan(rec: list[dict], combos: list[dict], scm: SCM, kpi: str,
     if not best and combo and flagged & set(combo["levers"]):
         return {"kind": "cannot_tell", "same_step": sorted(flagged), "estimate": None}
     if best:
-        gentler = combo if combo and combo["fix"]["pct_each"] < abs(best["fix"]["pct"]) - 1e-9 else None
+        one = (move_size(best["variable"], best["fix"]["pct"], units) if units
+               else abs(best["fix"]["pct"]))
+        gentler = combo if combo and combo["fix"]["pct_each"] < one - 1e-9 else None
         return {"kind": "single", "single": best, "gentler": gentler}
     if combo:
         return {"kind": "combined", "combined": combo}
@@ -304,7 +347,10 @@ def fix_plan(rec: list[dict], combos: list[dict], scm: SCM, kpi: str,
 def plan_sentence(plan: dict, units: dict, target_rel_reduction: float) -> str:
     """Plain-language verdict that matches fix_plan."""
     def move(v, pct):
-        return f"{'reduce' if pct < 0 else 'increase'} {_name(v)} by {abs(pct):.1f}%"
+        return f"{'reduce' if pct < 0 else 'increase'} {_name(v)} by {move_text(v, pct, units)}"
+
+    def size(x, fix):
+        return f"{x:.2f} SD" if fix.get("size_unit") == "sd" else f"{x:.1f}%"
 
     if plan["kind"] == "single":
         g = plan["gentler"]
@@ -312,8 +358,9 @@ def plan_sentence(plan: dict, units: dict, target_rel_reduction: float) -> str:
             return "One setpoint change is enough; no combination needs a smaller move."
         f = g["fix"]
         moves = " and ".join(move(v, p) for v, p in f["moves"].items())
+        one = plan["single"]
         return (f"Gentler alternative: {moves} at the same time. No setpoint moves more than "
-                f"{f['pct_each']:.1f}% (instead of {abs(plan['single']['fix']['pct']):.1f}% on one), "
+                f"{size(f['pct_each'], f)} (instead of {move_text(one['variable'], one['fix']['pct'], units)} on one), "
                 f"for a {100 * f['rel_reduction']:.0f}% cut.")
     if plan["kind"] == "combined":
         f = plan["combined"]["fix"]
@@ -354,13 +401,15 @@ def sentence(rec: list[dict], units: dict, negligible_below: float = 0.02) -> st
         return "No single setpoint change within the allowed range reaches the target."
     f = best["fix"]
     verb = "Reducing" if f["pct"] < 0 else "Increasing"
-    s = (f"{verb} {_name(best['variable'])} by {abs(f['pct']):.1f}% is predicted to reduce failure "
+    s = (f"{verb} {_name(best['variable'])} by {move_text(best['variable'], f['pct'], units)} is predicted to reduce failure "
          f"probability by {100 * f['rel_reduction']:.0f}% "
          f"({100 * f['p_fail_before']:.1f}% → {100 * f['p_fail_after']:.1f}%)")
     if neg:
         z = neg[0]
+        at = (f"{z['max_pct']:.0f}% change" if not sd_per_pct(z["variable"], units)
+              else f"a {move_text(z['variable'], z['max_pct'], units)} change")
         s += (f", while changing {_name(z['variable'])} produces negligible improvement "
-              f"({100 * z['rel_reduction_at_max_change']:.1f}% even at {z['max_pct']:.0f}% change)")
+              f"({100 * z['rel_reduction_at_max_change']:.1f}% even at {at})")
     return s + "."
 
 
