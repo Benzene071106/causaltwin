@@ -90,6 +90,8 @@ One table, so nobody has to dig. "Our simulator" means data we generated with a 
 
 **Bottom line.** CausalTwin's clear wins are about *which change to make* and *which test to run next*, and they are on data where the answer is known: our own simulator (one plant, many noise draws) and the synthetic AI4I set. None of our evidence is real plant data. The two tests on real hardware, a lab wind tunnel and a lab light tunnel, are losses (below). On NASA's simulated engine wear a plain level monitor is as good or better at raising the alarm: wear moves the sensors along the relationships the twin learned, so the equations keep fitting. Its equation alarm is built for a mechanism that changes, which we have shown only on our simulator. Every C-MAPSS comparison was pre-registered and its sealed sets were run once (`docs/cmapss-alarm-preregistration.md`, `docs/cmapss-multicondition-preregistration.md`).
 
+Hard questions we expect, answered with pointers to the evidence: [`docs/judge-questions.md`](docs/judge-questions.md). The 90-second live demo path: [`docs/demo-90-seconds.md`](docs/demo-90-seconds.md).
+
 ## Start here: the operator view
 
 The app opens on one screen for the person running the machine: the failure risk, **one action** ("Reduce load by 10.0%", with its 90% range and the simulator check), the causal path that explains why, a warning **not** to touch the look-alike sensor, and a cost panel where you enter your own cost per failure and cost per % of setpoint change (the defaults are labelled placeholders). The four pages behind it (Causes, Simulate & fix, Evidence, Data) cover the six expected outputs below.
