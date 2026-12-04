@@ -78,3 +78,15 @@ def test_control_on_noise_finds_nothing_real():
     res = scrambled_clock_control(df, TRUTH, _lag_corr_discover, n_draws=5)
     assert res["real"]["f1"] == 0.0
     assert not res["passed"]  # nothing to beat: the rule requires real > every draw
+
+
+def test_committed_run_passed_its_preregistered_rule():
+    import json
+    from pathlib import Path
+    d = json.loads((Path(__file__).resolve().parents[1] / "results" / "scrambled_clock.json").read_text())
+    assert d["protocol"] == "docs/scrambled-clock-preregistration.md"
+    assert d["settings"]["draws"] == 50 and d["settings"]["seed"] == 7100
+    for r in d["regimes"]:
+        assert r["scrambled"]["f1_mean"] <= 0.10
+        assert r["real"]["f1"] > r["scrambled"]["f1_max"]
+        assert r["passed"] and len(r["per_draw_f1"]) == 50

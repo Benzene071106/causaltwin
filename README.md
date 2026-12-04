@@ -72,6 +72,7 @@ One table, so nobody has to dig. "Our simulator" means data we generated with a 
 | Same, on 200 different plants (coefficients drawn per seed) | Our simulator's structure, 200 plants, pre-registered, run once | 196 / 200; with the confounder hidden 152 / 200 | SHAP 65, Granger 96, correlation 37 (hidden: 55, 96, 37) | **Win**, not perfect |
 | Same, held-out regime 2, one plant | Our simulator | 200 / 200 | Granger 200 / 200 | **Tie** |
 | Same, regime 2, 200 different plants | Our simulator's structure | 195 / 200 | Granger 171 / 200 | **Win**, narrow |
+| Graph score comes from timing between sensors, not each sensor's own shape (scrambled-clock control) | Our simulator, both regimes, 50 scrambled copies each, pre-registered, run once | real link F1 0.89 / 0.95 | same engine on scrambled copies: mean F1 0.03 / 0.04, best draw 0.22 / 0.20 | **Pass** (a sanity check on our own data, not a real-plant result) |
 | Notice a changed mechanism (coolant degrades) | Our simulator, 100 noise replicates | 99 caught, mechanism named on 98; 5 false alarms in 100 unchanged machines | per-sensor level monitor 8 (post-hoc, own threshold per sensor: 33, with 29 false alarms); KPI-only 2 | **Win** (the change alters a relationship, not the levels) |
 | Notice a change half that size | Our simulator | 37 / 100; cumulative option 72 / 100 | level monitor 3 / 100, KPI monitor 4 / 100 | **Weak** window alarm, even though it beats the baselines |
 | Failure mechanism recovered and fixed | AI4I 2020 (synthetic; its generator's rules are published) | 282 / 287 at-risk rows fixed on the published rules | "reduce torque 10%": 109 / 287 | **Win**, but this recovers a known generator's thresholds from labelled data, not a real plant |
@@ -263,6 +264,7 @@ Average real cut · plants where the best possible lever was picked. CausalTwin 
 A recommendation an operator acts on should survive attempts to break it. Three safeguards run live in the app, checked on 50 noise replicates of the simulated plant with a discovered graph (`scripts/fix_checks.py`, `results/fix_checks.json`):
 
 - **Refutation checks** (`causaltwin/refute.py`). For the recommended lever: a *placebo* (its history shifted far in time; a real effect must collapse, here to about 5% of its size), a *random common cause* (pure noise added as a parent of every variable; a real effect must not move) and a *split-half* refit (both halves must agree). All 150 real setpoint tests passed. Negative control: the distractor sensor, which has no effect, was forced into the KPI equation on a 300-step window. The placebo flagged it on 49 of 50 machines. **What these checks cannot do:** catch a hidden common cause. A confounded link survives them, which is why the switchback experiment exists.
+- **Scrambled-clock control for the whole graph** (`causaltwin/nullcheck.py`, protocol committed before the one run in `docs/scrambled-clock-preregistration.md`, `python scripts/scrambled_clock_eval.py` → `results/scrambled_clock.json`). The placebo above tests one lever; this tests the graph. Every sensor is rotated in time by its own random offset (20% to 80% of the window), so each keeps its values and its memory but the timing between sensors is gone. The app's engine, unchanged, then claims on average 1.3 links (regime 1) and 1.5 (regime 2) instead of the 10 it finds on the real data, with mean link F1 **0.03 / 0.04** against **0.89 / 0.95** unscrambled; the best of 50 scrambled draws reached 0.22 / 0.20. Both regimes pass the rule written in advance (mean F1 at most 0.10 and the real F1 above every draw). **What it shows:** the graph is earned by cross-sensor timing, not by each sensor's own shape. **What it does not:** it is still our own simulator.
 - **Combined fix and "call maintenance"** (`twin.combined_fix`, `twin.fix_plan`). Two or three setpoints move together by the same smallest %, each in its helpful direction. For a 50% cut, the largest single move fell from 11.7% (one setpoint) to 4.6% (three together), and the simulator gave 51% against a predicted 50% (mean error 0.8 pts, worst 3.5). When no allowed change reaches the target (95% cut with moves capped at 3%), the twin said "call maintenance" on 50 of 50 machines and named ambient temperature, which the operator cannot set. In a linear twin one setpoint is always cheapest in *total* % moved, so the combination is offered as a gentler alternative, not as the default.
 - **Incident report** (`causaltwin/report.py`). One click on the Diagnosis page downloads the diagnosis as Markdown, with a sign-off block, built from the same numbers the screen shows.
 
@@ -665,6 +667,8 @@ python scripts/cmapss_alarm_v2.py select && python scripts/cmapss_alarm_v2.py se
 python scripts/cmapss_multi.py select && python scripts/cmapss_multi.py sealed         # round 3, six conditions (sealed: run once)
 python scripts/chambers_eval.py     # real lab wind tunnel (Causal Chambers), downloads ~100 MB, ~30 min
 python scripts/chambers_lt_eval.py  # real lab light tunnel (Causal Chambers), downloads ~6 MB, ~6 min
+python scripts/scrambled_clock_eval.py  # scrambled-clock control for the graph (run once; about 2 min)
+python scripts/check_numbers.py        # number ledger: every quoted number re-read from results/*.json
 pytest -q                            # 232 tests (224 run without xgboost/shap)
 # QA against a running app (streamlit run app.py), see docs/QA-REPORT.md:
 python scripts/qa/e2e_browser.py       # every page x 6 viewports x every tab (Playwright)
@@ -689,6 +693,8 @@ causaltwin/pipeline.py     one call: any frame -> graph, look-alikes, smallest f
 causaltwin/live.py         live monitor: follow, alarm, re-learn, re-plan
 causaltwin/twin.py         SCM fit, what-if, smallest fix, combined fix, call-maintenance verdict
 causaltwin/refute.py       refutation checks: placebo, random common cause, split halves
+causaltwin/nullcheck.py    scrambled-clock control for the whole graph
+causaltwin/ledger.py       number ledger: checks quoted numbers against results/*.json
 causaltwin/report.py       one-click incident report (Markdown)
 causaltwin/robust.py       worst-10% (CVaR) robust fix over bootstrap twins
 causaltwin/logcheck.py     check a fix on logged setpoint moves, without the simulator
