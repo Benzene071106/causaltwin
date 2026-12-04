@@ -146,6 +146,21 @@ def test_live_monitor_alarms_and_replans_through_the_ui():
     assert at.session_state.lv_mon.t == 1500 and at.session_state.lv_mon.alarm is None
 
 
+def test_live_play_stops_refreshing_at_end_of_stream():
+    """Play left on after the stream ended used to re-render every 2 s while the tab was open."""
+    at = AppTest.from_file(str(ROOT / "views" / "sections" / "live.py"), default_timeout=300).run()
+    for _ in range(4):
+        at.button(key="lv_jump").click().run()
+    at.toggle(key="lv_play").set_value(True).run()
+    assert not at.exception
+    while not at.session_state.lv_mon.done:
+        at.button(key="lv_jump").click().run()
+    at.run()
+    assert not at.exception and at.session_state.lv_mon.done
+    src = (ROOT / "views" / "sections" / "live.py").read_text()
+    assert "run_every=2 if _playing else None" in src and "_playing = play and not" in src
+
+
 def test_diagnosis_offers_refutation_and_incident_report():
     at = AppTest.from_file(APP, default_timeout=180).run()
     assert not at.exception
