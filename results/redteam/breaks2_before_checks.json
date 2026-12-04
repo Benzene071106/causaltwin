@@ -1,0 +1,106 @@
+{
+ "units_as_is": [
+  "a",
+  -8.0,
+  0.505
+ ],
+ "units_b_in_kelvin": [
+  "b",
+  -0.5,
+  0.58
+ ],
+ "zscored": {
+  "pick": null,
+  "plan": "maintenance",
+  "sentence": "Call maintenance: no allowed setpoint change reaches a 50% cut (the best any change or combination can do is 46%)."
+ },
+ "derived_failure_low_is_bad": {
+  "pick": [
+   "a",
+   5.5,
+   0.515
+  ],
+  "derived": true,
+  "sentence": "Increasing a by 5.5% is predicted to reduce failure probability by 52% (10.0% \u2192 4.9%)."
+ },
+ "small_n_100": [
+  "a",
+  "a",
+  "a",
+  "a",
+  "a",
+  "a",
+  "a",
+  "a",
+  "a",
+  "a"
+ ],
+ "small_n_150": [
+  "a",
+  "a",
+  "a",
+  "a",
+  "a",
+  "a",
+  "a",
+  "a",
+  "a",
+  "a"
+ ],
+ "small_n_300": [
+  "a",
+  "a",
+  "a",
+  "a",
+  "a",
+  "a",
+  "a",
+  "a",
+  "a",
+  "a"
+ ],
+ "hidden_confounder_target20": [
+  [
+   "a",
+   -16.0,
+   0.204
+  ],
+  [
+   "a",
+   -13.0,
+   0.207
+  ],
+  [
+   "a",
+   -15.5,
+   0.205
+  ],
+  [
+   "a",
+   -12.5,
+   0.201
+  ],
+  [
+   "a",
+   -13.5,
+   0.204
+  ]
+ ],
+ "u_shape_offset_target80": [
+  [
+   "a",
+   -27.5,
+   0.805
+  ],
+  [
+   "a",
+   -27.0,
+   0.801
+  ],
+  [
+   "a",
+   -24.5,
+   0.804
+  ]
+ ]
+}

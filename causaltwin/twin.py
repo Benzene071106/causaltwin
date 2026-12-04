@@ -147,16 +147,25 @@ def to_model_delta(var: str, pct: float, units: dict) -> float:
 def smallest_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
                  candidates: list[str], units: dict, target_rel_reduction: float = 0.5,
                  max_pct: float = 30.0, step: float = 0.5,
-                 effects: dict[str, float] | None = None) -> list[dict]:
+                 effects: dict[str, float] | None = None,
+                 caps: dict[str, tuple[float, float]] | None = None) -> list[dict]:
     """For each candidate setpoint, the smallest |% change| that cuts failure
-    probability by `target_rel_reduction`, searching both directions."""
+    probability by `target_rel_reduction`, searching both directions.
+
+    `caps` = {var: (max_down_pct, max_up_pct)} limits moves further, e.g. to the range the
+    lever covered in the data (assumptions.observed_range_cap); a lever without a cap may
+    move up to `max_pct` either way."""
     out = []
     grid = np.arange(step, max_pct + 1e-9, step)
+    caps = caps or {}
     for v in candidates:
         eff = (effects or {}).get(v, total_effect(scm, v, kpi))
+        down, up = caps.get(v, (max_pct, max_pct))
         best = None
         for pct in grid:
             for sign in (-1, 1):
+                if pct > (down if sign < 0 else up) + 1e-9:
+                    continue
                 r = what_if(scm, fm, kpi_series, kpi, {v: to_model_delta(v, sign * pct, units)},
                             effects)
                 if r["rel_reduction"] >= target_rel_reduction:
@@ -166,11 +175,12 @@ def smallest_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
                 break
         # effect of the max allowed change, to show "negligible" variables
         sign = -1 if eff > 0 else 1
-        at_max = what_if(scm, fm, kpi_series, kpi, {v: to_model_delta(v, sign * max_pct, units)},
+        lim = min(max_pct, down if sign < 0 else up)
+        at_max = what_if(scm, fm, kpi_series, kpi, {v: to_model_delta(v, sign * lim, units)},
                          effects)
         out.append({"variable": v, "total_effect_on_kpi": eff, "fix": best,
                     "rel_reduction_at_max_change": at_max["rel_reduction"],
-                    "max_pct": max_pct})
+                    "max_pct": lim})
     out.sort(key=lambda r: abs(r["fix"]["pct"]) if r["fix"] else np.inf)
     return out
 
@@ -185,7 +195,8 @@ def _per_pct_kpi_effect(scm: SCM, kpi: str, v: str, units: dict,
 def combined_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
                  levers: list[str], units: dict, target_rel_reduction: float = 0.5,
                  max_pct: float = 30.0, max_size: int = 2,
-                 effects: dict[str, float] | None = None, tol: float = 0.05) -> list[dict]:
+                 effects: dict[str, float] | None = None, tol: float = 0.05,
+                 caps: dict[str, tuple[float, float]] | None = None) -> list[dict]:
     """Fixes that move SEVERAL setpoints at once, each by the same (smallest) % in
     its helpful direction.
 
@@ -208,14 +219,20 @@ def combined_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
         shifts = {v: to_model_delta(v, -np.sign(per[v]) * pct, units) for v in combo}
         return what_if(scm, fm, kpi_series, kpi, shifts, effects)
 
+    caps = caps or {}
+
+    def limit(combo):  # every lever moves the same %, so the tightest cap binds them all
+        return min([max_pct] + [caps[v][0 if per[v] > 0 else 1] for v in combo if v in caps])
+
     out = []
     for k in range(2, max_size + 1):
         for combo in combinations(useful, k):
-            at_max = apply(combo, max_pct)
+            lim = limit(combo)
+            at_max = apply(combo, lim)
             entry = {"levers": list(combo), "rel_reduction_at_max_change": at_max["rel_reduction"],
-                     "max_pct": max_pct, "fix": None}
+                     "max_pct": lim, "fix": None}
             if at_max["rel_reduction"] >= target_rel_reduction:
-                lo, hi = 0.0, max_pct
+                lo, hi = 0.0, lim
                 while hi - lo > tol:  # failure risk falls monotonically as every lever moves further
                     mid = (lo + hi) / 2
                     if apply(combo, mid)["rel_reduction"] >= target_rel_reduction:
@@ -234,12 +251,17 @@ def combined_fix(scm: SCM, fm: FailureModel, kpi_series: pd.Series, kpi: str,
 
 
 def fix_plan(rec: list[dict], combos: list[dict], scm: SCM, kpi: str,
-             not_actionable: list[str]) -> dict:
+             not_actionable: list[str], same_step: list[str] | None = None) -> dict:
     """One verdict for the operator.
 
     single      - one setpoint change reaches the target (the usual answer);
                   `gentler` is the best combination, if it needs a smaller largest move.
     combined    - no single setpoint can, but moving several together can.
+    cannot_tell - a lever moves with the KPI within one sample (assumptions.same_step_check),
+                  and either it is the lever the fix would use or no fix is found. A lagged twin
+                  cannot see a same-step effect, nor tell it from a hidden common cause, so
+                  neither "change this lever" nor "no lever helps" is founded. `estimate` keeps
+                  the twin's lagged-only fix for that lever, shown as unconfirmed.
     maintenance - no allowed setpoint change reaches the target. The remaining risk
                   comes from causes the operator cannot set, so the right action is an
                   inspection or maintenance call, not a setpoint change. `drivers`
@@ -247,11 +269,18 @@ def fix_plan(rec: list[dict], combos: list[dict], scm: SCM, kpi: str,
     """
     best = next((r for r in rec if r["fix"]), None)
     combo = next((c for c in combos if c["fix"]), None)
+    flagged = set(same_step or [])
+    if best and best["variable"] in flagged:
+        return {"kind": "cannot_tell", "same_step": sorted(flagged), "estimate": best}
+    if not best and combo and flagged & set(combo["levers"]):
+        return {"kind": "cannot_tell", "same_step": sorted(flagged), "estimate": None}
     if best:
         gentler = combo if combo and combo["fix"]["pct_each"] < abs(best["fix"]["pct"]) - 1e-9 else None
         return {"kind": "single", "single": best, "gentler": gentler}
     if combo:
         return {"kind": "combined", "combined": combo}
+    if flagged:
+        return {"kind": "cannot_tell", "same_step": sorted(flagged), "estimate": None}
     drivers = []
     for v in not_actionable:
         if v in scm.names and v != kpi:
@@ -284,6 +313,19 @@ def plan_sentence(plan: dict, units: dict, target_rel_reduction: float) -> str:
         return (f"No single setpoint reaches a {100 * target_rel_reduction:.0f}% cut, but together they "
                 f"can: {moves}. Failure probability {100 * f['p_fail_before']:.1f}% → "
                 f"{100 * f['p_fail_after']:.1f}% ({100 * f['rel_reduction']:.0f}% cut).")
+    if plan["kind"] == "cannot_tell":
+        names = ", ".join(_name(v) for v in plan["same_step"])
+        est = plan.get("estimate")
+        head = (f"Cannot tell from this data. The twin's lagged-only estimate is to "
+                f"{'reduce' if est['fix']['pct'] < 0 else 'increase'} {_name(est['variable'])} by "
+                f"{abs(est['fix']['pct']):.1f}% ({100 * est['fix']['rel_reduction']:.0f}% cut), but it is unconfirmed: "
+                if est else
+                f"Cannot tell from this data: no lever reaches a {100 * target_rel_reduction:.0f}% cut in the twin, but ")
+        return (head + f"{names} moves together with the KPI within a single sample. Either the effect lands "
+                "faster than the logging interval (the real effect may be larger, or missed), or a hidden cause "
+                "drives both (the real effect may be zero). The twin only sees effects that take at least one "
+                "sample. Log faster, or run a short switchback test on the lever, before acting or calling "
+                "maintenance.")
     s = (f"Call maintenance: no allowed setpoint change reaches a {100 * target_rel_reduction:.0f}% cut "
          f"(the best any change or combination can do is {100 * plan['best_reachable']:.0f}%).")
     if plan["drivers"]:
