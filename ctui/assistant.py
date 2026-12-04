@@ -378,13 +378,18 @@ def parse_change(q: str) -> list[dict]:
     """'What if I cut load by 10%?' -> [{'variable': 'load', 'pct': -10.0}]"""
     ql = q.lower()
     out = []
+    down = False   # "cut load by 10% and coolant by 20%": the second change is a cut too
     for m in re.finditer(r"([a-z_ ]{0,40}?)\b(load|coolant(?: flow)?|spindle(?: speed)?|speed|rpm|fan(?: current)?)"
                          r"\b[^%\d\-+]{0,25}([-+]?\d+(?:\.\d+)?)\s*%", ql):
         before, var, num = m.group(1), m.group(2).split()[0], m.group(3)
         pct = float(num)
         if not num.startswith(("+", "-")):
             words = before + " " + ql[m.start(2):m.end(3)]
-            if any(w in words for w in _DOWN):
+            if any(re.search(rf"\b{w}", words) for w in _DOWN):
+                down = True
+            elif any(re.search(rf"\b{w}", words) for w in _UP):
+                down = False
+            if down:
                 pct = -pct
         out.append({"variable": _ALIASES[var], "pct": pct})
     return out
@@ -398,6 +403,8 @@ def route(q: str) -> list[tuple[str, dict]]:
         return [("simulate_change", {"changes": ch})]
     if re.search(r"(last|recent|latest) failure|explain (the|a|this) failure|why did .*fail", ql):
         return [("explain_recent_failure", {})]
+    if _OUTSIDE.search(ql) and re.search(r"what if|\d\s*%|change|cut|reduce|lower|raise|increase", ql):
+        return [("get_causes", {})]   # not a setpoint: say so instead of answering another question
     if re.search(r"\b(fix|prevent|stop|avoid|smallest|recommend|should i|what do i do|halve|action|cut|reduce|"
                  r"lower)\b", ql):
         m = re.search(r"(\d{2})\s*%", ql)
@@ -413,6 +420,9 @@ def route(q: str) -> list[tuple[str, dict]]:
     return [("get_risk_overview", {})]
 
 
+_OUTSIDE = re.compile(r"ambient|room temp|shop.?floor|weather|outside temp")
+_OUTSIDE_NOTE = ("Ambient temperature is set from outside the machine (shop-floor heat), so no setpoint "
+                 "can change it and the twin does not simulate changing it. What you can change:")
 _OVERVIEW_WORDS = re.compile(r"risk|status|overview|health|how (bad|is|are)|failure rate|how many|summary")
 
 
@@ -509,6 +519,8 @@ def template_answer(question: str, regime: int, note: str = "") -> Answer:
         parts[0] = (f"Failure risk is **{o['failure_risk_per_step_pct']:.1f}% per step** in {o['regime']} "
                     f"({o['failures_in_period']} failures in {o['steps_in_period']:,} steps).")
     on_topic = understood(question)
+    if route(question) == [("get_causes", {})] and _OUTSIDE.search(question.lower()):
+        parts.insert(0, _OUTSIDE_NOTE)
     if not on_topic:
         parts.insert(0, "I could not match that question to one of my fixed answers, so here is the current "
                         "risk overview instead.")

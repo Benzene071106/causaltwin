@@ -274,6 +274,6 @@ def sentence(row: dict) -> str:
         parts.append(f"{'raising' if row['fix_torque_pct'] > 0 else 'reducing'} torque by "
                      f"{abs(row['fix_torque_pct']):.0f}%")
     if not parts:
-        return f"Machine {row['UDI']}: no speed/torque change within ±30% clears every failure rule."
-    return (f"Machine {row['UDI']} ({row['modes']} risk): {' and '.join(parts)} takes it out of "
+        return f"Row {row['UDI']}: no speed/torque change within ±30% clears every failure rule."
+    return (f"Row {row['UDI']} ({row['modes']} risk): {' and '.join(parts)} takes it out of "
             f"every failure region.")

@@ -112,11 +112,18 @@ def render():
         st.caption("End of the recorded stream. Press Reset to replay.")
 
 
-@st.fragment(run_every=2 if play else None)
+# Auto-refresh only while there is stream left: a finished stream with Play left on used to
+# re-render every 2 s for as long as the tab stayed open, on a server with 0.1 CPU.
+_playing = play and not st.session_state.lv_mon.done
+
+
+@st.fragment(run_every=2 if _playing else None)
 def live_view():
     m = st.session_state.lv_mon
-    if play and not m.done:
+    if _playing and not m.done:
         m.advance(100)
+        if m.done:
+            st.rerun()   # full rerun: the timer stops
     render()
 
 
