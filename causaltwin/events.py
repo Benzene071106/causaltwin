@@ -150,11 +150,25 @@ def ingest(sensors: pd.DataFrame, events: pd.DataFrame | None = None,
 
 
 def physical_units(df: pd.DataFrame) -> dict:
-    """Units for uploaded data: a % change is relative to the column's mean level."""
+    """Units for uploaded data.
+
+    A column that stays on one side of zero (a temperature in K, a flow, an event intensity)
+    keeps "% of its mean level" as the move a person reads. A column that crosses zero
+    (z-scored exports, centred signals, a pressure difference) has no meaningful "%", so its
+    moves are in standard deviations (`basis: "sd"`, nominal = one SD, so 100 "%" = 1 SD).
+
+    Every column also carries `sd`, its standard deviation as logged: levers are compared by
+    how many SDs they must move, which no choice of unit or zero point can change (red-team,
+    4 Dec: logging one lever in kelvin instead of degC flipped the recommended lever)."""
     out = {}
     for c in df.columns:
-        # |mean|: on a column with a negative level (a temperature below zero, a pressure
-        # difference) "+10%" must still mean a higher value, not a lower one.
-        m = abs(float(df[c].mean()))
-        out[c] = {"nominal": m if m > 1e-9 else 1.0, "scale": 1.0, "unit": ""}
+        x = df[c].astype(float)
+        m, sd = float(x.mean()), float(x.std())
+        sd = sd if sd > 1e-12 else 1.0
+        one_sided = (x.min() >= 0 or x.max() <= 0) and abs(m) > 1e-9
+        if one_sided:
+            # |mean|: on a column with a negative level "+10%" must still mean a higher value
+            out[c] = {"nominal": abs(m), "scale": 1.0, "unit": "", "sd": sd, "basis": "pct"}
+        else:
+            out[c] = {"nominal": sd, "scale": 1.0, "unit": "", "sd": sd, "basis": "sd"}
     return out

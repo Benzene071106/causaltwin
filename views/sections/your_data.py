@@ -189,12 +189,24 @@ C.callout("Recommendation", r["sentence"],
            f"({r['kpi_bad']} values are bad, as chosen above), because no failure events were given. "
            if r["failure_derived"] else "") + "A change of an event lever means doing that event more or less "
           "often (e.g. +20% maintenance intensity = maintenance about 20% more often). Moves are capped to the "
-          "range each lever covered in the data." + ("" if r["structure_ok"] else
+          "range each lever covered in the data. SD = the lever's standard deviation as logged: levers are "
+          "compared by how many SDs they must move, so the choice of unit cannot change the answer." + ("" if r["structure_ok"] else
           " **A structure check failed (section 4): this number is unconfirmed.**"),
           tone="good" if _kind == "single" and r["structure_ok"] else "warn")
+if r["unit_sensitive"]:
+    _a, _b = r["unit_sensitive"]["smallest_pct"], r["unit_sensitive"]["smallest_sd"]
+    _mv = lambda x: (("Reduce " if x["fix"]["pct"] < 0 else "Increase ") + P(x["variable"]) + " by "
+                     + twin.move_text(x["variable"], x["fix"]["pct"], r["units"]))
+    C.callout("Depends on your units", f"{_mv(_a)}, or {_mv(_b)}",
+              f"Both reach the target. **{P(_a['variable'])}** needs the smallest change in % of its level; "
+              f"**{P(_b['variable'])}** needs the smallest change relative to how much it normally varies (SD). "
+              "A % of level is only meaningful when the unit's zero is a true zero (kelvin, not °C or °F), "
+              "so pick by what each change costs you, not by the smaller number.", tone="warn")
 rec_rows = [{"lever": P(x["variable"]),
-             "smallest change for a 50% cut": f"{x['fix']['pct']:+.1f}%" if x["fix"] else f"not reachable within the allowed ±{x['max_pct']:.0f}%",
-             "cut at ±30%": f"{100 * x['rel_reduction_at_max_change']:.0f}%"} for x in r["recommendation"]]
+             "smallest change for a 50% cut": (("−" if x["fix"]["pct"] < 0 else "+") +
+                                               twin.move_text(x["variable"], x["fix"]["pct"], r["units"]))
+             if x["fix"] else f"not reachable within the allowed {twin.move_text(x['variable'], x['max_pct'], r['units'])}",
+             "cut at the largest allowed change": f"{100 * x['rel_reduction_at_max_change']:.0f}%"} for x in r["recommendation"]]
 st.dataframe(pd.DataFrame(rec_rows), hide_index=True, width="stretch")
 with st.expander("All discovered links"):
     links = [e for e in r["edges"] if not e["self_lag"]]

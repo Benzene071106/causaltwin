@@ -58,9 +58,9 @@
     "more_maintenance_real": 0.043803862997850995,
     "best_fix": {
       "variable": "load",
-      "pct": -10.5
+      "pct": -10.524231
     },
-    "sentence": "Reducing load by 10.5% is predicted to reduce failure probability by 50% (17.1% \u2192 8.5%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+    "sentence": "Reducing load by 10.5% (0.94 SD) is predicted to reduce failure probability by 50% (17.1% \u2192 8.5%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.24 SD) change)."
   },
   "runs": [
     {
@@ -99,9 +99,9 @@
       "more_maintenance_real": 0.03568881754736456,
       "best_fix": {
         "variable": "load",
-        "pct": -11.5
+        "pct": -11.450652
       },
-      "sentence": "Reducing load by 11.5% is predicted to reduce failure probability by 50% (17.1% \u2192 8.5%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 11.5% (1.01 SD) is predicted to reduce failure probability by 50% (17.1% \u2192 8.5%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.29 SD) change)."
     },
     {
       "seed": 12,
@@ -139,9 +139,9 @@
       "more_maintenance_real": 0.03446889180013079,
       "best_fix": {
         "variable": "load",
-        "pct": -12.5
+        "pct": -12.206186
       },
-      "sentence": "Reducing load by 12.5% is predicted to reduce failure probability by 51% (22.4% \u2192 10.9%)."
+      "sentence": "Reducing load by 12.2% (1.06 SD) is predicted to reduce failure probability by 50% (22.4% \u2192 11.1%)."
     },
     {
       "seed": 13,
@@ -178,9 +178,9 @@
       "more_maintenance_real": 0.043803862997850995,
       "best_fix": {
         "variable": "load",
-        "pct": -10.5
+        "pct": -10.524231
       },
-      "sentence": "Reducing load by 10.5% is predicted to reduce failure probability by 50% (17.1% \u2192 8.5%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 10.5% (0.94 SD) is predicted to reduce failure probability by 50% (17.1% \u2192 8.5%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.24 SD) change)."
     },
     {
       "seed": 14,
@@ -215,9 +215,9 @@
       "more_maintenance_real": 0.0512212822232881,
       "best_fix": {
         "variable": "load",
-        "pct": -14.0
+        "pct": -13.551516
       },
-      "sentence": "Reducing load by 14.0% is predicted to reduce failure probability by 51% (21.5% \u2192 10.5%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 13.6% (1.20 SD) is predicted to reduce failure probability by 50% (21.5% \u2192 10.8%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.31 SD) change)."
     },
     {
       "seed": 15,
@@ -255,9 +255,9 @@
       "more_maintenance_real": 0.08200523845453965,
       "best_fix": {
         "variable": "load",
-        "pct": -12.5
+        "pct": -12.049182
       },
-      "sentence": "Reducing load by 12.5% is predicted to reduce failure probability by 51% (23.0% \u2192 11.2%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 12.0% (1.04 SD) is predicted to reduce failure probability by 50% (23.0% \u2192 11.5%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.26 SD) change)."
     },
     {
       "seed": 16,
@@ -294,9 +294,9 @@
       "more_maintenance_real": 0.059577044116444995,
       "best_fix": {
         "variable": "load",
-        "pct": -10.5
+        "pct": -10.371741
       },
-      "sentence": "Reducing load by 10.5% is predicted to reduce failure probability by 51% (14.5% \u2192 7.1%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 10.4% (1.00 SD) is predicted to reduce failure probability by 50% (14.5% \u2192 7.2%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.33 SD) change)."
     },
     {
       "seed": 17,
@@ -333,9 +333,9 @@
       "more_maintenance_real": 0.08436796648678319,
       "best_fix": {
         "variable": "load",
-        "pct": -11.0
+        "pct": -10.731924
       },
-      "sentence": "Reducing load by 11.0% is predicted to reduce failure probability by 51% (16.6% \u2192 8.1%), while changing fan current produces negligible improvement (0.7% even at 30% change)."
+      "sentence": "Reducing load by 10.7% (0.96 SD) is predicted to reduce failure probability by 50% (16.6% \u2192 8.3%), while changing fan current produces negligible improvement (0.7% even at a 30.0% (1.14 SD) change)."
     },
     {
       "seed": 18,
@@ -372,9 +372,9 @@
       "more_maintenance_real": 0.06731254101741826,
       "best_fix": {
         "variable": "load",
-        "pct": -11.0
+        "pct": -11.009848
       },
-      "sentence": "Reducing load by 11.0% is predicted to reduce failure probability by 50% (13.8% \u2192 6.9%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 11.0% (1.03 SD) is predicted to reduce failure probability by 50% (13.8% \u2192 6.9%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.22 SD) change)."
     },
     {
       "seed": 19,
@@ -410,9 +410,9 @@
       "more_maintenance_real": 0.07873187152247753,
       "best_fix": {
         "variable": "load",
-        "pct": -12.5
+        "pct": -12.341676
       },
-      "sentence": "Reducing load by 12.5% is predicted to reduce failure probability by 51% (21.0% \u2192 10.3%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 12.3% (1.11 SD) is predicted to reduce failure probability by 50% (21.0% \u2192 10.4%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.22 SD) change)."
     },
     {
       "seed": 20,
@@ -448,9 +448,9 @@
       "more_maintenance_real": 0.08084548722727548,
       "best_fix": {
         "variable": "load",
-        "pct": -10.5
+        "pct": -10.556396
       },
-      "sentence": "Reducing load by 10.5% is predicted to reduce failure probability by 50% (16.7% \u2192 8.4%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 10.6% (0.97 SD) is predicted to reduce failure probability by 50% (16.7% \u2192 8.3%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.24 SD) change)."
     },
     {
       "seed": 21,
@@ -487,9 +487,9 @@
       "more_maintenance_real": 0.05278448320929636,
       "best_fix": {
         "variable": "load",
-        "pct": -11.5
+        "pct": -11.356503
       },
-      "sentence": "Reducing load by 11.5% is predicted to reduce failure probability by 51% (18.6% \u2192 9.2%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 11.4% (1.05 SD) is predicted to reduce failure probability by 50% (18.6% \u2192 9.3%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.33 SD) change)."
     },
     {
       "seed": 22,
@@ -525,9 +525,9 @@
       "more_maintenance_real": 0.06399546020036907,
       "best_fix": {
         "variable": "load",
-        "pct": -12.0
+        "pct": -11.598694
       },
-      "sentence": "Reducing load by 12.0% is predicted to reduce failure probability by 51% (22.2% \u2192 10.8%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 11.6% (1.07 SD) is predicted to reduce failure probability by 50% (22.2% \u2192 11.1%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.36 SD) change)."
     },
     {
       "seed": 23,
@@ -563,9 +563,9 @@
       "more_maintenance_real": 0.03569176681474573,
       "best_fix": {
         "variable": "load",
-        "pct": -12.5
+        "pct": -12.149493
       },
-      "sentence": "Reducing load by 12.5% is predicted to reduce failure probability by 51% (18.2% \u2192 8.8%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 12.1% (1.10 SD) is predicted to reduce failure probability by 50% (18.2% \u2192 9.0%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.21 SD) change)."
     },
     {
       "seed": 24,
@@ -602,9 +602,9 @@
       "more_maintenance_real": 0.07698090082569761,
       "best_fix": {
         "variable": "load",
-        "pct": -12.5
+        "pct": -12.031906
       },
-      "sentence": "Reducing load by 12.5% is predicted to reduce failure probability by 52% (18.5% \u2192 8.9%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 12.0% (1.08 SD) is predicted to reduce failure probability by 50% (18.5% \u2192 9.2%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.31 SD) change)."
     },
     {
       "seed": 25,
@@ -641,9 +641,9 @@
       "more_maintenance_real": 0.030089917380605274,
       "best_fix": {
         "variable": "load",
-        "pct": -11.5
+        "pct": -11.440803
       },
-      "sentence": "Reducing load by 11.5% is predicted to reduce failure probability by 50% (22.4% \u2192 11.1%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 11.4% (1.05 SD) is predicted to reduce failure probability by 50% (22.4% \u2192 11.2%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.45 SD) change)."
     },
     {
       "seed": 26,
@@ -680,9 +680,9 @@
       "more_maintenance_real": 0.03901596957924635,
       "best_fix": {
         "variable": "load",
-        "pct": -12.0
+        "pct": -11.638887
       },
-      "sentence": "Reducing load by 12.0% is predicted to reduce failure probability by 51% (19.3% \u2192 9.4%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 11.6% (1.06 SD) is predicted to reduce failure probability by 50% (19.3% \u2192 9.6%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.24 SD) change)."
     },
     {
       "seed": 27,
@@ -719,9 +719,9 @@
       "more_maintenance_real": 0.09535155061253535,
       "best_fix": {
         "variable": "load",
-        "pct": -11.5
+        "pct": -11.089462
       },
-      "sentence": "Reducing load by 11.5% is predicted to reduce failure probability by 51% (16.2% \u2192 7.9%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 11.1% (0.96 SD) is predicted to reduce failure probability by 50% (16.2% \u2192 8.1%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.31 SD) change)."
     },
     {
       "seed": 28,
@@ -758,9 +758,9 @@
       "more_maintenance_real": 0.05048515537597038,
       "best_fix": {
         "variable": "load",
-        "pct": -10.5
+        "pct": -10.377328
       },
-      "sentence": "Reducing load by 10.5% is predicted to reduce failure probability by 51% (14.2% \u2192 7.0%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 10.4% (0.93 SD) is predicted to reduce failure probability by 50% (14.2% \u2192 7.1%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.26 SD) change)."
     },
     {
       "seed": 29,
@@ -797,9 +797,9 @@
       "more_maintenance_real": 0.08088388342549874,
       "best_fix": {
         "variable": "load",
-        "pct": -10.5
+        "pct": -10.203743
       },
-      "sentence": "Reducing load by 10.5% is predicted to reduce failure probability by 51% (17.2% \u2192 8.4%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 10.2% (1.00 SD) is predicted to reduce failure probability by 50% (17.2% \u2192 8.6%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.51 SD) change)."
     },
     {
       "seed": 30,
@@ -833,9 +833,9 @@
       "more_maintenance_real": 0.049995140179877086,
       "best_fix": {
         "variable": "load",
-        "pct": -12.0
+        "pct": -11.60213
       },
-      "sentence": "Reducing load by 12.0% is predicted to reduce failure probability by 51% (19.9% \u2192 9.7%), while changing fan current produces negligible improvement (0.0% even at 30% change)."
+      "sentence": "Reducing load by 11.6% (1.05 SD) is predicted to reduce failure probability by 50% (19.9% \u2192 9.9%), while changing fan current produces negligible improvement (0.0% even at a 30.0% (1.38 SD) change)."
     }
   ]
 }

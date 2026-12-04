@@ -144,7 +144,7 @@ Added 4 Dec after a red-team review. The 90% range refits the **same** structure
 | Check | What it looks for | What the app does | Status |
 |---|---|---|---|
 | Feedback | The lever's past moves are predicted by variables it causes | Adds the loop to the twin and predicts the effect of moving the lever's **target** with the loop still acting | **Fixed** when the loop is visible in the logs: on the closed-loop red-team plant the prediction is within 1 point of the real cut on 5/5 seeds (before: 51–53% predicted, 21–22% real) |
-| Curvature | A squared lever term improves the KPI equation | Caps moves to the range the lever covered in the data (5th–95th percentile) and stops at the turning point | **Mitigated**: no more "a larger move makes failures worse" (before: an 80% target raised real risk by 53–76%), but the cut is still a straight-line estimate (1 of 5 seeds still promised 51% for a real 33%) |
+| Curvature | A squared lever term improves the KPI equation | Caps moves to the range the lever covered in the data (5th–95th percentile) and stops at the turning point | **Mitigated**: no more "a larger move makes failures worse" (before: an 80% target raised real risk by 53–76%), but the cut is still a straight-line estimate (1 of 5 seeds still promised 50% for a real 33%) |
 | Same-step link | Lever and KPI residuals correlate within one sample | Verdict **"Cannot tell from this data"** instead of a fix or "Call maintenance" | **Detected only**: the twin still cannot model same-step effects (5/5 coarse-logging and 5/5 same-step plants flagged) |
 | Hidden cause | Robustness value (Cinelli & Hazlett 2020) of the weakest link on the lever's path | Shows how strong an unlogged cause would have to be to erase the link | **Quantified only**: logs cannot rule a hidden cause out |
 
@@ -155,6 +155,14 @@ How often they fire (`scripts/structure_checks_eval.py`, `results/structure_chec
 - **What they miss.** With the slow ambient-temperature confounder hidden, the twin's pick was wrong on 26 of 100 plants and **no check fired on any of them**. A hidden cause that acts with a delay looks exactly like a real lagged effect in logs; only an experiment (Evidence → Next experiment) can expose it.
 
 The checks run on the *Your data* page (section 4, with the verdict in section 5) and on Diagnosis (a "Structure checks" row under the fix; all pass on the demo plant in both regimes, so the demo numbers are unchanged). The headline benchmark numbers above do not use the checks and are unchanged; the event demo's mean error moved from 1.7 to 1.6 points because the maintenance schedule is flagged as following the plant (closed-loop and open-loop effects differ by 0.5%).
+
+### Uploads: units, zero-centred columns and KPI direction
+
+Three more red-team findings were on the *Your data* page and are fixed there (the simulated plant's pages keep their fixed physical units and are unchanged):
+
+- **Which values are bad.** Without failure events, failure is the KPI's worst 10%, and the user now says whether high or low values are bad. Before, it was always the top 10%, so on a yield-like KPI every recommendation pointed the wrong way. The "several levers together" fix also assumed failures rise with the KPI; with real failure events at low KPI values it moved the levers the wrong way (+261% risk in the test). Both now follow the failure model's direction.
+- **Zero-centred columns** (z-scored exports, signals that cross zero) have no meaningful "%". Their moves are now in standard deviations; before, such a file got "Call maintenance" although its levers worked.
+- **Units.** "Smallest % change" depends on where a unit puts its zero: the same lever logged in kelvin instead of °C moves by a tiny % and wins. This cannot be fixed from data, because only the user knows whether a unit's zero is a true zero. The page now also ranks levers by how far they must move relative to their normal variation (SDs, which no unit changes), and when the two rankings disagree it shows both and says to choose by cost. Every move is shown with its size in SDs.
 
 ## Results: simulated machine (ground truth known)
 

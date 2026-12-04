@@ -11,6 +11,7 @@ from .discovery import parents_of, run_pcmci
 from .events import physical_units
 
 MIN_FAILURES = 5   # fewer failures cannot pin down P(failure | KPI)
+MAX_PCT = 30.0     # largest move of a %-of-level lever
 
 
 def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[str] | None = None,
@@ -56,13 +57,28 @@ def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[st
                 X[v], units[v]["nominal"], units[v]["scale"],
                 vertex=checks["levers"][v]["curvature"]["vertex"] if checks["levers"][v]["curvature"]["curved"] else None)
             for v in levers}
-    rec = twin.smallest_fix(scm, fm, frame[kpi], kpi, levers, units,
+    # A %-of-level lever also keeps the +-30% limit; an SD-basis lever (a column that crosses
+    # zero) is limited by the observed range alone.
+    caps = {v: ((min(d, MAX_PCT), min(u, MAX_PCT)) if units[v]["basis"] == "pct" else (d, u))
+            for v, (d, u) in caps.items()}
+    search = max([MAX_PCT] + [max(c) for c in caps.values()])
+    rec = twin.smallest_fix(scm, fm, frame[kpi], kpi, levers, units, max_pct=search,
                             target_rel_reduction=target_rel_reduction, effects=effects, caps=caps)
-    combos = twin.combined_fix(scm, fm, frame[kpi], kpi, levers, units,
+    combos = twin.combined_fix(scm, fm, frame[kpi], kpi, levers, units, max_pct=search,
                                target_rel_reduction=target_rel_reduction, max_size=min(3, len(levers)),
                                effects=effects, caps=caps)
     same_step = [v for v in levers if checks["levers"][v]["same_step"]["same_step"]]
-    plan = twin.fix_plan(rec, combos, scm, kpi, [c for c in cols if c not in levers], same_step=same_step)
+    plan = twin.fix_plan(rec, combos, scm, kpi, [c for c in cols if c not in levers], same_step=same_step,
+                         units=units)
+    # "Smallest %" depends on where each unit puts its zero (degC vs K): if the lever that
+    # needs the smallest move relative to its normal variation (SDs, unit-free) differs from
+    # the smallest-% lever, report both so the choice is made on cost, not on units.
+    fixed = [x for x in rec if x["fix"]]
+    unit_sensitive = None
+    if fixed:
+        by_sd = min(fixed, key=lambda x: twin.move_size(x["variable"], x["fix"]["pct"], units))
+        if by_sd["variable"] != fixed[0]["variable"]:
+            unit_sensitive = {"smallest_pct": fixed[0], "smallest_sd": by_sd}
     corr = lagged_correlation_parents(X, kpi, max_lag=tau_max)
     causes = parents_of(res["edges"], kpi)
     corr_flag = corr.loc[corr.flagged, "source"].tolist()
@@ -80,4 +96,4 @@ def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[st
             "open_loop_effects": {v: twin.total_effect(scm, v, kpi) for v in fb},
             "checks": checks, "structure_ok": checks["structure_ok"],
             "check_messages": assumptions.messages(
-                checks, kpi, {v: (twin.total_effect(scm, v, kpi), effects[v]) for v in fb}), "caps": caps}
+                checks, kpi, {v: (twin.total_effect(scm, v, kpi), effects[v]) for v in fb}), "caps": caps, "unit_sensitive": unit_sensitive}
