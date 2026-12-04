@@ -12,8 +12,10 @@ miss the truth (red-team, 4 Dec: a closed-loop plant promised 52%, delivered 21%
                never gets. FIX: add the feedback links and predict the closed-loop effect
                (`closed_loop_effect`), i.e. the effect of moving the controller's target.
   curvature    The lever's effect on the KPI is curved (an optimum, saturation). A straight
-               line extrapolates past the bend. MITIGATION: flag it and cap moves to the
-               range the lever actually covered in the data (`observed_range_cap`).
+               line extrapolates past the bend. FIX: cap moves to the range the lever covered
+               in the data and at the turning point (`observed_range_cap`), and size the fix
+               with the more cautious of a quadratic model and the straight line
+               (`curved_model`, `curved_fix`).
   same_step    Lever and KPI move together within one sample, which a lagged twin cannot
                see: either the effect lands faster than the logging interval, or a hidden
                cause drives both. DETECTION ONLY: the twin cannot tell which, so "no lever
@@ -261,8 +263,9 @@ def messages(checks: dict, kpi: str, loop_effects: dict | None = None) -> list[d
             out.append({"lever": v, "check": "curvature", "tone": "warn",
                         "text": f"The effect of {n(v)} on {n(kpi)} is curved, not a straight line"
                                 + (f" (it turns near {vx:.4g})" if vx is not None else "")
-                                + ". Moves are capped to the range the data covered and stop at the turn, "
-                                  "but the predicted cut is still a straight-line estimate and may be too high."})
+                                + ". Moves are capped to the range the data covered and stop at the turn, and the fix "
+                                  "for this lever is sized with the more cautious of a curved (quadratic) model and the "
+                                  "straight line. In our tests that erred low (it promised less than the plant gave)."})
         if r["same_step"]["same_step"]:
             out.append({"lever": v, "check": "same_step", "tone": "warn",
                         "text": f"{n(v)} and {n(kpi)} move together within one sample (correlation "
@@ -277,3 +280,93 @@ def messages(checks: dict, kpi: str, loop_effects: dict | None = None) -> list[d
                                 "variable on its path to erase the link. Logs alone cannot rule that out; "
                                 "a switchback test can."})
     return out
+
+
+# ---------------------------------------------------------------- failure driver
+def auc(x: np.ndarray, y: np.ndarray) -> float:
+    """Area under the ROC curve of score x for 0/1 labels y, direction-free (>= 0.5)."""
+    from scipy.stats import rankdata
+    y = np.asarray(y, dtype=int)
+    n1, n0 = int(y.sum()), int(len(y) - y.sum())
+    if n1 == 0 or n0 == 0:
+        return 0.5
+    r = rankdata(np.asarray(x, dtype=float))
+    a = (r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)
+    return float(max(a, 1 - a))
+
+
+def failure_driver_check(frame: pd.DataFrame, kpi: str, failure: pd.Series,
+                         margin: float = 0.05) -> dict:
+    """Does another column tell failures apart better than the chosen KPI?
+
+    The twin models failure ONLY through the KPI (P(failure | KPI)), so if failures follow
+    another sensor, every recommendation targets the wrong quantity (red-team, 4 Dec:
+    failures driven by vibration, KPI = temperature -> 'Call maintenance' on 5/5 plants,
+    never naming the lever that drives vibration). Compares each column's AUC for the
+    failure label, at the same step; flags the best other column when it beats the KPI
+    by at least `margin`."""
+    y = failure.to_numpy()
+    scores = {c: auc(frame[c].to_numpy(), y) for c in frame.columns if c != "failure"}
+    k = scores[kpi]
+    best = max((c for c in scores if c != kpi), key=scores.get, default=None)
+    flagged = best is not None and scores[best] >= k + margin
+    return {"kpi": kpi, "kpi_auc": k, "best": best, "best_auc": scores.get(best),
+            "flagged": bool(flagged), "aucs": scores}
+
+
+# ---------------------------------------------------------------- curved effect
+def curved_model(df: pd.DataFrame, lever: str, kpi: str, tau_max: int = 3) -> dict:
+    """Quadratic lagged model of the KPI on the lever, the one `curvature_check` tests:
+    KPI_t = c + sum rho_l KPI_{t-l} + sum b1_l x_{t-l} + sum b2_l x_{t-l}^2, x = lever - mean."""
+    X = df[[lever, kpi]].to_numpy(dtype=float)
+    L = tau_max
+    mu = X[:, 0].mean()
+    own = _lagmat(X, [1], range(1, L + 1), L)
+    lin = _lagmat(X, [0], range(1, L + 1), L) - mu
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        fit = sm.OLS(X[L:, 1], sm.add_constant(np.column_stack([own, lin, lin ** 2]))).fit()
+    p = fit.params
+    return {"mu": float(mu), "R": float(p[1:1 + L].sum()), "B1": float(p[1 + L:1 + 2 * L].sum()),
+            "B2": float(p[1 + 2 * L:].sum()), "x": X[:, 0] - mu}
+
+
+def curved_kpi_shift(cm: dict, d: float) -> np.ndarray:
+    """Long-run KPI change at each step when the lever's level moves by d (data units):
+    the straight part B1 d, the bend B2 d^2, and 2 B2 d x (the bend's effect depends on where
+    the lever already is), all carried through the KPI's own memory 1 / (1 - R)."""
+    return (cm["B1"] * d + cm["B2"] * (2 * cm["x"] * d + d * d)) / (1.0 - cm["R"])
+
+
+def curved_fix(cm: dict, fm, kpi_series: pd.Series, d_per_pct: float, target: float,
+               down: float, up: float, step: float, linear_shift_per_pct: float | None = None) -> dict:
+    """Smallest move (in % of the lever's unit, step `step`) whose predicted cut reaches
+    `target`, within (down, up), plus the best cut reachable in that range.
+
+    The prediction is the MORE CAUTIOUS of the curved model and the straight-line twin
+    (`linear_shift_per_pct`: the twin's KPI shift per 1%): on a real bend the curved model
+    stops the overpromise; on a false curvature flag (a linear plant) a spurious bend cannot
+    promise more than the twin does (event demo machine 11: curved alone promised 51%, real 34%)."""
+    k = kpi_series.to_numpy(dtype=float)
+    p0 = float(fm.prob(k).mean())
+
+    def cut(pct):
+        p1 = float(fm.prob(k + curved_kpi_shift(cm, pct * d_per_pct)).mean())
+        if linear_shift_per_pct is not None:
+            p1 = max(p1, float(fm.prob(k + linear_shift_per_pct * pct).mean()))
+        return p1, (p0 - p1) / p0 if p0 else 0.0
+
+    best, top = None, (0.0, 0.0)
+    for pct in np.arange(step, max(down, up) + 1e-9, step):
+        for sign in (-1, 1):
+            if pct > (down if sign < 0 else up) + 1e-9:
+                continue
+            p1, r = cut(sign * pct)
+            if r > top[1]:
+                top = (float(round(sign * pct, 6)), r)
+            if best is None and r >= target:
+                best = {"pct": float(round(sign * pct, 6)), "p_fail_before": p0, "p_fail_after": p1,
+                        "abs_reduction": p0 - p1, "rel_reduction": r, "model": "curved"}
+        if best:
+            break
+    return {"fix": best, "best_pct": top[0], "best_rel_reduction": top[1]}

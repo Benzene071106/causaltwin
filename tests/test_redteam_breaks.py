@@ -44,3 +44,16 @@ def test_u_shape_flagged_and_never_past_the_turn():
     o = breaks.run("u_shape_offset", 0)
     assert "curvature" in o["flags"]["a"] and not o["structure_ok"]
     assert o["plan"] != "single" or o["pct"] >= -10.5  # optimum at a = 9, i.e. -10% of 10
+
+
+def test_u_shape_curved_model_no_longer_overpromises():
+    # before (straight line): promised 50-51% at -10.5%, real 33%. Now the bend is modelled:
+    # the best reachable cut is predicted below the real one (conservative), never above.
+    from causaltwin import pipeline
+    for s in range(3):
+        df = breaks.sim("u_shape_offset", s)[["a", "b", "y", "failure"]]
+        r = pipeline.analyse(df, "y", ["a", "b"], ["a", "b"], target_rel_reduction=0.25)
+        x = next(x for x in r["recommendation"] if x["variable"] == "a")
+        assert x["model"] == "curved"
+        real = breaks.true_cut("u_shape_offset", s, "a", x["curved_best_pct"], r["units"]["a"]["nominal"])
+        assert real - 0.12 < x["rel_reduction_at_max_change"] <= real + 0.02

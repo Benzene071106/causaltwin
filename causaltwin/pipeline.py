@@ -67,6 +67,23 @@ def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[st
     combos = twin.combined_fix(scm, fm, frame[kpi], kpi, levers, units, max_pct=search,
                                target_rel_reduction=target_rel_reduction, max_size=min(3, len(levers)),
                                effects=effects, caps=caps)
+    # Curved effect: re-size the fix of each flagged lever with the quadratic model, so the
+    # predicted cut follows the bend instead of a straight line.
+    for x in rec:
+        v = x["variable"]
+        if not checks["levers"][v]["curvature"]["curved"]:
+            continue
+        cm = assumptions.curved_model(X, v, kpi, tau_max)
+        k = twin.sd_per_pct(v, units)
+        lin = (effects or {}).get(v, twin.total_effect(scm, v, kpi)) * twin.to_model_delta(v, 1.0, units)
+        cf = assumptions.curved_fix(cm, fm, frame[kpi], twin.to_model_delta(v, 1.0, units),
+                                    target_rel_reduction, *caps[v], step=(0.01 / k if k else 0.5),
+                                    linear_shift_per_pct=lin)
+        x.update(fix=cf["fix"], rel_reduction_at_max_change=cf["best_rel_reduction"], model="curved",
+                 curved_best_pct=cf["best_pct"])
+    rec.sort(key=lambda r: (twin.move_size(r["variable"], r["fix"]["pct"], units)
+                            if any(units[v]["basis"] == "sd" for v in levers) else abs(r["fix"]["pct"]))
+             if r["fix"] else float("inf"))
     same_step = [v for v in levers if checks["levers"][v]["same_step"]["same_step"]]
     plan = twin.fix_plan(rec, combos, scm, kpi, [c for c in cols if c not in levers], same_step=same_step,
                          units=units)
@@ -79,6 +96,8 @@ def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[st
         by_sd = min(fixed, key=lambda x: twin.move_size(x["variable"], x["fix"]["pct"], units))
         if by_sd["variable"] != fixed[0]["variable"]:
             unit_sensitive = {"smallest_pct": fixed[0], "smallest_sd": by_sd}
+    # Failure is modelled only through the KPI: check that the KPI is what failures follow.
+    driver = None if derived else assumptions.failure_driver_check(X, kpi, failure)
     corr = lagged_correlation_parents(X, kpi, max_lag=tau_max)
     causes = parents_of(res["edges"], kpi)
     corr_flag = corr.loc[corr.flagged, "source"].tolist()
@@ -96,4 +115,5 @@ def analyse(frame: pd.DataFrame, kpi: str, levers: list[str], exogenous: list[st
             "open_loop_effects": {v: twin.total_effect(scm, v, kpi) for v in fb},
             "checks": checks, "structure_ok": checks["structure_ok"],
             "check_messages": assumptions.messages(
-                checks, kpi, {v: (twin.total_effect(scm, v, kpi), effects[v]) for v in fb}), "caps": caps, "unit_sensitive": unit_sensitive}
+                checks, kpi, {v: (twin.total_effect(scm, v, kpi), effects[v]) for v in fb}), "caps": caps, "unit_sensitive": unit_sensitive,
+            "failure_driver": driver}

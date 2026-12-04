@@ -123,3 +123,10 @@ def test_fix_plan_cannot_tell_when_fix_lever_moves_same_step():
     assert "unconfirmed" in twin.plan_sentence(plan, units, 0.5)
     none = twin.fix_plan([dict(r, fix=None) for r in rec], [], scm, "y", [], same_step=["b"])
     assert none["kind"] == "cannot_tell" and none["estimate"] is None
+
+
+def test_curved_model_recovers_bend():
+    cm = A.curved_model(plant("curve"), "a", "y")
+    assert cm["B2"] > 0.3 and abs(cm["B1"]) < 0.3          # y = 0.6 a(-1)^2 around a = 10
+    d = A.curved_kpi_shift(cm, 1.0)
+    assert d.mean() > 0 and np.isclose(A.curved_kpi_shift(cm, 0.0), 0).all()
