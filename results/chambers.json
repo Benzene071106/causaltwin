@@ -1,0 +1,8318 @@
+{
+ "data": "Causal Chambers wind tunnel (real lab hardware, not an industrial plant); train wt_walks_v1 actuators_random_walk_1..16, test wt_validate_v1",
+ "protocol": "docs/causal-chambers-preregistration.md",
+ "settings": {
+  "tau_max": 3,
+  "alpha": 0.01,
+  "fdr": "none"
+ },
+ "n_effect_pairs": 132,
+ "real_effect_classes": {
+  "effect": 62,
+  "null": 61,
+  "ambiguous": 9
+ },
+ "real_experiments": [
+  {
+   "file": "validate_hatch_mic",
+   "actuator": "hatch",
+   "low": 0.0,
+   "high": 45.0,
+   "n_rows": 4000,
+   "sensors": {
+    "current_in": {
+     "effect": 0.07983793344834567,
+     "p": 0.4146858925748801,
+     "class": "null"
+    },
+    "current_out": {
+     "effect": -1.9241018525463005,
+     "p": 9.250652175907005e-06,
+     "class": "effect"
+    },
+    "rpm_in": {
+     "effect": -23.177683880268432,
+     "p": 1.5829299609954815e-13,
+     "class": "effect"
+    },
+    "rpm_out": {
+     "effect": 16.783957003710384,
+     "p": 3.12113123176517e-92,
+     "class": "effect"
+    },
+    "pressure_upwind": {
+     "effect": 10.671355084661627,
+     "p": 4.6648984053753885e-118,
+     "class": "effect"
+    },
+    "pressure_downwind": {
+     "effect": 10.447223289957037,
+     "p": 3.6522900808117596e-128,
+     "class": "effect"
+    },
+    "pressure_ambient": {
+     "effect": -0.6504820042464416,
+     "p": 0.07068948531055567,
+     "class": "null"
+    },
+    "pressure_intake": {
+     "effect": 0.04577214039454702,
+     "p": 0.9205402632604315,
+     "class": "null"
+    },
+    "mic": {
+     "effect": 57.17606971424283,
+     "p": 6.351073540728503e-14,
+     "class": "effect"
+    },
+    "signal_1": {
+     "effect": -0.01694229855746432,
+     "p": 0.11403469707789407,
+     "class": "null"
+    },
+    "signal_2": {
+     "effect": 0.007901447536188488,
+     "p": 0.46189364500709645,
+     "class": "null"
+    }
+   }
+  },
+  {
+   "file": "validate_hatch_pressures",
+   "actuator": "hatch",
+   "low": 0.0,
+   "high": 45.0,
+   "n_rows": 50,
+   "sensors": {
+    "current_in": {
+     "effect": 0.09544334975373658,
+     "p": 0.9841872119245625,
+     "class": "null"
+    },
+    "current_out": {
+     "effect": 0.827175697865357,
+     "p": 0.2631332179286808,
+     "class": "null"
+    },
+    "rpm_in": {
+     "effect": 12.174275515701993,
+     "p": 1.304364095878204e-05,
+     "class": "effect"
+    },
+    "rpm_out": {
+     "effect": -1.3668012446762532,
+     "p": 0.944519901390327,
+     "class": "null"
+    },
+    "pressure_upwind": {
+     "effect": -6.095225266835769,
+     "p": 3.844456230065202e-27,
+     "class": "effect"
+    },
+    "pressure_downwind": {
+     "effect": -9.84128694581159,
+     "p": 6.317264797596468e-36,
+     "class": "effect"
+    },
+    "pressure_ambient": {
+     "effect": 0.07944632595172152,
+     "p": 0.29509315786951057,
+     "class": "null"
+    },
+    "pressure_intake": {
+     "effect": -1.4393344622367295,
+     "p": 5.555638961667694e-12,
+     "class": "effect"
+    },
+    "mic": {
+     "effect": -1.9936371100164365,
+     "p": 0.9770523141114421,
+     "class": "null"
+    },
+    "signal_1": {
+     "effect": 0.125,
+     "p": 0.13617150736886952,
+     "class": "null"
+    },
+    "signal_2": {
+     "effect": 0.0006157635467980427,
+     "p": 0.9940894887161942,
+     "class": "null"
+    }
+   }
+  },
+  {
+   "file": "validate_hatch_rpms",
+   "actuator": "hatch",
+   "low": 0.0,
+   "high": 45.0,
+   "n_rows": 200,
+   "sensors": {
+    "current_in": {
+     "effect": -4.30016218721039,
+     "p": 0.0691451624567799,
+     "class": "null"
+    },
+    "current_out": {
+     "effect": 0.5836808773555617,
+     "p": 0.1386020805598128,
+     "class": "null"
+    },
+    "rpm_in": {
+     "effect": 20.732008814504752,
+     "p": 1.0079214650341306e-17,
+     "class": "effect"
+    },
+    "rpm_out": {
+     "effect": -349.5167505584236,
+     "p": 1.4588577916220752e-263,
+     "class": "effect"
+    },
+    "pressure_upwind": {
+     "effect": -5.4581547343259444,
+     "p": 1.0027964736617764e-17,
+     "class": "effect"
+    },
+    "pressure_downwind": {
+     "effect": -7.638927504885942,
+     "p": 8.596021236416679e-28,
+     "class": "effect"
+    },
+    "pressure_ambient": {
+     "effect": -0.03259029709442984,
+     "p": 0.9466937559068733,
+     "class": "null"
+    },
+    "pressure_intake": {
+     "effect": -1.74946902996453,
+     "p": 0.002390230006329241,
+     "class": "ambiguous"
+    },
+    "mic": {
+     "effect": -92.48018999073219,
+     "p": 0.006950272773939419,
+     "class": "ambiguous"
+    },
+    "signal_1": {
+     "effect": 0.07199310060755826,
+     "p": 0.0914069546544652,
+     "class": "null"
+    },
+    "signal_2": {
+     "effect": 0.005946864380599326,
+     "p": 0.873558331748919,
+     "class": "null"
+    }
+   }
+  },
+  {
+   "file": "validate_load_in",
+   "actuator": "load_in",
+   "low": 0.009999999776482582,
+   "high": 1.0,
+   "n_rows": 50,
+   "sensors": {
+    "current_in": {
+     "effect": 187.015,
+     "p": 1.4825206820190436e-30,
+     "class": "effect"
+    },
+    "current_out": {
+     "effect": -3.045000000000016,
+     "p": 0.009430904534966712,
+     "class": "ambiguous"
+    },
+    "rpm_in": {
+     "effect": 2611.396563720703,
+     "p": 3.965837787811632e-71,
+     "class": "effect"
+    },
+    "rpm_out": {
+     "effect": 1102.5220666503906,
+     "p": 4.1590783299685787e-51,
+     "class": "effect"
+    },
+    "pressure_upwind": {
+     "effect": 26.40156250000291,
+     "p": 9.31847825984393e-48,
+     "class": "effect"
+    },
+    "pressure_downwind": {
+     "effect": 15.728125000008731,
+     "p": 1.6863116372598516e-38,
+     "class": "effect"
+    },
+    "pressure_ambient": {
+     "effect": -0.1043750000098953,
+     "p": 0.6406322423966733,
+     "class": "null"
+    },
+    "pressure_intake": {
+     "effect": -2.8775000000023283,
+     "p": 2.1209827050013035e-10,
+     "class": "effect"
+    },
+    "mic": {
+     "effect": 118.47999999999999,
+     "p": 0.019224765822981188,
+     "class": "ambiguous"
+    },
+    "signal_1": {
+     "effect": -0.050000000000000266,
+     "p": 0.5463698089289998,
+     "class": "null"
+    },
+    "signal_2": {
+     "effect": 0.040000000000000036,
+     "p": 0.5976198029649925,
+     "class": "null"
+    }
+   }
+  },
+  {
+   "file": "validate_load_in_current_out",
+   "actuator": "load_in",
+   "low": 0.009999999776482582,
+   "high": 1.0,
+   "n_rows": 100,
+   "sensors": {
+    "current_in": {
+     "effect": 171.12883564522906,
+     "p": 1.0729949437472884e-68,
+     "class": "effect"
+    },
+    "current_out": {
+     "effect": -36.697667087011325,
+     "p": 2.912957080605526e-22,
+     "class": "effect"
+    },
+    "rpm_in": {
+     "effect": 1769.529958948662,
+     "p": 3.464733151168327e-71,
+     "class": "effect"
+    },
+    "rpm_out": {
+     "effect": 213.34619520330898,
+     "p": 5.905964152389081e-114,
+     "class": "effect"
+    },
+    "pressure_upwind": {
+     "effect": 28.100445959425997,
+     "p": 1.650969413814159e-52,
+     "class": "effect"
+    },
+    "pressure_downwind": {
+     "effect": 16.163021490123356,
+     "p": 3.140188562057899e-36,
+     "class": "effect"
+    },
+    "pressure_ambient": {
+     "effect": -0.8481307797337649,
+     "p": 0.25639239535889363,
+     "class": "null"
+    },
+    "pressure_intake": {
+     "effect": -3.871134799279389,
+     "p": 1.8607170893489086e-06,
+     "class": "effect"
+    },
+    "mic": {
+     "effect": 148.30327868852459,
+     "p": 0.005889884276825398,
+     "class": "ambiguous"
+    },
+    "signal_1": {
+     "effect": -0.02858343841950406,
+     "p": 0.6746450156439441,
+     "class": "null"
+    },
+    "signal_2": {
+     "effect": -0.028058007566204246,
+     "p": 0.6665836305608535,
+     "class": "null"
+    }
+   }
+  },
+  {
+   "file": "validate_load_in_mic",
+   "actuator": "load_in",
+   "low": 0.009999999776482582,
+   "high": 1.0,
+   "n_rows": 200,
+   "sensors": {
+    "current_in": {
+     "effect": 192.75076625464777,
+     "p": 5.448210268492821e-133,
+     "class": "effect"
+    },
+    "current_out": {
+     "effect": -1.940696914882892,
+     "p": 0.00023875261959369705,
+     "class": "ambiguous"
+    },
+    "rpm_in": {
+     "effect": 2614.645414208086,
+     "p": 4.601051690273562e-234,
+     "class": "effect"
+    },
+    "rpm_out": {
+     "effect": 1105.354365063126,
+     "p": 1.2221024787787405e-223,
+     "class": "effect"
+    },
+    "pressure_upwind": {
+     "effect": 26.292555396430544,
+     "p": 2.9141483561371567e-34,
+     "class": "effect"
+    },
+    "pressure_downwind": {
+     "effect": 15.245725932065398,
+     "p": 2.1961740303066693e-15,
+     "class": "effect"
+    },
+    "pressure_ambient": {
+     "effect": -0.8090353670413606,
+     "p": 0.6499210781586656,
+     "class": "null"
+    },
+    "pressure_intake": {
+     "effect": -2.94849685333611,
+     "p": 0.08993437446935776,
+     "class": "null"
+    },
+    "mic": {
+     "effect": 166.4673650889358,
+     "p": 8.747286226536415e-09,
+     "class": "effect"
+    },
+    "signal_1": {
+     "effect": 0.03710682343483063,
+     "p": 0.39081610303314784,
+     "class": "null"
+    },
+    "signal_2": {
+     "effect": -0.05926540046226547,
+     "p": 0.1136720012844607,
+     "class": "null"
+    }
+   }
+  },
+  {
+   "file": "validate_load_out",
+   "actuator": "load_out",
+   "low": 0.009999999776482582,
+   "high": 1.0,
+   "n_rows": 49,
+   "sensors": {
+    "current_in": {
+     "effect": -1.4632107023411436,
+     "p": 0.06300861544568852,
+     "class": "null"
+    },
+    "current_out": {
+     "effect": 190.3931856187291,
+     "p": 6.760149976781109e-31,
+     "class": "effect"
+    },
+    "rpm_in": {
+     "effect": 886.7163936142936,
+     "p": 6.203666070931832e-48,
+     "class": "effect"
+    },
+    "rpm_out": {
+     "effect": 2536.3045835973426,
+     "p": 8.4128998187814e-68,
+     "class": "effect"
+    },
+    "pressure_upwind": {
+     "effect": -17.812891931447666,
+     "p": 5.2158909451125294e-30,
+     "class": "effect"
+    },
+    "pressure_downwind": {
+     "effect": -26.02878083194082,
+     "p": 9.764443804931112e-36,
+     "class": "effect"
+    },
+    "pressure_ambient": {
+     "effect": 0.12033601588336751,
+     "p": 0.8735549086518688,
+     "class": "null"
+    },
+    "pressure_intake": {
+     "effect": -1.4691549958224641,
+     "p": 0.025680059198787464,
+     "class": "ambiguous"
+    },
+    "mic": {
+     "effect": 152.64088628762542,
+     "p": 0.004527474090633294,
+     "class": "ambiguous"
+    },
+    "signal_1": {
+     "effect": -0.05581103678929766,
+     "p": 0.4650702003390103,
+     "class": "null"
+    },
+    "signal_2": {
+     "effect": 0.011705685618729422,
+     "p": 0.8784080634908267,
+     "class": "null"
+    }
+   }
+  },
+  {
+   "file": "validate_load_out_current_in",
+   "actuator": "load_out",
+   "low": 0.009999999776482582,
+   "high": 1.0,
+   "n_rows": 100,
+   "sensors": {
+    "current_in": {
+     "effect": -24.74884953981592,
+     "p": 1.4437868445961939e-12,
+     "class": "effect"
+    },
+    "current_out": {
+     "effect": 144.87860144057623,
+     "p": 9.5042183957962e-58,
+     "class": "effect"
+    },
+    "rpm_in": {
+     "effect": 56.09191127622944,
+     "p": 3.2698160251489542e-77,
+     "class": "effect"
+    },
+    "rpm_out": {
+     "effect": 1553.7818538059755,
+     "p": 1.791724655712384e-101,
+     "class": "effect"
+    },
+    "pressure_upwind": {
+     "effect": -13.998164890959742,
+     "p": 4.582580673879312e-14,
+     "class": "effect"
+    },
+    "pressure_downwind": {
+     "effect": -21.69245198079443,
+     "p": 1.9132164719829266e-24,
+     "class": "effect"
+    },
+    "pressure_ambient": {
+     "effect": 0.40503388855722733,
+     "p": 0.8166937373892041,
+     "class": "null"
+    },
+    "pressure_intake": {
+     "effect": -2.052108343341388,
+     "p": 0.19237445078366366,
+     "class": "null"
+    },
+    "mic": {
+     "effect": -0.19587835134052511,
+     "p": 0.9972583354465051,
+     "class": "null"
+    },
+    "signal_1": {
+     "effect": -0.023509403761504455,
+     "p": 0.7243926302198576,
+     "class": "null"
+    },
+    "signal_2": {
+     "effect": -0.05272108843537415,
+     "p": 0.42442119221272917,
+     "class": "null"
+    }
+   }
+  },
+  {
+   "file": "validate_load_out_mic",
+   "actuator": "load_out",
+   "low": 0.009999999776482582,
+   "high": 1.0,
+   "n_rows": 200,
+   "sensors": {
+    "current_in": {
+     "effect": -2.2511278195488558,
+     "p": 3.724090179823834e-06,
+     "class": "effect"
+    },
+    "current_out": {
+     "effect": 186.21954887218044,
+     "p": 1.0072189601468341e-140,
+     "class": "effect"
+    },
+    "rpm_in": {
+     "effect": 776.5828279500021,
+     "p": 8.561117549241485e-221,
+     "class": "effect"
+    },
+    "rpm_out": {
+     "effect": 2514.8168841904567,
+     "p": 1.195717550192324e-227,
+     "class": "effect"
+    },
+    "pressure_upwind": {
+     "effect": -15.688964598986786,
+     "p": 2.1603374904018932e-48,
+     "class": "effect"
+    },
+    "pressure_downwind": {
+     "effect": -23.624894266919,
+     "p": 8.991367845967276e-73,
+     "class": "effect"
+    },
+    "pressure_ambient": {
+     "effect": 0.12401315789611544,
+     "p": 0.9143140321192899,
+     "class": "null"
+    },
+    "pressure_intake": {
+     "effect": -1.1776981516304659,
+     "p": 0.1649049760333733,
+     "class": "null"
+    },
+    "mic": {
+     "effect": 94.34849624060152,
+     "p": 6.784480101243215e-05,
+     "class": "effect"
+    },
+    "signal_1": {
+     "effect": 0.08928571428571441,
+     "p": 0.052000026461815396,
+     "class": "null"
+    },
+    "signal_2": {
+     "effect": 0.041478696741855,
+     "p": 0.39358377811722556,
+     "class": "null"
+    }
+   }
+  },
+  {
+   "file": "validate_load_out_pressure_intake",
+   "actuator": "load_out",
+   "low": 0.009999999776482582,
+   "high": 1.0,
+   "n_rows": 3000,
+   "sensors": {
+    "current_in": {
+     "effect": -1.9214265078447852,
+     "p": 6.64768583398469e-58,
+     "class": "effect"
+    },
+    "current_out": {
+     "effect": 186.12685897150982,
+     "p": 0.0,
+     "class": "effect"
+    },
+    "rpm_in": {
+     "effect": 768.9094628556029,
+     "p": 0.0,
+     "class": "effect"
+    },
+    "rpm_out": {
+     "effect": 2521.7087304259967,
+     "p": 0.0,
+     "class": "effect"
+    },
+    "pressure_upwind": {
+     "effect": -20.053564082016237,
+     "p": 1.1288636509455816e-32,
+     "class": "effect"
+    },
+    "pressure_downwind": {
+     "effect": -26.403106283891248,
+     "p": 9.43314839174212e-55,
+     "class": "effect"
+    },
+    "pressure_ambient": {
+     "effect": -2.1341503372386796,
+     "p": 0.1949689330165548,
+     "class": "null"
+    },
+    "pressure_intake": {
+     "effect": -2.8953814961278113,
+     "p": 0.08224997261407807,
+     "class": "null"
+    },
+    "mic": {
+     "effect": 105.731014711765,
+     "p": 1.0732893854565962e-67,
+     "class": "effect"
+    },
+    "signal_1": {
+     "effect": 0.004367971909862656,
+     "p": 0.18977737904744532,
+     "class": "null"
+    },
+    "signal_2": {
+     "effect": 0.0013595048668829657,
+     "p": 0.6720169310043175,
+     "class": "null"
+    }
+   }
+  },
+  {
+   "file": "validate_pot_1",
+   "actuator": "pot_1",
+   "low": 0.0,
+   "high": 255.0,
+   "n_rows": 200,
+   "sensors": {
+    "current_in": {
+     "effect": 0.29197919791977256,
+     "p": 0.5793744626797646,
+     "class": "null"
+    },
+    "current_out": {
+     "effect": 1.0508925892589218,
+     "p": 0.07016993920866968,
+     "class": "null"
+    },
+    "rpm_in": {
+     "effect": -0.125166770827434,
+     "p": 0.18471852570099412,
+     "class": "null"
+    },
+    "rpm_out": {
+     "effect": -0.0586654887412692,
+     "p": 0.2752578218382822,
+     "class": "null"
+    },
+    "pressure_upwind": {
+     "effect": 0.17728569732571486,
+     "p": 0.007152142916292412,
+     "class": "ambiguous"
+    },
+    "pressure_downwind": {
+     "effect": 0.10316344133752864,
+     "p": 0.12397061325121037,
+     "class": "null"
+    },
+    "pressure_ambient": {
+     "effect": 0.025872118465485983,
+     "p": 0.631470338305833,
+     "class": "null"
+    },
+    "pressure_intake": {
+     "effect": 0.13499396815313958,
+     "p": 0.09648201969419135,
+     "class": "null"
+    },
+    "mic": {
+     "effect": -120.18075557555755,
+     "p": 2.765348154349125e-05,
+     "class": "effect"
+    },
+    "signal_1": {
+     "effect": 278.39083908390836,
+     "p": 7.685066909685453e-49,
+     "class": "effect"
+    },
+    "signal_2": {
+     "effect": 252.96699669966998,
+     "p": 5.701326467626548e-48,
+     "class": "effect"
+    }
+   }
+  },
+  {
+   "file": "validate_pot_2",
+   "actuator": "pot_2",
+   "low": 0.0,
+   "high": 255.0,
+   "n_rows": 200,
+   "sensors": {
+    "current_in": {
+     "effect": -0.8962500000000091,
+     "p": 0.1258962226336948,
+     "class": "null"
+    },
+    "current_out": {
+     "effect": -1.0462500000000432,
+     "p": 0.12050864658372729,
+     "class": "null"
+    },
+    "rpm_in": {
+     "effect": 0.05521789550778067,
+     "p": 0.5939531381305505,
+     "class": "null"
+    },
+    "rpm_out": {
+     "effect": 0.006051635742210237,
+     "p": 0.670276834041305,
+     "class": "null"
+    },
+    "pressure_upwind": {
+     "effect": -0.11781250000058208,
+     "p": 0.30409420659412484,
+     "class": "null"
+    },
+    "pressure_downwind": {
+     "effect": -0.046406249995925464,
+     "p": 0.7412686255983066,
+     "class": "null"
+    },
+    "pressure_ambient": {
+     "effect": -0.14749999999185093,
+     "p": 0.5190135396410467,
+     "class": "null"
+    },
+    "pressure_intake": {
+     "effect": -0.03742187499301508,
+     "p": 0.6754243903433815,
+     "class": "null"
+    },
+    "mic": {
+     "effect": -3.5162500000000136,
+     "p": 0.8139768759544557,
+     "class": "null"
+    },
+    "signal_1": {
+     "effect": 5.476249999999993,
+     "p": 0.6908498253117202,
+     "class": "null"
+    },
+    "signal_2": {
+     "effect": 251.01249999999996,
+     "p": 5.963671187771573e-46,
+     "class": "effect"
+    }
+   }
+  }
+ ],
+ "graph_summary": {
+  "twin_M1": {
+   "precision": 0.2259028729732566,
+   "recall": 0.3701923076923077,
+   "f1": 0.27801957054451876,
+   "shd": 50.5,
+   "n_found": 43.75,
+   "walks_beating_twin_M2_on_f1": 4
+  },
+  "twin_M2": {
+   "precision": 0.24581871239479935,
+   "recall": 0.36057692307692313,
+   "f1": 0.2887369080506015,
+   "shd": 46.5625,
+   "n_found": 39.3125,
+   "walks_beating_twin_M2_on_f1": 0
+  },
+  "lagged_correlation": {
+   "precision": 0.17939357048810184,
+   "recall": 0.3846153846153846,
+   "f1": 0.24198053087829435,
+   "shd": 63.0,
+   "n_found": 57.0,
+   "walks_beating_twin_M2_on_f1": 5
+  },
+  "granger": {
+   "precision": 0.18444374521524826,
+   "recall": 0.6634615384615384,
+   "f1": 0.28816492607981825,
+   "shd": 85.5,
+   "n_found": 94.0,
+   "walks_beating_twin_M2_on_f1": 10
+  },
+  "knowledge_only": {
+   "precision": 0.4727272727272727,
+   "recall": 1.0,
+   "f1": 0.6419753086419753,
+   "shd": 29.0,
+   "n_found": 55.0,
+   "walks_beating_twin_M2_on_f1": 16
+  }
+ },
+ "effect_summary": {
+  "twin_M1": {
+   "I1_sign": 0.5594758064516129,
+   "I2_null": 0.41905737704918034,
+   "I3_best_lever": 0.5625,
+   "I4_median_abs_log10": 0.2620166234596318,
+   "I4_within_2x": 0.5747561094163653
+  },
+  "twin_M2": {
+   "I1_sign": 0.59375,
+   "I2_null": 0.5297131147540983,
+   "I3_best_lever": 0.59375,
+   "I4_median_abs_log10": 0.19968685169714587,
+   "I4_within_2x": 0.6210351511313579
+  },
+  "corr_slope": {
+   "I1_sign": 0.4264112903225806,
+   "I2_null": 0.9180327868852458,
+   "I3_best_lever": 0.79375,
+   "I4_median_abs_log10": 0.04909888214917297,
+   "I4_within_2x": 0.8953643287880169
+  },
+  "all_sensor_regression": {
+   "I1_sign": 0.5655241935483871,
+   "I2_null": 0.4067622950819672,
+   "I3_best_lever": 0.7,
+   "I4_median_abs_log10": 0.5140470918419077,
+   "I4_within_2x": 0.329189429297384
+  }
+ },
+ "verdict": {
+  "twin_wins_graph_test": true,
+  "twin_beats_knowledge_only_f1": false,
+  "effects": {
+   "I1_sign vs corr_slope": "win",
+   "I2_null vs corr_slope": "loss",
+   "I3_best_lever vs corr_slope": "loss",
+   "I4_median_abs_log10 vs corr_slope": "loss",
+   "I1_sign vs all_sensor_regression": "win",
+   "I2_null vs all_sensor_regression": "win",
+   "I3_best_lever vs all_sensor_regression": "loss",
+   "I4_median_abs_log10 vs all_sensor_regression": "win"
+  }
+ },
+ "per_walk": [
+  {
+   "walk": 1,
+   "n_rows": 1016,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.4166666666666667,
+     "recall": 0.38461538461538464,
+     "f1": 0.4,
+     "shd": 30,
+     "n_found": 24,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.5,
+     "recall": 0.38461538461538464,
+     "f1": 0.4347826086956522,
+     "shd": 26,
+     "n_found": 20,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.13157894736842105,
+     "recall": 0.5769230769230769,
+     "f1": 0.2142857142857143,
+     "shd": 110,
+     "n_found": 114,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.20833333333333334,
+     "recall": 0.5769230769230769,
+     "f1": 0.3061224489795918,
+     "shd": 68,
+     "n_found": 72,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.5967741935483871,
+     "I2_null": 0.7049180327868853,
+     "I4_median_abs_log10": 0.10976260389817799,
+     "I4_within_2x": 0.7027027027027027,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 37,
+     "I3_best_lever": 0.5,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "hatch"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": null
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.6129032258064516,
+     "I2_null": 0.8360655737704918,
+     "I4_median_abs_log10": 0.07625090539014923,
+     "I4_within_2x": 0.7368421052631579,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 38,
+     "I3_best_lever": 0.6,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "hatch"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": null
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.6290322580645161,
+     "I2_null": 0.5409836065573771,
+     "I4_median_abs_log10": 0.03557922810411569,
+     "I4_within_2x": 0.8461538461538461,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 39,
+     "I3_best_lever": 0.5,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "pot_1"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "pot_1"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "pot_1"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "pot_1"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.43548387096774194,
+     "I2_null": 0.5573770491803278,
+     "I4_median_abs_log10": 0.5117285557582296,
+     "I4_within_2x": 0.48148148148148145,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 27,
+     "I3_best_lever": 0.5,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "hatch"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "hatch"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "hatch",
+     "signal_1"
+    ],
+    [
+     "pot_2",
+     "rpm_in"
+    ],
+    [
+     "pressure_ambient",
+     "rpm_out"
+    ],
+    [
+     "pressure_downwind",
+     "current_out"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "rpm_in",
+     "rpm_out"
+    ],
+    [
+     "rpm_out",
+     "current_out"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "mic"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "pressure_upwind"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "mic"
+    ],
+    [
+     "load_in",
+     "rpm_out"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "pressure_intake"
+    ],
+    [
+     "load_out",
+     "pressure_upwind"
+    ],
+    [
+     "load_out",
+     "rpm_in"
+    ],
+    [
+     "pot_1",
+     "mic"
+    ],
+    [
+     "pot_1",
+     "signal_1"
+    ],
+    [
+     "pot_1",
+     "signal_2"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  },
+  {
+   "walk": 2,
+   "n_rows": 10000,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.2,
+     "recall": 0.3076923076923077,
+     "f1": 0.24242424242424246,
+     "shd": 50,
+     "n_found": 40,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.2222222222222222,
+     "recall": 0.3076923076923077,
+     "f1": 0.2580645161290323,
+     "shd": 46,
+     "n_found": 36,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.16666666666666666,
+     "recall": 0.3076923076923077,
+     "f1": 0.21621621621621623,
+     "shd": 58,
+     "n_found": 48,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.2,
+     "recall": 0.7692307692307693,
+     "f1": 0.31746031746031744,
+     "shd": 86,
+     "n_found": 100,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.5806451612903226,
+     "I2_null": 0.7540983606557377,
+     "I4_median_abs_log10": 0.16421180268816638,
+     "I4_within_2x": 0.5833333333333334,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 36,
+     "I3_best_lever": 0.5,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": null
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "load_in"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_in"
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.6290322580645161,
+     "I2_null": 0.7540983606557377,
+     "I4_median_abs_log10": 0.1833258308204984,
+     "I4_within_2x": 0.5641025641025641,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 39,
+     "I3_best_lever": 0.5,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": null
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "load_in"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_in"
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.3709677419354839,
+     "I2_null": 0.9508196721311475,
+     "I4_median_abs_log10": 0.04300303749086419,
+     "I4_within_2x": 0.9130434782608695,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 23,
+     "I3_best_lever": 0.9,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "pot_2"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.5645161290322581,
+     "I2_null": 0.2786885245901639,
+     "I4_median_abs_log10": 0.4369548098497827,
+     "I4_within_2x": 0.34285714285714286,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 35,
+     "I3_best_lever": 0.6,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "pot_1"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_2"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "pressure_downwind"
+    ],
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_in",
+     "rpm_in"
+    ],
+    [
+     "current_out",
+     "pressure_downwind"
+    ],
+    [
+     "current_out",
+     "pressure_upwind"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "signal_2"
+    ],
+    [
+     "mic",
+     "rpm_out"
+    ],
+    [
+     "pressure_downwind",
+     "current_in"
+    ],
+    [
+     "pressure_downwind",
+     "current_out"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "current_in"
+    ],
+    [
+     "pressure_intake",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_intake",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "signal_1"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_out"
+    ],
+    [
+     "rpm_in",
+     "current_in"
+    ],
+    [
+     "rpm_in",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_in",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_in",
+     "signal_2"
+    ],
+    [
+     "rpm_out",
+     "current_out"
+    ],
+    [
+     "rpm_out",
+     "pressure_downwind"
+    ],
+    [
+     "signal_1",
+     "signal_2"
+    ],
+    [
+     "signal_2",
+     "signal_1"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "mic"
+    ],
+    [
+     "hatch",
+     "pressure_downwind"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "pressure_upwind"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "hatch",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "mic"
+    ],
+    [
+     "load_in",
+     "pressure_intake"
+    ],
+    [
+     "load_in",
+     "rpm_out"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "pressure_intake"
+    ],
+    [
+     "load_out",
+     "rpm_in"
+    ],
+    [
+     "pot_1",
+     "mic"
+    ],
+    [
+     "pot_1",
+     "signal_1"
+    ],
+    [
+     "pot_1",
+     "signal_2"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  },
+  {
+   "walk": 3,
+   "n_rows": 10000,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.1702127659574468,
+     "recall": 0.3076923076923077,
+     "f1": 0.2191780821917808,
+     "shd": 57,
+     "n_found": 47,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.19047619047619047,
+     "recall": 0.3076923076923077,
+     "f1": 0.23529411764705882,
+     "shd": 52,
+     "n_found": 42,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.15625,
+     "recall": 0.38461538461538464,
+     "f1": 0.22222222222222224,
+     "shd": 70,
+     "n_found": 64,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.2235294117647059,
+     "recall": 0.7307692307692307,
+     "f1": 0.34234234234234234,
+     "shd": 73,
+     "n_found": 85,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.5645161290322581,
+     "I2_null": 0.2786885245901639,
+     "I4_median_abs_log10": 0.20298471892114534,
+     "I4_within_2x": 0.5714285714285714,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 35,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "pot_1"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.6935483870967742,
+     "I2_null": 0.2786885245901639,
+     "I4_median_abs_log10": 0.15829098940774305,
+     "I4_within_2x": 0.627906976744186,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 43,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "pot_1"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.43548387096774194,
+     "I2_null": 0.9508196721311475,
+     "I4_median_abs_log10": 0.05103164515995383,
+     "I4_within_2x": 0.9259259259259259,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 27,
+     "I3_best_lever": 0.9,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "pot_2"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.6774193548387096,
+     "I2_null": 0.5573770491803278,
+     "I4_median_abs_log10": 0.6389922778197538,
+     "I4_within_2x": 0.21428571428571427,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 42,
+     "I3_best_lever": 0.8,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "pot_1"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "current_out"
+    ],
+    [
+     "current_in",
+     "pressure_ambient"
+    ],
+    [
+     "current_in",
+     "pressure_downwind"
+    ],
+    [
+     "current_in",
+     "pressure_intake"
+    ],
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_in",
+     "rpm_in"
+    ],
+    [
+     "current_in",
+     "rpm_out"
+    ],
+    [
+     "current_out",
+     "pressure_downwind"
+    ],
+    [
+     "current_out",
+     "rpm_in"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "current_out",
+     "signal_2"
+    ],
+    [
+     "mic",
+     "pressure_upwind"
+    ],
+    [
+     "pot_2",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_downwind",
+     "current_in"
+    ],
+    [
+     "pressure_downwind",
+     "current_out"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_intake",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_intake"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_in"
+    ],
+    [
+     "rpm_in",
+     "current_in"
+    ],
+    [
+     "rpm_in",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_in",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_out",
+     "current_out"
+    ],
+    [
+     "rpm_out",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_out",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_out",
+     "rpm_in"
+    ],
+    [
+     "signal_1",
+     "current_out"
+    ],
+    [
+     "signal_1",
+     "mic"
+    ],
+    [
+     "signal_1",
+     "signal_2"
+    ],
+    [
+     "signal_2",
+     "signal_1"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "mic"
+    ],
+    [
+     "hatch",
+     "pressure_downwind"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "pressure_upwind"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "hatch",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "current_in"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "mic"
+    ],
+    [
+     "load_in",
+     "pressure_intake"
+    ],
+    [
+     "load_in",
+     "rpm_out"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "pressure_intake"
+    ],
+    [
+     "load_out",
+     "rpm_in"
+    ],
+    [
+     "pot_1",
+     "mic"
+    ],
+    [
+     "pot_1",
+     "signal_1"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  },
+  {
+   "walk": 4,
+   "n_rows": 10000,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.2,
+     "recall": 0.38461538461538464,
+     "f1": 0.2631578947368421,
+     "shd": 56,
+     "n_found": 50,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.22727272727272727,
+     "recall": 0.38461538461538464,
+     "f1": 0.2857142857142857,
+     "shd": 50,
+     "n_found": 44,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.14814814814814814,
+     "recall": 0.3076923076923077,
+     "f1": 0.2,
+     "shd": 64,
+     "n_found": 54,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.1568627450980392,
+     "recall": 0.6153846153846154,
+     "f1": 0.25,
+     "shd": 96,
+     "n_found": 102,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.43548387096774194,
+     "I2_null": 0.4426229508196721,
+     "I4_median_abs_log10": 0.1713121546459628,
+     "I4_within_2x": 0.6296296296296297,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 27,
+     "I3_best_lever": 0.6,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.5645161290322581,
+     "I2_null": 0.5573770491803278,
+     "I4_median_abs_log10": 0.17909799013888142,
+     "I4_within_2x": 0.6571428571428571,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 35,
+     "I3_best_lever": 0.6,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.3709677419354839,
+     "I2_null": 0.9344262295081968,
+     "I4_median_abs_log10": 0.030768476744162578,
+     "I4_within_2x": 0.9130434782608695,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 23,
+     "I3_best_lever": 0.8,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "pot_2"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_2"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.5161290322580645,
+     "I2_null": 0.4262295081967213,
+     "I4_median_abs_log10": 0.41509835705383535,
+     "I4_within_2x": 0.40625,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 32,
+     "I3_best_lever": 0.6,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "pot_1"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_2"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "pressure_downwind"
+    ],
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_in",
+     "rpm_in"
+    ],
+    [
+     "current_out",
+     "mic"
+    ],
+    [
+     "current_out",
+     "pressure_ambient"
+    ],
+    [
+     "current_out",
+     "pressure_downwind"
+    ],
+    [
+     "current_out",
+     "pressure_intake"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "mic",
+     "signal_2"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_intake"
+    ],
+    [
+     "pressure_downwind",
+     "current_out"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_intake",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_intake",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_intake",
+     "rpm_in"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_out"
+    ],
+    [
+     "rpm_in",
+     "current_in"
+    ],
+    [
+     "rpm_in",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_in",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_out",
+     "current_in"
+    ],
+    [
+     "rpm_out",
+     "current_out"
+    ],
+    [
+     "rpm_out",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_out",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_out",
+     "rpm_in"
+    ],
+    [
+     "signal_1",
+     "signal_2"
+    ],
+    [
+     "signal_2",
+     "signal_1"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "mic"
+    ],
+    [
+     "hatch",
+     "pressure_downwind"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "pressure_upwind"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "hatch",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "mic"
+    ],
+    [
+     "load_in",
+     "rpm_out"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "pressure_intake"
+    ],
+    [
+     "load_out",
+     "rpm_in"
+    ],
+    [
+     "pot_1",
+     "signal_1"
+    ],
+    [
+     "pot_1",
+     "signal_2"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  },
+  {
+   "walk": 5,
+   "n_rows": 10000,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.23809523809523808,
+     "recall": 0.38461538461538464,
+     "f1": 0.2941176470588235,
+     "shd": 48,
+     "n_found": 42,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.23076923076923078,
+     "recall": 0.34615384615384615,
+     "f1": 0.276923076923077,
+     "shd": 47,
+     "n_found": 39,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.21739130434782608,
+     "recall": 0.38461538461538464,
+     "f1": 0.27777777777777773,
+     "shd": 52,
+     "n_found": 46,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.17592592592592593,
+     "recall": 0.7307692307692307,
+     "f1": 0.2835820895522388,
+     "shd": 96,
+     "n_found": 108,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.6129032258064516,
+     "I2_null": 0.29508196721311475,
+     "I4_median_abs_log10": 0.24644543516561473,
+     "I4_within_2x": 0.5789473684210527,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 38,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.5967741935483871,
+     "I2_null": 0.5409836065573771,
+     "I4_median_abs_log10": 0.24444106695639164,
+     "I4_within_2x": 0.5945945945945946,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 37,
+     "I3_best_lever": 0.5,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "load_in"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_in"
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.3870967741935484,
+     "I2_null": 0.9836065573770492,
+     "I4_median_abs_log10": 0.06857346159961811,
+     "I4_within_2x": 0.75,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 24,
+     "I3_best_lever": 0.8,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.5967741935483871,
+     "I2_null": 0.4262295081967213,
+     "I4_median_abs_log10": 0.6110186088880827,
+     "I4_within_2x": 0.21621621621621623,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 37,
+     "I3_best_lever": 0.6,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "pressure_downwind"
+    ],
+    [
+     "current_in",
+     "pressure_intake"
+    ],
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_in",
+     "rpm_in"
+    ],
+    [
+     "current_out",
+     "pressure_downwind"
+    ],
+    [
+     "current_out",
+     "pressure_upwind"
+    ],
+    [
+     "current_out",
+     "rpm_in"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "signal_1"
+    ],
+    [
+     "mic",
+     "current_in"
+    ],
+    [
+     "mic",
+     "signal_1"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_intake"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_intake",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_intake",
+     "rpm_in"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_out"
+    ],
+    [
+     "rpm_in",
+     "current_in"
+    ],
+    [
+     "rpm_in",
+     "pressure_ambient"
+    ],
+    [
+     "rpm_in",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_out",
+     "current_out"
+    ],
+    [
+     "rpm_out",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_out",
+     "pressure_upwind"
+    ],
+    [
+     "signal_1",
+     "signal_2"
+    ],
+    [
+     "signal_2",
+     "pressure_ambient"
+    ],
+    [
+     "signal_2",
+     "signal_1"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "mic"
+    ],
+    [
+     "hatch",
+     "pressure_downwind"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "hatch",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "current_in"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "mic"
+    ],
+    [
+     "load_in",
+     "rpm_out"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "pressure_intake"
+    ],
+    [
+     "load_out",
+     "rpm_in"
+    ],
+    [
+     "pot_1",
+     "mic"
+    ],
+    [
+     "pot_1",
+     "signal_1"
+    ],
+    [
+     "pot_1",
+     "signal_2"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  },
+  {
+   "walk": 6,
+   "n_rows": 10000,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.24444444444444444,
+     "recall": 0.4230769230769231,
+     "f1": 0.30985915492957744,
+     "shd": 49,
+     "n_found": 45,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.25,
+     "recall": 0.38461538461538464,
+     "f1": 0.30303030303030304,
+     "shd": 46,
+     "n_found": 40,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.20754716981132076,
+     "recall": 0.4230769230769231,
+     "f1": 0.2784810126582279,
+     "shd": 57,
+     "n_found": 53,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.18085106382978725,
+     "recall": 0.6538461538461539,
+     "f1": 0.2833333333333333,
+     "shd": 86,
+     "n_found": 94,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.5483870967741935,
+     "I2_null": 0.639344262295082,
+     "I4_median_abs_log10": 0.29356398026766645,
+     "I4_within_2x": 0.5,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 34,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.6612903225806451,
+     "I2_null": 0.7049180327868853,
+     "I4_median_abs_log10": 0.21917043929126512,
+     "I4_within_2x": 0.5365853658536586,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 41,
+     "I3_best_lever": 0.5,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": null
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": null
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.4032258064516129,
+     "I2_null": 0.9180327868852459,
+     "I4_median_abs_log10": 0.04450956359634812,
+     "I4_within_2x": 0.84,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 25,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "hatch"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "hatch"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "hatch"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.5483870967741935,
+     "I2_null": 0.29508196721311475,
+     "I4_median_abs_log10": 0.6991121046858424,
+     "I4_within_2x": 0.29411764705882354,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 34,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "hatch"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "pot_2"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "pot_1"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "pressure_downwind"
+    ],
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_in",
+     "rpm_in"
+    ],
+    [
+     "current_in",
+     "rpm_out"
+    ],
+    [
+     "current_out",
+     "pressure_downwind"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "hatch",
+     "current_out"
+    ],
+    [
+     "mic",
+     "pressure_intake"
+    ],
+    [
+     "mic",
+     "pressure_upwind"
+    ],
+    [
+     "mic",
+     "rpm_out"
+    ],
+    [
+     "mic",
+     "signal_1"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_intake",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_intake",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_intake",
+     "rpm_out"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_out"
+    ],
+    [
+     "rpm_in",
+     "current_in"
+    ],
+    [
+     "rpm_in",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_in",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_out",
+     "current_out"
+    ],
+    [
+     "rpm_out",
+     "pressure_downwind"
+    ],
+    [
+     "signal_1",
+     "signal_2"
+    ],
+    [
+     "signal_2",
+     "signal_1"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "mic"
+    ],
+    [
+     "hatch",
+     "pressure_downwind"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "pressure_upwind"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "hatch",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "mic"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "current_out"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "pressure_intake"
+    ],
+    [
+     "pot_1",
+     "mic"
+    ],
+    [
+     "pot_1",
+     "signal_1"
+    ],
+    [
+     "pot_1",
+     "signal_2"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  },
+  {
+   "walk": 7,
+   "n_rows": 10000,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.2826086956521739,
+     "recall": 0.5,
+     "f1": 0.3611111111111111,
+     "shd": 46,
+     "n_found": 46,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.29545454545454547,
+     "recall": 0.5,
+     "f1": 0.37142857142857144,
+     "shd": 44,
+     "n_found": 44,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.18181818181818182,
+     "recall": 0.38461538461538464,
+     "f1": 0.2469135802469136,
+     "shd": 61,
+     "n_found": 55,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.18947368421052632,
+     "recall": 0.6923076923076923,
+     "f1": 0.2975206611570248,
+     "shd": 85,
+     "n_found": 95,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.6935483870967742,
+     "I2_null": 0.16393442622950818,
+     "I4_median_abs_log10": 0.10719313634488269,
+     "I4_within_2x": 0.6976744186046512,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 43,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "pot_1"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.7419354838709677,
+     "I2_null": 0.3442622950819672,
+     "I4_median_abs_log10": 0.1972405681217322,
+     "I4_within_2x": 0.6521739130434783,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 46,
+     "I3_best_lever": 0.6,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "pot_1"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.4838709677419355,
+     "I2_null": 0.9016393442622951,
+     "I4_median_abs_log10": 0.02920884281586097,
+     "I4_within_2x": 0.9333333333333333,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 30,
+     "I3_best_lever": 0.8,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.5806451612903226,
+     "I2_null": 0.4262295081967213,
+     "I4_median_abs_log10": 0.5277946213171717,
+     "I4_within_2x": 0.3055555555555556,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 36,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "pressure_downwind"
+    ],
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_in",
+     "rpm_in"
+    ],
+    [
+     "current_out",
+     "pressure_downwind"
+    ],
+    [
+     "current_out",
+     "pressure_upwind"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "current_out",
+     "signal_2"
+    ],
+    [
+     "mic",
+     "signal_1"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_intake",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_intake",
+     "rpm_in"
+    ],
+    [
+     "pressure_upwind",
+     "current_in"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_out"
+    ],
+    [
+     "rpm_in",
+     "current_in"
+    ],
+    [
+     "rpm_in",
+     "current_out"
+    ],
+    [
+     "rpm_in",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_in",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_in",
+     "rpm_out"
+    ],
+    [
+     "rpm_out",
+     "current_out"
+    ],
+    [
+     "rpm_out",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_out",
+     "signal_2"
+    ],
+    [
+     "signal_1",
+     "mic"
+    ],
+    [
+     "signal_1",
+     "signal_2"
+    ],
+    [
+     "signal_2",
+     "signal_1"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "mic"
+    ],
+    [
+     "hatch",
+     "pressure_downwind"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "pressure_upwind"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "mic"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "pressure_intake"
+    ],
+    [
+     "pot_1",
+     "mic"
+    ],
+    [
+     "pot_1",
+     "signal_2"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  },
+  {
+   "walk": 8,
+   "n_rows": 10000,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.1794871794871795,
+     "recall": 0.2692307692307692,
+     "f1": 0.2153846153846154,
+     "shd": 51,
+     "n_found": 39,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.2,
+     "recall": 0.2692307692307692,
+     "f1": 0.22950819672131148,
+     "shd": 47,
+     "n_found": 35,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.19607843137254902,
+     "recall": 0.38461538461538464,
+     "f1": 0.25974025974025977,
+     "shd": 57,
+     "n_found": 51,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.15555555555555556,
+     "recall": 0.5384615384615384,
+     "f1": 0.24137931034482757,
+     "shd": 88,
+     "n_found": 90,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.5161290322580645,
+     "I2_null": 0.36065573770491804,
+     "I4_median_abs_log10": 0.15328878259003909,
+     "I4_within_2x": 0.625,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 32,
+     "I3_best_lever": 0.4,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": null
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "load_in"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_in"
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.5967741935483871,
+     "I2_null": 0.36065573770491804,
+     "I4_median_abs_log10": 0.18767437152181518,
+     "I4_within_2x": 0.5945945945945946,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 37,
+     "I3_best_lever": 0.4,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": null
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "load_in"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_in"
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.4838709677419355,
+     "I2_null": 1.0,
+     "I4_median_abs_log10": 0.06190389532841384,
+     "I4_within_2x": 0.9333333333333333,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 30,
+     "I3_best_lever": 0.9,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "pot_1"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.5161290322580645,
+     "I2_null": 0.4262295081967213,
+     "I4_median_abs_log10": 0.2577874324071785,
+     "I4_within_2x": 0.5625,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 32,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_2"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "pressure_ambient"
+    ],
+    [
+     "current_in",
+     "pressure_downwind"
+    ],
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_in",
+     "rpm_in"
+    ],
+    [
+     "current_out",
+     "pressure_downwind"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "current_out"
+    ],
+    [
+     "pressure_intake",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_intake",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_intake",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_in"
+    ],
+    [
+     "rpm_in",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_in",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_in",
+     "rpm_out"
+    ],
+    [
+     "rpm_in",
+     "signal_2"
+    ],
+    [
+     "rpm_out",
+     "current_out"
+    ],
+    [
+     "rpm_out",
+     "pressure_downwind"
+    ],
+    [
+     "signal_1",
+     "mic"
+    ],
+    [
+     "signal_1",
+     "signal_2"
+    ],
+    [
+     "signal_2",
+     "current_in"
+    ],
+    [
+     "signal_2",
+     "signal_1"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "mic"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "pressure_upwind"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "hatch",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "current_in"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "mic"
+    ],
+    [
+     "load_in",
+     "pressure_intake"
+    ],
+    [
+     "load_in",
+     "pressure_upwind"
+    ],
+    [
+     "load_in",
+     "rpm_out"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "pressure_intake"
+    ],
+    [
+     "load_out",
+     "rpm_in"
+    ],
+    [
+     "pot_1",
+     "mic"
+    ],
+    [
+     "pot_1",
+     "signal_1"
+    ],
+    [
+     "pot_1",
+     "signal_2"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  },
+  {
+   "walk": 9,
+   "n_rows": 10000,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.21951219512195122,
+     "recall": 0.34615384615384615,
+     "f1": 0.26865671641791045,
+     "shd": 49,
+     "n_found": 41,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.24324324324324326,
+     "recall": 0.34615384615384615,
+     "f1": 0.2857142857142857,
+     "shd": 45,
+     "n_found": 37,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.1956521739130435,
+     "recall": 0.34615384615384615,
+     "f1": 0.25,
+     "shd": 54,
+     "n_found": 46,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.19047619047619047,
+     "recall": 0.6153846153846154,
+     "f1": 0.2909090909090909,
+     "shd": 78,
+     "n_found": 84,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.5645161290322581,
+     "I2_null": 0.2459016393442623,
+     "I4_median_abs_log10": 0.49015585323096794,
+     "I4_within_2x": 0.45714285714285713,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 35,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.45161290322580644,
+     "I2_null": 0.5737704918032787,
+     "I4_median_abs_log10": 0.19866285296694214,
+     "I4_within_2x": 0.5357142857142857,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 28,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.41935483870967744,
+     "I2_null": 1.0,
+     "I4_median_abs_log10": 0.07052528392043092,
+     "I4_within_2x": 0.9230769230769231,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 26,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.7580645161290323,
+     "I2_null": 0.4098360655737705,
+     "I4_median_abs_log10": 0.7507434173290136,
+     "I4_within_2x": 0.2553191489361702,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 47,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "hatch"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "pressure_downwind"
+    ],
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_in",
+     "rpm_in"
+    ],
+    [
+     "current_in",
+     "signal_2"
+    ],
+    [
+     "current_out",
+     "pressure_downwind"
+    ],
+    [
+     "current_out",
+     "pressure_upwind"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "load_out",
+     "pressure_ambient"
+    ],
+    [
+     "mic",
+     "signal_1"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_intake"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_intake",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_intake",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_upwind",
+     "mic"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_out"
+    ],
+    [
+     "rpm_in",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_in",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_out",
+     "current_out"
+    ],
+    [
+     "rpm_out",
+     "pressure_downwind"
+    ],
+    [
+     "signal_1",
+     "signal_2"
+    ],
+    [
+     "signal_2",
+     "signal_1"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "mic"
+    ],
+    [
+     "hatch",
+     "pressure_downwind"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "pressure_upwind"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "hatch",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "mic"
+    ],
+    [
+     "load_in",
+     "pressure_intake"
+    ],
+    [
+     "load_in",
+     "rpm_out"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "pressure_intake"
+    ],
+    [
+     "load_out",
+     "rpm_in"
+    ],
+    [
+     "pot_1",
+     "mic"
+    ],
+    [
+     "pot_1",
+     "signal_2"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  },
+  {
+   "walk": 10,
+   "n_rows": 10000,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.17073170731707318,
+     "recall": 0.2692307692307692,
+     "f1": 0.20895522388059704,
+     "shd": 53,
+     "n_found": 41,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.16666666666666666,
+     "recall": 0.23076923076923078,
+     "f1": 0.1935483870967742,
+     "shd": 50,
+     "n_found": 36,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.19642857142857142,
+     "recall": 0.4230769230769231,
+     "f1": 0.26829268292682923,
+     "shd": 60,
+     "n_found": 56,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.17894736842105263,
+     "recall": 0.6538461538461539,
+     "f1": 0.2809917355371901,
+     "shd": 87,
+     "n_found": 95,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.45161290322580644,
+     "I2_null": 0.3442622950819672,
+     "I4_median_abs_log10": 0.4122767424042598,
+     "I4_within_2x": 0.4642857142857143,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 28,
+     "I3_best_lever": 0.4,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.46774193548387094,
+     "I2_null": 0.47540983606557374,
+     "I4_median_abs_log10": 0.3946226804624339,
+     "I4_within_2x": 0.4827586206896552,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 29,
+     "I3_best_lever": 0.4,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.5,
+     "I2_null": 1.0,
+     "I4_median_abs_log10": 0.06060527985684915,
+     "I4_within_2x": 0.9032258064516129,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 31,
+     "I3_best_lever": 1.0,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "hatch"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.5806451612903226,
+     "I2_null": 0.36065573770491804,
+     "I4_median_abs_log10": 0.5420987937997861,
+     "I4_within_2x": 0.2777777777777778,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 36,
+     "I3_best_lever": 0.9,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "hatch"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "pressure_ambient"
+    ],
+    [
+     "current_in",
+     "pressure_downwind"
+    ],
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_in",
+     "rpm_in"
+    ],
+    [
+     "current_out",
+     "pressure_ambient"
+    ],
+    [
+     "current_out",
+     "pressure_downwind"
+    ],
+    [
+     "current_out",
+     "pressure_upwind"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "hatch",
+     "signal_2"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_intake"
+    ],
+    [
+     "pressure_ambient",
+     "signal_2"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_intake"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_intake",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_intake",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_intake",
+     "rpm_in"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_in"
+    ],
+    [
+     "rpm_in",
+     "current_in"
+    ],
+    [
+     "rpm_in",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_in",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_out",
+     "pressure_downwind"
+    ],
+    [
+     "signal_1",
+     "signal_2"
+    ],
+    [
+     "signal_2",
+     "signal_1"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "mic"
+    ],
+    [
+     "hatch",
+     "pressure_downwind"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "pressure_upwind"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "hatch",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "current_in"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "mic"
+    ],
+    [
+     "load_in",
+     "pressure_intake"
+    ],
+    [
+     "load_in",
+     "rpm_out"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "current_out"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "pressure_intake"
+    ],
+    [
+     "load_out",
+     "rpm_in"
+    ],
+    [
+     "pot_1",
+     "mic"
+    ],
+    [
+     "pot_1",
+     "signal_1"
+    ],
+    [
+     "pot_1",
+     "signal_2"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  },
+  {
+   "walk": 11,
+   "n_rows": 10000,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.14583333333333334,
+     "recall": 0.2692307692307692,
+     "f1": 0.1891891891891892,
+     "shd": 60,
+     "n_found": 48,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.1891891891891892,
+     "recall": 0.2692307692307692,
+     "f1": 0.22222222222222224,
+     "shd": 49,
+     "n_found": 37,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.17307692307692307,
+     "recall": 0.34615384615384615,
+     "f1": 0.23076923076923078,
+     "shd": 60,
+     "n_found": 52,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.14736842105263157,
+     "recall": 0.5384615384615384,
+     "f1": 0.23140495867768593,
+     "shd": 93,
+     "n_found": 95,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.5,
+     "I2_null": 0.3114754098360656,
+     "I4_median_abs_log10": 0.09663486397122885,
+     "I4_within_2x": 0.7096774193548387,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 31,
+     "I3_best_lever": 0.2,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "pot_2"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.5967741935483871,
+     "I2_null": 0.3114754098360656,
+     "I4_median_abs_log10": 0.0639622783389086,
+     "I4_within_2x": 0.8108108108108109,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 37,
+     "I3_best_lever": 0.6,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.3225806451612903,
+     "I2_null": 0.8852459016393442,
+     "I4_median_abs_log10": 0.04517716663898955,
+     "I4_within_2x": 0.85,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 20,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.46774193548387094,
+     "I2_null": 0.4098360655737705,
+     "I4_median_abs_log10": 0.5731260471924308,
+     "I4_within_2x": 0.2413793103448276,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 29,
+     "I3_best_lever": 0.8,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "pot_2"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "pressure_downwind"
+    ],
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_in",
+     "rpm_in"
+    ],
+    [
+     "current_out",
+     "pressure_downwind"
+    ],
+    [
+     "current_out",
+     "pressure_upwind"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "pot_1",
+     "current_out"
+    ],
+    [
+     "pot_2",
+     "current_out"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_intake"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_intake",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_out"
+    ],
+    [
+     "rpm_in",
+     "current_in"
+    ],
+    [
+     "rpm_in",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_in",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_out",
+     "current_out"
+    ],
+    [
+     "rpm_out",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_out",
+     "signal_2"
+    ],
+    [
+     "signal_1",
+     "current_out"
+    ],
+    [
+     "signal_1",
+     "rpm_out"
+    ],
+    [
+     "signal_1",
+     "signal_2"
+    ],
+    [
+     "signal_2",
+     "signal_1"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "mic"
+    ],
+    [
+     "hatch",
+     "pressure_downwind"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "pressure_upwind"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "hatch",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "current_in"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "mic"
+    ],
+    [
+     "load_in",
+     "pressure_intake"
+    ],
+    [
+     "load_in",
+     "rpm_out"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "pressure_intake"
+    ],
+    [
+     "load_out",
+     "rpm_in"
+    ],
+    [
+     "pot_1",
+     "mic"
+    ],
+    [
+     "pot_1",
+     "signal_1"
+    ],
+    [
+     "pot_1",
+     "signal_2"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  },
+  {
+   "walk": 12,
+   "n_rows": 10000,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.2857142857142857,
+     "recall": 0.46153846153846156,
+     "f1": 0.35294117647058826,
+     "shd": 44,
+     "n_found": 42,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.3,
+     "recall": 0.46153846153846156,
+     "f1": 0.3636363636363637,
+     "shd": 42,
+     "n_found": 40,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.15,
+     "recall": 0.34615384615384615,
+     "f1": 0.20930232558139533,
+     "shd": 68,
+     "n_found": 60,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.20454545454545456,
+     "recall": 0.6923076923076923,
+     "f1": 0.3157894736842105,
+     "shd": 78,
+     "n_found": 88,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.6451612903225806,
+     "I2_null": 0.6229508196721312,
+     "I4_median_abs_log10": 0.19610714943744126,
+     "I4_within_2x": 0.575,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 40,
+     "I3_best_lever": 0.5,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "hatch"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": null
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": null
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.6451612903225806,
+     "I2_null": 0.6885245901639344,
+     "I4_median_abs_log10": 0.32165839427323184,
+     "I4_within_2x": 0.475,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 40,
+     "I3_best_lever": 0.5,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "hatch"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": null
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": null
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.3548387096774194,
+     "I2_null": 0.819672131147541,
+     "I4_median_abs_log10": 0.020770251157394497,
+     "I4_within_2x": 0.9090909090909091,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 22,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "pot_2"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "pot_2"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "pot_2"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.5483870967741935,
+     "I2_null": 0.36065573770491804,
+     "I4_median_abs_log10": 0.49056763061795405,
+     "I4_within_2x": 0.4411764705882353,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 34,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "pressure_downwind"
+    ],
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_in",
+     "rpm_in"
+    ],
+    [
+     "current_out",
+     "pressure_downwind"
+    ],
+    [
+     "current_out",
+     "pressure_upwind"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "current_out"
+    ],
+    [
+     "pressure_intake",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_intake",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_intake",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_intake",
+     "rpm_in"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_intake"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_in"
+    ],
+    [
+     "rpm_in",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_out",
+     "current_out"
+    ],
+    [
+     "rpm_out",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_out",
+     "rpm_in"
+    ],
+    [
+     "signal_1",
+     "current_in"
+    ],
+    [
+     "signal_1",
+     "signal_2"
+    ],
+    [
+     "signal_2",
+     "signal_1"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "pressure_downwind"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "pressure_upwind"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "mic"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "pressure_intake"
+    ],
+    [
+     "load_out",
+     "rpm_in"
+    ],
+    [
+     "pot_1",
+     "mic"
+    ],
+    [
+     "pot_1",
+     "signal_1"
+    ],
+    [
+     "pot_1",
+     "signal_2"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  },
+  {
+   "walk": 13,
+   "n_rows": 10000,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.20833333333333334,
+     "recall": 0.38461538461538464,
+     "f1": 0.2702702702702703,
+     "shd": 54,
+     "n_found": 48,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.23809523809523808,
+     "recall": 0.38461538461538464,
+     "f1": 0.2941176470588235,
+     "shd": 48,
+     "n_found": 42,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.21875,
+     "recall": 0.5384615384615384,
+     "f1": 0.3111111111111111,
+     "shd": 62,
+     "n_found": 64,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.19,
+     "recall": 0.7307692307692307,
+     "f1": 0.30158730158730157,
+     "shd": 88,
+     "n_found": 100,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.5806451612903226,
+     "I2_null": 0.45901639344262296,
+     "I4_median_abs_log10": 0.6648540000318859,
+     "I4_within_2x": 0.3333333333333333,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 36,
+     "I3_best_lever": 0.3,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "load_in"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_in"
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.6612903225806451,
+     "I2_null": 0.6885245901639344,
+     "I4_median_abs_log10": 0.0485620283860257,
+     "I4_within_2x": 0.6829268292682927,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 41,
+     "I3_best_lever": 0.8,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "pot_1"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": null
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.5161290322580645,
+     "I2_null": 0.9180327868852459,
+     "I4_median_abs_log10": 0.06318986379491975,
+     "I4_within_2x": 0.90625,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 32,
+     "I3_best_lever": 0.9,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "hatch"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.5483870967741935,
+     "I2_null": 0.2786885245901639,
+     "I4_median_abs_log10": 0.44245395180063407,
+     "I4_within_2x": 0.2647058823529412,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 34,
+     "I3_best_lever": 0.6,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "pot_1"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "pressure_downwind"
+    ],
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_in",
+     "rpm_in"
+    ],
+    [
+     "current_out",
+     "pressure_downwind"
+    ],
+    [
+     "current_out",
+     "pressure_upwind"
+    ],
+    [
+     "current_out",
+     "rpm_in"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "pressure_ambient"
+    ],
+    [
+     "pot_1",
+     "pressure_intake"
+    ],
+    [
+     "pot_1",
+     "rpm_out"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_intake"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_ambient",
+     "rpm_out"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_intake",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_intake",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_intake",
+     "rpm_in"
+    ],
+    [
+     "pressure_upwind",
+     "current_in"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_in"
+    ],
+    [
+     "rpm_in",
+     "current_in"
+    ],
+    [
+     "rpm_in",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_out",
+     "current_out"
+    ],
+    [
+     "rpm_out",
+     "pressure_downwind"
+    ],
+    [
+     "signal_1",
+     "signal_2"
+    ],
+    [
+     "signal_2",
+     "signal_1"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "mic"
+    ],
+    [
+     "hatch",
+     "pressure_downwind"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "pressure_upwind"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "hatch",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "mic"
+    ],
+    [
+     "load_in",
+     "pressure_intake"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "pressure_intake"
+    ],
+    [
+     "load_out",
+     "rpm_in"
+    ],
+    [
+     "pot_1",
+     "mic"
+    ],
+    [
+     "pot_1",
+     "signal_2"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  },
+  {
+   "walk": 14,
+   "n_rows": 10000,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.2653061224489796,
+     "recall": 0.5,
+     "f1": 0.3466666666666667,
+     "shd": 49,
+     "n_found": 49,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.26666666666666666,
+     "recall": 0.46153846153846156,
+     "f1": 0.3380281690140845,
+     "shd": 47,
+     "n_found": 45,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.15789473684210525,
+     "recall": 0.34615384615384615,
+     "f1": 0.21686746987951808,
+     "shd": 65,
+     "n_found": 57,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.17142857142857143,
+     "recall": 0.6923076923076923,
+     "f1": 0.27480916030534347,
+     "shd": 95,
+     "n_found": 105,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.6290322580645161,
+     "I2_null": 0.16393442622950818,
+     "I4_median_abs_log10": 0.4852871010648807,
+     "I4_within_2x": 0.46153846153846156,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 39,
+     "I3_best_lever": 0.8,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.5967741935483871,
+     "I2_null": 0.4426229508196721,
+     "I4_median_abs_log10": 0.31025757291386336,
+     "I4_within_2x": 0.4864864864864865,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 37,
+     "I3_best_lever": 0.8,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.41935483870967744,
+     "I2_null": 0.9508196721311475,
+     "I4_median_abs_log10": 0.0758480001208103,
+     "I4_within_2x": 0.9230769230769231,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 26,
+     "I3_best_lever": 0.8,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.6129032258064516,
+     "I2_null": 0.3770491803278688,
+     "I4_median_abs_log10": 0.4927488868266444,
+     "I4_within_2x": 0.3157894736842105,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 38,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_in"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "pressure_downwind"
+    ],
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_in",
+     "rpm_in"
+    ],
+    [
+     "current_in",
+     "rpm_out"
+    ],
+    [
+     "current_out",
+     "pressure_downwind"
+    ],
+    [
+     "current_out",
+     "pressure_upwind"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "mic",
+     "pressure_upwind"
+    ],
+    [
+     "mic",
+     "signal_2"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_intake"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_intake",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_intake",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_upwind",
+     "mic"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_intake"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_out"
+    ],
+    [
+     "rpm_in",
+     "current_in"
+    ],
+    [
+     "rpm_in",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_in",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_out",
+     "current_out"
+    ],
+    [
+     "rpm_out",
+     "pressure_downwind"
+    ],
+    [
+     "signal_1",
+     "signal_2"
+    ],
+    [
+     "signal_2",
+     "mic"
+    ],
+    [
+     "signal_2",
+     "pressure_intake"
+    ],
+    [
+     "signal_2",
+     "signal_1"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "mic"
+    ],
+    [
+     "hatch",
+     "pressure_downwind"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "pressure_upwind"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "hatch",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "mic"
+    ],
+    [
+     "load_in",
+     "rpm_out"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "rpm_in"
+    ],
+    [
+     "pot_1",
+     "signal_1"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  },
+  {
+   "walk": 15,
+   "n_rows": 10000,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.1875,
+     "recall": 0.34615384615384615,
+     "f1": 0.24324324324324323,
+     "shd": 56,
+     "n_found": 48,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.1956521739130435,
+     "recall": 0.34615384615384615,
+     "f1": 0.25,
+     "shd": 54,
+     "n_found": 46,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.19444444444444445,
+     "recall": 0.2692307692307692,
+     "f1": 0.22580645161290322,
+     "shd": 48,
+     "n_found": 36,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.1978021978021978,
+     "recall": 0.6923076923076923,
+     "f1": 0.3076923076923077,
+     "shd": 81,
+     "n_found": 91,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.46774193548387094,
+     "I2_null": 0.39344262295081966,
+     "I4_median_abs_log10": 0.18300570376061603,
+     "I4_within_2x": 0.6206896551724138,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 29,
+     "I3_best_lever": 0.6,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.46774193548387094,
+     "I2_null": 0.39344262295081966,
+     "I4_median_abs_log10": 0.21377448288263154,
+     "I4_within_2x": 0.6551724137931034,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 29,
+     "I3_best_lever": 0.6,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "load_out"
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.3064516129032258,
+     "I2_null": 1.0,
+     "I4_median_abs_log10": 0.048324259668549994,
+     "I4_within_2x": 0.8947368421052632,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 19,
+     "I3_best_lever": 0.8,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "hatch"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "hatch"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.5645161290322581,
+     "I2_null": 0.5737704918032787,
+     "I4_median_abs_log10": 0.3930755932838959,
+     "I4_within_2x": 0.3142857142857143,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 35,
+     "I3_best_lever": 0.9,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "hatch"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "hatch"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "pressure_downwind"
+    ],
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_in",
+     "rpm_in"
+    ],
+    [
+     "current_in",
+     "rpm_out"
+    ],
+    [
+     "current_out",
+     "current_in"
+    ],
+    [
+     "current_out",
+     "pressure_downwind"
+    ],
+    [
+     "current_out",
+     "pressure_upwind"
+    ],
+    [
+     "current_out",
+     "rpm_in"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "current_out",
+     "signal_1"
+    ],
+    [
+     "mic",
+     "signal_2"
+    ],
+    [
+     "pot_2",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_intake"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_intake"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_intake",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_intake",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_intake",
+     "rpm_in"
+    ],
+    [
+     "pressure_intake",
+     "rpm_out"
+    ],
+    [
+     "pressure_upwind",
+     "mic"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_in"
+    ],
+    [
+     "rpm_in",
+     "current_out"
+    ],
+    [
+     "rpm_in",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_out",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_out",
+     "rpm_in"
+    ],
+    [
+     "signal_1",
+     "pressure_ambient"
+    ],
+    [
+     "signal_1",
+     "pressure_intake"
+    ],
+    [
+     "signal_1",
+     "signal_2"
+    ],
+    [
+     "signal_2",
+     "signal_1"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "mic"
+    ],
+    [
+     "hatch",
+     "pressure_downwind"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "pressure_upwind"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "hatch",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "mic"
+    ],
+    [
+     "load_in",
+     "pressure_intake"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "pressure_intake"
+    ],
+    [
+     "load_out",
+     "rpm_in"
+    ],
+    [
+     "pot_1",
+     "mic"
+    ],
+    [
+     "pot_1",
+     "signal_1"
+    ],
+    [
+     "pot_1",
+     "signal_2"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  },
+  {
+   "walk": 16,
+   "n_rows": 10000,
+   "variables": [
+    "load_in",
+    "load_out",
+    "hatch",
+    "pot_1",
+    "pot_2",
+    "current_in",
+    "current_out",
+    "rpm_in",
+    "rpm_out",
+    "pressure_upwind",
+    "pressure_downwind",
+    "pressure_ambient",
+    "pressure_intake",
+    "mic",
+    "signal_1",
+    "signal_2"
+   ],
+   "n_true_edges": 26,
+   "graph": {
+    "twin_M1": {
+     "precision": 0.2,
+     "recall": 0.38461538461538464,
+     "f1": 0.2631578947368421,
+     "shd": 56,
+     "n_found": 50,
+     "n_true": 26
+    },
+    "twin_M2": {
+     "precision": 0.21739130434782608,
+     "recall": 0.38461538461538464,
+     "f1": 0.27777777777777773,
+     "shd": 52,
+     "n_found": 46,
+     "n_true": 26
+    },
+    "lagged_correlation": {
+     "precision": 0.17857142857142858,
+     "recall": 0.38461538461538464,
+     "f1": 0.24390243902439027,
+     "shd": 62,
+     "n_found": 56,
+     "n_true": 26
+    },
+    "granger": {
+     "precision": 0.18,
+     "recall": 0.6923076923076923,
+     "f1": 0.28571428571428575,
+     "shd": 90,
+     "n_found": 100,
+     "n_true": 26
+    },
+    "knowledge_only": {
+     "precision": 0.4727272727272727,
+     "recall": 1.0,
+     "f1": 0.6419753086419753,
+     "shd": 29,
+     "n_found": 55,
+     "n_true": 26
+    }
+   },
+   "effects": {
+    "twin_M1": {
+     "I1_sign": 0.5645161290322581,
+     "I2_null": 0.5245901639344263,
+     "I4_median_abs_log10": 0.21518194693117285,
+     "I4_within_2x": 0.6857142857142857,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 35,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "twin_M2": {
+     "I1_sign": 0.5161290322580645,
+     "I2_null": 0.5245901639344263,
+     "I4_median_abs_log10": 0.19799717528182043,
+     "I4_within_2x": 0.84375,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 32,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "corr_slope": {
+     "I1_sign": 0.41935483870967744,
+     "I2_null": 0.9344262295081968,
+     "I4_median_abs_log10": 0.03656385838948606,
+     "I4_within_2x": 0.9615384615384616,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 26,
+     "I3_best_lever": 0.8,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    },
+    "all_sensor_regression": {
+     "I1_sign": 0.532258064516129,
+     "I2_null": 0.3442622950819672,
+     "I4_median_abs_log10": 0.44145238084028604,
+     "I4_within_2x": 0.3333333333333333,
+     "n_effect": 62,
+     "n_null": 61,
+     "n_right_sign": 33,
+     "I3_best_lever": 0.7,
+     "I3_detail": {
+      "current_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "current_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "rpm_in": {
+       "real_best": "load_in",
+       "predicted_best": "load_in"
+      },
+      "rpm_out": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_upwind": {
+       "real_best": "load_in",
+       "predicted_best": "load_out"
+      },
+      "pressure_downwind": {
+       "real_best": "load_out",
+       "predicted_best": "load_out"
+      },
+      "pressure_intake": {
+       "real_best": "hatch",
+       "predicted_best": "load_out"
+      },
+      "mic": {
+       "real_best": "load_out",
+       "predicted_best": "load_in"
+      },
+      "signal_1": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      },
+      "signal_2": {
+       "real_best": "pot_1",
+       "predicted_best": "pot_1"
+      }
+     }
+    }
+   },
+   "twin_M2_false_positives": [
+    [
+     "current_in",
+     "pressure_downwind"
+    ],
+    [
+     "current_in",
+     "pressure_upwind"
+    ],
+    [
+     "current_in",
+     "rpm_in"
+    ],
+    [
+     "current_in",
+     "rpm_out"
+    ],
+    [
+     "current_out",
+     "mic"
+    ],
+    [
+     "current_out",
+     "pressure_downwind"
+    ],
+    [
+     "current_out",
+     "pressure_upwind"
+    ],
+    [
+     "current_out",
+     "rpm_in"
+    ],
+    [
+     "current_out",
+     "rpm_out"
+    ],
+    [
+     "pot_2",
+     "pressure_intake"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_intake"
+    ],
+    [
+     "pressure_ambient",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_ambient",
+     "rpm_out"
+    ],
+    [
+     "pressure_downwind",
+     "current_in"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_intake"
+    ],
+    [
+     "pressure_downwind",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_in"
+    ],
+    [
+     "pressure_downwind",
+     "rpm_out"
+    ],
+    [
+     "pressure_intake",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_intake",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_intake",
+     "pressure_upwind"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_ambient"
+    ],
+    [
+     "pressure_upwind",
+     "pressure_downwind"
+    ],
+    [
+     "pressure_upwind",
+     "rpm_in"
+    ],
+    [
+     "rpm_in",
+     "current_in"
+    ],
+    [
+     "rpm_in",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_in",
+     "pressure_upwind"
+    ],
+    [
+     "rpm_in",
+     "rpm_out"
+    ],
+    [
+     "rpm_out",
+     "current_out"
+    ],
+    [
+     "rpm_out",
+     "pressure_downwind"
+    ],
+    [
+     "rpm_out",
+     "pressure_intake"
+    ],
+    [
+     "signal_1",
+     "signal_2"
+    ],
+    [
+     "signal_2",
+     "rpm_out"
+    ],
+    [
+     "signal_2",
+     "signal_1"
+    ]
+   ],
+   "twin_M2_missed": [
+    [
+     "hatch",
+     "mic"
+    ],
+    [
+     "hatch",
+     "pressure_downwind"
+    ],
+    [
+     "hatch",
+     "pressure_intake"
+    ],
+    [
+     "hatch",
+     "pressure_upwind"
+    ],
+    [
+     "hatch",
+     "rpm_in"
+    ],
+    [
+     "hatch",
+     "rpm_out"
+    ],
+    [
+     "load_in",
+     "current_out"
+    ],
+    [
+     "load_in",
+     "rpm_out"
+    ],
+    [
+     "load_out",
+     "current_in"
+    ],
+    [
+     "load_out",
+     "current_out"
+    ],
+    [
+     "load_out",
+     "mic"
+    ],
+    [
+     "load_out",
+     "pressure_intake"
+    ],
+    [
+     "load_out",
+     "pressure_upwind"
+    ],
+    [
+     "load_out",
+     "rpm_in"
+    ],
+    [
+     "pot_1",
+     "mic"
+    ],
+    [
+     "pot_2",
+     "signal_2"
+    ]
+   ]
+  }
+ ],
+ "runtime_s": 1882.4
+}

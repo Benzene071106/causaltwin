@@ -15,7 +15,7 @@ Predictive-maintenance models say *"this machine will fail, 82%"*. Operators the
 > *"Reducing load by 10.0% is predicted to reduce failure probability by 50% (18.9% → 9.4%), while changing fan current produces negligible improvement."*
 > (actual output on the simulated machine, regime 1)
 
-> **How to read "machines" in this README.** A simulated "machine" is one random seed of **the same simulated plant**: same equations, same coefficients, only the noise differs. So "200 machines" means 200 noise replicates of one plant, not 200 different plants. The lever-picking test was therefore re-run on **200 different plants** (coefficients drawn per seed, rules written down before the run): CausalTwin picked the best lever on **196 / 200** ([details](#different-plants-not-noise-replicates)). **AI4I 2020 is a synthetic dataset** (UCI describes it as synthetic data that reflects real predictive maintenance), and its 10,000 entries are rows, not machines. **NASA C-MAPSS and Tennessee Eastman are external simulated benchmarks**: we did not write them, but they are simulators, not plant data.
+> **How to read "machines" in this README.** A simulated "machine" is one random seed of **the same simulated plant**: same equations, same coefficients, only the noise differs. So "200 machines" means 200 noise replicates of one plant, not 200 different plants. The lever-picking test was therefore re-run on **200 different plants** (coefficients drawn per seed, rules written down before the run): CausalTwin picked the best lever on **196 / 200** ([details](#different-plants-not-noise-replicates)). **AI4I 2020 is a synthetic dataset** (UCI describes it as synthetic data that reflects real predictive maintenance), and its 10,000 entries are rows, not machines. **NASA C-MAPSS and Tennessee Eastman are external simulated benchmarks**: we did not write them, but they are simulators, not plant data. **Our only real-hardware test is the Causal Chambers lab wind tunnel**, a small physical rig, not an industrial plant, and there CausalTwin mostly loses to simple baselines ([details](#real-hardware-causal-chambers-wind-tunnel)).
 
 ## What CausalTwin does that a failure predictor cannot
 
@@ -27,7 +27,7 @@ Most causal-twin demos stop at "we found the cause and the fix". CausalTwin's fo
 4. **It tries to break its own recommendation before you trust it.** Three refutation checks run live on every recommended lever: a placebo (the lever's history shifted in time must lose its effect), a random common cause (pure noise added as a parent of everything must not move the effect) and a split-half refit. Real causes pass all three; a fluke link fitted on a short window fails the placebo. The checks cannot catch a hidden confounder, so the app says so and points to item 2.
 5. **It knows when no setpoint will do.** If one setpoint cannot reach the target, it tries two or three together (each moving the same smallest %). If nothing allowed reaches the target, it says **call maintenance** and names the causes the operator cannot set. When a combination needs smaller moves than the single fix (for example 3.9% on each of three setpoints instead of 10% on one), it shows that as a gentler alternative.
 6. **It says how sure it is.** Every prediction has a 90% range; the simulator outcome fell inside it on 47 of 49 checked stress-test runs.
-7. **It is checked beyond our own simulator, including where it loses.** AI4I 2020 (synthetic, 10,000 rows, generator rules published), the Tennessee Eastman process benchmark (simulated chemical plant, 52 variables, 12 faults; widely used, with known fault causes) and NASA C-MAPSS (simulated turbofan engines, four subsets, pre-registered, sealed test sets). Tennessee Eastman is a tie with a first-alarm rule; C-MAPSS is a loss or a split against a level monitor.
+7. **It is checked beyond our own simulator, including where it loses.** AI4I 2020 (synthetic, 10,000 rows, generator rules published), the Tennessee Eastman process benchmark (simulated chemical plant, 52 variables, 12 faults; widely used, with known fault causes) and NASA C-MAPSS (simulated turbofan engines, four subsets, pre-registered, sealed test sets). Tennessee Eastman is a tie with a first-alarm rule; C-MAPSS is a loss or a split against a level monitor. On real lab hardware (the Causal Chambers wind tunnel, pre-registered, run once) the graph ties Granger and the lever choice loses to plain correlation.
 8. **It hands the engineer a report.** One click on the Diagnosis page downloads an incident report (Markdown): risk, causal paths, the fix with its 90% range and simulator check, the refutation results, the look-alike warning and a sign-off block.
 
 The foundation under all of this (PCMCI discovery, a decoy sensor in the simulator, what-if and smallest fix) is described in [How it works](#how-it-works).
@@ -55,6 +55,7 @@ The foundation under all of this (PCMCI discovery, a decoy sensor in the simulat
 | Single-failure explanation: "would load −10% have avoided it?" vs. the simulator (334 failures) | n/a | n/a | n/a | **predicted 48%, actual 49%** |
 | Same, on regime 2 (not used to build the method): "spindle speed −10%" (188 failures) | n/a | n/a | n/a | **predicted 52%, actual 54%** |
 | **NASA C-MAPSS (external simulated benchmark), engine wear: engines caught, CausalTwin / raw sensor-level monitor, sealed sets** | n/a | n/a | n/a | FD003 75 / **83**, FD001 test 76 / **77** (we lose); FD004 **241** / 208, FD002 test 152 / **173** (split, no win) |
+| **Causal Chambers wind tunnel (real lab hardware, not a plant)**, pre-registered, run once on 16 real runs: best lever vs. the real randomised experiments / graph F1 vs. published truth (naive = correlation) | **79%** / 0.24 | n/a / 0.29 | 70% (all-sensor regression) / n/a | 59% / 0.29 (we lose on levers; graph ties Granger, and both lose to "every lever affects every sensor", 0.64) |
 
 Naive baseline: lagged correlation for the simulator rows, the rule "reduce torque 10%" for AI4I, the loudest symptom for Tennessee Eastman.
 
@@ -79,8 +80,11 @@ One table, so nobody has to dig. "Our simulator" means data we generated with a 
 | Detect engine wear before failure, v1 | NASA C-MAPSS FD001 (external simulator), engines 51–100 | 41 / 50 caught | raw sensor-level monitor 46 / 50 | **Loss** |
 | Same after an honest fix, sealed sets run once | C-MAPSS FD003 (100) and FD001 test (100) | 75 and 76 caught | level monitor given the same upgrade: 83 and 77 | **Loss** (narrow on FD001 test) |
 | Same with six flight conditions, sealed sets run once | C-MAPSS FD004 (249) and FD002 test (259) | 241 (8 false alarms) and 152 | per-condition level monitor: 208 (41 false alarms) and 173 | **Split**, no win by the rule written before the run |
+| Recover the causal graph | **Real hardware**: Causal Chambers wind tunnel, 16 runs, published ground truth | F1 0.29 (precision 0.25, recall 0.36) | Granger 0.29 (better on 10 of 16 runs), lagged correlation 0.24; "every lever affects every sensor", no data: 0.64 | **Tie** with Granger; **loss** to the no-data rule |
+| Pick the lever that moves each sensor most, checked against real randomised experiments | Same rig, 5 real single-lever experiments | 59% | plain correlation 79%, all-sensor regression 70% | **Loss** |
+| Get the direction of a real effect right / say "no effect" when there is none | Same rig, 12 real experiments, 62 real effects and 61 real nulls | 59% / 53% | correlation 43% / 92%; all-sensor regression 57% / 41% | **Mixed**: best on direction, worst-but-one on nulls |
 
-**Bottom line.** CausalTwin's clear wins are about *which change to make* and *which test to run next*, and they are on data where the answer is known: our own simulator (one plant, many noise draws) and the synthetic AI4I set. None of our evidence is real plant data. On NASA's simulated engine wear a plain level monitor is as good or better at raising the alarm: wear moves the sensors along the relationships the twin learned, so the equations keep fitting. Its equation alarm is built for a mechanism that changes, which we have shown only on our simulator. Every C-MAPSS comparison was pre-registered and its sealed sets were run once (`docs/cmapss-alarm-preregistration.md`, `docs/cmapss-multicondition-preregistration.md`).
+**Bottom line.** CausalTwin's clear wins are about *which change to make* and *which test to run next*, and they are on data where the answer is known: our own simulator (one plant, many noise draws) and the synthetic AI4I set. None of our evidence is real plant data. The one test on real hardware, a lab wind tunnel, is mostly a loss (below). On NASA's simulated engine wear a plain level monitor is as good or better at raising the alarm: wear moves the sensors along the relationships the twin learned, so the equations keep fitting. Its equation alarm is built for a mechanism that changes, which we have shown only on our simulator. Every C-MAPSS comparison was pre-registered and its sealed sets were run once (`docs/cmapss-alarm-preregistration.md`, `docs/cmapss-multicondition-preregistration.md`).
 
 ## Start here: the operator view
 
@@ -275,6 +279,24 @@ The log estimate is unbiased (median ratio to the true effect 1.01, 1.02, 1.01).
 | D: FD002 test + RUL, 259 engines | 152 / 5 / 105 | **173** / 5 / 119 | 162 / 11 / 110 |
 
 **Honest result: split decision, so no win by our own rule.** Ahead on FD004 (mostly because the per-condition level monitor fires early on 41 healthy engines), behind on the FD002 test records. Where both alarm, the level monitor is usually earlier (165 vs 30 engines on FD004, 113 vs 21 on FD002 test). Only 2 sensors got a learned equation here, so the twin is a quieter monitor rather than a better one.
+
+## Real hardware: Causal Chambers wind tunnel
+
+**What the data is.** Causal Chambers (Gamella, Peters and Bühlmann, *Nature Machine Intelligence* 2025; data CC BY 4.0, https://causalchamber.org) is a small **physical lab rig**, not an industrial plant: a wind tunnel with two fans, a motorised hatch, barometers, fan-speed and current sensors, a microphone and two potentiometers. The authors publish its causal graph and real experiments where one actuator is switched at random and everything else is held fixed. This is our only test on real measurements with a known answer.
+
+**Protocol**, committed before the one run (`docs/causal-chambers-preregistration.md`): app defaults (lag 1-3, alpha 0.01, no FDR), nothing tuned. The twin learns from each of the 16 real runs where all five actuators wander at random (about 1,000 rows, one every 0.3 s), then is scored on the published graph (26 actuator → sensor links among 16 variables) and on 12 real randomised experiments (132 actuator-sensor pairs: 62 real effects, 61 real nulls, 9 unclear). `scripts/chambers_eval.py` → `results/chambers.json`.
+
+| Mean over 16 runs | CausalTwin (actuators marked as operator inputs) | Plain correlation | Granger | All-sensor regression (what SHAP on a linear model reads) | Every lever → every sensor (no data) |
+|---|---|---|---|---|---|
+| Graph F1 (precision / recall) | 0.29 (0.25 / 0.36) | 0.24 (0.18 / 0.38) | 0.29 (0.18 / 0.66) | n/a | **0.64** (0.47 / 1.00) |
+| Best lever per sensor, vs. real experiments | 59% | **79%** | n/a | 70% | n/a |
+| Direction of a real effect right | **59%** | 43% | n/a | 57% | n/a |
+| Says "no effect" where there is none | 53% | **92%** | n/a | 41% | n/a |
+| Size within 2x of the real effect (right-direction cases) | 62% | **90%** | n/a | 33% | n/a |
+
+**Verdict: mostly a loss.** By the rule written before the run the twin "beats" both data-driven graph baselines, but its margin over Granger is 0.001 and Granger is better on 10 of 16 runs, so we call it a tie. All three methods lose badly to simply assuming every lever affects every sensor. On the lever question, plain correlation wins.
+
+**Why, as far as we can tell** (diagnosis after the run, not tested): the experimenters moved the five actuators as independent random walks, so the training data is itself a randomised experiment, and in that setting the correlation between a lever and a sensor *is* the causal effect. Correlation's usual failure (a look-alike sensor) cannot happen between a randomised lever and a sensor. The twin, in contrast, only learns links with a delay of at least one sample (0.3 s), while the fans respond within one sample, so it routes effects through sensor-to-sensor links instead (for example current_in → pressure_upwind, found in all 16 runs; the published graph treats these sensors as readings, not causes, although a fan's speed does physically drive pressure). It also fits straight lines to a rig where pressure goes roughly with fan speed squared. What this says about CausalTwin: its edge is in observational plant data with look-alike sensors and slow dynamics (our simulator), not in fast, already-randomised lab data.
 
 ## Plant-change alarm: is yesterday's fix still good?
 
@@ -594,6 +616,7 @@ python scripts/alarm_baselines_posthoc.py  # post-hoc: level monitor with its ow
 python scripts/cmapss_alarm.py        # NASA C-MAPSS FD001, alarm v1
 python scripts/cmapss_alarm_v2.py select && python scripts/cmapss_alarm_v2.py sealed   # round 2 (sealed: run once)
 python scripts/cmapss_multi.py select && python scripts/cmapss_multi.py sealed         # round 3, six conditions (sealed: run once)
+python scripts/chambers_eval.py     # real lab wind tunnel (Causal Chambers), downloads ~100 MB, ~30 min
 pytest -q                            # 232 tests (224 run without xgboost/shap)
 # QA against a running app (streamlit run app.py), see docs/QA-REPORT.md:
 python scripts/qa/e2e_browser.py       # every page x 6 viewports x every tab (Playwright)
@@ -623,6 +646,7 @@ causaltwin/robust.py       worst-10% (CVaR) robust fix over bootstrap twins
 causaltwin/logcheck.py     check a fix on logged setpoint moves, without the simulator
 causaltwin/nonlinear.py    nonlinear option: curves only the equations that bend
 causaltwin/cmapss.py       NASA C-MAPSS loaders (FD001-FD004), alarm statistics, per-condition normalisation
+causaltwin/chambers.py     Causal Chambers wind tunnel: published graph, real-experiment effects, scoring
 causaltwin/ai4i.py         AI4I rule twin
 causaltwin/tep.py          Tennessee Eastman root-cause diagnosis
 causaltwin/experiment.py   next-best experiment: switchback design, sizing, analysis
