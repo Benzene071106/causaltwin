@@ -4,7 +4,7 @@
 
 **SNH'26 · AI track · Problem SNH-AI-01 (CausalTwin).** Built from scratch during the hackathon, starting 1 Dec 2026. The repository history starts on that date.
 
-> **Who built this, and how.** This is an individual entry. Commits appear under two names, **HarshitTiwari7116** and **Benzene071106**: both belong to the same participant (one person, two git identities); there is no teammate.
+> **Who built this, and how.** This is an individual entry. It was built from one GitHub account, **Benzene071106**; there is no teammate. Pull-request merges show the author name *HarshitTiwari7116*: that is the display name GitHub writes for this same account when a pull request is merged in the web UI (GitHub links those commits to Benzene071106).
 >
 > **AI-use disclosure.** Most of the code, tests and documentation were written with Claude Code (Anthropic) as an AI coding assistant, working from my instructions: the commits authored "Claude" in the history are its work, and many of mine were made with it. I chose the problem, the methods and the evaluation rules, and decided what the app and this README may claim. The running app uses no language model for its causal results; only the optional Twin Analyst chat calls Gemini or Claude (see [Twin Analyst](#twin-analyst-plain-english-questions-answered-from-the-twin)).
 >
