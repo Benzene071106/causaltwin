@@ -23,8 +23,7 @@ DECOY = truth["decoy"]
 
 C.page_header(
     "Diagnosis · live twin", "Machine diagnosis",
-    "What is going wrong, **why** it is happening, and the **smallest change that fixes it**. "
-    "Computed live by the causal twin from the machine's sensor data.",
+    "What is wrong, **why**, and the **smallest change that fixes it**.",
     badges=[(D.REGIME_SHORT[R], "accent"), ("Simulated machine", "")])
 
 # ================================================================ shared numbers
@@ -40,19 +39,16 @@ best0 = next((r for r in rec0 if r["fix"]), None)
 chk0 = next((c for c in rreg["simulator_check"] if best0 and c["variable"] == best0["variable"]), None)
 
 # ================================================================ 1 problem
-C.section("The problem", f"A failure here is a simulated overload event: at every step the bearing overloads "
-          f"with a chance set by {D.pretty(KPI)}, drawn independently each step. The simulated machine does not "
-          "stop, so events can come back to back.", step=1)
+C.section("The problem", "How often the bearing overloads.", step=1)
 a1, a2 = st.columns([1.1, 2], gap="medium")
 with a1:
-    C.health(1 - rate, f"{100 * (1 - rate):.0f}%", "failure-free steps",
-             theme.GOOD if rate < 0.05 else (theme.WARN if rate < 0.15 else theme.BAD),
-             [("Risk per step", f"{100 * p_base:.1f}%"),
-              ("Failures", f"{len(fail_pos):,} / {len(seg):,}"),
-              ("Last failure", f"t={reg['t_start'] + fail_pos[-1]}" if fail_pos else "none"),
-              ("Trend, last 200", f"{100 * trend:+.0f}%")],
-             "Machine health", C.badge("rising" if trend > 0.1 else ("falling" if trend < -0.1 else "steady"),
-                                       "bad" if trend > 0.1 else ("good" if trend < -0.1 else "")))
+    C.big_number("Failure risk", f"{100 * p_base:.1f}%", "per step",
+                 [("Failures", f"{len(fail_pos):,} / {len(seg):,} steps"),
+                  ("Last failure", f"t={reg['t_start'] + fail_pos[-1]}" if fail_pos else "none"),
+                  ("Trend, last 200", f"{100 * trend:+.0f}%")],
+                 theme.GOOD if rate < 0.05 else (theme.WARN if rate < 0.15 else theme.BAD),
+                 C.badge("rising" if trend > 0.1 else ("falling" if trend < -0.1 else "steady"),
+                         "bad" if trend > 0.1 else ("good" if trend < -0.1 else "")))
 with a2:
     roll = df["fail_prob"].rolling(200, min_periods=1).mean()
     xs = roll.index[::4]
@@ -83,41 +79,29 @@ with a2:
                       margin=dict(t=58))
     C.chart(fig, height=300)
 
-# alerts and recent events, from the twin's own monitors and the data
-alerts = []
+# the twin's change alarm, and recent events from the data
 if R == 1:
     SF = D.load_json("stale_fix.json")["summary"]
-    alerts.append(("warn", "Plant change detected near t = 2000",
-                   f"The motor-temperature equation stopped fitting: the coolant lost half its effect. "
-                   f"Named correctly on {SF['equation_blamed'].get('motor_temp', 0)} of "
-                   f"{SF['changing_machines']} simulated test runs. The fix below is re-planned.", "alarm"))
-alerts.append(("bad" if rate >= 0.05 else "warn", f"{100 * rate:.1f}% of steps end in a failure",
-               f"Average failure risk {100 * p_base:.1f}% per step in t = {reg['t_start']}–{reg['t_end']}.",
-               "risk"))
-alerts.append(("warn", f"{D.pretty(DECOY)} looks guilty but is not",
-               "It rises with failures, yet the causal engine finds no path from it to the failure. "
-               "Acting on it would change nothing.", "symptom"))
-if best0 and chk0:
-    alerts.append(("good", "Recommended fix checked on the simulated plant",
-                   f"Twin predicted a {100 * chk0['predicted_rel_reduction']:.0f}% cut; the simulated plant "
-                   f"gave {100 * chk0['simulated_rel_reduction']:.0f}%.", "check"))
+    C.callout("Plant change detected near t = 2000", "The machine changed: the fix below is re-planned",
+              f"The motor-temperature equation stopped fitting: the coolant lost half its effect. "
+              f"Named correctly on {SF['equation_blamed'].get('motor_temp', 0)} of "
+              f"{SF['changing_machines']} simulated test runs.", tone="warn")
 events = []
 for i in fail_pos[::-1][:5]:
     t_abs = reg["t_start"] + i
     events.append(("bad", f"Failure at t = {t_abs}",
                    f"{D.pretty(KPI)} {float(I.physical(KPI, seg[KPI].iloc[i])):.1f} · "
                    f"overload chance at that step {100 * float(fp[i]):.1f}%", f"−{len(seg) - 1 - i} steps"))
-b1, b2 = st.columns(2, gap="medium")
-with b1:
-    C.card("Alerts", C.feed(alerts), C.badge(f"{len(alerts)} active", "warn"))
-with b2:
+with C.details("Details: what counts as a failure, and the latest events"):
+    st.markdown(f"A failure here is a **simulated overload event**: at every step the bearing overloads with a "
+                f"chance set by {D.pretty(KPI)}, drawn independently each step. The simulated machine does not "
+                f"stop, so events can come back to back. {100 * rate:.1f}% of steps in t = "
+                f"{reg['t_start']}–{reg['t_end']} ended in one.")
     C.card("Recent failure events", C.feed(events) if events else "<div class='ct-empty'>No failures</div>",
            C.badge("latest first"))
 
 # ---- the machine itself: recorded state at any step, the fix replayed on it, and a stale-fix warning
-C.section("Machine view", "The spindle as it was at the chosen step. Tags show the readings recorded at that step; sensors with no "
-          "causal path to the failure are dimmed. Switch on the fix to replay the same moment with the recommended "
-          "change applied for the 60 steps before it: the green pulse is the causal path the fix travels.")
+C.section("Machine view", "The machine at the chosen step, with the fix replayed on it.")
 k1, k2 = st.columns([3, 1.2], vertical_alignment="bottom")
 default_pos = fail_pos[-1] if fail_pos else len(seg) - 1
 t_pick = k1.slider("Time step", reg["t_start"] + 60, reg["t_end"] - 1, reg["t_start"] + max(60, default_pos),
@@ -125,7 +109,7 @@ t_pick = k1.slider("Time step", reg["t_start"] + 60, reg["t_end"] - 1, reg["t_st
 show_fix = k2.toggle("Replay with the recommended fix", value=True, key="plant_fix")
 pv = I.plant_view(R, t_pick - reg["t_start"], show_fix)
 sf = I.stale_fix(R)
-stale = (f"Plant changed: the healthy-regime fix ({D.pretty(sf['variable'])} {sf['pct']:+.1f}%) promised a "
+stale = (f"Plant changed: the healthy-period fix ({D.pretty(sf['variable'])} {sf['pct']:+.1f}%) promised a "
          f"{100 * sf['promised']:.0f}% cut, on today's twin it gives {100 * sf['now']:.0f}%. Re-planned fix shown."
          if sf else None)
 from ctui import plant as P  # noqa: E402
@@ -133,15 +117,17 @@ fx = pv["fix"]
 C._html(P.schematic(pv["state"], pv["roles"], pv["risk"], t_pick, pv["failed"], on_path=pv["on_path"],
                     fix_state=fx["state"] if fx else None, fix_risk=fx["risk"] if fx else None,
                     fix_path=fx["path"] if fx else None, stale=stale))
-if fx:
-    st.caption(f"Fix replayed: {D.pretty(fx['variable'])} {fx['pct']:+.1f}% from t = {max(reg['t_start'], t_pick - 60)}. "
-               f"Same recorded noise, twin's equations (counterfactual replay). Risk at this step "
-               f"{100 * pv['risk']:.1f}% → {100 * fx['risk']:.1f}%.")
+with C.details():
+    st.markdown("Tags show the readings recorded at that step; sensors with no causal path to the failure are "
+                "dimmed. Switch on the fix to replay the same moment with the recommended change applied for the "
+                "60 steps before it: the green pulse is the causal path the fix travels.")
+    if fx:
+        st.caption(f"Fix replayed: {D.pretty(fx['variable'])} {fx['pct']:+.1f}% from t = "
+                   f"{max(reg['t_start'], t_pick - 60)}. Same recorded noise, twin's equations (counterfactual "
+                   f"replay). Risk at this step {100 * pv['risk']:.1f}% → {100 * fx['risk']:.1f}%.")
 
 # ================================================================ 2 why
-C.section("Why it is happening", "The causes the engine found in the data, and how strongly each setpoint "
-          "pushes the failure risk. A setpoint can only matter if a causal path runs from it to "
-          f"{D.pretty(KPI)}.", step=2)
+C.section("Why it is happening", "What pushes the failure risk up, and what pulls it down.", step=2)
 w1, w2 = st.columns([1.15, 1], gap="medium")
 with w1:
     rows = []
@@ -166,23 +152,27 @@ with w1:
 with w2:
     paths = I.ranked_paths(R)
     mx = max((abs(p["effect"]) for p in paths), default=1)
-    body = "".join(C.path_row(p["nodes"], KPI, p["effect"], mx) for p in paths[:5])
-    C.card("Ranked causal paths to the failure", body or "<div class='ct-empty'>No causal path found</div>",
-           C.badge("strength = effect along the path"))
+    body = "".join(C.path_row(p["nodes"], KPI, p["effect"], mx) for p in paths[:3])
+    C.card("Causal paths to the failure", body or "<div class='ct-empty'>No causal path found</div>",
+           C.badge("strongest 3"))
 if fail_pos:
     last = [i for i in fail_pos if i >= 40]
     if last:
         with st.spinner("Explaining the most recent failure…"):
             ex = D.explain_one(R, last[-1])
+C.callout("Not a cause", f"{D.pretty(DECOY)} rises with failures but does not cause them", tone="bad")
+with C.details("Details: the most recent failure, and why this is not a cause"):
+    if fail_pos and [i for i in fail_pos if i >= 40]:
         C.callout(f"Most recent failure, t = {ex['t_abs']}", "What caused it", ex["sentence"])
-C.callout("Not a cause", f"{D.pretty(DECOY)} rises with failures but does not cause them",
-          f"It only spins up when the shop floor is hot, and heat also drives the failures. Tools that look "
-          f"at correlation flag it; the causal engine conditions on {D.pretty(truth['confounder'])} and finds "
-          f"no path to {D.pretty(KPI)}.", tone="bad")
+    st.markdown(f"These are the causes the engine found in the data. A setpoint can only matter if a causal path "
+                f"runs from it to {D.pretty(KPI)}. Path strength is the effect along the path.\n\n"
+                f"**Why {D.pretty(DECOY)} is not a cause:** it only spins up when the shop floor is hot, and heat "
+                f"also drives the failures. Tools that look at correlation flag it; the causal engine conditions "
+                f"on {D.pretty(truth['confounder'])} and finds no path to {D.pretty(KPI)}.")
 
 # ================================================================ 3 fix
-C.section("How to fix it", "The smallest single setpoint change that halves the failure risk, with its "
-          "uncertainty, checked on the plant.", step=3)
+plan0 = D.cached_plan(R, 50)
+C.section("How to fix it", "The smallest single change that halves the failure risk.", step=3)
 f1, f2 = st.columns([1.25, 1], gap="medium")
 with f1:
     if best0:
@@ -190,16 +180,14 @@ with f1:
         with st.spinner("Computing the 90% range from 100 refits…"):
             iv0 = D.cached_interval(R, best0["variable"], f0["pct"])
         verb0 = "Reduce" if f0["pct"] < 0 else "Increase"
-        verified = (f" Applied to the simulated plant, it gave a **{100 * chk0['simulated_rel_reduction']:.0f}%** cut."
+        verified = (f" Simulated plant: **{100 * chk0['simulated_rel_reduction']:.0f}%** cut."
                     if chk0 else "")
         rel = 100 * f0["rel_reduction"]
         C.fix_card("Do this", f"{verb0} {D.pretty(best0['variable'])} by {abs(f0['pct']):.1f}%",
-                   f"{D.pct_label(best0['variable'], f0['pct'])}. Failure risk **{100 * f0['p_fail_before']:.1f}% → "
-                   f"{100 * f0['p_fail_after']:.1f}%**, a {rel:.0f}% cut (90% range "
-                   f"{100 * iv0['low']:.0f}–{100 * iv0['high']:.0f}%).{verified}",
+                   f"{D.pct_label(best0['variable'], f0['pct'])}.{verified}",
                    f"{100 * f0['p_fail_before']:.1f}%", f"{100 * f0['p_fail_after']:.1f}%", f"−{rel:.0f}%",
-                   "<div style='font-size:0.75rem;color:#9BA3B4;margin-bottom:0.1rem'>Cut in failure risk: "
-                   "estimate, 90% range from 100 refits, and the 50% target (dashed)</div>"
+                   "<div style='font-size:0.82rem;color:#9BA3B4;margin-bottom:0.1rem'>Cut in failure risk, "
+                   "with its 90% range (50% target dashed)</div>"
                    + C.range_bar(100 * iv0["low"], rel, 100 * iv0["high"], 100, target=50))
         with st.spinner("Checking the fix against 100 refits and the logged data…"):
             fc = I.fix_checks(R)
@@ -232,7 +220,12 @@ with f1:
             rows.append(({"verified": "good", "logs disagree": "bad"}.get(vd, "warn"), "Checked on logged data",
                          fc["log"]["sentence"], vd))
         if rows:
-            C.ledger(rows)
+            # short status lines on the page; a failed check keeps its full sentence visible
+            C.ledger([(t, n, d if t == "bad" else "", v) for t, n, d, v in rows])
+            with C.details("Details: safe version, structure checks, logged data"):
+                C.ledger(rows)
+                if plan0["plan"]["gentler"]:
+                    st.caption(f":material/call_split: {plan0['sentence']}")
     else:
         C.empty("No single setpoint reaches a 50% cut within ±30% in this period.")
 with f2:
@@ -267,12 +260,9 @@ with f2:
     C.chart(fig, height=290, legend_bottom=True)
 
 # ---- verdict when one setpoint is not enough, refutation checks, incident report
-plan0 = D.cached_plan(R, 50)
 if not best0:
     C.callout("Verdict", "No single setpoint change is enough", plan0["sentence"],
               tone="warn" if plan0["plan"]["kind"] == "combined" else "bad")
-elif plan0["plan"]["gentler"]:
-    st.caption(f":material/call_split: {plan0['sentence']}")
 
 ref0 = D.cached_refute(R, best0["variable"]) if best0 else None
 if ref0:
@@ -325,7 +315,7 @@ with g1:
         st.dataframe(pd.DataFrame(alt), hide_index=True, width="stretch")
 with g2:
     C.callout("Don't do this", f"Don't touch {D.pretty(DECOY)}",
-              "Changing it by 30% changes failure risk by 0%. You would pay for the change and avoid nothing.",
+              "Changing it by 30% changes failure risk by 0%.",
               tone="bad")
     st.page_link("views/simulate.py", label="Open the intervention advisor", icon=":material/tune:",
                  width="stretch")

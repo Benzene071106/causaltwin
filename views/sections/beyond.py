@@ -40,7 +40,7 @@ with c:
     C.stat("Price of safety", f"+{RB['robust_fix_mean_abs_pct'] - RB['point_fix_mean_abs_pct']:.1f} pts",
            foot=f"of setpoint change ({RB['point_fix_mean_abs_pct']}% → {RB['robust_fix_mean_abs_pct']}%)")
 C.callout("Our twist", "Is the safe fix still safe after the plant changes?",
-          f"After the coolant degraded (regime 2), the old robust fix still reached the target on "
+          f"After the coolant degraded (period 2), the old robust fix still reached the target on "
           f"{RB['after_plant_change_old_robust_fix_reached_target']} of {RB['robust_fix_found']} machines, but its "
           f"safety margin shrank (average real cut {RB['robust_fix_mean_real_cut_pct']:.0f}% → "
           f"{RB['after_plant_change_old_fix_mean_real_cut_pct']:.0f}%). The re-learned twin's worst-10% check "

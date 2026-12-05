@@ -24,11 +24,11 @@ with s2:
 with s3:
     C.stat("Failure rate", f"{100 * df['failure'].mean():.1f}%")
 with s4:
-    C.stat("Regime change", f"t = {truth['regime_change_t']}")
+    C.stat("Plant change", f"t = {truth['regime_change_t']}")
 st.markdown("")
-C.callout("Built-in traps", "Confounder, decoy, distractor, regime change",
+C.callout("Built-in traps", "Confounder, decoy, distractor, plant change",
           f"Confounder **{D.pretty(truth['confounder'])}**, decoy **{D.pretty(truth['decoy'])}**, unrelated "
-          f"**{D.pretty(truth['distractor'])}**, and a regime change at t = {truth['regime_change_t']}.")
+          f"**{D.pretty(truth['distractor'])}**, and a plant change at t = {truth['regime_change_t']}.")
 
 C.section("Sensor time series", "Every third sample shown.")
 with st.container(border=True):
@@ -37,7 +37,7 @@ if show:
     long = df[show].iloc[::3].reset_index().melt("t", var_name="sensor", value_name="value")
     f = px.line(long, x="t", y="value", color="sensor")
     f.update_traces(line_width=1.4)
-    f.add_vline(x=truth["regime_change_t"], line_dash="dash", annotation_text="regime change")
+    f.add_vline(x=truth["regime_change_t"], line_dash="dash", annotation_text="plant change")
     C.chart(f, height=380, legend_bottom=True)
 else:
     C.empty("Pick at least one sensor to plot.")

@@ -16,8 +16,8 @@ from causaltwin import simulator, twin
 from causaltwin.viz import graph_figure
 
 ROOT = Path(__file__).resolve().parents[1]
-REGIME_LABELS = ["Regime 1 · healthy (t < 2000)", "Regime 2 · degraded coolant (t ≥ 2000)"]
-REGIME_SHORT = ["Regime 1 · healthy", "Regime 2 · degraded coolant"]
+REGIME_LABELS = ["Period 1 · healthy (t < 2000)", "Period 2 · degraded coolant (t ≥ 2000)"]
+REGIME_SHORT = ["Period 1 · healthy", "Period 2 · degraded coolant"]
 
 
 @st.cache_data
