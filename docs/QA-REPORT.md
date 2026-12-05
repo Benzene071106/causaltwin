@@ -1,5 +1,7 @@
 # CausalTwin QA, stress and security report
 
+> **Dated record.** Passes below are kept as they were run (2 and 3 Dec). Since then: the live Render site was redeployed and checked on 4 Dec; uploads are now capped at 2,000 rows x 10 columns; the current test count and app-driver result are in the README (Stress tests → App).
+
 Date: 2 Dec 2026. Scope: the Streamlit app in this repository (5 pages, 12 tabs). Everything below was run
 on a local server (4 CPU cores, Python 3.12, Streamlit 1.67). The deployed Render instance could not be
 reached from the test machine (its network policy blocks the host), so **no number here was measured on Render**.
@@ -149,7 +151,7 @@ Same local machine type (4 cores, Streamlit 1.67). Production was checked with *
 Firefox and Edge were not tested (not installed). The two console 404s on every non-home page are Streamlit
 probing `/<page>/_stcore/health` before the root path; they are the framework's, harmless, and not ours to fix.
 
-## Finding 1 (P0, needs the owner): the live site is behind main
+## Finding 1 (P0, resolved 4 Dec by a redeploy): the live site was behind main
 
 On 3 Dec ~17:40 UTC the Evidence page on causaltwin.onrender.com still showed the wording PR #25 removed:
 "200 fresh simulated machines" (main: one plant, 200 noise draws; 196/200 on different plants) and

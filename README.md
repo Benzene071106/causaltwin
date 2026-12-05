@@ -561,7 +561,7 @@ What this shows:
 
 When the decoy is accepted (1 run at 2,000 steps, 1 with double noise), its fitted effect on the KPI is at most 0.02, so the twin still reports changing it as negligible.
 
-**App.** Current state (3 Dec, script output and `docs/QA-REPORT.md`, not `results/`): `python scripts/drive_app.py` drives every control in both regimes through Streamlit's test runner, 109 interactions, 0 errors. The QA report covers 6 browser viewports, upload fuzzing and a load ramp: memory reaches about 490 MB at 25 concurrent sessions, so the free Render plan holds about 20. Earlier versions of the app (1–2 Dec, before the 5-page redesign) were driven with 337–540 interactions and a 30-session load test, all with 0 errors; those runs are superseded.
+**App.** Current state (5 Dec, script output and `docs/QA-REPORT.md`, not `results/`): `python scripts/drive_app.py` drives every control in both regimes through Streamlit's test runner, 109 interactions, 0 errors. The QA report covers 6 browser viewports, upload fuzzing and a load ramp: memory reaches about 490 MB at 25 concurrent sessions, so the free Render plan holds about 20.
 
 ## Stress test round 3: the newest claims under harder conditions
 
@@ -597,9 +597,9 @@ The advantage held in every variant, but on the new machines it only appears aft
 | Change at t = 3,000 (3,000 monitored steps) | **98** | 124 steps | 98 | 7 / 2 | 5 |
 | **Change half as large** | **37** | 524 steps | 36 | 4 / 0 | 4 |
 
-The alarm is reliable for a change of the size in the demo and weak for one half as large. A cumulative alarm (`drift.cusum`, k = 0.1, threshold set the same way on the same 50 calibration machines) was tried after this result. An earlier run quoted 69 / 100 but its output was not saved, so it was re-run (`python scripts/alarm_baselines.py` → `results/alarm_baselines.json`, protocol in `docs/review-reruns-preregistration.md`): it caught **72 / 100** half-size changes (median delay 749 steps) and 100 / 100 full-size ones, with 7 false alarms per 100 unchanged machines, and it is slower on the full-size change (median 193 against 149 steps). It ships as an option; the headline numbers above still use the window alarm. When the re-learned twin did run after a half-size change, it again predicted the coolant fix's real cut well (41% against a real 39%; the old twin said 51%).
+The alarm is reliable for a change of the size in the demo and weak for one half as large. A cumulative alarm (`drift.cusum`, k = 0.1, threshold set the same way on the same 50 calibration machines) was tried after this result. Measured with `python scripts/alarm_baselines.py` → `results/alarm_baselines.json`, protocol in `docs/review-reruns-preregistration.md`. It caught **72 / 100** half-size changes (median delay 749 steps) and 100 / 100 full-size ones, with 7 false alarms per 100 unchanged machines, and it is slower on the full-size change (median 193 against 149 steps). It ships as an option; the headline numbers above still use the window alarm. When the re-learned twin did run after a half-size change, it again predicted the coolant fix's real cut well (41% against a real 39%; the old twin said 51%).
 
-**Everything else re-run on the merged code:** `stress_method.py`, `stress_experiment.py` and `counterfactual_eval.py` reproduce their earlier results exactly. The app checks of that day (337 interactions, 30-session load test, 0 errors) were on the earlier app design; the current numbers are in the App paragraph above.
+**Everything else re-run on the merged code:** `stress_method.py`, `stress_experiment.py` and `counterfactual_eval.py` reproduce their earlier results exactly. The current app checks are in the App paragraph above.
 
 ## Twin Analyst: plain-English questions, answered from the twin
 

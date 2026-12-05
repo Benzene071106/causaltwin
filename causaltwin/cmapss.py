@@ -5,7 +5,7 @@ condition, one fault mode (HPC degradation: the high-pressure compressor loses
 efficiency). Source: Saxena, Goebel, Simon & Eklund (2008), NASA Prognostics Data
 Repository. File used: train_FD001.txt (run-to-failure, so the failure cycle is known).
 
-Our twist on this data set. Rivals use C-MAPSS for remaining-useful-life regression.
+Our twist on this data set. C-MAPSS is usually used for remaining-useful-life regression.
 We use it to test the idea behind the stale-fix alarm on data we did not generate:
   1. Learn the engine's sensor relationships (PCMCI+, same-cycle and lag-1 links) on
      the HEALTHY first part of life of 50 engines.
