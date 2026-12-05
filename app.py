@@ -58,8 +58,8 @@ with st.sidebar:
         with st.container(border=True):
             st.markdown("<div class='ct-eyebrow' style='margin-bottom:0.1rem'>Workspace</div>",
                         unsafe_allow_html=True)
-            st.radio("Operating regime", [0, 1], format_func=lambda i: D.REGIME_SHORT[i], key="regime",
-                     help="Every page on the simulated machine uses this regime. At t = 2000 the coolant "
+            st.radio("Time period", [0, 1], format_func=lambda i: D.REGIME_SHORT[i], key="regime",
+                     help="Every page on the simulated machine uses this period. At t = 2000 the coolant "
                           "loses half its effect and spindle speed starts heating the motor.")
             with st.popover("Method & data", icon=":material/info:", width="stretch"):
                 st.markdown("**Method**")
@@ -93,7 +93,7 @@ def _status():
     trusted = sum(1 for e in disc["regimes"][R]["bootstrap_confidence"]
                   if e["confidence"] >= 0.9 and not e["self_lag"])
     C.status_bar(brand="Simulated spindle", cells=[
-                ("Regime", D.REGIME_SHORT[R].split(" · ")[1], "warn" if R else "good"),
+                ("Period", D.REGIME_SHORT[R].split(" · ")[1], "warn" if R else "good"),
         ("Failure risk", f"{100 * p:.1f}% / step", "bad" if p >= 0.1 else "warn"),
         ("Failures", f"{n_fail:,} in period", ""),
         ("Causal links", f"{trusted} trusted", "accent"),

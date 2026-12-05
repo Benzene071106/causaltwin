@@ -94,7 +94,7 @@ def stat(label: str, value: str, foot: str = "", unit: str = "", tone: str = "",
 def callout(kicker: str, headline: str, body: str = "", tone: str = ""):
     _html(f"<div class='ct-callout {tone}'><div class='k'>{html.escape(kicker)}</div>"
           f"<div class='h'>{html.escape(headline)}</div>"
-          f"<div class='b'>{_md(body)}</div></div>")
+          + (f"<div class='b'>{_md(body)}</div>" if body else "") + "</div>")
 
 
 def ledger(rows: list[tuple[str, str, str, str]]):
@@ -105,9 +105,22 @@ def ledger(rows: list[tuple[str, str, str, str]]):
     for tone, t, d, v in rows:
         ch, c = icon.get(tone, icon[""])
         out.append(f"<div class='row'><div class='ic' style='color:{c}'>{ch}</div>"
-                   f"<div><div class='t'>{_md(t)}</div><div class='d'>{_md(d)}</div></div>"
+                   f"<div><div class='t'>{_md(t)}</div>"
+                   + (f"<div class='d'>{_md(d)}</div>" if d else "") + "</div>"
                    f"<div class='v'>{html.escape(v)}</div></div>")
     _html(f"<div class='ct-ledger'>{''.join(out)}</div>")
+
+
+def details(label: str = "Details"):
+    """A collapsed toggle for method terms and long explanations, so the page itself stays short."""
+    return st.expander(label, icon=":material/info:", expanded=False)
+
+
+def big_number(label: str, value: str, unit: str, rows: list[tuple[str, str]], color: str,
+               right: str = ""):
+    """One headline number in large type, with a few short facts under it."""
+    card(label, f"<div class='ct-big'><div class='n' style='color:{color}'>{html.escape(value)}"
+                f"<small>{html.escape(unit)}</small></div><div class='lines'>{kv(rows)}</div></div>", right)
 
 
 def empty(text: str):

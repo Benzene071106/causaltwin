@@ -31,7 +31,7 @@ new = {("spindle_speed", "motor_temp")}
 c1, c2 = st.columns([3, 2], gap="large")
 with c1:
     C.chart(D.cached_graph(sorted(ed, key=lambda e: (e["source"], e["target"], e["lag"])),
-                           f"Window {labels[i]} ({D.pretty(w['regime'])})",
+                           f"Window {labels[i]} ({D.pretty(w['regime']).replace('regime', 'period')})",
                            highlight=tuple(sorted(new))), height=460)
     C.graph_legend()
 with c2:
@@ -61,7 +61,7 @@ for w2 in wins:
 fig = px.line(pd.DataFrame(rows), x="t (window centre)", y="strength", color="link", markers=True,
               title="Link strength over time (partial correlation, 0 = absent)",
               color_discrete_sequence=["#E8702F", "#F5B54A", "#5B6475", "#3F95EE", "#34D399"])
-fig.add_vline(x=dyn["regime_change_t"], line_dash="dash", annotation_text="regime change")
+fig.add_vline(x=dyn["regime_change_t"], line_dash="dash", annotation_text="plant change")
 fig.add_vrect(x0=wins[i]["t_start"], x1=wins[i]["t_end"], fillcolor="rgba(99,102,241,0.08)", line_width=0)
 C.chart(fig, height=360, legend_bottom=True)
 

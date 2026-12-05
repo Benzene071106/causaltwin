@@ -81,7 +81,7 @@ st.dataframe(pd.DataFrame(h_rows), hide_index=True, width="stretch")
 r_hid = H2["regime 1, confounder hidden"]
 st.caption(f"Average real cut · machines where the best possible lever was picked. Honest "
            f"limits: this simulator is linear, which is what the twin assumes. In the "
-           f"held-out regime Granger ties CausalTwin on every machine. With the confounder "
+           f"held-out period Granger ties CausalTwin on every machine. With the confounder "
            f"hidden, CausalTwin still picks a helpful lever but its predicted cut is off by "
            f"{r_hid['causaltwin_prediction_abs_error_pts_mean']:.0f} points on average "
            f"(1 point when it is measured), which is why the next-best experiment exists.")
@@ -94,14 +94,14 @@ C.callout("Sealed re-run", f"Same result on {HS1['episodes']} noise seeds nobody
           f"seeds {HS['seeds'][0]}–{HS['seeds'][1]}. CausalTwin: best lever "
           f"**{HS1['causaltwin']['matched_oracle']}/{HS1['episodes']}**, real cut "
           f"**{HS1['causaltwin']['mean_real_cut_pct']:.0f}%** (SHAP {HS1['shap']['mean_real_cut_pct']:.0f}%, worse "
-          f"than doing nothing on {HS1['shap']['worse_than_doing_nothing']}). Held-out regime: "
+          f"than doing nothing on {HS1['shap']['worse_than_doing_nothing']}). Held-out period: "
           f"{HS2['causaltwin']['mean_real_cut_pct']:.0f}% (Granger ties again). Nothing was re-tuned.",
           tone="good")
 C.callout("Different plants", f"{HP1['causaltwin']['matched_oracle']} / {HP1['episodes']} on 200 different plants, not 200 / 200",
           f"The runs above use one plant with different noise. Re-run once on 200 plants with the same causal "
           f"structure and coefficients drawn per plant (rules written down first), so the best lever changes "
           f"from plant to plant. CausalTwin picked it on **{HP1['causaltwin']['matched_oracle']}/{HP1['episodes']}** "
-          f"(regime 2: {HP2['causaltwin']['matched_oracle']}, confounder hidden: {HPH['causaltwin']['matched_oracle']}); "
+          f"(period 2: {HP2['causaltwin']['matched_oracle']}, confounder hidden: {HPH['causaltwin']['matched_oracle']}); "
           f"SHAP {HP1['shap']['matched_oracle']}, Granger {HP1['granger']['matched_oracle']}, correlation "
           f"{HP1['correlation']['matched_oracle']}. It never made failures worse. Limit: every plant shares the "
           "demo plant's structure.", tone="good")
@@ -144,7 +144,7 @@ with l1:
          f"{AB['levels_window']['caught']}, KPI monitor {SF['kpi_alarm']['detected_after_change']}",
          f"{SF['twin_alarm']['detected_after_change']} caught · {SF['twin_alarm']['false_alarm_unchanged_machines']} false"),
         ("good", "Counterfactual explanation of single failures",
-         f"{CF['failures']} of regime 1's {D.n_failures(0)} failures (all after the first 100 steps), 'load −10%'",
+         f"{CF['failures']} of period 1's {D.n_failures(0)} failures (all after the first 100 steps), 'load −10%'",
          f"pred {100 * CF['mean_predicted_p_avoided']:.0f}% vs real {100 * CF['actually_avoided_rate']:.0f}%"),
         ("good", "Decision-focused next experiment",
          f"{XC['machines']} machines, confounder hidden; better than round-robin on {rr['better_worse_tied'][0]}",

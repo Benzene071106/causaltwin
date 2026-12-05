@@ -147,7 +147,7 @@ if not levers:
 
 
 # Bounded: every distinct upload/choice is one entry, and the server has little memory.
-@st.cache_resource(show_spinner="Discovering causes (PCMCI)…", max_entries=8, ttl=3600)
+@st.cache_resource(show_spinner="Discovering causes…", max_entries=8, ttl=3600)
 def run(frame_json: str, kpi: str, levers: tuple, exo: tuple, kpi_bad: str = "high"):
     f = pd.read_json(io.StringIO(frame_json), orient="split")
     return pipeline.analyse(f, kpi, list(levers), list(exo) or None, kpi_bad=kpi_bad)

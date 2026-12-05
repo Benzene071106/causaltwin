@@ -50,7 +50,7 @@ with cB:
     CF = D.load_json("counterfactual.json")
     sl = CF["summary"]["load"]
     st.caption(f"Each answer is a probability, so single cases can go either way. Checked on all "
-               f"{sl['failures']} failures of regime 1 after its first 100 steps (the replay needs that much "
+               f"{sl['failures']} failures of period 1 after its first 100 steps (the replay needs that much "
                f"history; the period has {D.n_failures(0)} in total), with the same noise: for 'load −10%' the twin "
                f"predicted {100 * sl['mean_predicted_p_avoided']:.0f}% avoided on average and "
                f"{100 * sl['actually_avoided_rate']:.0f}% were; when it said 80–100%, "

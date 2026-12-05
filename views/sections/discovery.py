@@ -15,7 +15,7 @@ scm, fm, seg = D.fitted_twin(R)
 dreg = disc["regimes"][R]
 
 C.page_header("Causal engine", "Causal discovery",
-              "Causes, not correlations. PCMCI learns which sensor drives which, with time lags, and "
+              "Causes, not correlations. The causal engine (PCMCI) learns which sensor drives which, with time lags, and "
               "a 100-run bootstrap keeps only the links that hold up. Scored against the simulator's "
               "known ground truth.",
               badges=[(D.REGIME_SHORT[R], "accent"), (f"α = {disc['alpha']} · max lag {disc['tau_max']}", "")])
@@ -33,8 +33,8 @@ m1, m2, m3, m4 = st.columns(4)
 m1.metric("Precision", f"{ss['precision']:.2f}", help="Edges found in ≥90% of bootstrap runs", border=True)
 m2.metric("Recall", f"{ss['recall']:.2f}", border=True)
 m3.metric("SHD", ss["shd_summary"], help="Structural Hamming distance, 0 = identical", border=True)
-m4.metric("PCMCI runtime", f"{dreg['runtime_s']['pcmci']} s", border=True,
-          help=f"Single PCMCI run: precision {s['precision']:.2f}, recall {s['recall']:.2f}.")
+m4.metric("Cause-search runtime", f"{dreg['runtime_s']['pcmci']} s", border=True,
+          help=f"Single PCMCI run (the cause-search method): precision {s['precision']:.2f}, recall {s['recall']:.2f}.")
 st.caption(f"Bootstrap-stable graph (≥90% of {disc['bootstrap_samples']} block resamples) vs. all lagged "
            f"links of the ground truth.")
 

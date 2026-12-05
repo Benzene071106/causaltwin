@@ -211,7 +211,7 @@ div[data-testid="stTooltipContent"] {{background: #1C212C; border: 1px solid {BO
 .ct-section {{margin: 1.9rem 0 0.8rem 0;}}
 .ct-section .ct-h {{font-size: 1.08rem; font-weight: 600; color: {TEXT}; margin: 0; padding: 0;
   letter-spacing: -0.015em; display: flex; align-items: center;}}
-.ct-section .ct-desc {{font-size: 0.87rem; color: {TEXT_MUTED}; margin: 0.3rem 0 0 0; max-width: 62rem;
+.ct-section .ct-desc {{font-size: 0.95rem; color: {TEXT_MUTED}; margin: 0.3rem 0 0 0; max-width: 62rem;
   line-height: 1.5;}}
 .ct-section .ct-desc b {{color: {TEXT};}}
 
@@ -263,7 +263,7 @@ div[data-testid="stTooltipContent"] {{background: #1C212C; border: 1px solid {BO
 .ct-callout .k {{font-family: var(--ct-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em;
   text-transform: uppercase; color: {TEXT_FAINT}; margin-bottom: 0.35rem;}}
 .ct-callout .h {{font-size: 1.12rem; font-weight: 650; color: {TEXT}; margin-bottom: 0.3rem; letter-spacing: -0.015em;}}
-.ct-callout .b {{font-size: 0.89rem; color: {TEXT_MUTED}; line-height: 1.55;}}
+.ct-callout .b {{font-size: 0.95rem; color: {TEXT_MUTED}; line-height: 1.55;}}
 .ct-callout .b b, .ct-callout .b strong {{color: {TEXT};}}
 
 .ct-legend {{font-size: 0.78rem; color: {TEXT_MUTED}; display: flex; gap: 1rem; flex-wrap: wrap;
@@ -279,8 +279,8 @@ div[data-testid="stTooltipContent"] {{background: #1C212C; border: 1px solid {BO
 .ct-ledger .row:hover {{background: {CARD_HOVER};}}
 .ct-ledger .row:last-child {{border-bottom: none;}}
 .ct-ledger .ic {{font-size: 0.95rem; line-height: 1.3rem;}}
-.ct-ledger .t {{font-size: 0.86rem; color: {TEXT}; font-weight: 500;}}
-.ct-ledger .d {{font-size: 0.78rem; color: {TEXT_FAINT}; margin-top: 0.12rem;}}
+.ct-ledger .t {{font-size: 0.92rem; color: {TEXT}; font-weight: 500;}}
+.ct-ledger .d {{font-size: 0.84rem; color: {TEXT_FAINT}; margin-top: 0.12rem;}}
 .ct-ledger .v {{font-family: var(--ct-mono); font-size: 0.78rem; color: {TEXT_MUTED}; font-weight: 500;
   white-space: nowrap; font-variant-numeric: tabular-nums;}}
 .ct-empty {{border: 1px dashed {BORDER}; border-radius: var(--ct-r); padding: 1.6rem; text-align: center;
@@ -315,21 +315,26 @@ div[data-testid="stTooltipContent"] {{background: #1C212C; border: 1px solid {BO
 .ct-kv:last-child {{border-bottom: none; padding-bottom: 0;}}
 .ct-kv b {{font-family: var(--ct-mono); color: {TEXT}; font-weight: 500; text-align: right;}}
 
+.ct-big {{display: flex; flex-direction: column; gap: 0.9rem;}}
+.ct-big .n {{font-family: var(--ct-mono); font-size: 3.4rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1;
+  font-variant-numeric: tabular-nums;}}
+.ct-big .n small {{font-size: 1rem; color: {TEXT_MUTED}; font-weight: 400; letter-spacing: 0; margin-left: 0.5rem;}}
+.ct-big .lines {{display: flex; flex-direction: column; gap: 0.55rem;}}
 /* ---------- the fix: before -> after */
 .ct-fix {{border: 1px solid rgba(52,211,153,0.28); border-radius: 14px; padding: 1.25rem 1.35rem;
   background: radial-gradient(600px 200px at 0% 0%, rgba(52,211,153,0.09), transparent 70%),
   linear-gradient(180deg, {CARD_HOVER}, {CARD}); box-shadow: var(--ct-shadow); animation: ct-rise 420ms ease both;}}
 .ct-fix .k {{font-family: var(--ct-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
   color: {GOOD}; display: flex; align-items: center; gap: 0.45rem;}}
-.ct-fix .h {{font-size: 1.55rem; font-weight: 650; color: {TEXT}; letter-spacing: -0.025em; margin: 0.35rem 0 0.2rem;
+.ct-fix .h {{font-size: 2.15rem; font-weight: 650; color: {TEXT}; letter-spacing: -0.025em; margin: 0.35rem 0 0.2rem;
   line-height: 1.2;}}
-.ct-fix .sub {{font-size: 0.88rem; color: {TEXT_MUTED}; line-height: 1.5;}}
+.ct-fix .sub {{font-size: 0.98rem; color: {TEXT_MUTED}; line-height: 1.5;}}
 .ct-fix .sub b {{color: {TEXT};}}
 .ct-ba {{display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.9rem; align-items: center; margin: 1.05rem 0 0.9rem;}}
 .ct-ba .side {{background: {BG}; border: 1px solid {BORDER_SOFT}; border-radius: 10px; padding: 0.7rem 0.85rem;}}
-.ct-ba .side .k2 {{font-size: 0.72rem; color: {TEXT_FAINT};}}
-.ct-ba .side .n {{font-family: var(--ct-mono); font-size: 1.55rem; color: {TEXT}; letter-spacing: -0.03em;}}
-.ct-ba .arrow {{font-family: var(--ct-mono); color: {GOOD}; font-size: 0.82rem; text-align: center;
+.ct-ba .side .k2 {{font-size: 0.82rem; color: {TEXT_FAINT};}}
+.ct-ba .side .n {{font-family: var(--ct-mono); font-size: 2.5rem; color: {TEXT}; letter-spacing: -0.03em;}}
+.ct-ba .arrow {{font-family: var(--ct-mono); color: {GOOD}; font-size: 0.95rem; text-align: center;
   background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.3); border-radius: 999px;
   padding: 0.3rem 0.65rem; white-space: nowrap;}}
 .ct-range {{position: relative; height: 26px; margin: 0.3rem 0 0.2rem;}}
@@ -418,9 +423,11 @@ div[data-testid="stTooltipContent"] {{background: #1C212C; border: 1px solid {BO
   .ct-title {{font-size: 1.45rem;}}
   .ct-stat {{min-height: 0;}}
   .ct-stat .val {{font-size: 1.4rem;}}
-  .ct-fix .h {{font-size: 1.25rem;}}
+  .ct-fix .h {{font-size: 1.6rem;}}
   .ct-ba {{grid-template-columns: 1fr 1fr; }}
   .ct-ba .arrow {{grid-column: 1 / -1; grid-row: 2;}}
+  .ct-ba .side .n {{font-size: 1.9rem;}}
+  .ct-big .n {{font-size: 2.6rem;}}
   .ct-health {{grid-template-columns: 1fr; justify-items: center;}}
   .ct-health .lines {{width: 100%;}}
 }}
